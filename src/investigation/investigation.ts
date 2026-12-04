@@ -203,7 +203,7 @@ export class Investigation {
     try {
       return await this.deps.gateway.read(url);
     } catch (error) {
-      this.progress("read", `Couldn't read ${url}: ${messageOf(error).slice(0, 120)}`);
+      this.progress("read", `Couldn't read ${url}${QUOTA_MESSAGE.test(messageOf(error)) ? "" : `: ${messageOf(error).slice(0, 120)}`}`);
       return "";
     }
   }
