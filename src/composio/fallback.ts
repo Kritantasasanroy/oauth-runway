@@ -1,3 +1,5 @@
+import { ComposioError } from "./errors";
+
 // Only Composio's own wording for the shared public route counts; a site's "429 rate limit" relayed by the reader does not.
 const LIMIT_REACHED = /shared public (search|fetch) quota|"code":\s*"public_rate_limit/;
 const PUBLIC_PAUSE_MS = 15 * 60_000;
@@ -26,7 +28,7 @@ export class PublicFirst {
         return await accountCall();
       } catch (cause) {
         // Report the limit, which explains the outage; the account failure travels with it for the logs.
-        throw new Error(limit instanceof Error ? limit.message : String(limit), { cause });
+        throw new ComposioError(limit instanceof Error ? limit.message : String(limit), { cause });
       }
     }
   }

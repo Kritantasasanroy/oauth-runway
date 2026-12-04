@@ -1,14 +1,11 @@
-import { mkdtemp } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import path from "node:path";
 import { describe, expect, test } from "vitest";
-import { DirectoryGuideStore, LayeredGuideStore } from "@/guides/store";
+import { LayeredGuideStore } from "@/guides/store";
 import { dropboxRecord } from "./fixtures/guide";
-import { MemoryGuideStore } from "./fixtures/fake-gateway";
+import { emptyStore } from "./fixtures/directory-store";
 
 describe("guide stores", () => {
   test("round-trips a guide through a directory", async () => {
-    const store = new DirectoryGuideStore(await mkdtemp(path.join(tmpdir(), "runway-")));
+    const store = await emptyStore();
 
     await store.put(dropboxRecord());
 
@@ -22,8 +19,8 @@ describe("guide stores", () => {
     ["generated", "2026-12-01", "2026-12-04", "fresh"],
     ["generated", "2026-12-04", "2026-12-01", "library"],
   ] as const)("for a %s library guide of %s and a run of %s shows the %s one", async (status, shipped, fresh, shown) => {
-    const library = new MemoryGuideStore();
-    const generated = new MemoryGuideStore();
+    const library = await emptyStore();
+    const generated = await emptyStore();
     await library.put({ ...dropboxRecord(), status, checkedOn: shipped, summary: "library" });
     await generated.put({ ...dropboxRecord(), status: "generated", checkedOn: fresh, summary: "fresh" });
 

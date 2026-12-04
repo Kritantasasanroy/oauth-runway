@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { PHASE_LABELS } from "@/domain/guide";
+import { Guide, PHASE_LABELS } from "@/domain/guide";
 import { MinuteRange } from "@/domain/ranges";
 import type { GuideRecord } from "@/guides/schema";
 import { Citations } from "./citations";
@@ -32,9 +32,10 @@ function useSavedSteps(key: string): [ReadonlySet<string>, (steps: string[]) => 
 
 export function Checklist({ record }: { record: GuideRecord }) {
   const [done, save] = useSavedSteps(`runway:${record.slug}:v1`);
-  const steps = record.phases.flatMap((phase) => phase.steps);
+  const guide = new Guide(record);
+  const steps = guide.steps();
   const completed = steps.filter((step) => done.has(step.id)).length;
-  const next = steps.find((step) => !done.has(step.id))?.id;
+  const next = guide.nextStep(done);
   const toggle = (id: string) => save(done.has(id) ? [...done].filter((step) => step !== id) : [...done, id]);
 
   return (

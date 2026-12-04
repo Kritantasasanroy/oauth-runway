@@ -40,6 +40,10 @@ describe("web addresses", () => {
   test.each([
     ["developers.hubspot.com", "hubspot.com"],
     ["www.shop.example.co.uk", "example.co.uk"],
+    ["shop.example.com.sg", "example.com.sg"],
+    ["mercadolibre.com.mx", "mercadolibre.com.mx"],
+    ["foo.co.nz", "foo.co.nz"],
+    ["docs.foo.github.io", "foo.github.io"],
   ])("reduces %s to its registrable domain", (host, domain) => {
     expect(registrableDomain(host)).toBe(domain);
   });

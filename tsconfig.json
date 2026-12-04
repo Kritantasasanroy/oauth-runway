@@ -39,7 +39,6 @@
     "**/*.mts"
   ],
   "exclude": [
-    "node_modules",
-    "planning"
+    "node_modules"
   ]
 }

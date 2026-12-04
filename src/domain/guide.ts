@@ -45,6 +45,10 @@ function section(heading: string, lines: string[]): string[] {
 export class Guide {
   constructor(readonly record: GuideRecord) {}
 
+  steps(): GuideRecord["phases"][number]["steps"] {
+    return this.record.phases.flatMap((phase) => phase.steps);
+  }
+
   approval(): ApprovalProfile {
     const { gate, admin, flags, wait } = this.record.approval;
     return new ApprovalProfile(gate, admin, flags, new BusinessDayRange(wait.minBusinessDays, wait.maxBusinessDays));
@@ -113,10 +117,6 @@ export class Guide {
 
   statusLine(): string {
     return this.record.status === "reviewed" ? "Reviewed by me." : "Agent draft, not reviewed yet.";
-  }
-
-  private steps(): GuideRecord["phases"][number]["steps"] {
-    return this.record.phases.flatMap((phase) => phase.steps);
   }
 
   private markdownHeader(): string[] {

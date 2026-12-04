@@ -10,7 +10,7 @@ import { DifficultyPill } from "./difficulty-pill";
 const SUGGESTIONS = 6;
 const library = Library.fromContent();
 
-export function guidePath(query: string): string {
+function guidePath(query: string): string {
   const app = library.find(query);
   return app === null ? `/generate?q=${encodeURIComponent(query.trim())}` : `/apps/${app.entry.slug}`;
 }

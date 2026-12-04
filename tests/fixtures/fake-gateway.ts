@@ -1,14 +1,13 @@
+import { ComposioError } from "@/composio/errors";
 import type { ComposioGateway, Sandbox, SearchHit, ToolkitDetails } from "@/composio/gateway";
 import type { FetchedPage, ModelReply, ModelRequest } from "@/composio/python";
-import type { GuideRecord } from "@/guides/schema";
-import type { GuideStore } from "@/guides/store";
 import { dropboxDraft } from "./draft";
 import { dropboxExtraction, guidePage, GUIDE_URL } from "./evidence";
 
 const hits: SearchHit[] = [
-  { url: GUIDE_URL, title: "Dropbox developer guide", snippet: "" },
-  { url: "https://www.dropbox.com/developers/support", title: "Dropbox support", snippet: "" },
-  { url: "https://www.dropbox.com/developers/oauth-guide", title: "Dropbox OAuth guide", snippet: "" },
+  { url: GUIDE_URL, title: "Dropbox developer guide", },
+  { url: "https://www.dropbox.com/developers/support", title: "Dropbox support", },
+  { url: "https://www.dropbox.com/developers/oauth-guide", title: "Dropbox OAuth guide", },
 ];
 
 const page = `${guidePage}\n{code} $secret`;
@@ -24,6 +23,7 @@ export class FakeGateway implements ComposioGateway {
   closed = 0;
   refuseCode = false;
   readerCalls = 0;
+  readerFailure: Error | null = null;
   readonly fetched: string[] = [];
   directPage: (url: string) => string = () => page;
   directFailure: Error | null = null;
@@ -38,6 +38,9 @@ export class FakeGateway implements ComposioGateway {
 
   async read(): Promise<string> {
     this.readerCalls += 1;
+    if (this.readerFailure !== null) {
+      throw this.readerFailure;
+    }
     return page;
   }
 
@@ -45,7 +48,7 @@ export class FakeGateway implements ComposioGateway {
     return {
       ask: async (requests, budgetMs) => {
         if (this.refuseCode && requests.some((request) => request.prompt.includes("$secret"))) {
-          throw new Error("403 <!DOCTYPE html>");
+          throw new ComposioError("403 <!DOCTYPE html>");
         }
         this.budgets.push(budgetMs);
         return this.reply(requests);
@@ -81,17 +84,5 @@ export class FakeGateway implements ComposioGateway {
       const content = id === "draft" ? (this.draftReplies.shift() ?? "") : JSON.stringify(this.extraction);
       return { id, error: null, content };
     });
-  }
-}
-
-export class MemoryGuideStore implements GuideStore {
-  readonly saved = new Map<string, GuideRecord>();
-
-  async get(slug: string): Promise<GuideRecord | null> {
-    return this.saved.get(slug) ?? null;
-  }
-
-  async put(record: GuideRecord): Promise<void> {
-    this.saved.set(record.slug, record);
   }
 }

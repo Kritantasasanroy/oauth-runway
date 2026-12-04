@@ -31,12 +31,12 @@ export function indexAddresses(subject: Pick<Subject, "docDomains">): string[] {
 }
 
 export function seedHits(urls: readonly string[]): SearchHit[] {
-  return urls.map((url) => ({ url, title: "", snippet: "" }));
+  return urls.map((url) => ({ url, title: "" }));
 }
 
 function linksIn(index: string): SearchHit[] {
-  const linked = [...index.matchAll(LINK)].map(([, title = "", url = ""]) => ({ url, title, snippet: "" }));
-  const listed = [...index.matchAll(SITEMAP_ENTRY)].map(([, url = ""]) => ({ url, title: "", snippet: "" }));
+  const linked = [...index.matchAll(LINK)].map(([, title = "", url = ""]) => ({ url, title }));
+  const listed = [...index.matchAll(SITEMAP_ENTRY)].map(([, url = ""]) => ({ url, title: "" }));
   return [...linked, ...listed];
 }
 

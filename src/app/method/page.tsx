@@ -69,7 +69,9 @@ export default function MethodPage() {
         ) : (
           <>
             <p className="mb-3">
-              I ran the live agent again on the reviewed apps without letting it see my guides, and compared the answers.
+              I ran the live agent again on the reviewed apps without letting it see my guides, and compared the answers. It
+              did start with a head start on these sixteen: for each I had listed a few official pages it could open, which
+              it doesn&apos;t get for most other apps.
               The table shows my answer, and the agent&apos;s where it differs.
             </p>
             <EvaluationTable evaluation={evaluation} />

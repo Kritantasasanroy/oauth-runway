@@ -1,4 +1,4 @@
-import { registrableDomain } from "@/domain/app";
+import { compactName, registrableDomain } from "@/domain/app";
 import type { SearchHit } from "@/composio/gateway";
 
 const DROPPED_PARAMS = new Set(["hl", "sjid", "authuser", "_ad", "_camp", "_tk", "fallback", "language", "view", "format"]);
@@ -8,7 +8,7 @@ const DOC_PATH_SCORE = 3;
 const OFFICIAL_PICKS = 10;
 const THIRD_PARTY_PICKS = 2;
 const ENOUGH_OFFICIAL = 6;
-const MIN_PAGE_CHARS = 400;
+export const MIN_PAGE_CHARS = 400;
 const MAX_PAGE_CHARS = 40_000;
 
 export interface Candidate {
@@ -47,13 +47,9 @@ function isOnDomain(url: string, domains: readonly string[]): boolean {
   return domains.some((domain) => host === domain || host.endsWith(`.${domain}`));
 }
 
-function compact(text: string): string {
-  return text.toLowerCase().replace(/[^a-z0-9]/g, "");
-}
-
 export function mentionsApp(hit: SearchHit, appName: string): boolean {
-  const wanted = compact(appName);
-  return compact(hit.title).includes(wanted) || compact(hit.url).includes(wanted);
+  const wanted = compactName(appName);
+  return compactName(hit.title).includes(wanted) || compactName(hit.url).includes(wanted);
 }
 
 export function inferOfficialDomains(hits: readonly SearchHit[], appName: string): string[] {
@@ -63,7 +59,7 @@ export function inferOfficialDomains(hits: readonly SearchHit[], appName: string
     counts.set(domain, (counts.get(domain) ?? 0) + 1);
   }
   const ranked = [...counts.keys()].sort((first, second) => (counts.get(second) ?? 0) - (counts.get(first) ?? 0));
-  const named = ranked.filter((domain) => compact(domain).startsWith(compact(appName)));
+  const named = ranked.filter((domain) => compactName(domain).startsWith(compactName(appName)));
   return (named.length > 0 ? named : ranked).slice(0, 1);
 }
 

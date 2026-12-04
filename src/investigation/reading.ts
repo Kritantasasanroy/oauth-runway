@@ -1,7 +1,9 @@
+import { ComposioError } from "@/composio/errors";
 import type { ComposioGateway, Sandbox } from "@/composio/gateway";
 
+import { MIN_PAGE_CHARS } from "./pages";
+
 const SCRIPT_FETCH_BUDGET_MS = 90_000;
-const MIN_PAGE_CHARS = 400;
 
 export class PageReader {
   private readonly sandbox: Sandbox;
@@ -24,7 +26,10 @@ export class PageReader {
       const [page] = await this.sandbox.fetchPages([url], SCRIPT_FETCH_BUDGET_MS);
       return page?.content ?? "";
     } catch (error) {
-      console.warn(`Direct fetching failed for ${url}, using the page reader: ${String(error)}`);
+      if (!(error instanceof ComposioError)) {
+        throw error;
+      }
+      console.warn(`Direct fetching failed for ${url}, using the page reader: ${error.message}`);
       return "";
     }
   }

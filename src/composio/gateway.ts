@@ -2,6 +2,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { APIConnectionTimeoutError } from "@composio/client";
 import { Composio, type ToolkitRetrieveResponse } from "@composio/core";
 import { z } from "zod";
+import { CellError, ComposioError, fromService } from "./errors";
 import { PublicFirst } from "./fallback";
 import {
   fetchCell,
@@ -23,7 +24,7 @@ const BUSY_PAUSE_MS = 15_000;
 const SANDBOXES_BUSY = /concurrent sandbox limit/i;
 
 const searchSchema = z.object({
-  results: z.array(z.object({ url: z.string(), title: z.string().nullish(), snippet: z.string().nullish() })),
+  results: z.array(z.object({ url: z.string(), title: z.string().nullish() })),
 });
 const pageSchema = z.object({ content: z.string() });
 const executionSchema = z.object({
@@ -34,7 +35,6 @@ const executionSchema = z.object({
 export interface SearchHit {
   url: string;
   title: string;
-  snippet: string;
 }
 
 export interface Sandbox {
@@ -44,20 +44,13 @@ export interface Sandbox {
 }
 
 export type ToolkitDetails = ToolkitRetrieveResponse;
+export { ComposioError };
 
 export interface ComposioGateway {
   search(query: string, site: string | null): Promise<SearchHit[]>;
   read(url: string): Promise<string>;
   openSandbox(): Sandbox;
   toolkit(slug: string): Promise<ToolkitDetails>;
-}
-
-export class ComposioError extends Error {
-  override name = "ComposioError";
-}
-
-export class CellError extends ComposioError {
-  override name = "CellError";
 }
 
 function isRetryableCellFailure(error: unknown): boolean {
@@ -70,12 +63,12 @@ class WorkbenchSession implements Sandbox {
   constructor(private readonly composio: Composio) {}
 
   ask(requests: ModelRequest[], budgetMs: number): Promise<ModelReply[]> {
-    return this.cell(modelCell(requests), "Read sources", budgetMs, readCellOutput);
+    return fromService(this.cell(modelCell(requests), "Read sources", budgetMs, readCellOutput));
   }
 
   async fetchPages(urls: readonly string[], budgetMs: number): Promise<FetchedPage[]> {
-    const file = await this.cell(fetchCell(urls), "Fetch documentation", budgetMs, readFetchOutput);
-    const response = await fetch(file, { signal: AbortSignal.timeout(budgetMs) });
+    const file = await fromService(this.cell(fetchCell(urls), "Fetch documentation", budgetMs, readFetchOutput));
+    const response = await fromService(fetch(file, { signal: AbortSignal.timeout(budgetMs) }));
     if (!response.ok) {
       throw new CellError(`Collecting the fetched pages failed with status ${response.status}`);
     }
@@ -115,7 +108,7 @@ class WorkbenchSession implements Sandbox {
     }
     const sessionId = this.sessionId;
     this.sessionId = null;
-    await this.composio.getClient().toolRouter.session.delete(sessionId);
+    await fromService(this.composio.getClient().toolRouter.session.delete(sessionId));
   }
 
   private async runCell<Result>(
@@ -151,12 +144,9 @@ export class LiveComposioGateway implements ComposioGateway {
     const data = await this.runKeenable("KEENABLE_SEARCH_WEB", {
       query,
       max_results: 8,
-      snippet_max_length: 600,
       ...(site === null ? {} : { site }),
     });
-    return searchSchema
-      .parse(data)
-      .results.map((hit) => ({ url: hit.url, title: hit.title ?? "", snippet: hit.snippet ?? "" }));
+    return searchSchema.parse(data).results.map((hit) => ({ url: hit.url, title: hit.title ?? "" }));
   }
 
   async read(url: string): Promise<string> {
@@ -168,7 +158,7 @@ export class LiveComposioGateway implements ComposioGateway {
   }
 
   toolkit(slug: string): Promise<ToolkitDetails> {
-    return this.composio.toolkits.get(slug);
+    return fromService(this.composio.toolkits.get(slug));
   }
 
   private runKeenable(tool: string, input: Record<string, unknown>): Promise<unknown> {
@@ -179,10 +169,9 @@ export class LiveComposioGateway implements ComposioGateway {
   }
 
   private async runTool(slug: string, input: Record<string, unknown>): Promise<unknown> {
-    const result = await this.composio.tools.execute(slug, {
-      userId: USER_ID,
-      arguments: { ...input, keenable_title: APP_TITLE },
-    });
+    const result = await fromService(
+      this.composio.tools.execute(slug, { userId: USER_ID, arguments: { ...input, keenable_title: APP_TITLE } }),
+    );
     if (!result.successful) {
       throw new ComposioError(`${slug} failed: ${result.error ?? "no reason given"}`);
     }

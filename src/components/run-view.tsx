@@ -29,10 +29,18 @@ async function followRun(query: string, force: boolean, signal: AbortSignal, onE
   }
   const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
   let buffered = "";
+  let ended = false;
   for (let chunk = await reader.read(); !chunk.done; chunk = await reader.read()) {
     const { lines, rest } = takeLines(buffered + chunk.value);
     buffered = rest;
-    lines.forEach((line) => onEvent(runEventSchema.parse(JSON.parse(line))));
+    for (const line of lines) {
+      const event = runEventSchema.parse(JSON.parse(line));
+      ended ||= event.type === "done" || event.type === "failed";
+      onEvent(event);
+    }
+  }
+  if (!ended) {
+    onEvent({ type: "failed", stage: "identify", message: "The run stopped before finishing. Please try again." });
   }
 }
 

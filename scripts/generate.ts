@@ -33,6 +33,10 @@ runScript(async () => {
         console.log(`${slug}: ${event.message}`);
       }
     });
+    if ((await store.get(slug))?.status === "reviewed") {
+      console.log(`${slug}: kept, it is reviewed by hand`);
+      return;
+    }
     try {
       const record = await investigation.run(slug, true);
       console.log(`${slug}: saved, ${new Guide(record).difficultyLabel()}, ${record.confidence} confidence, ${record.facts.length} facts`);

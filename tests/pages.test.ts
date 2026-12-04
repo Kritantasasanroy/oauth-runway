@@ -33,13 +33,13 @@ describe("search ranking", () => {
   });
 
   test("treats a Markdown copy of a page as the same page", () => {
-    const hit = { url: "https://developer.dropbox.com/oauth-guide", title: "OAuth", snippet: "" };
+    const hit = { url: "https://developer.dropbox.com/oauth-guide", title: "OAuth" };
 
     expect(rankCandidates([[hit, { ...hit, url: `${hit.url}.md` }]], ["dropbox.com"])).toHaveLength(1);
   });
 
   test("keeps each question's best page, even one only that question found", () => {
-    const hit = (path: string) => ({ url: `https://dropbox.com/${path}`, title: path, snippet: "" });
+    const hit = (path: string) => ({ url: `https://dropbox.com/${path}`, title: path });
     const popular = Array.from({ length: 12 }, (_, index) => hit(`docs/${index}`));
 
     const picked = rankCandidates([popular, popular, [hit("limits")]], ["dropbox.com"]);

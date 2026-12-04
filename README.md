@@ -4,6 +4,8 @@ Look up an app and see what it takes to get your OAuth app approved: the steps, 
 
 Live: https://oauth-runway-seven.vercel.app
 
+Code: https://github.com/Kritantasasanroy/oauth-runway
+
 Three guides worth opening first are [Gmail](https://oauth-runway-seven.vercel.app/apps/gmail), [Slack](https://oauth-runway-seven.vercel.app/apps/slack) and [HubSpot](https://oauth-runway-seven.vercel.app/apps/hubspot).
 
 ## What it does
@@ -42,7 +44,7 @@ Time is shown as separate things. Hands-on time is my estimate for the checklist
 
 Sixteen guides are reviewed by hand against the provider's pages, and a script re-reads those pages and finds every quote again. The other 84 are agent drafts and say so on the page.
 
-I then ran the live agent again on the sixteen without letting it see my guides. It matched my provider review type on 8, the difficulty on 9, the wait on 12 and admin approval on 6. Half of the review type misses don't change whether users can connect without a review. The bad ones are Gmail, where it missed the yearly security assessment, and Xero, where it missed the connection limits. The full table is on the "How it works" page.
+I then ran the live agent again on the sixteen without letting it see my guides. It did get a head start there, because for each of these apps I had listed a few official pages it could open. It matched my provider review type on 8, the difficulty on 9, the wait on 12 and admin approval on 6. Half of the review type misses don't change whether users can connect without a review. The bad ones are Gmail, where it missed the yearly security assessment, and Xero, where it missed the connection limits. The full table is on the "How it works" page.
 
 ## Limits
 

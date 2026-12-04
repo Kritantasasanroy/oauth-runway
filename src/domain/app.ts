@@ -24,7 +24,18 @@ export type Category = (typeof CATEGORIES)[number];
 export const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 export const SLUG_MAX_LENGTH = 60;
 
-const TWO_PART_SUFFIXES = new Set(["co.uk", "com.au", "co.in", "co.jp", "com.br"]);
+const SECOND_LEVEL_LABELS = new Set(["ac", "co", "com", "edu", "gov", "net", "or", "org"]);
+const SHARED_HOSTS = new Set([
+  "appspot.com",
+  "azurewebsites.net",
+  "github.io",
+  "gitlab.io",
+  "herokuapp.com",
+  "netlify.app",
+  "pages.dev",
+  "vercel.app",
+  "web.app",
+]);
 const HOST_LIKE = /^([a-z]+:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}\.?([/:?#].*)?$/;
 
 export function hostFromQuery(query: string): string | null {
@@ -41,8 +52,14 @@ export function hostFromQuery(query: string): string | null {
 
 export function registrableDomain(host: string): string {
   const labels = host.toLowerCase().replace(/^www\./, "").split(".");
-  const size = TWO_PART_SUFFIXES.has(labels.slice(-2).join(".")) ? 3 : 2;
+  const [second = "", top = ""] = labels.slice(-2);
+  const countrySuffix = top.length === 2 && SECOND_LEVEL_LABELS.has(second);
+  const size = countrySuffix || SHARED_HOSTS.has(`${second}.${top}`) ? 3 : 2;
   return labels.slice(-size).join(".");
+}
+
+export function compactName(text: string): string {
+  return text.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
 export const appEntrySchema = z.object({

@@ -1,7 +1,9 @@
 import type { ToolkitCatalog } from "@/composio/catalog";
 import type { ComposioGateway, Sandbox, SearchHit } from "@/composio/gateway";
 import type { ModelReply } from "@/composio/python";
+import { ComposioError } from "@/composio/errors";
 import { isLimitError } from "@/composio/fallback";
+import { z } from "zod";
 import { toComposioInfo } from "@/composio/toolkit";
 import { registrableDomain } from "@/domain/app";
 import { Guide } from "@/domain/guide";
@@ -13,7 +15,7 @@ import { indexAddresses, relevantLinks, seedHits } from "./discovery";
 import { assembleGuide, DraftError, type AppIdentity } from "./draft";
 import { InvestigationError, type RunEvent, type Stage } from "./events";
 import { FactSheet, parseExtraction, type Extraction } from "./facts";
-import { cleanText, inferOfficialDomains, mentionsApp, PageSet, rankCandidates, type Candidate, type Page } from "./pages";
+import { cleanText, inferOfficialDomains, mentionsApp, MIN_PAGE_CHARS, PageSet, rankCandidates, type Candidate, type Page } from "./pages";
 import { draftPrompt, extractPrompt, repairPrompt } from "./prompts";
 import { searchQueries } from "./queries";
 import { identify, type Subject } from "./subject";
@@ -22,7 +24,6 @@ const SEARCHES_AT_ONCE = 4;
 const READS_AT_ONCE = 6;
 const MIN_PAGES = 3;
 const MIN_FACTS = 5;
-const MIN_PAGE_CHARS = 400;
 const ENOUGH_CANDIDATES = 6;
 const FETCH_BUDGET_MS = 60_000;
 const BLOCKED_REQUEST = /\b403\b/;
@@ -38,6 +39,13 @@ export interface InvestigationDependencies {
   library: Library;
   catalog: ToolkitCatalog;
   now: () => Date;
+}
+
+function serviceFailure(error: unknown): string {
+  if (!(error instanceof ComposioError)) {
+    throw error;
+  }
+  return error.message;
 }
 
 function messageOf(error: unknown): string {
@@ -104,7 +112,7 @@ export class Investigation {
       await sandbox.close();
     } catch (error) {
       // Releasing the sandbox is housekeeping; failing it must not discard a finished run.
-      this.progress("draft", `Couldn't release the sandbox: ${messageOf(error)}`);
+      this.progress("draft", `Couldn't release the sandbox: ${serviceFailure(error)}`);
     }
   }
 
@@ -150,7 +158,7 @@ export class Investigation {
       try {
         return await this.deps.gateway.search(query, site);
       } catch (error) {
-        failures.push(messageOf(error));
+        failures.push(serviceFailure(error));
         return [];
       }
     });
@@ -195,7 +203,7 @@ export class Investigation {
       return new Map(fetched.map((page) => [page.url, page.content]));
     } catch (error) {
       // Direct fetching is the fast route; search results and the page reader can still carry the run without it.
-      this.progress(stage, `Direct fetching failed: ${messageOf(error).slice(0, 120)}`);
+      this.progress(stage, `Direct fetching failed: ${serviceFailure(error).slice(0, 120)}`);
       return new Map();
     }
   }
@@ -204,7 +212,8 @@ export class Investigation {
     try {
       return await this.deps.gateway.read(url);
     } catch (error) {
-      this.progress("read", `Couldn't read ${url}${isLimitError(error) ? "" : `: ${messageOf(error).slice(0, 120)}`}`);
+      const reason = serviceFailure(error);
+      this.progress("read", `Couldn't read ${url}${isLimitError(error) ? "" : `: ${reason.slice(0, 120)}`}`);
       return "";
     }
   }
@@ -221,7 +230,7 @@ export class Investigation {
       replies = await ask(pages.pages, "normal");
     } catch (error) {
       // Composio's firewall can refuse a whole request over code-like page text; stripping that text gets it through.
-      if (!BLOCKED_REQUEST.test(messageOf(error))) {
+      if (!BLOCKED_REQUEST.test(serviceFailure(error))) {
         throw error;
       }
       this.progress("extract", "The pages held code the sandbox refused, so I'm sending them as plain text");
@@ -249,7 +258,10 @@ export class Investigation {
     try {
       return parseExtraction(reply.content);
     } catch (error) {
-      this.progress("extract", `Skipped ${url}: its facts came back malformed (${messageOf(error).slice(0, 80)})`);
+      if (!(error instanceof SyntaxError || error instanceof z.ZodError)) {
+        throw error;
+      }
+      this.progress("extract", `Skipped ${url}: its facts came back malformed (${error.message.slice(0, 80)})`);
       return null;
     }
   }
@@ -312,7 +324,7 @@ export class Investigation {
       return toComposioInfo(toolkit, subject.composioGuide, checkedOn);
     } catch (error) {
       // The guide is already written and paid for; save it without the Composio panel.
-      this.progress("rate", `Couldn't read Composio's details: ${messageOf(error)}`);
+      this.progress("rate", `Couldn't read Composio's details: ${serviceFailure(error)}`);
       return null;
     }
   }

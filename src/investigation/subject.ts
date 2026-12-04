@@ -32,6 +32,10 @@ function httpsOrNull(address: string | null): string | null {
   return address !== null && address.startsWith("https://") && URL.canParse(address) ? address : null;
 }
 
+function unclaimed(slug: string, library: Library): string {
+  return library.bySlug(slug) === null ? slug : `${slug.slice(0, SLUG_MAX_LENGTH - 4)}-web`;
+}
+
 export function identify(query: string, library: Library, catalog: ToolkitCatalog): Subject {
   const app = library.find(query);
   if (app !== null) {
@@ -39,9 +43,12 @@ export function identify(query: string, library: Library, catalog: ToolkitCatalo
   }
   const host = hostFromQuery(query);
   const toolkit = host === null ? catalog.byName(query) : catalog.byHost(host);
-  const name = toolkit?.name ?? titleCase(host === null ? query.trim() : registrableDomain(host).split(".")[0]!);
+  const domain = host === null ? null : registrableDomain(host);
+  const name = toolkit?.name ?? titleCase(domain === null ? query.trim() : domain.split(".")[0]!);
   const website = httpsOrNull(toolkit?.appUrl ?? (host === null ? null : `https://${host}`));
-  const slug = slugOf(name);
+  // An address nobody vouches for gets its own page, named after the whole domain, so a lookalike
+  // site can never write over the guide of the app it imitates.
+  const slug = unclaimed(slugOf(toolkit === null && domain !== null ? domain : name), library);
   if (slug === "") {
     throw new InvestigationError("identify", `I couldn't find an app called "${query}". Try its website address.`);
   }

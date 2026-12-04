@@ -1,19 +1,13 @@
 import { z } from "zod";
-import { registrableDomain } from "@/domain/app";
+import { compactName, registrableDomain } from "@/domain/app";
 import snapshot from "../../content/composio-catalog.json";
 
 export const catalogSchema = z.object({
   fetchedOn: z.iso.date(),
-  index: z.array(
-    z.object({ slug: z.string(), name: z.string(), appUrl: z.string().nullable(), oauth: z.boolean(), managed: z.boolean() }),
-  ),
+  index: z.array(z.object({ slug: z.string(), name: z.string(), appUrl: z.string().nullable() })),
 });
 
 export type CatalogEntry = z.infer<typeof catalogSchema>["index"][number];
-
-function compact(text: string): string {
-  return text.toLowerCase().replace(/[^a-z0-9]/g, "");
-}
 
 function domainOf(address: string | null): string | null {
   return address !== null && URL.canParse(address) ? registrableDomain(new URL(address).hostname) : null;
@@ -27,8 +21,8 @@ export class ToolkitCatalog {
   }
 
   byName(name: string): CatalogEntry | null {
-    const wanted = compact(name);
-    return this.entries.find((entry) => compact(entry.name) === wanted || compact(entry.slug) === wanted) ?? null;
+    const wanted = compactName(name);
+    return this.entries.find((entry) => compactName(entry.name) === wanted || compactName(entry.slug) === wanted) ?? null;
   }
 
   byHost(host: string): CatalogEntry | null {
