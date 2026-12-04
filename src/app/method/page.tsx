@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "How it works · OAuth Runway" };
 const STEPS = [
   ["Identify", "I match what you typed to my library or to Composio's toolkit catalog, or read the domain from a link."],
   ["Search", "The agent asks about ten questions on the web, including what happens before approval and what changed recently."],
-  ["Read", "It reads up to ten pages, mostly the provider's own docs."],
+  ["Read", "It reads up to ten pages, mostly the provider's own docs. When search is unavailable it starts from known pages and the site's own documentation index."],
   ["Pull out facts", "From each page it takes facts, each with a short quote copied from that page."],
   ["Check quotes", "Plain code looks for every quote on its page. A fact whose quote isn't there is thrown away."],
   ["Write", "A guide is written only from the facts that passed, and every item points back to them."],
@@ -73,6 +73,17 @@ export default function MethodPage() {
               The table shows my answer, and the agent&apos;s where it differs.
             </p>
             <EvaluationTable evaluation={evaluation} />
+            <p className="mt-4">
+              Half of the provider review misses are between &ldquo;no review&rdquo; and &ldquo;review only to be
+              listed&rdquo;, and users can connect without a review in both. The costly ones are elsewhere. On Gmail the
+              agent didn&apos;t pick up the yearly security assessment and rated it Moderate. On Xero it missed the
+              connection limits and said Easy.
+            </p>
+            <p className="mt-3">
+              Admin approval was its weakest answer. Provider pages rarely say how often a customer&apos;s admin has to step
+              in, and the agent guesses differently from me. My reviewed guides also started as agent drafts, and I added
+              the quotes it had missed.
+            </p>
           </>
         )}
       </div>
@@ -83,6 +94,7 @@ export default function MethodPage() {
         <li>Providers change rules often. Each guide shows the date its sources were read.</li>
         <li>Hands-on time is an estimate, not a measurement.</li>
         <li>Live runs are limited to a few per hour for each visitor, and they draw on a free Composio plan.</li>
+        <li>A name without a website is harder to research when web search is unavailable.</li>
       </ul>
     </main>
   );

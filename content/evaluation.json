@@ -1,6 +1,397 @@
 {
   "ranOn": "2026-12-04",
-  "apps": [],
+  "apps": [
+    {
+      "slug": "gmail",
+      "name": "Gmail",
+      "expected": {
+        "gate": "security_assessment",
+        "admin": "sometimes",
+        "band": "very_hard",
+        "wait": "up to 30 business days (about 6 weeks)"
+      },
+      "agent": {
+        "gate": "app_review",
+        "admin": "sometimes",
+        "band": "moderate",
+        "wait": "Not published"
+      },
+      "matches": {
+        "gate": false,
+        "admin": true,
+        "band": false,
+        "wait": false,
+        "milestones": false,
+        "flags": 1
+      }
+    },
+    {
+      "slug": "outlook",
+      "name": "Outlook (Microsoft 365)",
+      "expected": {
+        "gate": "identity_verification",
+        "admin": "usually",
+        "band": "hard",
+        "wait": "Not published"
+      },
+      "agent": {
+        "gate": "limited_until_approved",
+        "admin": "always",
+        "band": "hard",
+        "wait": "Not published"
+      },
+      "matches": {
+        "gate": false,
+        "admin": false,
+        "band": true,
+        "wait": true,
+        "milestones": true,
+        "flags": 2
+      }
+    },
+    {
+      "slug": "slack",
+      "name": "Slack",
+      "expected": {
+        "gate": "limited_until_approved",
+        "admin": "sometimes",
+        "band": "very_hard",
+        "wait": "up to 60 business days (about 12 weeks)"
+      },
+      "agent": {
+        "gate": "limited_until_approved",
+        "admin": "never",
+        "band": "moderate",
+        "wait": "Not published"
+      },
+      "matches": {
+        "gate": true,
+        "admin": false,
+        "band": false,
+        "wait": false,
+        "milestones": false,
+        "flags": 4
+      }
+    },
+    {
+      "slug": "zoom",
+      "name": "Zoom",
+      "expected": {
+        "gate": "app_review",
+        "admin": "sometimes",
+        "band": "hard",
+        "wait": "10-20 business days (about 4 weeks)"
+      },
+      "agent": {
+        "gate": "app_review",
+        "admin": "never",
+        "band": "hard",
+        "wait": "10-20 business days (about 4 weeks)"
+      },
+      "matches": {
+        "gate": true,
+        "admin": false,
+        "band": true,
+        "wait": true,
+        "milestones": true,
+        "flags": 4
+      }
+    },
+    {
+      "slug": "notion",
+      "name": "Notion",
+      "expected": {
+        "gate": "listing_only",
+        "admin": "sometimes",
+        "band": "easy",
+        "wait": "Not published"
+      },
+      "agent": {
+        "gate": "none",
+        "admin": "sometimes",
+        "band": "easy",
+        "wait": "Not published"
+      },
+      "matches": {
+        "gate": false,
+        "admin": true,
+        "band": true,
+        "wait": true,
+        "milestones": true,
+        "flags": 4
+      }
+    },
+    {
+      "slug": "jira",
+      "name": "Jira",
+      "expected": {
+        "gate": "none",
+        "admin": "sometimes",
+        "band": "easy",
+        "wait": "Not published"
+      },
+      "agent": {
+        "gate": "listing_only",
+        "admin": "sometimes",
+        "band": "easy",
+        "wait": "Not published"
+      },
+      "matches": {
+        "gate": false,
+        "admin": true,
+        "band": true,
+        "wait": true,
+        "milestones": true,
+        "flags": 4
+      }
+    },
+    {
+      "slug": "linear",
+      "name": "Linear",
+      "expected": {
+        "gate": "listing_only",
+        "admin": "sometimes",
+        "band": "easy",
+        "wait": "Not published"
+      },
+      "agent": {
+        "gate": "none",
+        "admin": "usually",
+        "band": "easy",
+        "wait": "Not published"
+      },
+      "matches": {
+        "gate": false,
+        "admin": false,
+        "band": true,
+        "wait": true,
+        "milestones": true,
+        "flags": 4
+      }
+    },
+    {
+      "slug": "dropbox",
+      "name": "Dropbox",
+      "expected": {
+        "gate": "limited_until_approved",
+        "admin": "never",
+        "band": "moderate",
+        "wait": "Not published"
+      },
+      "agent": {
+        "gate": "limited_until_approved",
+        "admin": "sometimes",
+        "band": "moderate",
+        "wait": "Not published"
+      },
+      "matches": {
+        "gate": true,
+        "admin": false,
+        "band": true,
+        "wait": true,
+        "milestones": true,
+        "flags": 4
+      }
+    },
+    {
+      "slug": "github",
+      "name": "GitHub",
+      "expected": {
+        "gate": "none",
+        "admin": "usually",
+        "band": "easy",
+        "wait": "Not published"
+      },
+      "agent": {
+        "gate": "none",
+        "admin": "sometimes",
+        "band": "easy",
+        "wait": "Not published"
+      },
+      "matches": {
+        "gate": true,
+        "admin": false,
+        "band": true,
+        "wait": true,
+        "milestones": true,
+        "flags": 4
+      }
+    },
+    {
+      "slug": "salesforce",
+      "name": "Salesforce",
+      "expected": {
+        "gate": "none",
+        "admin": "always",
+        "band": "moderate",
+        "wait": "Not published"
+      },
+      "agent": {
+        "gate": "listing_only",
+        "admin": "never",
+        "band": "easy",
+        "wait": "Not published"
+      },
+      "matches": {
+        "gate": false,
+        "admin": false,
+        "band": false,
+        "wait": true,
+        "milestones": true,
+        "flags": 3
+      }
+    },
+    {
+      "slug": "hubspot",
+      "name": "HubSpot",
+      "expected": {
+        "gate": "limited_until_approved",
+        "admin": "usually",
+        "band": "hard",
+        "wait": "up to 10 business days"
+      },
+      "agent": {
+        "gate": "limited_until_approved",
+        "admin": "usually",
+        "band": "moderate",
+        "wait": "up to 10 business days"
+      },
+      "matches": {
+        "gate": true,
+        "admin": true,
+        "band": false,
+        "wait": true,
+        "milestones": true,
+        "flags": 4
+      }
+    },
+    {
+      "slug": "quickbooks",
+      "name": "QuickBooks Online",
+      "expected": {
+        "gate": "questionnaire",
+        "admin": "usually",
+        "band": "moderate",
+        "wait": "Not published"
+      },
+      "agent": {
+        "gate": "listing_only",
+        "admin": "never",
+        "band": "easy",
+        "wait": "Not published"
+      },
+      "matches": {
+        "gate": false,
+        "admin": false,
+        "band": false,
+        "wait": true,
+        "milestones": false,
+        "flags": 4
+      }
+    },
+    {
+      "slug": "xero",
+      "name": "Xero",
+      "expected": {
+        "gate": "limited_until_approved",
+        "admin": "sometimes",
+        "band": "hard",
+        "wait": "Not published"
+      },
+      "agent": {
+        "gate": "none",
+        "admin": "never",
+        "band": "easy",
+        "wait": "Not published"
+      },
+      "matches": {
+        "gate": false,
+        "admin": false,
+        "band": false,
+        "wait": true,
+        "milestones": false,
+        "flags": 3
+      }
+    },
+    {
+      "slug": "shopify",
+      "name": "Shopify",
+      "expected": {
+        "gate": "app_review",
+        "admin": "sometimes",
+        "band": "hard",
+        "wait": "5-21 business days (about 4 weeks)"
+      },
+      "agent": {
+        "gate": "app_review",
+        "admin": "always",
+        "band": "very_hard",
+        "wait": "5-10 business days"
+      },
+      "matches": {
+        "gate": true,
+        "admin": false,
+        "band": false,
+        "wait": false,
+        "milestones": true,
+        "flags": 3
+      }
+    },
+    {
+      "slug": "instagram",
+      "name": "Instagram",
+      "expected": {
+        "gate": "app_review",
+        "admin": "never",
+        "band": "very_hard",
+        "wait": "up to 5 business days"
+      },
+      "agent": {
+        "gate": "app_review",
+        "admin": "never",
+        "band": "very_hard",
+        "wait": "Not published"
+      },
+      "matches": {
+        "gate": true,
+        "admin": true,
+        "band": true,
+        "wait": false,
+        "milestones": true,
+        "flags": 4
+      }
+    },
+    {
+      "slug": "linkedin",
+      "name": "LinkedIn",
+      "expected": {
+        "gate": "app_review",
+        "admin": "never",
+        "band": "hard",
+        "wait": "Not published"
+      },
+      "agent": {
+        "gate": "app_review",
+        "admin": "never",
+        "band": "hard",
+        "wait": "Not published"
+      },
+      "matches": {
+        "gate": true,
+        "admin": true,
+        "band": true,
+        "wait": true,
+        "milestones": true,
+        "flags": 3
+      }
+    }
+  ],
   "failed": [],
-  "totals": { "gate": 0, "admin": 0, "band": 0, "wait": 0, "milestones": 0 }
+  "totals": {
+    "gate": 8,
+    "admin": 6,
+    "band": 9,
+    "wait": 12,
+    "milestones": 12
+  }
 }

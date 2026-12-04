@@ -63,6 +63,12 @@
   },
   "beforeApproval": [
     {
+      "text": "The 25-install cap applies to new or migrated apps since 22 September 2025.",
+      "facts": [
+        "F79"
+      ]
+    },
+    {
       "text": "A Marketplace OAuth app can be installed in up to 25 accounts before listing, excluding developer test accounts.",
       "facts": [
         "F4"
@@ -415,6 +421,12 @@
       "id": "S10",
       "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/marketplace-restrictions",
       "title": "developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/marketplace-restrictions",
+      "official": true
+    },
+    {
+      "id": "S11",
+      "url": "https://community.hubspot.com/t5/Developer-Announcements/New-Marketplace-Distribution-App-Install-Limits/m-p/1245857/highlight/true",
+      "title": "community.hubspot.com/t5/Developer-Announcements/New-Marketplace-Distribution-App-Install-Limits/m-p/1245857/highlight/true",
       "official": true
     }
   ],
@@ -785,6 +797,14 @@
       "topic": "review_required",
       "text": "Apps where an AI picks CRM actions from natural language must enforce the user's own HubSpot permissions.",
       "quote": "apps where an AI interprets natural language and decides which CRM actions to take must enforce user-level permissions",
+      "verified": true
+    },
+    {
+      "id": "F79",
+      "sourceId": "S11",
+      "topic": "pre_approval_limits",
+      "text": "The 25-install cap applies to new or migrated apps from 22 September 2025.",
+      "quote": "This new limit will be enforced on new or migrated apps with the Developer platform on **September 22nd, 2025**.",
       "verified": true
     }
   ],
