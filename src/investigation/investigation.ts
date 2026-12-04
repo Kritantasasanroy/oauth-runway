@@ -21,6 +21,8 @@ const READS_AT_ONCE = 6;
 const MIN_PAGES = 3;
 const REUSE_DAYS = 14;
 const OPTIONAL_WORK_DEADLINE_MS = 240_000;
+const RUN_BUDGET_MS = 280_000;
+const SHORTEST_USEFUL_CELL_MS = 10_000;
 const DAY_MS = 86_400_000;
 
 export interface InvestigationDependencies {
@@ -47,22 +49,42 @@ export class Investigation {
     this.startedAt = this.deps.now().getTime();
     const subject = this.identify(query);
     const existing = await this.stage("identify", () => this.deps.store.get(subject.slug));
-    if (existing !== null && !force && this.isFresh(existing)) {
-      this.progress("identify", `Found a guide checked on ${existing.checkedOn}`);
+    if (existing !== null && this.canReuse(existing, force)) {
+      const note = existing.status === "reviewed" ? "I reviewed this guide by hand, so a run doesn't replace it. It was" : "Found a guide";
+      this.progress("identify", `${note} checked on ${existing.checkedOn}`);
       this.emit({ type: "done", slug: existing.slug });
       return existing;
     }
     const candidates = await this.stage("search", () => this.search(subject));
     const pages = await this.stage("read", () => this.read(candidates));
-    const model = this.deps.gateway.openModelSession();
-    const extractions = await this.stage("extract", () => this.extract(subject, pages, model));
-    const sheet = this.verify(pages, extractions);
-    const drafted = await this.stage("draft", () => this.draft(subject, sheet, model));
+    const drafted = await this.withModel(async (model) => {
+      const extractions = await this.stage("extract", () => this.extract(subject, pages, model));
+      const sheet = this.verify(pages, extractions);
+      return this.stage("draft", () => this.draft(subject, sheet, model));
+    });
     const record = await this.stage("rate", () => this.rate(subject, drafted));
     this.announce("save", "Saving the guide");
     await this.stage("save", () => this.deps.store.put(record));
     this.emit({ type: "done", slug: record.slug });
     return record;
+  }
+
+  private async withModel<Result>(work: (model: ModelSession) => Promise<Result>): Promise<Result> {
+    const model = this.deps.gateway.openModelSession();
+    try {
+      return await work(model);
+    } finally {
+      await this.release(model);
+    }
+  }
+
+  private async release(model: ModelSession): Promise<void> {
+    try {
+      await model.close();
+    } catch (error) {
+      // Releasing the sandbox is housekeeping; failing it must not discard a finished run.
+      this.progress("draft", `Couldn't release the sandbox: ${messageOf(error)}`);
+    }
   }
 
   private identify(query: string): Subject {
@@ -76,7 +98,7 @@ export class Investigation {
 
   private async search(subject: Subject): Promise<Candidate[]> {
     this.announce("search", "Searching for official docs");
-    const queries = searchQueries(subject.name, subject.docDomains[0] ?? null);
+    const queries = searchQueries(subject.name, subject.provider, subject.docDomains[0] ?? null);
     let failures = 0;
     const results = await mapWithLimit(queries, SEARCHES_AT_ONCE, async ({ query, site }): Promise<SearchHit[]> => {
       try {
@@ -90,12 +112,17 @@ export class Investigation {
     if (failures === queries.length) {
       throw new InvestigationError("search", "Search is unavailable right now. Try again in a few minutes.");
     }
-    const hits = results.flat();
+    const usable = results.map((hits) => hits.filter((hit) => URL.canParse(hit.url)));
+    const hits = usable.flat();
+    const dropped = results.flat().length - hits.length;
+    if (dropped > 0) {
+      this.progress("search", `Ignored ${dropped} results with unreadable addresses`);
+    }
     if (!subject.inLibrary && !hits.some((hit) => mentionsApp(hit, subject.name))) {
       throw new InvestigationError("identify", `I couldn't find an app called "${subject.name}". Try its website address.`);
     }
     const domains = subject.docDomains.length > 0 ? subject.docDomains : inferOfficialDomains(hits, subject.name);
-    const candidates = rankCandidates(results, domains);
+    const candidates = rankCandidates(usable, domains);
     const official = candidates.filter((candidate) => candidate.official).length;
     this.progress("search", `Found ${hits.length} results and picked ${candidates.length} pages, ${official} official`);
     return candidates;
@@ -125,6 +152,7 @@ export class Investigation {
     const ask = (batch: readonly Page[], level: "normal" | "strict") =>
       model.ask(
         batch.map((page) => ({ id: page.sourceId, prompt: extractPrompt(subject.name, page.url, cleanText(page.raw, level)) })),
+        this.cellBudget("extract"),
       );
     const replies = await ask(pages.pages, "normal");
     const blocked = pages.pages.filter((page) => replies.some((reply) => reply.id === page.sourceId && reply.error?.includes("403")));
@@ -182,7 +210,7 @@ export class Investigation {
   }
 
   private async askOnce(model: ModelSession, prompt: string): Promise<string> {
-    const [reply] = await model.ask([{ id: "draft", prompt }]);
+    const [reply] = await model.ask([{ id: "draft", prompt }], this.cellBudget("draft"));
     if (!reply?.content) {
       throw new InvestigationError("draft", `The guide could not be written: ${reply?.error ?? "no reply"}`);
     }
@@ -207,13 +235,27 @@ export class Investigation {
     if (subject.composioToolkit === null) {
       return null;
     }
-    const toolkit = await this.deps.gateway.toolkit(subject.composioToolkit);
-    return toComposioInfo(toolkit, subject.composioGuide, checkedOn);
+    try {
+      const toolkit = await this.deps.gateway.toolkit(subject.composioToolkit);
+      return toComposioInfo(toolkit, subject.composioGuide, checkedOn);
+    } catch (error) {
+      // The guide is already written and paid for; save it without the Composio panel.
+      this.progress("rate", `Couldn't read Composio's details: ${messageOf(error)}`);
+      return null;
+    }
   }
 
-  private isFresh(record: GuideRecord): boolean {
+  private canReuse(record: GuideRecord, force: boolean): boolean {
     const age = this.deps.now().getTime() - Date.parse(record.checkedOn);
-    return record.status === "reviewed" || age < REUSE_DAYS * DAY_MS;
+    return record.status === "reviewed" || (!force && age < REUSE_DAYS * DAY_MS);
+  }
+
+  private cellBudget(stage: Stage): number {
+    const left = RUN_BUDGET_MS - (this.deps.now().getTime() - this.startedAt);
+    if (left < SHORTEST_USEFUL_CELL_MS) {
+      throw new InvestigationError(stage, "The run took too long to finish. Try again.");
+    }
+    return left;
   }
 
   private hasTimeForRetries(): boolean {

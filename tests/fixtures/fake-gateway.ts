@@ -20,6 +20,9 @@ export class FakeGateway implements ComposioGateway {
   blockedPage: string | null = null;
   draftReplies: string[] = [JSON.stringify(dropboxDraft())];
   hits = hits;
+  readonly budgets: number[] = [];
+  closed = 0;
+  toolkitFailure: Error | null = null;
 
   async search(): Promise<SearchHit[]> {
     return this.hits;
@@ -30,10 +33,21 @@ export class FakeGateway implements ComposioGateway {
   }
 
   openModelSession(): ModelSession {
-    return { ask: async (requests) => this.reply(requests) };
+    return {
+      ask: async (requests, budgetMs) => {
+        this.budgets.push(budgetMs);
+        return this.reply(requests);
+      },
+      close: async () => {
+        this.closed += 1;
+      },
+    };
   }
 
   async toolkit(slug: string): Promise<ToolkitDetails> {
+    if (this.toolkitFailure !== null) {
+      throw this.toolkitFailure;
+    }
     return { slug, name: slug, meta: {}, isLocalToolkit: false, composioManagedAuthSchemes: ["OAUTH2"] };
   }
 

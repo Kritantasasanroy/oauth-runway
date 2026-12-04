@@ -1,5 +1,5 @@
-import { liveRun } from "@/investigation/live-run";
-import { HourlyLimit } from "@/investigation/rate-limit";
+import { liveRun, runKey } from "@/investigation/live-run";
+import { clientAddress, HourlyLimit } from "@/investigation/rate-limit";
 import { runRequestSchema } from "@/investigation/request";
 import { SharedRuns } from "@/investigation/shared-runs";
 
@@ -34,9 +34,8 @@ export async function POST(request: Request): Promise<Response> {
     return refuse(500, "Live generation is not configured.");
   }
   const { query, force } = parsed.data;
-  const key = `${query.toLowerCase()}|${force}`;
-  const client = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-  if (!runs.isRunning(key) && !limit.allow(client, Date.now())) {
+  const key = `${runKey(query)}|${force}`;
+  if (!runs.isRunning(key) && !limit.allow(clientAddress(request.headers), Date.now())) {
     return refuse(429, "You've started several runs this hour. Please try again later.");
   }
   return new Response(

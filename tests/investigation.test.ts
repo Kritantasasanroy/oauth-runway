@@ -6,6 +6,7 @@ import { InvestigationError, STAGES, type RunEvent } from "@/investigation/event
 import { Investigation } from "@/investigation/investigation";
 import { identify } from "@/investigation/subject";
 import { FakeGateway, MemoryGuideStore } from "./fixtures/fake-gateway";
+import { dropboxRecord } from "./fixtures/guide";
 
 const library = Library.fromContent();
 const catalog = new ToolkitCatalog([
@@ -90,6 +91,57 @@ describe("investigation", () => {
       stage: "draft",
       message: "The draft didn't hold together. Try again.",
     });
+  });
+
+  test("releases the sandbox, even when the draft fails", async () => {
+    const gateway = new FakeGateway();
+    gateway.draftReplies = ["no", "no"];
+
+    await expect(investigation(gateway).run.run("dropbox", false)).rejects.toMatchObject({ stage: "draft" });
+
+    expect(gateway.closed).toBe(1);
+  });
+
+  test("never replaces a guide I reviewed, even when asked to check again", async () => {
+    const store = new MemoryGuideStore();
+    await store.put(dropboxRecord());
+    const second = investigation(new FakeGateway(), store);
+
+    await second.run.run("dropbox", true);
+
+    expect(second.gateway.batches).toEqual([]);
+    expect(store.saved.get("dropbox")).toEqual(dropboxRecord());
+  });
+
+  test("gives later model calls only the time that is left", async () => {
+    let seconds = 0;
+    const gateway = new FakeGateway();
+    const deps = {
+      gateway,
+      store: new MemoryGuideStore(),
+      library,
+      catalog,
+      now: () => new Date(Date.parse("2026-12-04T10:00:00Z") + (seconds += 20) * 1000),
+    };
+
+    await new Investigation(deps, () => {}).run("dropbox", false);
+
+    expect(gateway.budgets[1]).toBeLessThan(gateway.budgets[0]!);
+    expect(gateway.budgets[0]).toBeLessThan(280_000);
+  });
+
+  test("keeps the finished guide when Composio's toolkit details can't be read", async () => {
+    const gateway = new FakeGateway();
+    gateway.toolkitFailure = new Error("unavailable");
+
+    await expect(investigation(gateway).run.run("dropbox", false)).resolves.toMatchObject({ composio: null });
+  });
+
+  test("ignores search results with unreadable addresses", async () => {
+    const gateway = new FakeGateway();
+    gateway.hits = [...gateway.hits, { url: "not an address", title: "Dropbox", snippet: "" }];
+
+    await expect(investigation(gateway).run.run("dropbox", false)).resolves.toMatchObject({ slug: "dropbox" });
   });
 
   test("says it can't find an app no result mentions", async () => {

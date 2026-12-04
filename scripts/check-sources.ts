@@ -11,6 +11,10 @@ runScript(async () => {
   let problems = 0;
   for (const slug of slugs) {
     const record = await store.get(slug);
+    if (record === null && requested.length > 0) {
+      problems += 1;
+      console.log(`${slug}: there is no guide for it`);
+    }
     if (record === null || (requested.length === 0 && record.status !== "reviewed")) {
       continue;
     }
@@ -22,6 +26,6 @@ runScript(async () => {
     }
   }
   if (problems > 0) {
-    throw new Error(`${problems} quotes could not be confirmed`);
+    throw new Error(`${problems} problems found`);
   }
 });

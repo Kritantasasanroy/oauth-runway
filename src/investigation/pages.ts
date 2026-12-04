@@ -5,7 +5,7 @@ const DROPPED_PARAMS = new Set(["hl", "sjid", "authuser", "_ad", "_camp", "_tk",
 const DOC_PATH = /(docs|developer|developers|dev|api|help|support|guide|guides|reference|changelog|partners|marketplace|review|oauth|auth)/i;
 const OFFICIAL_SCORE = 10;
 const DOC_PATH_SCORE = 3;
-const OFFICIAL_PICKS = 8;
+const OFFICIAL_PICKS = 10;
 const THIRD_PARTY_PICKS = 2;
 const ENOUGH_OFFICIAL = 6;
 const MIN_PAGE_CHARS = 400;
@@ -18,6 +18,11 @@ export interface Candidate {
 }
 
 export type CleanLevel = "normal" | "strict";
+
+interface Found {
+  candidate: Candidate;
+  queries: Set<number>;
+}
 
 export function canonicalUrl(address: string): string {
   const url = new URL(address);
@@ -62,7 +67,7 @@ export function inferOfficialDomains(hits: readonly SearchHit[], appName: string
 }
 
 export function rankCandidates(resultsPerQuery: readonly SearchHit[][], officialDomains: readonly string[]): Candidate[] {
-  const found = new Map<string, { candidate: Candidate; queries: Set<number> }>();
+  const found = new Map<string, Found>();
   resultsPerQuery.forEach((hits, queryIndex) => {
     for (const hit of hits) {
       const url = canonicalUrl(hit.url);
@@ -74,20 +79,40 @@ export function rankCandidates(resultsPerQuery: readonly SearchHit[][], official
       found.set(pageKey(url), entry);
     }
   });
-  const ranked = [...found.values()]
-    .map(({ candidate, queries }) => ({
-      candidate,
-      score:
-        (candidate.official ? OFFICIAL_SCORE : 0) +
-        (DOC_PATH.test(new URL(candidate.url).pathname) ? DOC_PATH_SCORE : 0) +
-        queries.size -
-        1,
-    }))
-    .sort((first, second) => second.score - first.score)
-    .map((entry) => entry.candidate);
-  const official = ranked.filter((candidate) => candidate.official).slice(0, OFFICIAL_PICKS);
-  const others = ranked.filter((candidate) => !candidate.official).slice(0, THIRD_PARTY_PICKS);
+  const score = ({ candidate, queries }: Found) =>
+    (candidate.official ? OFFICIAL_SCORE : 0) +
+    (DOC_PATH.test(new URL(candidate.url).pathname) ? DOC_PATH_SCORE : 0) +
+    queries.size -
+    1;
+  const others = [...found.values()]
+    .filter((entry) => !entry.candidate.official)
+    .sort((first, second) => score(second) - score(first))
+    .map((entry) => entry.candidate)
+    .slice(0, THIRD_PARTY_PICKS);
+  const official = takingTurns(resultsPerQuery, found).slice(0, OFFICIAL_PICKS);
   return official.length < ENOUGH_OFFICIAL ? [...official, ...others] : official;
+}
+
+// Each question gets a say: a page that only the "limits" or "policy change" search finds
+// is often the one that matters, and a single overall ranking would push it out.
+function takingTurns(resultsPerQuery: readonly SearchHit[][], found: ReadonlyMap<string, Found>): Candidate[] {
+  const queues = resultsPerQuery.map((hits) =>
+    hits.flatMap((hit) => {
+      const entry = found.get(pageKey(canonicalUrl(hit.url)));
+      return entry?.candidate.official ? [entry.candidate] : [];
+    }),
+  );
+  const chosen = new Set<Candidate>();
+  const rounds = Math.max(0, ...queues.map((queue) => queue.length));
+  for (let round = 0; round < rounds; round += 1) {
+    for (const queue of queues) {
+      const next = queue.find((candidate) => !chosen.has(candidate));
+      if (next !== undefined) {
+        chosen.add(next);
+      }
+    }
+  }
+  return [...chosen];
 }
 
 export function cleanText(raw: string, level: CleanLevel): string {

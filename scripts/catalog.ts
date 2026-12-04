@@ -19,9 +19,12 @@ const listingSchema = z.object({
 
 async function listToolkits(apiKey: string): Promise<CatalogEntry[]> {
   const entries: CatalogEntry[] = [];
-  let cursor: string | null = null;
+  let pageToken: string | null = null;
   do {
-    const query = new URLSearchParams({ limit: "1000", ...(cursor === null ? {} : { cursor }) });
+    const query = new URLSearchParams({ limit: "1000" });
+    if (pageToken !== null) {
+      query.set("cursor", pageToken);
+    }
     const response = await fetch(`https://backend.composio.dev/api/v3/toolkits?${query}`, {
       headers: { "x-api-key": apiKey },
     });
@@ -38,8 +41,8 @@ async function listToolkits(apiKey: string): Promise<CatalogEntry[]> {
         managed: item.composio_managed_auth_schemes.length > 0,
       })),
     );
-    cursor = page.next_cursor ?? null;
-  } while (cursor !== null);
+    pageToken = page.next_cursor ?? null;
+  } while (pageToken !== null);
   return entries.sort((first, second) => first.slug.localeCompare(second.slug));
 }
 

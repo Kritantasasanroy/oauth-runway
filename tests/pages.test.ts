@@ -5,11 +5,18 @@ import results from "./fixtures/dropbox-search.json";
 
 describe("search queries", () => {
   test("asks eight questions about an app with unknown docs", () => {
-    expect(searchQueries("Calendly", null)).toHaveLength(8);
+    expect(searchQueries("Calendly", "Calendly", null)).toHaveLength(8);
+  });
+
+  test("also asks the provider's verification rules when the app belongs to another company", () => {
+    const queries = searchQueries("Gmail", "Google", "google.com");
+
+    expect(queries).toHaveLength(10);
+    expect(queries.some((query) => query.query.startsWith("Google OAuth app verification"))).toBe(true);
   });
 
   test("adds two questions limited to the known documentation site", () => {
-    const queries = searchQueries("HubSpot", "developers.hubspot.com");
+    const queries = searchQueries("HubSpot", "HubSpot", "developers.hubspot.com");
 
     expect(queries).toHaveLength(10);
     expect(queries.filter((query) => query.site === "developers.hubspot.com")).toHaveLength(2);
@@ -31,12 +38,18 @@ describe("search ranking", () => {
     expect(rankCandidates([[hit, { ...hit, url: `${hit.url}.md` }]], ["dropbox.com"])).toHaveLength(1);
   });
 
-  test("puts the page most queries agree on first", () => {
-    expect(candidates[0]?.url).toBe("https://dropbox.com/developers/reference/developer-guide");
+  test("keeps each question's best page, even one only that question found", () => {
+    const hit = (path: string) => ({ url: `https://dropbox.com/${path}`, title: path, snippet: "" });
+    const popular = Array.from({ length: 12 }, (_, index) => hit(`docs/${index}`));
+
+    const picked = rankCandidates([popular, popular, [hit("limits")]], ["dropbox.com"]);
+
+    expect(picked.map((candidate) => candidate.title)).toContain("limits");
+    expect(picked).toHaveLength(10);
   });
 
-  test("keeps eight official pages and no third parties when there are enough", () => {
-    expect(candidates).toHaveLength(8);
+  test("keeps ten official pages and no third parties when there are enough", () => {
+    expect(candidates).toHaveLength(10);
     expect(candidates.every((candidate) => candidate.official)).toBe(true);
   });
 

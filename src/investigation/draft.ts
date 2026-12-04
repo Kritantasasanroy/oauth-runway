@@ -126,6 +126,38 @@ function confidenceOf(sources: GuideRecord["sources"], gateSources: GuideRecord[
   return official >= MEDIUM_CONFIDENCE_SOURCES ? "medium" : "low";
 }
 
+type Sections = Pick<GuideRecord, "beforeApproval" | "phases" | "reviewNeeds" | "blockers" | "paths">;
+type Evidence = Pick<GuideRecord, "facts" | "sources">;
+
+function citedEvidence(sheet: FactSheet, approval: GuideRecord["approval"], sections: Sections): Evidence {
+  const items = [
+    ...approval.milestones,
+    ...sections.beforeApproval,
+    ...sections.phases.flatMap((entry) => entry.steps),
+    ...sections.reviewNeeds,
+    ...sections.blockers,
+    ...sections.paths,
+  ];
+  const used = new Set(
+    [approval.gateFacts, approval.adminFacts, approval.flagFacts, approval.wait.facts, ...items.map((item) => item.facts)].flat(),
+  );
+  const facts = sheet.facts.filter((fact) => used.has(fact.id));
+  return { facts, sources: sheet.sources.filter((source) => facts.some((fact) => fact.sourceId === source.id)) };
+}
+
+function withAllowedLinks(sections: Sections, contacts: GuideRecord["contacts"], evidence: Evidence) {
+  const allowed = (link: string | null) => (link !== null && linkAllowed(link, evidence) ? link : null);
+  return {
+    ...sections,
+    phases: sections.phases.map((entry) => ({
+      ...entry,
+      steps: entry.steps.map((step) => ({ ...step, link: allowed(step.link) })),
+    })),
+    blockers: sections.blockers.map((blocker) => ({ ...blocker, contact: allowed(blocker.contact) })),
+    contacts: contacts.filter((contact) => allowed(contact.url) !== null),
+  };
+}
+
 export function assembleGuide(content: string, app: AppIdentity, sheet: FactSheet, checkedOn: string): GuideRecord {
   const draft = parseDraft(content);
   const known = new Set(sheet.facts.map((fact) => fact.id));
@@ -156,26 +188,8 @@ export function assembleGuide(content: string, app: AppIdentity, sheet: FactShee
     blockers: supported(draft.blockers, known).map((blocker) => ({ ...blocker, contact: blocker.contact ?? null })),
     paths: supported(draft.paths, known),
   };
-  const used = new Set(
-    [
-      approval.gateFacts,
-      approval.adminFacts,
-      approval.flagFacts,
-      approval.wait.facts,
-      ...[
-        ...approval.milestones,
-        ...sections.beforeApproval,
-        ...sections.phases.flatMap((entry) => entry.steps),
-        ...sections.reviewNeeds,
-        ...sections.blockers,
-        ...sections.paths,
-      ].map((item) => item.facts),
-    ].flat(),
-  );
-  const facts = sheet.facts.filter((fact) => used.has(fact.id));
-  const sources = sheet.sources.filter((source) => facts.some((fact) => fact.sourceId === source.id));
-  const evidence = { facts, sources };
-  const allowed = (link: string | null) => (link !== null && linkAllowed(link, evidence) ? link : null);
+  const evidence = citedEvidence(sheet, approval, sections);
+  const { facts, sources } = evidence;
   const gateSources = sources.filter((source) =>
     facts.some((fact) => fact.sourceId === source.id && approval.gateFacts.includes(fact.id)),
   );
@@ -189,13 +203,7 @@ export function assembleGuide(content: string, app: AppIdentity, sheet: FactShee
     summary: draft.summary,
     assumes: draft.assumes,
     approval,
-    ...sections,
-    phases: sections.phases.map((entry) => ({
-      ...entry,
-      steps: entry.steps.map((step) => ({ ...step, link: allowed(step.link) })),
-    })),
-    blockers: sections.blockers.map((blocker) => ({ ...blocker, contact: allowed(blocker.contact) })),
-    contacts: draft.contacts.filter((contact) => allowed(contact.url) !== null),
+    ...withAllowedLinks(sections, draft.contacts, evidence),
     ...evidence,
     composio: null,
   };

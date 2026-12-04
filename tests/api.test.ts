@@ -1,7 +1,8 @@
 import { describe, expect, test } from "vitest";
 import { POST } from "@/app/api/generate/route";
 import type { RunEvent } from "@/investigation/events";
-import { HourlyLimit } from "@/investigation/rate-limit";
+import { runKey } from "@/investigation/live-run";
+import { clientAddress, HourlyLimit } from "@/investigation/rate-limit";
 import { SharedRuns } from "@/investigation/shared-runs";
 
 function post(body: string) {
@@ -29,6 +30,26 @@ describe("run limits", () => {
     expect([1, 2, 3].map((minute) => limit.allow("a", minute * 60_000))).toEqual([true, true, false]);
     expect(limit.allow("b", 180_000)).toBe(true);
     expect(limit.allow("a", 3_700_000)).toBe(true);
+  });
+
+  test("forgets visitors once their hour has passed", () => {
+    const limit = new HourlyLimit(1);
+    limit.allow("a", 0);
+
+    limit.allow("b", 3_700_000);
+
+    expect(limit.tracked).toBe(1);
+  });
+
+  test("identifies a visitor by the address the host sets, not one they send", () => {
+    const first = new Headers({ "x-real-ip": "1.1.1.1", "x-forwarded-for": "9.9.9.9" });
+    const second = new Headers({ "x-real-ip": "1.1.1.1", "x-forwarded-for": "8.8.8.8" });
+
+    expect(clientAddress(first)).toBe(clientAddress(second));
+  });
+
+  test("shares one run between two ways of naming an app", () => {
+    expect(runKey("HubSpot")).toBe(runKey("https://www.hubspot.com/"));
   });
 
   test("lets a second click follow the run already going", async () => {

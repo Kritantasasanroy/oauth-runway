@@ -1,4 +1,5 @@
 import { parseArgs } from "node:util";
+import { z } from "zod";
 import { ToolkitCatalog } from "@/composio/catalog";
 import { Guide } from "@/domain/guide";
 import { Library } from "@/domain/library";
@@ -12,6 +13,7 @@ runScript(async () => {
     allowPositionals: true,
     options: { missing: { type: "boolean", default: false }, concurrency: { type: "string", default: "3" } },
   });
+  const concurrency = z.coerce.number().int().positive().parse(values.concurrency);
   const gateway = scriptGateway();
   const library = Library.fromContent();
   const store = libraryGuides();
@@ -25,7 +27,7 @@ runScript(async () => {
   }
   const catalog = ToolkitCatalog.fromSnapshot();
   const failed: string[] = [];
-  await mapWithLimit(slugs, Number(values.concurrency), async (slug) => {
+  await mapWithLimit(slugs, concurrency, async (slug) => {
     const investigation = new Investigation({ gateway, store, library, catalog, now: () => new Date() }, (event) => {
       if (event.type === "progress" && event.stage !== "read") {
         console.log(`${slug}: ${event.message}`);

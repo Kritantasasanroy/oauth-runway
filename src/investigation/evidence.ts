@@ -15,10 +15,14 @@ export interface MissingQuote {
   reason: string;
 }
 
+export class QuoteNotFoundError extends Error {
+  override name = "QuoteNotFoundError";
+}
+
 export function addFact(record: GuideRecord, claim: NewFact, pageText: string, docDomains: readonly string[]): GuideRecord {
   if (!quoteAppears(claim.quote, pageText)) {
     const passage = nearestPassage(claim.quote, pageText);
-    throw new Error(`The quote is not on ${claim.url}.${passage === null ? "" : ` Closest passage: ${passage}`}`);
+    throw new QuoteNotFoundError(`The quote is not on ${claim.url}.${passage === null ? "" : ` Closest passage: ${passage}`}`);
   }
   const known = record.sources.find((source) => source.url === claim.url);
   const source = known ?? {

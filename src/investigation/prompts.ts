@@ -31,7 +31,6 @@ Extract only facts this page states. For every fact, copy a short verbatim quote
 
 Return JSON only:
 {"relevant": true|false,
- "page_kind": "official_docs|official_blog|official_forum|third_party",
  "oauth_offered": "yes|no|unclear",
  "facts": [{"topic": "create_app|prerequisite|redirect_uri|scopes|tokens|pre_approval_limits|review_required|review_steps|review_timeline|cost|renewal|rejection_reasons|support_contact|rate_limits|admin_approval|other",
             "fact": "one plain sentence",
@@ -56,6 +55,7 @@ Rules:
 - Do not put fact ids inside any text field; ids go only in the "facts" arrays.
 - Choose the main path: an agent or SaaS product that needs to read and write user data in accounts outside the developer's own organization. Put other paths (sign-in only, internal use only, posting only, an optional marketplace listing, partner tiers) in "paths".
 - gate meanings: none = anyone can connect with no review; listing_only = review only to be listed in a marketplace or directory, connecting works without it; questionnaire = a self-serve compliance questionnaire before production access, no human review before use; limited_until_approved = works for a limited number of users, installs or connections, or with reduced rate limits, until reviewed or listed; identity_verification = verify who you are (publisher, business, domain) but no app review; app_review = the provider reviews the app before outside users can connect; security_assessment = an independent security assessment is required; partner_program = access needs acceptance into a partner program or contract.
+- A cap on users, installs or connections, reduced rate limits for unlisted apps, or verification needed for sensitive scopes before outside users can connect is never "none" or "listing_only": use limited_until_approved, app_review or security_assessment as the facts show.
 - admin meanings (must an admin in each customer's organization install or approve the app before its users can connect?): never; sometimes = only if that customer's admin turned on restrictions; usually = default settings or common permissions need an admin; always.
 - wait: business days from submitting for review to a decision on the main path. Convert weeks to business days at 5 per week and calendar days at 5/7, rounded. Use null when no fact gives a number. If review exists only for an optional listing, wait is null and the listing time goes in "paths".
 - milestones: things that must happen before you can submit at all, such as a number of users, installs or customer connections.
