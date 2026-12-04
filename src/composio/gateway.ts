@@ -2,6 +2,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { APIConnectionTimeoutError } from "@composio/client";
 import { Composio, type ToolkitRetrieveResponse } from "@composio/core";
 import { z } from "zod";
+import { PublicFirst } from "./fallback";
 import {
   fetchCell,
   fetchedPagesSchema,
@@ -140,13 +141,14 @@ class WorkbenchSession implements Sandbox {
 
 export class LiveComposioGateway implements ComposioGateway {
   private readonly composio: Composio;
+  private readonly searchRoute = new PublicFirst();
 
   constructor(apiKey: string) {
     this.composio = new Composio({ apiKey, toolkitVersions: { keenable: KEENABLE_VERSION } });
   }
 
   async search(query: string, site: string | null): Promise<SearchHit[]> {
-    const data = await this.runTool("KEENABLE_SEARCH_WEB_PUBLIC", {
+    const data = await this.runKeenable("KEENABLE_SEARCH_WEB", {
       query,
       max_results: 8,
       snippet_max_length: 600,
@@ -158,7 +160,7 @@ export class LiveComposioGateway implements ComposioGateway {
   }
 
   async read(url: string): Promise<string> {
-    return pageSchema.parse(await this.runTool("KEENABLE_FETCH_URL_PUBLIC", { url })).content;
+    return pageSchema.parse(await this.runKeenable("KEENABLE_FETCH_URL", { url })).content;
   }
 
   openSandbox(): Sandbox {
@@ -167,6 +169,13 @@ export class LiveComposioGateway implements ComposioGateway {
 
   toolkit(slug: string): Promise<ToolkitDetails> {
     return this.composio.toolkits.get(slug);
+  }
+
+  private runKeenable(tool: string, input: Record<string, unknown>): Promise<unknown> {
+    return this.searchRoute.run(
+      () => this.runTool(`${tool}_PUBLIC`, input),
+      () => this.runTool(tool, input),
+    );
   }
 
   private async runTool(slug: string, input: Record<string, unknown>): Promise<unknown> {
