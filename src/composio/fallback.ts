@@ -1,4 +1,5 @@
-const LIMIT_REACHED = /quota|rate limit/i;
+// Only Composio's own wording for the shared public route counts; a site's "429 rate limit" relayed by the reader does not.
+const LIMIT_REACHED = /shared public (search|fetch) quota|"code":\s*"public_rate_limit/;
 const PUBLIC_PAUSE_MS = 15 * 60_000;
 
 export function isLimitError(error: unknown): boolean {

@@ -163,6 +163,14 @@ describe("investigation", () => {
     expect(gateway.readerCalls).toBeGreaterThan(0);
   });
 
+  test("resends pages as plain text when the sandbox refuses them", async () => {
+    const gateway = new FakeGateway();
+    gateway.refuseCode = true;
+
+    await expect(investigation(gateway).run.run("dropbox", false)).resolves.toMatchObject({ slug: "dropbox" });
+    expect(gateway.batches[0]?.[0]?.prompt).not.toContain("$secret");
+  });
+
   test("still writes a library guide from known pages when search is out", async () => {
     const gateway = new FakeGateway();
     gateway.searchFailure = new Error("shared public search quota was exceeded");
@@ -176,7 +184,7 @@ describe("investigation", () => {
 
   test("finds docs through the site's own index when search is out", async () => {
     const gateway = new FakeGateway();
-    gateway.searchFailure = new Error("rate limit");
+    gateway.searchFailure = new Error("shared public search quota was exceeded");
     const listed = ["oauth", "app-review", "scopes", "rate-limits"].map((name) => `- [${name}](https://docs.fieldwire.com/${name})`);
     const readable = gateway.directPage;
     gateway.directPage = (url) => (url.endsWith("llms.txt") ? listed.join("\n") : readable(url));
@@ -187,7 +195,7 @@ describe("investigation", () => {
 
   test("asks for the website when search is out and only a name is known", async () => {
     const gateway = new FakeGateway();
-    gateway.searchFailure = new Error("rate limit");
+    gateway.searchFailure = new Error("shared public search quota was exceeded");
 
     await expect(investigation(gateway).run.run("Fieldwire Plans", false)).rejects.toMatchObject({
       stage: "search",

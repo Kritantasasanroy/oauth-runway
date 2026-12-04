@@ -40,6 +40,16 @@ describe("search route", () => {
     expect(account.calls.count).toBe(0);
   });
 
+  test("ignores a site's own rate limit relayed by the page reader", async () => {
+    const account = counting("account");
+    const relayed = async (): Promise<string> => {
+      throw new Error("KEENABLE_FETCH_URL_PUBLIC failed: the page answered 429 Too Many Requests: rate limit exceeded");
+    };
+
+    await expect(new PublicFirst().run(relayed, account.run)).rejects.toThrow("429");
+    expect(account.calls.count).toBe(0);
+  });
+
   test("reports the limit when there is no account to switch to", async () => {
     const missing = async (): Promise<string> => {
       throw new Error("No connected account found");

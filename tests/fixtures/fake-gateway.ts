@@ -22,6 +22,7 @@ export class FakeGateway implements ComposioGateway {
   extraction = dropboxExtraction();
   readonly budgets: number[] = [];
   closed = 0;
+  refuseCode = false;
   readerCalls = 0;
   readonly fetched: string[] = [];
   directPage: (url: string) => string = () => page;
@@ -43,6 +44,9 @@ export class FakeGateway implements ComposioGateway {
   openSandbox(): Sandbox {
     return {
       ask: async (requests, budgetMs) => {
+        if (this.refuseCode && requests.some((request) => request.prompt.includes("$secret"))) {
+          throw new Error("403 <!DOCTYPE html>");
+        }
         this.budgets.push(budgetMs);
         return this.reply(requests);
       },

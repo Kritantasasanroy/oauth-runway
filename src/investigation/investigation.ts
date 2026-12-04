@@ -1,6 +1,7 @@
 import type { ToolkitCatalog } from "@/composio/catalog";
 import type { ComposioGateway, Sandbox, SearchHit } from "@/composio/gateway";
 import type { ModelReply } from "@/composio/python";
+import { isLimitError } from "@/composio/fallback";
 import { toComposioInfo } from "@/composio/toolkit";
 import { registrableDomain } from "@/domain/app";
 import { Guide } from "@/domain/guide";
@@ -24,7 +25,7 @@ const MIN_FACTS = 5;
 const MIN_PAGE_CHARS = 400;
 const ENOUGH_CANDIDATES = 6;
 const FETCH_BUDGET_MS = 60_000;
-const QUOTA_MESSAGE = /quota|rate limit/i;
+const BLOCKED_REQUEST = /\b403\b/;
 const REUSE_DAYS = 14;
 const OPTIONAL_WORK_DEADLINE_MS = 240_000;
 const RUN_BUDGET_MS = 280_000;
@@ -47,7 +48,7 @@ function searchOutage(subject: Subject, failures: readonly string[]): string {
   if (failures.length === 0) {
     return `I couldn't find enough pages about ${subject.name}. Try its website address.`;
   }
-  const cause = failures.some((failure) => QUOTA_MESSAGE.test(failure))
+  const cause = failures.some(isLimitError)
     ? "Web search has hit its shared hourly limit"
     : "Web search is unavailable right now";
   const advice =
@@ -154,7 +155,7 @@ export class Investigation {
       }
     });
     if (failures.length > 0) {
-      const reason = failures.some((failure) => QUOTA_MESSAGE.test(failure)) ? "the shared search limit" : failures[0]!.slice(0, 120);
+      const reason = failures.some(isLimitError) ? "the shared search limit" : failures[0]!.slice(0, 120);
       this.progress("search", `${failures.length} of ${queries.length} searches failed: ${reason}`);
     }
     const results = answers.map((hits) => hits.filter((hit) => URL.canParse(hit.url)));
@@ -203,19 +204,29 @@ export class Investigation {
     try {
       return await this.deps.gateway.read(url);
     } catch (error) {
-      this.progress("read", `Couldn't read ${url}${QUOTA_MESSAGE.test(messageOf(error)) ? "" : `: ${messageOf(error).slice(0, 120)}`}`);
+      this.progress("read", `Couldn't read ${url}${isLimitError(error) ? "" : `: ${messageOf(error).slice(0, 120)}`}`);
       return "";
     }
   }
 
-  private async extract(subject: Subject, pages: PageSet, model: Sandbox): Promise<Map<string, Extraction>> {
+  private async extract(subject: Subject, pages: PageSet, sandbox: Sandbox): Promise<Map<string, Extraction>> {
     this.announce("extract", "Pulling out facts with quotes");
     const ask = (batch: readonly Page[], level: "normal" | "strict") =>
-      model.ask(
+      sandbox.ask(
         batch.map((page) => ({ id: page.sourceId, prompt: extractPrompt(subject.name, page.url, cleanText(page.raw, level)) })),
         this.cellBudget("extract"),
       );
-    const replies = await ask(pages.pages, "normal");
+    let replies: ModelReply[];
+    try {
+      replies = await ask(pages.pages, "normal");
+    } catch (error) {
+      // Composio's firewall can refuse a whole request over code-like page text; stripping that text gets it through.
+      if (!BLOCKED_REQUEST.test(messageOf(error))) {
+        throw error;
+      }
+      this.progress("extract", "The pages held code the sandbox refused, so I'm sending them as plain text");
+      replies = await ask(pages.pages, "strict");
+    }
     const blocked = pages.pages.filter((page) => replies.some((reply) => reply.id === page.sourceId && reply.error?.includes("403")));
     const retried = blocked.length > 0 && this.hasTimeForRetries() ? await ask(blocked, "strict") : [];
     const latest = new Map<string, ModelReply>([...replies, ...retried].map((reply) => [reply.id, reply]));
@@ -253,11 +264,11 @@ export class Investigation {
     return sheet;
   }
 
-  private async draft(subject: Subject, sheet: FactSheet, model: Sandbox): Promise<GuideRecord> {
+  private async draft(subject: Subject, sheet: FactSheet, sandbox: Sandbox): Promise<GuideRecord> {
     this.announce("draft", "Writing the guide");
     const app = this.identityOf(subject, sheet);
     const checkedOn = this.deps.now().toISOString().slice(0, 10);
-    const first = await this.askOnce(model, draftPrompt(subject.name, sheet.facts, sheet.sources, sheet.offersNoOAuth));
+    const first = await this.askOnce(sandbox, draftPrompt(subject.name, sheet.facts, sheet.sources, sheet.offersNoOAuth));
     try {
       return assembleGuide(first, app, sheet, checkedOn);
     } catch (error) {
@@ -265,13 +276,13 @@ export class Investigation {
         throw error;
       }
       this.progress("draft", `Fixing ${error.problems.length} problems in the draft`);
-      const second = await this.askOnce(model, repairPrompt(error.problems, first));
+      const second = await this.askOnce(sandbox, repairPrompt(error.problems, first));
       return assembleGuide(second, app, sheet, checkedOn);
     }
   }
 
-  private async askOnce(model: Sandbox, prompt: string): Promise<string> {
-    const [reply] = await model.ask([{ id: "draft", prompt }], this.cellBudget("draft"));
+  private async askOnce(sandbox: Sandbox, prompt: string): Promise<string> {
+    const [reply] = await sandbox.ask([{ id: "draft", prompt }], this.cellBudget("draft"));
     if (!reply?.content) {
       throw new InvestigationError("draft", `The guide could not be written: ${reply?.error ?? "no reply"}`);
     }
