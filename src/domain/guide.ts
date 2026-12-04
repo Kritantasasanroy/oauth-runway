@@ -106,6 +106,11 @@ export class Guide {
     ].join("\n");
   }
 
+  assumedPath(): string {
+    const path = this.record.assumes.replace(/^this guide assumes( that)?:?\s*/i, "");
+    return path.charAt(0).toUpperCase() + path.slice(1);
+  }
+
   statusLine(): string {
     return this.record.status === "reviewed" ? "Reviewed by me." : "Agent draft, not reviewed yet.";
   }

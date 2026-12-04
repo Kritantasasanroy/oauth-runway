@@ -33,6 +33,13 @@ describe("guide", () => {
     expect(guide.nextStep(new Set(done))).toBe(next);
   });
 
+  test.each([
+    ["This guide assumes a product with its own users.", "A product with its own users."],
+    ["A product with its own users.", "A product with its own users."],
+  ])("names the covered path without repeating itself", (assumes, shown) => {
+    expect(new Guide({ ...dropboxRecord(), assumes }).assumedPath()).toBe(shown);
+  });
+
   test("copies the whole guide as Markdown", () => {
     const markdown = guide.toMarkdown("https://runway.example/apps/dropbox");
 
