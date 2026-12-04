@@ -29,7 +29,16 @@ const rowSchema = z.object({
   }),
 });
 
-export const evaluationSchema = z.object({ ranOn: z.iso.date(), apps: z.array(rowSchema), failed: z.array(z.string()) });
+const COMPARED = ["gate", "admin", "band", "wait", "milestones"] as const;
+
+const total = z.number().int().min(0);
+
+export const evaluationSchema = z.object({
+  ranOn: z.iso.date(),
+  apps: z.array(rowSchema),
+  failed: z.array(z.string()),
+  totals: z.object({ gate: total, admin: total, band: total, wait: total, milestones: total }),
+});
 
 export type Evaluation = z.infer<typeof evaluationSchema>;
 export type EvaluationRow = Evaluation["apps"][number];
@@ -70,6 +79,7 @@ export function compareGuides(reviewed: GuideRecord, agent: GuideRecord): Evalua
   };
 }
 
-export function totalMatches(rows: readonly EvaluationRow[], field: "gate" | "admin" | "band" | "wait" | "milestones"): number {
-  return rows.filter((row) => row.matches[field]).length;
+export function totalsOf(rows: readonly EvaluationRow[]): Evaluation["totals"] {
+  const [gate, admin, band, wait, milestones] = COMPARED.map((field) => rows.filter((row) => row.matches[field]).length);
+  return evaluationSchema.shape.totals.parse({ gate, admin, band, wait, milestones });
 }

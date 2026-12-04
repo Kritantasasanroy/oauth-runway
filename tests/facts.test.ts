@@ -22,8 +22,8 @@ describe("fact sheet", () => {
   test("keeps only facts whose quote is on their page", () => {
     const sheet = dropboxSheet();
 
-    expect(sheet.facts.map((fact) => fact.id)).toEqual(["F1", "F2"]);
-    expect(sheet.quoted).toBe(3);
+    expect(sheet.facts.map((fact) => fact.id)).toEqual(["F1", "F2", "F3", "F4", "F5"]);
+    expect(sheet.quoted).toBe(6);
     expect(sheet.facts.some((fact) => fact.text.includes("within an hour"))).toBe(false);
     expect(sheet.sources).toEqual([{ id: "S1", url: GUIDE_URL, title: "Developer guide", official: true }]);
   });

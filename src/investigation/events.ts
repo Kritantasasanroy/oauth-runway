@@ -15,6 +15,28 @@ export const runEventSchema = z.discriminatedUnion("type", [
 
 export type RunEvent = z.infer<typeof runEventSchema>;
 
+export function takeLines(buffered: string): { lines: string[]; rest: string } {
+  const end = buffered.lastIndexOf("\n") + 1;
+  return { lines: buffered.slice(0, end).split("\n").filter(Boolean), rest: buffered.slice(end) };
+}
+
+const refusalSchema = z.object({ error: z.string() });
+
+export function refusalMessage(body: string, status: number): string {
+  const fallback = `The request failed with status ${status}.`;
+  let json: unknown;
+  try {
+    json = JSON.parse(body);
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return fallback;
+    }
+    throw error;
+  }
+  const refusal = refusalSchema.safeParse(json);
+  return refusal.success ? refusal.data.error : fallback;
+}
+
 export class InvestigationError extends Error {
   override name = "InvestigationError";
 

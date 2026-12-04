@@ -13,9 +13,12 @@ function failureOf(error: unknown): RunEvent {
   return { type: "failed", stage: "identify", message: "Something went wrong on my side. Try again." };
 }
 
+const library = Library.fromContent();
+const catalog = ToolkitCatalog.fromSnapshot();
+
 export function runKey(query: string): string {
   try {
-    return identify(query, Library.fromContent(), ToolkitCatalog.fromSnapshot()).slug;
+    return identify(query, library, catalog).slug;
   } catch (error) {
     if (error instanceof InvestigationError) {
       return query.toLowerCase();
@@ -30,8 +33,8 @@ export async function liveRun(query: string, force: boolean, emit: (event: RunEv
       {
         gateway: gatewayFromEnvironment(),
         store: guideStoreFromEnvironment(),
-        library: Library.fromContent(),
-        catalog: ToolkitCatalog.fromSnapshot(),
+        library,
+        catalog,
         now: () => new Date(),
       },
       emit,

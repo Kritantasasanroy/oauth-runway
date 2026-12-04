@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export default function GuideNotFound() {
-  const slug = usePathname().split("/").at(-1) ?? "";
+  const slug = usePathname().replace(/^.*\//, "");
   const name = slug.replace(/-/g, " ");
   return (
     <main className="mx-auto max-w-[1100px] px-4 py-16">

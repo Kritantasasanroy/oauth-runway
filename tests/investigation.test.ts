@@ -144,6 +144,23 @@ describe("investigation", () => {
     await expect(investigation(gateway).run.run("dropbox", false)).resolves.toMatchObject({ slug: "dropbox" });
   });
 
+  test("explains a spent search quota instead of writing from nothing", async () => {
+    const gateway = new FakeGateway();
+    gateway.searchFailure = new Error("shared public search quota was exceeded");
+
+    await expect(investigation(gateway).run.run("dropbox", false)).rejects.toMatchObject({
+      stage: "search",
+      message: "Web search has hit its shared hourly limit. Please try again in about an hour.",
+    });
+  });
+
+  test("refuses to write a guide from only a handful of facts", async () => {
+    const gateway = new FakeGateway();
+    gateway.extraction = { ...gateway.extraction, facts: gateway.extraction.facts.slice(0, 2) };
+
+    await expect(investigation(gateway).run.run("dropbox", false)).rejects.toMatchObject({ stage: "verify" });
+  });
+
   test("says it can't find an app no result mentions", async () => {
     const gateway = new FakeGateway();
     gateway.hits = [];

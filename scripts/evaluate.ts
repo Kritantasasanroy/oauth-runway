@@ -4,7 +4,7 @@ import { Library } from "@/domain/library";
 import type { GuideRecord } from "@/guides/schema";
 import { DirectoryGuideStore, libraryGuides } from "@/guides/store";
 import { mapWithLimit } from "@/investigation/concurrency";
-import { compareGuides, evaluationSchema, totalMatches } from "@/investigation/evaluation";
+import { compareGuides, evaluationSchema, totalsOf } from "@/investigation/evaluation";
 import { Investigation } from "@/investigation/investigation";
 import { runScript, scriptGateway } from "./environment";
 
@@ -32,13 +32,15 @@ runScript(async () => {
       return null;
     }
   });
+  const apps = rows.filter((row) => row !== null);
   const evaluation = evaluationSchema.parse({
     ranOn: new Date().toISOString().slice(0, 10),
-    apps: rows.filter((row) => row !== null),
+    apps,
     failed,
+    totals: totalsOf(apps),
   });
   await writeFile("content/evaluation.json", `${JSON.stringify(evaluation, null, 2)}\n`);
-  for (const field of ["gate", "admin", "band", "wait", "milestones"] as const) {
-    console.log(`${field}: ${totalMatches(evaluation.apps, field)} of ${evaluation.apps.length}`);
+  for (const [field, count] of Object.entries(evaluation.totals)) {
+    console.log(`${field}: ${count} of ${evaluation.apps.length}`);
   }
 });

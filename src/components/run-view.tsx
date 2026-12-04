@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { runEventSchema, STAGES, type RunEvent, type Stage } from "@/investigation/events";
+import { refusalMessage, runEventSchema, STAGES, takeLines, type RunEvent, type Stage } from "@/investigation/events";
 
 const STAGE_LABELS: Record<Stage, string> = {
   identify: "Identify the app",
@@ -24,16 +24,15 @@ async function followRun(query: string, force: boolean, signal: AbortSignal, onE
     signal,
   });
   if (!response.ok || response.body === null) {
-    const refusal: { error?: string } = await response.json();
-    onEvent({ type: "failed", stage: "identify", message: refusal.error ?? `The request failed (${response.status}).` });
+    onEvent({ type: "failed", stage: "identify", message: refusalMessage(await response.text(), response.status) });
     return;
   }
   const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
   let buffered = "";
   for (let chunk = await reader.read(); !chunk.done; chunk = await reader.read()) {
-    const lines = (buffered + chunk.value).split("\n");
-    buffered = lines.pop() ?? "";
-    lines.filter(Boolean).forEach((line) => onEvent(runEventSchema.parse(JSON.parse(line))));
+    const { lines, rest } = takeLines(buffered + chunk.value);
+    buffered = rest;
+    lines.forEach((line) => onEvent(runEventSchema.parse(JSON.parse(line))));
   }
 }
 

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { compareGuides, totalMatches } from "@/investigation/evaluation";
+import { compareGuides, totalsOf } from "@/investigation/evaluation";
 import { dropboxRecord } from "./fixtures/guide";
 
 function agentRecord() {
@@ -26,7 +26,7 @@ describe("comparing the agent with a reviewed guide", () => {
 
     expect(row.matches).toEqual({ gate: false, admin: true, band: false, wait: true, milestones: false, flags: 3 });
     expect([row.expected.band, row.agent.band]).toEqual(["moderate", "hard"]);
-    expect(totalMatches([row], "admin")).toBe(1);
+    expect(totalsOf([row])).toEqual({ gate: 0, admin: 1, band: 0, wait: 1, milestones: 0 });
   });
 
   test.each([

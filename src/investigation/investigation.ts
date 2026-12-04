@@ -19,6 +19,8 @@ import { identify, type Subject } from "./subject";
 const SEARCHES_AT_ONCE = 4;
 const READS_AT_ONCE = 6;
 const MIN_PAGES = 3;
+const MIN_FACTS = 5;
+const QUOTA_MESSAGE = /quota|rate limit/i;
 const REUSE_DAYS = 14;
 const OPTIONAL_WORK_DEADLINE_MS = 240_000;
 const RUN_BUDGET_MS = 280_000;
@@ -35,6 +37,12 @@ export interface InvestigationDependencies {
 
 function messageOf(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
+}
+
+function searchOutage(failures: readonly string[]): string {
+  return failures.some((failure) => QUOTA_MESSAGE.test(failure))
+    ? "Web search has hit its shared hourly limit. Please try again in about an hour."
+    : "Search is unavailable right now. Try again in a few minutes.";
 }
 
 export class Investigation {
@@ -99,18 +107,18 @@ export class Investigation {
   private async search(subject: Subject): Promise<Candidate[]> {
     this.announce("search", "Searching for official docs");
     const queries = searchQueries(subject.name, subject.provider, subject.docDomains[0] ?? null);
-    let failures = 0;
+    const failures: string[] = [];
     const results = await mapWithLimit(queries, SEARCHES_AT_ONCE, async ({ query, site }): Promise<SearchHit[]> => {
       try {
         return await this.deps.gateway.search(query, site);
       } catch (error) {
-        failures += 1;
-        this.progress("search", `One search failed: ${messageOf(error)}`);
+        failures.push(messageOf(error));
+        this.progress("search", `One search failed: ${messageOf(error).slice(0, 120)}`);
         return [];
       }
     });
-    if (failures === queries.length) {
-      throw new InvestigationError("search", "Search is unavailable right now. Try again in a few minutes.");
+    if (failures.length * 2 > queries.length) {
+      throw new InvestigationError("search", searchOutage(failures));
     }
     const usable = results.map((hits) => hits.filter((hit) => URL.canParse(hit.url)));
     const hits = usable.flat();
@@ -186,8 +194,8 @@ export class Investigation {
     this.announce("verify", "Checking quotes against the pages");
     const sheet = FactSheet.verify(pages, extractions);
     this.progress("verify", `${sheet.facts.length} of ${sheet.quoted} quotes found word for word`);
-    if (sheet.facts.length === 0) {
-      throw new InvestigationError("verify", "None of the facts could be checked against their pages.");
+    if (sheet.facts.length < MIN_FACTS) {
+      throw new InvestigationError("verify", `Only ${sheet.facts.length} facts could be checked, too few for a useful guide.`);
     }
     return sheet;
   }

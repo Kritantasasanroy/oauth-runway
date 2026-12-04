@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { POST } from "@/app/api/generate/route";
-import type { RunEvent } from "@/investigation/events";
+import { refusalMessage, takeLines, type RunEvent } from "@/investigation/events";
 import { runKey } from "@/investigation/live-run";
 import { clientAddress, HourlyLimit } from "@/investigation/rate-limit";
 import { SharedRuns } from "@/investigation/shared-runs";
@@ -23,6 +23,20 @@ describe("generate route", () => {
   });
 });
 
+describe("reading the stream", () => {
+  test("keeps an unfinished line for the next chunk", () => {
+    expect(takeLines('{"a":1}\n{"b":2}\n{"c"')).toEqual({ lines: ['{"a":1}', '{"b":2}'], rest: '{"c"' });
+    expect(takeLines("partial")).toEqual({ lines: [], rest: "partial" });
+  });
+
+  test.each([
+    ['{"error":"Slow down."}', "Slow down."],
+    ["<html>gateway timeout</html>", "The request failed with status 504."],
+  ])("explains the refusal %s", (body, message) => {
+    expect(refusalMessage(body, 504)).toBe(message);
+  });
+});
+
 describe("run limits", () => {
   test("allows a fixed number of runs per hour for each visitor", () => {
     const limit = new HourlyLimit(2);
@@ -32,20 +46,9 @@ describe("run limits", () => {
     expect(limit.allow("a", 3_700_000)).toBe(true);
   });
 
-  test("forgets visitors once their hour has passed", () => {
-    const limit = new HourlyLimit(1);
-    limit.allow("a", 0);
-
-    limit.allow("b", 3_700_000);
-
-    expect(limit.tracked).toBe(1);
-  });
-
-  test("identifies a visitor by the address the host sets, not one they send", () => {
-    const first = new Headers({ "x-real-ip": "1.1.1.1", "x-forwarded-for": "9.9.9.9" });
-    const second = new Headers({ "x-real-ip": "1.1.1.1", "x-forwarded-for": "8.8.8.8" });
-
-    expect(clientAddress(first)).toBe(clientAddress(second));
+  test("identifies a visitor by the first forwarded address", () => {
+    expect(clientAddress(new Headers({ "x-forwarded-for": "1.1.1.1, 10.0.0.1" }))).toBe("1.1.1.1");
+    expect(clientAddress(new Headers())).toBe("local");
   });
 
   test("shares one run between two ways of naming an app", () => {

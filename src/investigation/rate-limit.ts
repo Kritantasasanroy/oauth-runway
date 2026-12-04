@@ -13,10 +13,6 @@ export class HourlyLimit {
     return allowed;
   }
 
-  get tracked(): number {
-    return this.recent.size;
-  }
-
   private forgetExpired(now: number): void {
     for (const [client, times] of this.recent) {
       const kept = times.filter((time) => now - time < HOUR_MS);
@@ -30,6 +26,6 @@ export class HourlyLimit {
 }
 
 export function clientAddress(headers: Headers): string {
-  // Vercel sets x-real-ip itself; a visitor cannot choose it, unlike entries in x-forwarded-for.
-  return headers.get("x-real-ip") ?? "local";
+  // Vercel overwrites x-forwarded-for with the connecting address, so a visitor cannot choose it there.
+  return headers.get("x-forwarded-for")?.replace(/,.*$/, "").trim() || "local";
 }

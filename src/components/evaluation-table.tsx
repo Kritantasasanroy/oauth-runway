@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { GATE_RULES } from "@/domain/approval";
 import { readableDate } from "@/domain/dates";
-import { totalMatches, type Evaluation, type EvaluationRow } from "@/investigation/evaluation";
+import type { Evaluation, EvaluationRow } from "@/investigation/evaluation";
 
 function Cell({ agrees, expected, agent }: { agrees: boolean; expected: string; agent: string }) {
   return (
     <td className="py-2 pr-4 align-top">
-      <span aria-label={agrees ? "match" : "miss"}>{agrees ? "✓" : "✗"}</span> {expected}
+      <span role="img" aria-label={agrees ? "match" : "miss"}>{agrees ? "✓" : "✗"}</span> {expected}
       {!agrees && <span className="block text-muted">agent: {agent}</span>}
     </td>
   );
@@ -18,7 +18,7 @@ function band(row: EvaluationRow["expected"]): string {
 
 export function EvaluationTable({ evaluation }: { evaluation: Evaluation }) {
   const count = evaluation.apps.length;
-  const total = (field: "gate" | "admin" | "band" | "wait") => `${totalMatches(evaluation.apps, field)} of ${count}`;
+  const total = (field: "gate" | "admin" | "band" | "wait") => `${evaluation.totals[field]} of ${count}`;
   return (
     <>
       <p>

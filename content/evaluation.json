@@ -1,1 +1,6 @@
-{"ranOn":"2026-12-04","apps":[],"failed":[]}
+{
+  "ranOn": "2026-12-04",
+  "apps": [],
+  "failed": [],
+  "totals": { "gate": 0, "admin": 0, "band": 0, "wait": 0, "milestones": 0 }
+}

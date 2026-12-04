@@ -1,7 +1,9 @@
 import type { GuideRecord } from "@/guides/schema";
+import { RedirectUri } from "./redirect-uri";
 
 const MANAGED_VS_OWN = "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app";
 const LINK = "text-accent underline";
+const RESTRICTED_SCOPES = new Set(["https://mail.google.com/"]);
 
 export function ComposioPanel({ record }: { record: GuideRecord }) {
   const { composio, name } = record;
@@ -34,7 +36,7 @@ export function ComposioPanel({ record }: { record: GuideRecord }) {
               <h3 className="font-semibold">Using your own app with Composio</h3>
               <p className="mt-1">Fields it asks for: {composio.requiredFields.map((field) => field.label).join(", ") || "none"}</p>
               <p className="mt-2">Redirect URI to register with {record.provider}:</p>
-              <code className="mt-1 block overflow-x-auto rounded border border-line bg-page p-2">{composio.redirectUri}</code>
+              <RedirectUri uri={composio.redirectUri} />
               <p className="mt-1 text-muted">
                 Composio&apos;s form may prefill an older v1 address. Whichever you register, both sides must match exactly.
               </p>
@@ -43,7 +45,10 @@ export function ComposioPanel({ record }: { record: GuideRecord }) {
                   <summary className="cursor-pointer">Default scopes ({composio.defaultScopes.length})</summary>
                   <ul className="mt-2 break-all font-mono text-xs">
                     {composio.defaultScopes.map((scope) => (
-                      <li key={scope}>{scope}</li>
+                      <li key={scope}>
+                        {scope}
+                        {RESTRICTED_SCOPES.has(scope) && <strong className="ml-2 text-[#9F1239]">restricted by Google</strong>}
+                      </li>
                     ))}
                   </ul>
                 </details>
