@@ -6,6 +6,7 @@ import { parseModelJson } from "./model-json";
 
 const MIN_QUOTE_WORDS = 6;
 const REFUSALS_FOR_NO_OAUTH = 2;
+const PASSAGE_CHARS = 200;
 
 const extractionSchema = z.object({
   relevant: z.boolean(),
@@ -40,6 +41,18 @@ export function quoteAppears(quote: string, pageText: string): boolean {
     return false;
   }
   return [cleanText(pageText, "normal"), pageText].some((text) => normalize(text).includes(wanted));
+}
+
+export function nearestPassage(quote: string, pageText: string): string | null {
+  const words = normalize(quote).split(" ");
+  const text = normalize(cleanText(pageText, "normal"));
+  for (let length = words.length - 1; length >= 3; length -= 1) {
+    const at = text.indexOf(words.slice(0, length).join(" "));
+    if (at >= 0) {
+      return text.slice(at, at + PASSAGE_CHARS);
+    }
+  }
+  return null;
 }
 
 export class FactSheet {
