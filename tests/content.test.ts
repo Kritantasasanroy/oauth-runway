@@ -37,6 +37,16 @@ describe("shipped library", () => {
     expect(library.apps.filter((_app, index) => guides[index] === null).map((app) => app.entry.slug)).toEqual([]);
   });
 
+  test("copies the Gmail guide as Markdown with its rating, assessment and sources", () => {
+    const gmail = guides.find((record) => record?.slug === "gmail")!;
+
+    const markdown = new Guide(gmail).toMarkdown("https://oauth-runway-seven.vercel.app/apps/gmail");
+
+    expect(markdown).toContain("Very hard");
+    expect(markdown.toLowerCase()).toContain("security assessment");
+    expect(markdown.match(/^\d+\. .*https:\/\//gm)?.length).toBeGreaterThanOrEqual(5);
+  });
+
   test("has sixteen hand-reviewed guides", () => {
     expect(reviewed.map((record) => record!.slug).sort()).toEqual(Object.keys(REVIEWED_RATINGS).sort());
   });
