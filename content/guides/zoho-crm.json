@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "slug": "zoho-crm",
+  "name": "Zoho CRM",
+  "provider": "Zoho",
+  "website": "https://zoho.com/crm",
+  "category": "CRM & sales",
+  "composioToolkit": "zoho",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Zoho CRM uses OAuth2, and you must register and authenticate a client app. The facts give no review wait for the main path; Marketplace review usually takes around two weeks.",
+  "assumes": "This guide assumes a server-based app that reads and writes data in Zoho CRM accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F1",
+      "F40"
+    ],
+    "admin": "never",
+    "adminFacts": [],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review wait is stated for the main path.",
+      "facts": []
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Choose the required scopes",
+          "detail": "Select scopes that grant only the access your app needs. Separate scopes can limit access to a particular module.",
+          "link": "https://zoho.com/crm/developer/docs/api/v3/scopes.html",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F2",
+            "F6",
+            "F37"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Register a server-based app",
+          "detail": "Open the Zoho Developer Console and click GET STARTED. Choose a server-based application for use by multiple Zoho accounts.",
+          "link": "https://zoho.com/crm/developer/docs/api/v8/register-client.html",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F38",
+            "F39",
+            "F40"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Save the client credentials",
+          "detail": "Find the Client ID and Client Secret in the Client Secret tab.",
+          "link": "https://zoho.com/crm/developer/docs/api/v8/register-client.html",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F42"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Set the redirect URI",
+          "detail": "Register a redirect URI using Zoho’s specified callback URL format. Dummy values can be used if you do not have a domain name and redirect URL.",
+          "link": "https://zoho.com/crm/developer/docs/api/v8/register-client.html",
+          "minutes": {
+            "min": 5,
+            "max": 20
+          },
+          "facts": [
+            "F41",
+            "F43"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Check requested account access",
+          "detail": "If a requested scope includes one of the specified Zoho apps, the user must have an account in each such app to grant permission. Audit the requested scopes and keep only those essential to your app.",
+          "link": "https://help.zoho.com/portal/ar/community/topic/announcement-upcoming-changes-to-the-permission-grant-flow-for-oauth-apps",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F32",
+            "F33",
+            "F34",
+            "F37"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Marketplace listing",
+      "when": "If you want the app listed on Zoho Marketplace.",
+      "difference": "A complete review is required before listing. The review usually takes around two weeks and covers technical, functionality, security, and content criteria.",
+      "facts": [
+        "F7",
+        "F11",
+        "F19",
+        "F26"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://zoho.com/crm/developer/docs/java-sdk/clientapp.html",
+      "title": "Register Client App - Java SDK | Online Help - Zoho CRM",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://zoho.com/crm/developer/docs/api/v3/scopes.html",
+      "title": "Scopes | Online Help - Zoho CRM",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://zoho.com/marketplace/help-guide/review-process-guidelines.html",
+      "title": "Application review and listing | Zoho Marketplace",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://zoho.com/marketplace/help-guide/review-guidelines.html",
+      "title": "Application review and listing | Zoho Marketplace",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://help.zoho.com/portal/ar/community/topic/announcement-upcoming-changes-to-the-permission-grant-flow-for-oauth-apps",
+      "title": "Announcement: Upcoming changes to the permission grant flow for OAuth apps",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://zoho.com/crm/developer/docs/api/v8/register-client.html",
+      "title": "Register Client with Zoho | Zoho CRM API | V8",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Zoho CRM APIs use OAuth2, and registering and authenticating a client app with Zoho is mandatory.",
+      "quote": "All the Zoho CRM APIs are authenticated with OAuth2 standards, so it is mandatory to register and authenticate your client app with Zoho.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Zoho CRM APIs use selected scopes to control which resources a client application can access.",
+      "quote": "Zoho CRM APIs use selected scopes, which control the type of resource that the client application can access.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Separate scopes can limit access to a particular module without granting access to other modules.",
+      "quote": "Separate scopes are used to provide access to data in a particular module without access to other modules.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Applications undergo a complete review before they can be listed on Marketplace.",
+      "quote": "Before listing, an application undergoes a complete review to ensure the integrity, validity, and functionality of the application.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "The review and vetting process usually takes around two weeks.",
+      "quote": "After vetting, your application will be listed on the Marketplace. This process usually takes around two weeks.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The review includes technical, functionality, security, and content reviews.",
+      "quote": "Technical review to check the code Functionality review to test the functioning and performance Security review to ensure the application complies with Zoho's standards",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "The review and listing process usually takes around two weeks.",
+      "quote": "After vetting, your application will be listed on the Marketplace. This process usually takes around two weeks.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S7",
+      "topic": "prerequisite",
+      "text": "Starting February 10, 2025, users must have an account in each specified Zoho app requested in the OAuth scopes to grant access.",
+      "quote": "Users must have an account in the specified Zoho apps requested by your OAuth app to grant access to the required permissions.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S7",
+      "topic": "scopes",
+      "text": "The change applies when scopes for any of the listed Zoho apps are included in a request.",
+      "quote": "when scopes of any of the above apps are included in a request",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S7",
+      "topic": "other",
+      "text": "A user who lacks an account in even one of the specified Zoho apps will be unable to grant permission.",
+      "quote": "If a user doesn't have an account in even one of the Zoho apps mentioned, they will be unable to grant permission.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S7",
+      "topic": "scopes",
+      "text": "Developers should audit their apps and request only scopes essential to their functionality.",
+      "quote": "Hence, make sure to audit your apps to ensure they only request scopes that are essential.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "Register the application in the Zoho Developer Console before using Zoho CRM APIs.",
+      "quote": "Before you get started with authorization and make any calls using the Zoho CRM APIs, you need to register your application with Zoho CRM.",
+      "verified": true
+    },
+    {
+      "id": "F39",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "To register, go to the Zoho Developer Console and click GET STARTED.",
+      "quote": "Go to Zoho Developer Console and click on GET STARTED .",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "A server-based application is intended for use by multiple Zoho accounts and should have a dedicated backend server and web UI.",
+      "quote": "Applications that are intended for use by multiple Zoho accounts. This app could be solving a special use case for all Zoho accounts and should have both a dedicated backend server and web UI to handle the authorization process and the app's logic.",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "You can register a client using dummy values if you do not have a domain name and redirect URL.",
+      "quote": "If you don't have a domain name and a redirect URL, you can use dummy values in their place and register your client.",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "The client receives credentials including a Client ID and Client Secret in the Client Secret tab.",
+      "quote": "You will receive the client credentials such as Client ID and Client Secret in the Client Secret tab.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "A redirect URI must use the specified callback URL format.",
+      "quote": "The redirect URI is incorrect. Specify a valid redirect URI in the format \"https://www.your-domain.com/callback\".",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "zoho",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "ZohoCRM.modules.ALL",
+      "ZohoCRM.settings.ALL",
+      "ZohoCRM.users.ALL"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/zoho",
+    "checkedOn": "2026-12-04"
+  }
+}

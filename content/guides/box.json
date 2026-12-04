@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 1,
+  "slug": "box",
+  "name": "Box",
+  "provider": "Box",
+  "website": "https://box.com",
+  "category": "Files & docs",
+  "composioToolkit": "box",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Create a User Platform App, configure its scopes and redirect URI, and have each user approve access through Box. The facts give no review wait for this path; a customer admin may need to enable the app depending on that enterprise’s settings.",
+  "assumes": "This guide assumes a user-facing agent or SaaS product that reads and writes data in Box accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F9",
+      "F36"
+    ],
+    "admin": "sometimes",
+    "adminFacts": [
+      "F39",
+      "F44"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review wait is given for the assumed path.",
+      "facts": []
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Get Developer Console access",
+          "detail": "Use a Box developer account to access the Developer Console. Enable multi-factor authentication on the Box account to view a client secret.",
+          "link": "https://developer.box.com/platform/authentication-methods",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F34",
+            "F38"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create a User Platform App",
+          "detail": "In the Developer Console, create a Platform App and select the User app type. User apps use OAuth 2.0.",
+          "link": "https://developer.box.com/platform/authentication-methods",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F33",
+            "F35"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Set scopes and redirect URI",
+          "detail": "Enable the scopes the app needs. Register at least one redirect URI, and make the URI in each authorization request match a registered URI exactly.",
+          "link": "https://developer.box.com/guides/authentication/oauth2/oauth2-setup",
+          "minutes": {
+            "min": 10,
+            "max": 25
+          },
+          "facts": [
+            "F5",
+            "F37",
+            "F56"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Test user authorization",
+          "detail": "Have a user authorize the app through the Box consent flow. The token’s reach is limited by the overlap between the user’s access and the app’s enabled scopes.",
+          "link": "https://docs.box.com/docs/oauth-20",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F9",
+            "F41"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [
+    {
+      "title": "App is inactive",
+      "symptom": "Users may be unable to use an unpublished OAuth app when their enterprise leaves unpublished apps inactive by default.",
+      "fix": "Ask a Box Admin or Co-Admin in that enterprise to enable the app.",
+      "contact": null,
+      "facts": [
+        "F39",
+        "F48"
+      ]
+    },
+    {
+      "title": "Redirect URI mismatch",
+      "symptom": "The redirect URI in the authorization request does not exactly match one configured for the app.",
+      "fix": "Register the URI in the Developer Console and use the exact same URI in the request.",
+      "contact": "https://developer.box.com/guides/authentication/oauth2/oauth2-setup",
+      "facts": [
+        "F3",
+        "F37"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Box Integrations listing",
+      "when": "You want the app listed in Box Integrations.",
+      "difference": "The app must be production-ready, use OAuth 2.0, and be submitted for approval. This review is for listing; no review wait is provided.",
+      "facts": [
+        "F21",
+        "F22"
+      ]
+    },
+    {
+      "label": "Sandbox to production",
+      "when": "You build in a sandbox and want to promote the app to production in the parent enterprise.",
+      "difference": "Use the Enablement tab to request authorization for a user authentication app; the tab is visible only if a Box Admin enabled the specified setting.",
+      "facts": [
+        "F14",
+        "F16",
+        "F17"
+      ]
+    },
+    {
+      "label": "Technology Partner Program",
+      "when": "You want to apply to the Technology Partner Program.",
+      "difference": "Build and publish an integration to the Box Integrations Center before applying.",
+      "facts": [
+        "F31",
+        "F32"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Box developer forum",
+      "url": "https://developer.box.com/guides/authentication/oauth2/oauth2-setup"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.box.com/guides/authentication/oauth2/oauth2-setup",
+      "title": "Setup with OAuth 2.0",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://docs.box.com/docs/oauth-20",
+      "title": "Box Developer Platform",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://docs.box.com/en/box-platform/authorizing-platform-applications-in-sandbox-and-production-environments",
+      "title": "Authorizing Platform Applications in Sandbox and Production Environments",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.box.com/guides/getting-started/plan-your-integration",
+      "title": "Plan your integration",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://box.com/partners/apply",
+      "title": "Join one of our partner programs",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://developer.box.com/platform/authentication-methods",
+      "title": "Authentication",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://developer.box.com/guides/authorization/custom-app-approval",
+      "title": "Platform App Approval - Box Developer Documentation",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developer.box.com/guides/getting-started/first-application",
+      "title": "Create your first application",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "The redirect URI used in the authorization URL must exactly match a URI configured for the app.",
+      "quote": "This will be an exact match check, meaning the URIs must be exactly the same.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "Scopes define the permissions the application has to access data.",
+      "quote": "Scopes define what permissions your application has in order to access data.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Users authorize the application through a Box consent page.",
+      "quote": "After successfully entering their credentials, the user will be taken to a consent page, to authorize your application to access their account.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S3",
+      "topic": "create_app",
+      "text": "Developers create apps in a sandbox and can promote them to production in the parent enterprise.",
+      "quote": "This way, developers create their apps in a sandbox, without touching the main production instance. When the app is ready, developers have a direct pathway to promote the app to production in the parent enterprise.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "For user authentication applications, developers use the Enablement tab to request authorization.",
+      "quote": "Depending on the platform app type, go to **Authorization** tab for server authentication applications or **Enablement** for user authentication applications.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S3",
+      "topic": "admin_approval",
+      "text": "The Enablement tab is visible only if a Box Admin enabled the specified setting.",
+      "quote": "The **Enablement** tab is visible only if a Box Admin enabled the **Disable unpublished platform apps by default** setting.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "To list an app in Box Integrations, the app must be production-ready, use OAuth 2.0, and be submitted for approval.",
+      "quote": "To publish, make sure your app is production-ready and uses OAuth 2.0. Submit it for approval in the Developer Console:",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The page says to submit for approval through the Developer Console by selecting Apps, then Submit for Approval, completing the form, and submitting it.",
+      "quote": "1. Select **Apps**.\n2. Select **Submit for Approval**.\n3. Fill out the form and select **Submit**.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S6",
+      "topic": "review_required",
+      "text": "Prospective partners must build an integration and publish it to the Box Integrations Center before applying to the Technology Partner Program.",
+      "quote": "To ensure a seamless experience for Box users, we require all prospective partners to build an integration and publish it to the Box Integrations Center before submitting their application.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S6",
+      "topic": "review_required",
+      "text": "Applications for the Technology Partner Program are currently being accepted.",
+      "quote": "Currently, we are accepting applications for our Technology Partner Program.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S7",
+      "topic": "create_app",
+      "text": "Create a Platform App in the Developer Console and select the User app type for an app that people sign in to.",
+      "quote": "The methods available to you follow from the app type you pick when you create a Platform App in the Developer Console.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S7",
+      "topic": "create_app",
+      "text": "A free developer account provides access to the Developer Console, where apps can be created.",
+      "quote": "A free developer account gives you access to the Developer Console, where you can create apps, configure authentication, and generate access tokens.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S7",
+      "topic": "other",
+      "text": "User apps always use OAuth 2.0.",
+      "quote": "Apps that people sign in to are User apps, which always use OAuth 2.0.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S7",
+      "topic": "other",
+      "text": "OAuth lets people grant an application access to their data, and the Box flow includes user approval.",
+      "quote": "your app sends the user to Box, the user logs in and approves the request, and Box returns an authorization code that your app exchanges for an access token.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S7",
+      "topic": "redirect_uri",
+      "text": "An OAuth 2.0 app needs at least one redirect URI, registered in the Developer Console, that exactly matches the URI sent in the request.",
+      "quote": "Register redirect URIs in the OAuth 2.0 Redirect URI section, where they have to match the `redirect_uri` you send exactly.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S7",
+      "topic": "prerequisite",
+      "text": "Multi-factor authentication must be enabled on the Box account to view a client secret.",
+      "quote": "Your Box account needs multi-factor authentication (MFA) enabled to view a client secret or generate a keypair.",
+      "verified": true
+    },
+    {
+      "id": "F39",
+      "sourceId": "S7",
+      "topic": "admin_approval",
+      "text": "A Box Admin or Co-Admin must enable an OAuth 2.0 app only when the enterprise leaves unpublished apps inactive by default.",
+      "quote": "An OAuth 2.0 app needs a Box Admin or Co-Admin to enable it only when your enterprise leaves unpublished apps inactive by default.",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S7",
+      "topic": "scopes",
+      "text": "The token's reach is limited by the overlap between the user's access and the application's enabled scopes.",
+      "quote": "it's the overlap between the user's own access and the scopes you enabled for the application, so a call can fail even when the user can see the file.",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S7",
+      "topic": "admin_approval",
+      "text": "The page says whether admin authorization or enablement is required depends on enterprise settings.",
+      "quote": "Requires admin authorization or enablement | Depends on enterprise settings | Yes | Yes",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S9",
+      "topic": "admin_approval",
+      "text": "Unpublished OAuth 2.0 applications may need a Box Admin to enable them if they are inactive by default.",
+      "quote": "Unpublished applications using OAuth 2.0 authentication may require enablement by a Box Admin if they are inactive by default.",
+      "verified": true
+    },
+    {
+      "id": "F56",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "The Configuration tab lets you enable the application scopes it needs, and scopes should be added before authorizing the app in the Admin Console.",
+      "quote": "Enable only the permissions your app requires. Add scopes before you authorize the app in the Admin Console.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "box",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

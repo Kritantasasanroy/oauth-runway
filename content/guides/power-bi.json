@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "slug": "power-bi",
+  "name": "Power BI",
+  "provider": "Microsoft",
+  "website": "https://powerbi.microsoft.com",
+  "category": "Data & analytics",
+  "composioToolkit": "microsoft_power_bi",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "medium",
+  "summary": "Register a client app in Azure AD and select the APIs and delegated permissions it needs. The facts give no review wait for this direct OAuth setup.",
+  "assumes": "This guide assumes an agent or SaaS product that reads and writes user data in accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F1",
+      "F2",
+      "F5",
+      "F7"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F5"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review wait is given for the direct OAuth setup.",
+      "facts": []
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Accept the API terms",
+          "detail": "If you use the Azure Management Portal instructions, accept the Microsoft Power BI API Terms.",
+          "link": "https://powerbi.microsoft.com/en-us/documentation/powerbi-developer-register-a-client-app",
+          "minutes": {
+            "min": 2,
+            "max": 5
+          },
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Register a client app",
+          "detail": "Register a Power BI client app in Azure AD. Use the Power BI App Registration Tool or the Azure Management Portal.",
+          "link": "https://powerbi.microsoft.com/en-us/documentation/powerbi-developer-register-a-client-app",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F1",
+            "F2"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Choose delegated permissions",
+          "detail": "In the Azure Management Portal, select Power BI Service and choose one or more delegated permissions. Select the APIs the app needs.",
+          "link": "https://powerbi.microsoft.com/en-us/documentation/powerbi-developer-register-a-client-app",
+          "minutes": {
+            "min": 5,
+            "max": 20
+          },
+          "facts": [
+            "F4",
+            "F5"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Record the client ID",
+          "detail": "After registration, record the Client ID assigned to the app.",
+          "link": "https://powerbi.microsoft.com/en-us/documentation/powerbi-developer-register-a-client-app",
+          "minutes": {
+            "min": 2,
+            "max": 5
+          },
+          "facts": [
+            "F7"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Marketplace listing",
+      "when": "You also want to submit a Power BI visual for marketplace listing.",
+      "difference": "This is a separate submission and review path. The review can take up to four weeks from first submission until final approval.",
+      "facts": [
+        "F32",
+        "F33"
+      ]
+    },
+    {
+      "label": "Service principals",
+      "when": "You use service principals with application permissions rather than the delegated-permission path.",
+      "difference": "Application permissions for service principals are managed through the Power BI admin portal.",
+      "facts": [
+        "F23"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Power BI Community",
+      "url": "https://powerbi.microsoft.com/en-us/documentation/powerbi-developer-register-a-client-app"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://powerbi.microsoft.com/en-us/documentation/powerbi-developer-register-a-client-app",
+      "title": "Register a client app | Microsoft Power BI",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://docs.microsoft.com/en-us/rest/api/power-bi",
+      "title": "Power BI REST APIs for embedded analytics and automation - Power BI REST API",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/checklist",
+      "title": "Microsoft 365 app publishing checklist - Marketplace publisher",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The page describes registering a Power BI client app in Azure Active Directory to access the Power BI REST API.",
+      "quote": "You register your client app with Azure AD to allow your application access to the Power BI REST API.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The page gives two registration options: the Power BI App Registration Tool or the Azure Management Portal.",
+      "quote": "There are two ways to register your client app: with the Power BI App Registration Tool or on Azure Management Portal.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "The app registration process lets the developer choose APIs to access.",
+      "quote": "Step 3 – Choose APIs to access. For more information about Power BI access permissions, see",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "In the Azure Management Portal, the developer selects Power BI Service and chooses one or more delegated permissions.",
+      "quote": "In the permissions to other applications group, choose all Delegated Permissions, and chooses one or more permissions.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "The Azure Management Portal instructions say to accept the Microsoft Power BI API Terms.",
+      "quote": "Accept the Microsoft Power BI API Terms.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "After registration in Azure AD, the app receives a Client ID.",
+      "quote": "After the app is registered in Azure AD, you will get a Client ID.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S5",
+      "topic": "admin_approval",
+      "text": "For service principals, application permissions are managed through the Power BI admin portal.",
+      "quote": "When using a service principal, the application's permissions are managed through the Power BI admin portal.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S10",
+      "topic": "review_timeline",
+      "text": "Review can take up to four weeks from first submission until final approval.",
+      "quote": "Submitting your app for review can take up to four weeks from first submission until final approval, so preparation is crucial.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S10",
+      "topic": "review_required",
+      "text": "The page directs publishers to review the certification policies for Power BI visuals.",
+      "quote": "[Power BI visuals and template apps](/en-us/legal/marketplace/certification-policies#1180-power-bi-visuals)",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "microsoft_power_bi",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "https://analysis.windows.net/powerbi/api/Dataset.Read.All",
+      "https://analysis.windows.net/powerbi/api/Report.Read.All",
+      "https://analysis.windows.net/powerbi/api/Dashboard.Read.All",
+      "https://analysis.windows.net/powerbi/api/Workspace.Read.All",
+      "https://analysis.windows.net/powerbi/api/Content.Create",
+      "https://analysis.windows.net/powerbi/api/Dataflow.Read.All",
+      "offline_access"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/microsoft_power_bi",
+    "checkedOn": "2026-12-04"
+  }
+}

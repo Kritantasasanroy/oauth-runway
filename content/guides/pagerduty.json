@@ -1,0 +1,688 @@
+{
+  "schemaVersion": 1,
+  "slug": "pagerduty",
+  "name": "PagerDuty",
+  "provider": "PagerDuty",
+  "website": "https://pagerduty.com",
+  "category": "Developer tools",
+  "composioToolkit": "pagerduty",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Register a Scoped OAuth app, configure it as Public, and submit the Distribution Form for review before users on other accounts can connect. PagerDuty aims to approve the app or provide feedback within five business days.",
+  "assumes": "This guide assumes a public Scoped OAuth app that reads and writes user data in accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F15",
+      "F24",
+      "F42"
+    ],
+    "admin": "always",
+    "adminFacts": [
+      "F21",
+      "F28",
+      "F43"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": 5,
+      "maxBusinessDays": 5,
+      "note": "PagerDuty aims to review and approve the submission or provide feedback within five business days.",
+      "facts": [
+        "F18",
+        "F25",
+        "F40"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "A Scoped OAuth app works on its creator’s account after registration, but before approval it works only there.",
+      "facts": [
+        "F23"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Use an eligible developer account",
+          "detail": "App Registration is available to users whose base role is Manager, Global Admin, or Account Owner. For Scoped OAuth features, the workflow also requires an administrator on the developer’s PagerDuty account.",
+          "link": "https://docs.pagerduty.com/developer/register-an-app",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F2",
+            "F51",
+            "F53"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Choose the required scopes",
+          "detail": "Request only the specific resources the app needs. Scoped OAuth access can be configured to fit the app’s tasks.",
+          "link": "https://docs.pagerduty.com/integrations/apps/scoped-oauth-apps",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F33",
+            "F55"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Open App Registration",
+          "detail": "In a customer account, go to Integrations, then Developer Tools. Select New App and enter an app name and brief description.",
+          "link": "https://docs.pagerduty.com/developer/register-an-app",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F1",
+            "F3"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Keep the owning account accessible",
+          "detail": "The app is associated with the PagerDuty subdomain and user used to create it. Keep access to both, since configuration changes require it.",
+          "link": "https://docs.pagerduty.com/developer/register-an-app",
+          "minutes": {
+            "min": 2,
+            "max": 5
+          },
+          "facts": [
+            "F4",
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Enable Scoped OAuth",
+          "detail": "Add OAuth functionality to the app and choose Scoped OAuth. Configure access for the resources the app needs.",
+          "link": "https://docs.pagerduty.com/developer/oauth-functionality",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F6",
+            "F55"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Set the app to Public",
+          "detail": "On the app configuration page, select Public under App Type and open the Distribution Form.",
+          "link": "https://docs.pagerduty.com/developer/publish-an-app",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F14",
+            "F22"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Prepare testing instructions",
+          "detail": "Write instructions that let reviewers test the app. The Distribution Form asks for these instructions and app-listing information.",
+          "link": "https://docs.pagerduty.com/developer/publish-an-app",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F16",
+            "F38"
+          ]
+        },
+        {
+          "id": "s8",
+          "title": "Check authorization and access",
+          "detail": "Users authorize the app through PagerDuty. Access is limited by granted scopes and the authorizing user’s permissions.",
+          "link": "https://docs.pagerduty.com/integrations/apps/scoped-oauth-apps",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F27",
+            "F47",
+            "F56"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Complete the Distribution Form",
+          "detail": "Enter the app-listing information and testing instructions. Save the form and app, then confirm submission for review.",
+          "link": "https://docs.pagerduty.com/developer/publish-an-app",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F16",
+            "F17"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s10",
+          "title": "Wait for PagerDuty review",
+          "detail": "PagerDuty aims to review the submission and approve it or provide feedback within five business days. Review includes testing functionality, checking documentation, and verifying listing information.",
+          "link": "https://docs.pagerduty.com/developer/publish-an-app",
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F18",
+            "F19"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s11",
+          "title": "Share the installation page",
+          "detail": "After publication, link to the app’s installation page from your website or documentation. An admin must install the app in each customer account before its users can authorize it.",
+          "link": "https://docs.pagerduty.com/integrations/apps/scoped-oauth-apps",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F28",
+            "F48",
+            "F49"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "The Distribution Form asks for app-listing information and instructions for testing the app.",
+      "facts": [
+        "F16",
+        "F38"
+      ]
+    },
+    {
+      "text": "Review includes testing app functionality, checking documentation for completeness and accuracy, and verifying listing information.",
+      "facts": [
+        "F19",
+        "F26"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Ineligible creator role",
+      "symptom": "App Registration is unavailable to your user.",
+      "fix": "Use an account with a base role of Manager, Global Admin, or Account Owner; Scoped OAuth creation also requires an administrator account.",
+      "contact": null,
+      "facts": [
+        "F2",
+        "F51",
+        "F53"
+      ]
+    },
+    {
+      "title": "Customer admin has not installed",
+      "symptom": "Users in another account cannot authorize the public app until it is installed there.",
+      "fix": "Ask an Admin or Account Owner in that account to install the app. After installation, anyone in the account can authorize it through OAuth.",
+      "contact": "https://docs.pagerduty.com/integrations/apps/scoped-oauth-apps",
+      "facts": [
+        "F44",
+        "F50"
+      ]
+    },
+    {
+      "title": "App updates are locked after submission",
+      "symptom": "You cannot update the app after confirming submission for review.",
+      "fix": "Ask PagerDuty to return the app to an editable draft before making updates.",
+      "contact": "https://docs.pagerduty.com/developer/publish-an-app",
+      "facts": [
+        "F17"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Classic User OAuth",
+      "when": "Use this when the app needs Classic User OAuth rather than the assumed Scoped OAuth path.",
+      "difference": "It offers read-only or read/write access to resources available to the authorizing user, and requires that user’s authorization and consent before receiving a user token.",
+      "facts": [
+        "F11",
+        "F12"
+      ]
+    },
+    {
+      "label": "Private app",
+      "when": "Use this when the app will only be used on the developer’s own account.",
+      "difference": "The registration guidance directs own-account-only apps to Private Apps documentation; public publishing is required for Scoped OAuth use on other accounts.",
+      "facts": [
+        "F7",
+        "F15"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://docs.pagerduty.com/developer/register-an-app",
+      "title": "Register an App",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://docs.pagerduty.com/developer/oauth-functionality",
+      "title": "OAuth Functionality",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://docs.pagerduty.com/developer/publish-an-app",
+      "title": "Publish an App",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.pagerduty.com/docs/public-scoped-apps",
+      "title": "Publish an App",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://support.pagerduty.com/main/lang-do/changelog/scoped-oauth-for-public-apps-is-now-generally-available",
+      "title": "Scoped OAuth for Public Apps is now Generally Available!",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://v2.developer.pagerduty.com/docs/publish-your-app",
+      "title": "Publish an App · PagerDuty Developer Documentation",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://docs.pagerduty.com/integrations/apps/scoped-oauth-apps",
+      "title": "Scoped OAuth Apps",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://pagerduty.com/blog/build-sophisticated-apps-for-your-pagerduty-environment-using-oauth-2-0-and-api-scopes",
+      "title": "Build Apps Using OAuth 2.0 and API Scopes | PagerDuty",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "A developer can register an app from the My Apps page by selecting New App and providing a name and brief description.",
+      "quote": "On the My Apps page, select New App . Enter a name for your app and a brief description, and complete the rest of the New App wizard as necessary.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "App Registration is available only to users whose base role is Manager, Global Admin, or Account Owner.",
+      "quote": "App Registration is available only to users with a base role of Manager, Global Admin or Account Owner.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "A customer-account user can reach App Registration through Integrations, then Developer Tools.",
+      "quote": "From the menu, select Integrations . Select Developer Tools , then App Registration from the menu to navigate to the My Apps page.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "An app is associated with a PagerDuty subdomain and user, and cannot be moved between subdomains or users.",
+      "quote": "Apps are associated with a PagerDuty subdomain and a user and cannot be moved between subdomains or users.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Continued access to the associated subdomain and user is needed to make configuration changes.",
+      "quote": "Continued access to this subdomain and user is needed to make any configuration changes to the app.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "OAuth functionality can be added to an app, with a choice between Classic User OAuth and Scoped OAuth.",
+      "quote": "In the Functionality section, click Add on the OAuth card, then choose between Classic User OAuth and Scoped OAuth on the Configure OAuth 2.0 screen.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The page directs developers whose app will only be used on their own account to the Private Apps documentation.",
+      "quote": "See OAuth Functionality for the difference between them, and Private Apps if your app will only be used on your own account.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Classic User OAuth offers either read-only access or read/write access to resources available to the authorizing user.",
+      "quote": "Scopes in Classic User OAuth are limited to either read which allows read-only access to all resources available to the authorizing user, or write which allows read/write access to all resources available to the authorizing user.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Classic User OAuth requires the app to obtain the user's authorization and consent before receiving a user OAuth token.",
+      "quote": "The application must take the user through an OAuth 2.0 authorization code flow to obtain their authorization and consent before being granted a user OAuth token.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S3",
+      "topic": "create_app",
+      "text": "To start public distribution, select Public under App Type on the app configuration page and open the Distribution Form.",
+      "quote": "On your app's configuration page, scroll down to the App Type section and select the Public option and click on the Distribution Form button.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Publishing is required for Scoped OAuth apps to work on accounts other than the account that created them.",
+      "quote": "Publishing is required for an app with Scoped OAuth functionality to work on accounts other than the one that created it.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The Distribution Form asks for app listing information and instructions for testing the app.",
+      "quote": "On the Distribution Form page (see above), enter information for your app listing (like documentation and support contact) and provide instructions for testing your app.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "After saving the form and app, confirm submission for review; afterward, app updates are unavailable unless PagerDuty returns it to an editable draft.",
+      "quote": "Once you submit, you will no longer be able to make updates to your app.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "PagerDuty aims to review submissions and approve them or reply with feedback within five business days.",
+      "quote": "We aim to review your submission and approve or reply with feedback within 5 business days.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Review includes testing functionality, checking documentation for completeness and accuracy, and verifying listing information.",
+      "quote": "Test your app's functionality\nReview documentation for completeness and accuracy (please use this documentation template to avoid change requests during review)\nEnsure all required information is submitted and accurate for your listing (support contact, website links, etc)",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "admin_approval",
+      "text": "An admin on each other account must install the app before users there can authorize it.",
+      "quote": "Before any user on another account can authorize your app, an admin on that account must install it.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S4",
+      "topic": "create_app",
+      "text": "To distribute the app publicly, select Public in the app configuration and complete the Distribution Form.",
+      "quote": "On your app's configuration page, scroll down to the App Type section and select the Public option and click on the Distribution Form button.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S4",
+      "topic": "pre_approval_limits",
+      "text": "A Scoped OAuth app works on its creator’s account as soon as it is registered, but before approval it works only there.",
+      "quote": "Until it has been submitted for review and approved, it behaves as a private app : it only works on the account that created it.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "Publishing is required for a Scoped OAuth app to work on accounts other than the one that created it.",
+      "quote": "Publishing is required for an app with Scoped OAuth functionality to work on accounts other than the one that created it.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "PagerDuty aims to review submissions and approve them or provide feedback within five business days.",
+      "quote": "We aim to review your submission and approve or reply with feedback within 5 business days.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The review includes testing app functionality, checking documentation, and verifying the listing information.",
+      "quote": "Ensure all required information is submitted and accurate for your listing (support contact, website links, etc)",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S4",
+      "topic": "tokens",
+      "text": "After publication, the app can obtain user tokens on other accounts through the user token flow, with access limited by granted scopes and the authorizing user's permissions.",
+      "quote": "Its access there is the intersection of the scopes granted to the app and the permissions of the authorizing user.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S4",
+      "topic": "admin_approval",
+      "text": "An admin on each other account must install the app before its users can authorize it.",
+      "quote": "Before any user on another account can authorize your app, an admin on that account must install it.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S7",
+      "topic": "scopes",
+      "text": "Apps request only the specific resources they need rather than broad, all-or-nothing access.",
+      "quote": "Apps now request only the specific resources they need — never broad, all-or-nothing access",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "The Distribution Form requires app-listing information and instructions for testing the app.",
+      "quote": "On the Distribution Form page (see above), enter information for your app listing (like documentation and support contact) and provide instructions for testing your app.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S8",
+      "topic": "review_timeline",
+      "text": "PagerDuty aims to review and approve or provide feedback within five business days.",
+      "quote": "We aim to review your submission and approve or reply with feedback within 5 business days.",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "Public apps are reviewed and approved by PagerDuty and work across accounts.",
+      "quote": "Public apps are built by third-party developers, reviewed and approved by PagerDuty, and work across accounts.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S9",
+      "topic": "admin_approval",
+      "text": "An Admin must install a public app before it can access account data.",
+      "quote": "Before a public app can access data in your account, an Admin must install it.",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S9",
+      "topic": "admin_approval",
+      "text": "Only Admins and the Account Owner can install apps.",
+      "quote": "Only Admins and the Account Owner can install apps.",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S9",
+      "topic": "tokens",
+      "text": "A user token acts on the authorizing person's behalf and can access only data that person can access, subject to the app's approved scopes.",
+      "quote": "A user token can only access data the authorizing person can access, further limited by the app's approved scopes.",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S9",
+      "topic": "create_app",
+      "text": "Developers link to the app's installation page from their website or documentation.",
+      "quote": "Developers link to this page from their website or documentation.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S9",
+      "topic": "admin_approval",
+      "text": "An installation page is in the customer's PagerDuty account at the stated OAuth-apps path.",
+      "quote": "The page lives in your PagerDuty account at https:// .pagerduty.com/oauth-apps/ .",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S9",
+      "topic": "admin_approval",
+      "text": "After an app is installed, anyone in the account can authorize it through the OAuth flow.",
+      "quote": "Once the app is installed, anyone in your account can authorize it through the OAuth flow.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "The workflow requires the developer to be an administrator on their PagerDuty account.",
+      "quote": "To work through all the steps, you’ll need to be an administrator on your PagerDuty account, and be able to run Python apps on your workstation.",
+      "verified": true
+    },
+    {
+      "id": "F53",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "Only account admins can create applications using Scoped OAuth 2.0 features.",
+      "quote": "Only account admins are able to create applications using the Scoped OAuth 2.0 features.",
+      "verified": true
+    },
+    {
+      "id": "F55",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "The app’s access can be configured as wide or narrow as needed for its tasks.",
+      "quote": "You can configure access to be as wide or narrow as you need for the tasks you need to complete.",
+      "verified": true
+    },
+    {
+      "id": "F56",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "Users log in to PagerDuty directly and authorize the app through PagerDuty.",
+      "quote": "Your team logs in to PagerDuty directly, and the tokens are used to convey authorization.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "pagerduty",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "read",
+      "write"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/pagerduty",
+    "checkedOn": "2026-12-04"
+  }
+}

@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 1,
+  "slug": "wrike",
+  "name": "Wrike",
+  "provider": "Wrike",
+  "website": "https://wrike.com",
+  "category": "Project management",
+  "composioToolkit": "wrike",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Wrike supports OAuth 2.0 authorization code flow. Each user signs in with their own account and grants access; no review process or review wait is stated.",
+  "assumes": "This guide assumes a multi-user SaaS or agent that reads and writes data in users’ Wrike accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F11",
+      "F14",
+      "F38",
+      "F40"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F38",
+      "F51"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review wait is stated.",
+      "facts": [
+        "F40"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Choose your redirect URI",
+          "detail": "Use an HTTPS redirect URI that meets OAuth2 requirements. Localhost is suggested for local development.",
+          "link": "https://help.wrike.com/hc/en-us/articles/210409445",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create a Wrike app",
+          "detail": "In Wrike, open Profile → Apps & Integrations → API and select + App. Enter the requested app details and save to generate credentials.",
+          "link": "https://help.wrike.com/hc/en-us/articles/210409445",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F2",
+            "F29"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Configure OAuth credentials",
+          "detail": "Use the generated Client ID and Client Secret in your application. Add your redirect URI to the Wrike app; the URI must match the one your application uses.",
+          "link": "https://developers.wrike.com/docs/oauth-20-authorization.md",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F10",
+            "F37"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Choose OAuth scopes",
+          "detail": "Limit OAuth tokens with scopes for supported endpoints. Scope names are case-sensitive when provided as a comma-delimited list.",
+          "link": "https://developers.wrike.com/docs/oauth-20-authorization.md",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F7",
+            "F13"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Test user consent and refresh",
+          "detail": "Send a user to Wrike to sign in and grant access. Access tokens last one hour; refresh them as needed, and store the new refresh token because the old one becomes invalid.",
+          "link": "https://developers.wrike.com/docs/oauth-20-authorization.md",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F14",
+            "F16",
+            "F17"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [
+    {
+      "title": "App missing from workspace",
+      "symptom": "An app registered at developers.wrike.com may not appear in a workspace API tab for configuration.",
+      "fix": "Submit a support request to make the app available for workspace configuration.",
+      "contact": "https://help.wrike.com/hc/en-us/articles/210409445",
+      "facts": [
+        "F8"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Small-user permanent token",
+      "when": "For development or an app used by only a few people.",
+      "difference": "Wrike describes permanent tokens as an alternative; they are not the multi-user OAuth path assumed here.",
+      "facts": [
+        "F5",
+        "F18"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Wrike Support",
+      "url": "https://help.wrike.com/hc/en-us/articles/210409445"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://help.wrike.com/hc/en-us/articles/210409445-Wrike-API",
+      "title": "Wrike API",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.wrike.com/docs/oauth-20-authorization.md",
+      "title": "developers.wrike.com/docs/oauth-20-authorization.md",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://help.wrike.com/hc/en-us/articles/210409445",
+      "title": "Wrike API",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://developers.wrike.com/docs/connect-wrike-mcp-as-a-custom-connector",
+      "title": "Connect Wrike MCP as a custom connector",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.wrike.com/docs/connect-wrike-to-glean",
+      "title": "Connect Wrike to Glean",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Create an app from Profile → Apps & Integrations → API, then select + App.",
+      "quote": "Click the + App button 4 to create a new app.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "An app can have one or more redirect URIs, which must meet OAuth2 requirements and use HTTPS; localhost is suggested for local development.",
+      "quote": "You can enter one or more redirect URIs. Redirect URIs should comply with OAuth2 standard requirements and utilize HTTPS protocol.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "Permanent tokens are suggested for development or production apps used by only a few people.",
+      "quote": "Generate them to quickly start app development or use them in production for apps that only a few people will be using.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "OAuth tokens can be limited by OAuth scopes for certain endpoints.",
+      "quote": "OAuth tokens, unlike permanent tokens can additionally be limited by OAuth scopes for certain endpoints.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "support_contact",
+      "text": "Apps registered at developers.wrike.com require a support request to make them available for workspace configuration.",
+      "quote": "If you registered an app at developers.wrike.com then please first submit a request to support so they can make the app available for configuration on your API tab in the workspace.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Each registered application receives a Client ID and Client Secret for OAuth.",
+      "quote": "Each application is assigned a unique Client ID and Client Secret which will be used in the OAuth flow.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Wrike supports the OAuth 2.0 authorization code flow.",
+      "quote": "At the moment, we support only authorization code flow.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "OAuth scopes can be provided as a comma-delimited, case-sensitive list.",
+      "quote": "This parameter is expressed as a list of comma-delimited, case-sensitive strings.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Users are redirected to Wrike to log in and then grant access on a consent page.",
+      "quote": "After entering a password, the user is redirected to a consent page for confirmation.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Each access token is valid for one hour, after which the application should refresh it.",
+      "quote": "Each access token is valid for one hour. After the access token has expired, the application should refresh it to continue.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Refreshing returns a new access token and refresh token, and invalidates the old refresh token.",
+      "quote": "The refresh operation returns a new access token and a new refresh token, making the old refresh token invalid.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S2",
+      "topic": "pre_approval_limits",
+      "text": "The page describes permanent tokens as an alternative for testing or applications not intended for multiple users.",
+      "quote": "However if you'd like to simply test the API features or create an application which is not intended to be used by multiple users, you can use an alternative approach — the permanent token.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S5",
+      "topic": "create_app",
+      "text": "The app setup requests a name, logo, description, Client ID and Secret key, and redirect URI.",
+      "quote": "Enter the name of your app 5 . Add the logo of your app 6 . Add a description 7 .",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S6",
+      "topic": "redirect_uri",
+      "text": "The redirect URL configured in Wrike must exactly match the one used by the MCP client.",
+      "quote": "Make sure the exact same URL is also configured under **Redirect URLs** in your Wrike OAuth application.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S6",
+      "topic": "tokens",
+      "text": "Individual users authenticate with their own Wrike accounts when using the OAuth application.",
+      "quote": "An administrator creates a Wrike OAuth application once. Individual users then authenticate using their own Wrike accounts.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "The page does not state a review or approval process for the OAuth application.",
+      "quote": "Wrike generates an **OAuth Client ID** and **Secret key**. Store both securely.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S10",
+      "topic": "admin_approval",
+      "text": "Each user authorizes access with their own Wrike account.",
+      "quote": "Each user authorizes access with their own Wrike account.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "wrike",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      },
+      {
+        "name": "full",
+        "label": "Wrike Base URL"
+      }
+    ],
+    "defaultScopes": [
+      "Default",
+      "wsReadOnly",
+      "wsReadWrite",
+      "amReadOnlyWorkflow",
+      "amReadWriteWorkflow",
+      "amReadOnlyInvitation",
+      "amReadWriteInvitation",
+      "amReadOnlyGroup",
+      "amReadWriteGroup",
+      "amReadOnlyUser",
+      "amReadWriteUser"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

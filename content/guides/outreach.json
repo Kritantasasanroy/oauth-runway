@@ -1,0 +1,683 @@
+{
+  "schemaVersion": 1,
+  "slug": "outreach",
+  "name": "Outreach",
+  "provider": "Outreach",
+  "website": "https://outreach.io",
+  "category": "CRM & sales",
+  "composioToolkit": null,
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Outreach supports OAuth 2.0 apps with registered redirect URIs and scopes. Apps for other organizations go through review before production credentials are provisioned; the sources give no review duration for this path.",
+  "assumes": "This guide assumes an app that reads and writes data in Outreach accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F25",
+      "F40",
+      "F67"
+    ],
+    "admin": "sometimes",
+    "adminFacts": [
+      "F38"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "The sources give no review duration for this app path.",
+      "facts": [
+        "F25",
+        "F68"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "Development credentials are available immediately for testing. They are intended for developers and testers; users outside the owning organization, and users beyond its first 10, must reauthorize weekly.",
+      "facts": [
+        "F64",
+        "F65",
+        "F66",
+        "F70"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Plan scopes and redirect URI",
+          "detail": "Choose the OAuth data scopes the app needs and prepare at least one redirect URI to register.",
+          "link": "https://developers.outreach.io/api/oauth",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F17",
+            "F18",
+            "F62",
+            "F63"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create an Outreach app",
+          "detail": "In the Development Portal, create an app with an API access feature. The API access tab is also available in Outreach settings under Integrations and in an app’s editing screen.",
+          "link": "https://developers.outreach.io/guides/outreach-app",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F1",
+            "F2",
+            "F21",
+            "F34"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Generate development credentials",
+          "detail": "Generate the app’s development client ID and client secret. Store the secret when it is displayed; it cannot be displayed again.",
+          "link": "https://developers.outreach.io/api/oauth",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F4",
+            "F6",
+            "F70",
+            "F71"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Register OAuth settings",
+          "detail": "Configure at least one redirect URI and select at least one OAuth data scope. Use scopes that match the access levels the app needs.",
+          "link": "https://developers.outreach.io/api/oauth",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F9",
+            "F10",
+            "F17",
+            "F18",
+            "F62",
+            "F63"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Test with development credentials",
+          "detail": "Use development credentials while testing. The OAuth flow redirects the customer to authorize and returns them to the app’s redirect URI with a code.",
+          "link": "https://developers.outreach.io/api/oauth",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F7",
+            "F13",
+            "F70"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Prepare the app for review",
+          "detail": "Provide all mandatory metadata and agree to Outreach policies before submitting. Outreach may request more information or a demo during review.",
+          "link": "https://developers.outreach.io/guides/managing-apps",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F29",
+            "F31"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Submit the app for review",
+          "detail": "Open the app for editing in the Development Portal and submit it for review. Submission puts the app in the In Review state and creates a ticket for Outreach representatives.",
+          "link": "https://developers.outreach.io/guides/managing-apps",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F30"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Wait for the review decision",
+          "detail": "Outreach approves or rejects the submission. If rejected, the developer is told the reason.",
+          "link": "https://developers.outreach.io/guides/managing-apps",
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F32"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Publish the approved app",
+          "detail": "Approval does not publish the app automatically. Choose when it is ready, click Publish, and use the production client ID in integration URLs only after testing and publishing.",
+          "link": "https://developers.outreach.io/guides/managing-apps",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F8",
+            "F33"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Provide mandatory metadata and agree to Outreach policies. Outreach may ask for more information or a demo session during review.",
+      "facts": [
+        "F29",
+        "F31"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Development users reauthorize weekly",
+      "symptom": "Users from other organizations, or users beyond the owning organization’s first 10, must reauthorize weekly with development credentials.",
+      "fix": "Complete the publishing and review process to obtain production credentials.",
+      "contact": null,
+      "facts": [
+        "F66",
+        "F67"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Internal app",
+      "when": "The app is only for the developer’s organization.",
+      "difference": "Internal apps do not require Outreach review and can be released at any time, but they are usable only within that organization.",
+      "facts": [
+        "F24",
+        "F37",
+        "F41"
+      ]
+    },
+    {
+      "label": "Unlisted app",
+      "when": "The app is for external customers but is not listed in the Marketplace.",
+      "difference": "An organization admin can install it if the developer shares the link. Unlisted releases still require Outreach review.",
+      "facts": [
+        "F38",
+        "F40"
+      ]
+    },
+    {
+      "label": "Marketplace listing",
+      "when": "The developer wants a public Marketplace listing.",
+      "difference": "Public Marketplace apps require a demo presentation and beta testing with at least five customers. Developers with five customers already using the integration can contact Outreach to schedule a demo and have the app approved.",
+      "facts": [
+        "F26",
+        "F28"
+      ]
+    },
+    {
+      "label": "MCP Connector",
+      "when": "The product is an MCP Connector rather than a standard API app.",
+      "difference": "First-time Connector submissions are expected to take 2–4 weeks. The review covers protocol compliance, scoping, performance, and security posture; an organization admin must install the Connector before users can use it.",
+      "facts": [
+        "F55",
+        "F57",
+        "F59"
+      ]
+    },
+    {
+      "label": "Server-to-server access",
+      "when": "The app needs server-side access rather than interactive user OAuth.",
+      "difference": "Add the API Access (S2S) feature. An organization admin must install the app, and the S2S token supports a very limited set of endpoints and operations.",
+      "facts": [
+        "F43",
+        "F44",
+        "F46",
+        "F49"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://support.outreach.io/support/solutions/articles/159000425919-how-to-access-outreach-apis",
+      "title": "How to Access Outreach APIs",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.outreach.io/api/getting-started",
+      "title": "Getting started - Development Portal | Outreach",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.outreach.io/guides/managing-apps",
+      "title": "Managing apps - Development Portal | Outreach",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.outreach.io/guides/outreach-app",
+      "title": "What is an Outreach app? - Development Portal | Outreach",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://developers.outreach.io/api/s2s-access",
+      "title": "Accessing Outreach REST API from server - Development Portal | Outreach",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://support.outreach.io/support/solutions/articles/159000432173-mcp-connectors",
+      "title": "MCP Connectors",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.outreach.io/api/oauth",
+      "title": "API access - Development Portal | Outreach",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Developers can connect custom apps to the Outreach API through the API access tab.",
+      "quote": "The API access tab allows developers to connect their custom apps to Outreach API to use it alongside with its platform capabilities.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The API access tab is available in Outreach settings under Integrations and in an app's editing screen.",
+      "quote": "The API access tab can be found in the Outreach settings under Integrations and in the app editing screen.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Users can generate OAuth client ID and client secret credentials for app authorization and identification.",
+      "quote": "Users are now able to generate OAuth client ID and Client secret to authorize and identify their app during API calls.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Each Outreach app enabled with the Outreach API has development and production client credentials.",
+      "quote": "There is a pair of OAuth credentials generated for each Outreach app enabled with Outreach API : Development client credentials Production client credentials",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "Third-party integration developers are expected to use development credentials while testing their solution.",
+      "quote": "It is expected that developers of third-party integration with Outreach will use Development client credentials while testing their solution",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The article says to use the production client ID in integration URLs only after the app is tested and published.",
+      "quote": "only include the Production client ID in the URLs to users of the integration once it is tested and the Outreach app is published.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "A partner must register redirect URLs as part of initiating the OAuth flow.",
+      "quote": "In order to initiate the OAuth flow, a partner must acquire a set of OAuth credentials ( client_id + client_secret ), and register its parameters, including: redirect_urls",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "A partner must register scopes, described on the page as the data to forward to the app.",
+      "quote": "scopes (data to forward to this app)",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The OAuth flow redirects an Outreach customer to authorize and then returns them to the app's redirect URI with a code.",
+      "quote": "Once the Outreach customer has clicked Authorize they will be redirected back to your link’s redirect_uri with a code query parameter.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "OAuth scopes specify the types and levels of access an application requires.",
+      "quote": "Authorization scopes let you specify exactly what type and level of access your application requires.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Scopes use a resource name and an access-level token, such as read, write, delete, or all.",
+      "quote": "Scopes are period-separated strings containing two parts: the first part is a pluralized resource name ( e.g. prospects ); the second part is a token --- read , write , delete or all --- that describes the level of access permitted.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "create_app",
+      "text": "Create a new app in the Outreach Development Portal.",
+      "quote": "Use Development Portal to create a new app.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Publishing an app only for the developer’s organization does not require Outreach review or metadata.",
+      "quote": "Publishing an app for your organization only does not require a review by Outreach and does not require metadata.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Apps used by other organizations must go through a review process.",
+      "quote": "Apps used by other orgs have to go through a review process.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Public apps listed on Marketplace require a short demo presentation with the team and beta testing with at least five customers.",
+      "quote": "For Public apps listed on Marketplace, we do require to have a short demo presentation with the team to better understand the integration. Also, we do require the app to be beta tested with at least 5 customers.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S3",
+      "topic": "support_contact",
+      "text": "Developers with five customers already using the integration can contact platform@outreach.io to schedule a demo and have the app approved.",
+      "quote": "If you already have 5 customers using the integration, please reach out to platform@outreach.io to schedule a demo and have this app approved accordingly.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Before submitting for review, provide all mandatory metadata and agree to Outreach policies; additional review information can then be supplied.",
+      "quote": "Once you filled in all the mandatory meta data and agreed to Outreach policies you can provide additional information that Outreach representatives can use to review, test and evaluate the application.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Submitting an app for review puts it in the “In Review” state and creates a ticket for Outreach representatives.",
+      "quote": "Submitting the app puts it to the \"In Review\" state and a ticket is created for Outreach representatives to perform the review process.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Outreach may contact the developer for more information or a demo session during review.",
+      "quote": "You might be contacted to provide more information or even a demo session.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "After review, a submission will be approved or rejected, and the developer will learn the reason if it is rejected.",
+      "quote": "When the review process is finished your submission will be either approved or rejected. In the latter case, you will learn the reason.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Approval does not automatically publish an app; the developer chooses when it is ready and must click Publish.",
+      "quote": "It's not automatic. We leave it up to you to choose when the app is fully ready for end users.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S4",
+      "topic": "create_app",
+      "text": "To build a custom app with the Outreach REST API, start with an Outreach app that contains an API access feature.",
+      "quote": "To do that start with an Outreach app that contains an API access feature.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S4",
+      "topic": "pre_approval_limits",
+      "text": "An internal app is installable and usable only within the developer's organization.",
+      "quote": "Internal - app is installable/usable in your organization only. No one outside of your organization has access to it.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S4",
+      "topic": "pre_approval_limits",
+      "text": "An unlisted app can be installed by an organization admin if the developer shares its link, but it is not discoverable.",
+      "quote": "Unlisted - app is installable by org admin of any Outreach organization if you share a link to the app with them. It is not discoverable.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "Unlisted and public releases require Outreach review, including subsequent updates; internal apps do not require review.",
+      "quote": "Note that before you can release the app as unlisted or public (or on any subsequent updates to it) it needs to go through an Outreach review.",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "Internal apps are not subject to review and can be released at any time.",
+      "quote": "Internal apps are not subject for review and can be released at any time.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "The page says OAuth may be impractical for server-side API access because it requires interactive login and consent.",
+      "quote": "When querying Outreach API from server it may be impractical to use OAuth because it needs the interactive login and consent flow.",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S6",
+      "topic": "create_app",
+      "text": "To enable S2S access, add the API Access (S2S) feature to the app in the Outreach Developer portal.",
+      "quote": "Add the \"API Access (S2S)\" feature for your app in Outreach Developer portal and select one or more API scopes that your application intends to consume.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S6",
+      "topic": "admin_approval",
+      "text": "An S2S token is issued for an organization where an organization admin has installed the app.",
+      "quote": "It contains identity of your application and is issued for a particular organization that has your app installed by org admin.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S6",
+      "topic": "pre_approval_limits",
+      "text": "The page says the S2S token works with a very limited set of endpoints and operations.",
+      "quote": "However the set of endpoints and operations accepting this token is very limited.",
+      "verified": true
+    },
+    {
+      "id": "F55",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "Outreach reviews Connectors for protocol compliance, scoping, performance, and security posture.",
+      "quote": "Pass review. Outreach reviews the Connector for protocol compliance, scoping, performance, and security posture.",
+      "verified": true
+    },
+    {
+      "id": "F57",
+      "sourceId": "S9",
+      "topic": "review_timeline",
+      "text": "First-time Connector submissions are expected to take 2–4 weeks; updates may have a shorter review window depending on complexity.",
+      "quote": "Expect 2–4 weeks for first-time submissions; updates may have a smaller window depending on the complexity of the change.",
+      "verified": true
+    },
+    {
+      "id": "F59",
+      "sourceId": "S9",
+      "topic": "admin_approval",
+      "text": "An organization admin must install a Connector before users can use it in that organization.",
+      "quote": "Before users can take advantage of Connectors, an admin needs to install them from the marketplace. This setting is per organization, and the action is only available to organization admins.",
+      "verified": true
+    },
+    {
+      "id": "F62",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "Configure at least one redirect URI for the app.",
+      "quote": "Please select at least one scope and specify at least one redirect URI.",
+      "verified": true
+    },
+    {
+      "id": "F63",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "Select at least one OAuth data scope that the application intends to use.",
+      "quote": "You'll need to specify one or more redirect URI's and select the OAuth data scopes that your application intends to use.",
+      "verified": true
+    },
+    {
+      "id": "F64",
+      "sourceId": "S10",
+      "topic": "pre_approval_limits",
+      "text": "Development credentials can be authorized by users from any organization, but the page says they are intended for developers and testers only.",
+      "quote": "Application's development credentials can be authorized by any user from any org. However, the development credentials are meant for developers and testers only.",
+      "verified": true
+    },
+    {
+      "id": "F65",
+      "sourceId": "S10",
+      "topic": "pre_approval_limits",
+      "text": "Development credentials can be used without limitation for up to 10 people from the organization that owns the app.",
+      "quote": "Development credentials are usable with no limitation for up to 10 people from the organization that owns the app.",
+      "verified": true
+    },
+    {
+      "id": "F66",
+      "sourceId": "S10",
+      "topic": "pre_approval_limits",
+      "text": "Users from other organizations, or additional users beyond the owning organization's first 10, must reauthorize weekly.",
+      "quote": "Users from other orgs or when there are more users from the owning org will need to reauthorize the app weekly.",
+      "verified": true
+    },
+    {
+      "id": "F67",
+      "sourceId": "S10",
+      "topic": "review_required",
+      "text": "Production credentials are provisioned after the app goes through the publishing process and eventually a review.",
+      "quote": "Production credentials are provisioned after the app goes through the publishing process and eventually a review.",
+      "verified": true
+    },
+    {
+      "id": "F68",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "The page points to the app publishing process but does not describe its review steps.",
+      "quote": "Production credentials are provisioned after the app goes through the publishing process and eventually a review.",
+      "verified": true
+    },
+    {
+      "id": "F70",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "Development credentials are provisioned immediately and intended for application development and testing.",
+      "quote": "Development credentials are provisioned immediately and are intended to be used during application development and testing.",
+      "verified": true
+    },
+    {
+      "id": "F71",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "OAuth client secrets are displayed only once when generated, and cannot be displayed again.",
+      "quote": "Please be aware that OAuth client secrets will be displayed only once, when generated. You cannot display them again.",
+      "verified": true
+    }
+  ],
+  "composio": null
+}

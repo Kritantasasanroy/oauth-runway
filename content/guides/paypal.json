@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "slug": "paypal",
+  "name": "PayPal",
+  "provider": "PayPal",
+  "website": "https://paypal.com",
+  "category": "Payments & finance",
+  "composioToolkit": "paypal",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "PayPal offers Connect with PayPal for customer login and consent to share profile, address, and account information. In the live environment, PayPal reviews the app before customers can share data beyond their full name; review typically takes seven to ten days.",
+  "assumes": "This guide assumes an app that lets users connect their own PayPal accounts and requests data beyond their full name.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F5"
+    ],
+    "admin": "sometimes",
+    "adminFacts": [
+      "F28"
+    ],
+    "flags": {
+      "businessVerification": true,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F18"
+    ],
+    "wait": {
+      "minBusinessDays": 5,
+      "maxBusinessDays": 7,
+      "note": "PayPal says the app review typically takes seven to ten days.",
+      "facts": [
+        "F7"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "Customers can share their full name; PayPal review is required to let them share data beyond that.",
+      "facts": [
+        "F5",
+        "F10"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Verify your PayPal account",
+          "detail": "Use a verified Premier or Business PayPal account to obtain live credentials.",
+          "link": "https://developer.paypal.com/api/rest/production",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F18"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create a REST API app",
+          "detail": "In My Apps & Credentials, open the REST API apps section and create an app. The app provides sandbox and live credentials.",
+          "link": "https://developer.paypal.com/ppdevdocs/docs/api-basics/manage-apps",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F1",
+            "F83"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Set the return URL",
+          "detail": "In app settings, define the return URL. Set the URL to match the value in Apps & Credentials; sandbox and live URLs may differ.",
+          "link": "https://developer.paypal.com/log-in/build-button",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F13",
+            "F14"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Request needed scopes",
+          "detail": "Use a space-separated scope list that includes openid. PayPal lists profile, address, and account information scopes.",
+          "link": "https://developer.paypal.com/log-in/build-button",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F9",
+            "F15"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Test consent and callback",
+          "detail": "After successful login and consent, PayPal sends an authorization code to the specified return URL. Use the sandbox client ID for sandbox testing.",
+          "link": "https://developer.paypal.com/log-in/build-button",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F16",
+            "F17"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Submit app details for review",
+          "detail": "Provide the client ID, app description, how the app uses Log in with PayPal, the requested scope attributes, and how each attribute is used.",
+          "link": "https://developer.paypal.com/ppdevdocs/docs/api-basics/manage-apps",
+          "minutes": {
+            "min": 20,
+            "max": 40
+          },
+          "facts": [
+            "F5",
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Answer reviewer requests",
+          "detail": "Approval is delayed until PayPal has all requested information. Respond to any requests to avoid holding up the review.",
+          "link": "https://developer.paypal.com/ppdevdocs/docs/api-basics/manage-apps",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F8"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Enable the live connection",
+          "detail": "Use the live app credentials and live return URL for production. PayPal requires review to let customers share data beyond their full name.",
+          "link": "https://developer.paypal.com/ppdevdocs/docs/api-basics/manage-apps",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F5",
+            "F13",
+            "F17"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "PayPal asks for the client ID, app description, how the app uses Log in with PayPal, the requested scope attributes, and how each attribute is used.",
+      "facts": [
+        "F6"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Missing review information",
+      "symptom": "Approval is delayed while PayPal is waiting for requested information.",
+      "fix": "Provide all requested app and scope details.",
+      "contact": null,
+      "facts": [
+        "F8"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Sign-in only",
+      "when": "The app only needs the customer's full name.",
+      "difference": "The stated live review requirement applies to sharing data beyond the full name.",
+      "facts": [
+        "F2",
+        "F5",
+        "F10"
+      ]
+    },
+    {
+      "label": "Partner APIs",
+      "when": "The product uses PayPal for Partners.",
+      "difference": "This path requires partner vetting and a PayPal business account; send the sandbox client ID and business-account email to the PayPal account manager to begin vetting.",
+      "facts": [
+        "F47",
+        "F49",
+        "F54"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.paypal.com/ppdevdocs/docs/api-basics/manage-apps",
+      "title": "Manage your apps",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.paypal.com/log-in/build-button",
+      "title": "Build button",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developer.paypal.com/api/rest/production",
+      "title": "Move your app to production",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://developer.paypal.com/docs/partners/onboarding/partner-onboarding",
+      "title": "Partner Onboarding",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developer.paypal.com/docs/integration/direct/make-your-first-call",
+      "title": "Make your first call",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Create an app from the REST API apps section on the My Apps & Credentials page.",
+      "quote": "On the My Apps & Credentials page, toggle to Live or Sandbox depending on which kind of app you want to create or edit: To create an app, click Create App in the REST API apps section.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The app can enable customers to use their PayPal login through Connect with PayPal.",
+      "quote": "Connect with PayPal | Enable your customers to use their PayPal login.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "In the live environment, send the app and its information to PayPal for review to let customers share data beyond their full name.",
+      "quote": "In the live environment, send your live app and its information to help-loginappreview@paypal.com to have customers share data in addition to their full name with you.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "The review submission must include the client ID, app description, how the app uses Log in with PayPal, requested scope attributes, and how each is used.",
+      "quote": "Include the app's client ID, description, how your app uses Log in with PayPal, list of scope attributes to enable, and how the app uses each scope attribute.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "review_timeline",
+      "text": "The app review typically takes seven to ten days.",
+      "quote": "The app review process typically takes from seven to ten days.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "Approval is delayed until PayPal receives all the requested information.",
+      "quote": "Approval is delayed until PayPal receives all information.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "The app can request customer data scopes for profile, address, and account information.",
+      "quote": "Select scope attributes for OpenID connect (OAuth) protocol.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "The listed profile scope includes the customer's full name and email.",
+      "quote": "Personal Profile . Full name and email.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "App settings let the developer define the return URL, and sandbox and live return URLs may differ.",
+      "quote": "The sandbox return URL can be different from the live return URL.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The return URL must be encoded and match the Return URL set in Apps & Credentials in the Developer Dashboard.",
+      "quote": "This URL must be encoded and match the Return URL set in Apps & Credentials in the Developer Dashboard.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The scope list must be space-separated and include openid.",
+      "quote": "Replace LIST-OF-SCOPES with a space-separated list of scopes. You'll need to to include openid .",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "After successful login and consent, PayPal passes an authorization code to the specified return URL.",
+      "quote": "When your users successfully log in to PayPal and consent to sharing their basic information, PayPal passes an authorization code to the return URL you specify.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The authorization endpoint uses the app's sandbox or live client ID.",
+      "quote": "Replace CLIENT-ID with your app's sandbox or live client ID.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "A verified Premier or verified Business PayPal account is required to obtain live credentials.",
+      "quote": "To obtain live PayPal credentials, you must have a verified Premier or verified Business PayPal account.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S3",
+      "topic": "admin_approval",
+      "text": "The page says to configure third-party authorizations when needed and replicate sandbox third-party authentication in the live account when making calls on a merchant's behalf.",
+      "quote": "If you make API calls on behalf of a merchant, make sure to replicate the third-party authentication you set up in the sandbox in your live account.",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S6",
+      "topic": "review_required",
+      "text": "PayPal must vet and approve a partner before the partner can use PayPal for Partners in a live environment.",
+      "quote": "As a partner, PayPal must vet and approve you before you can use PayPal for Partners in your live environment.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "Partners must have a PayPal business account to use the Partner APIs.",
+      "quote": "Partners must have a PayPal business account to use the Partner APIs.",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "To begin vetting, send the sandbox client ID and the email used on the PayPal business account to the PayPal account manager.",
+      "quote": "Send the sandbox client ID shown on the resulting page and the email used on your PayPal business account to your PayPal account manager to begin the vetting process.",
+      "verified": true
+    },
+    {
+      "id": "F83",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "PayPal generates OAuth client ID and secret credentials for the app in sandbox and live environments.",
+      "quote": "PayPal generates a set of OAuth `client_id` and `secret` credentials for your app for both the sandbox and live environments.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "paypal",
+    "managedOAuth": false,
+    "oauthSupported": false,
+    "requiredFields": [],
+    "defaultScopes": [],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "slug": "confluence",
+  "name": "Confluence",
+  "provider": "Atlassian",
+  "website": "https://www.atlassian.com/software/confluence",
+  "category": "Productivity",
+  "composioToolkit": "confluence",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Confluence supports OAuth 2.0 authorization code grants. For the main path, you can share an unreviewed app and users authorize it directly; they see a warning that it has not been reviewed. A Marketplace listing is optional, and its review usually starts within 5–10 business days.",
+  "assumes": "This guide assumes your app reads and writes data in Confluence accounts outside your organization.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F2",
+      "F3",
+      "F4",
+      "F39"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F6",
+      "F7"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F5",
+      "F26"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review is required for the assumed path.",
+      "facts": [
+        "F3",
+        "F4",
+        "F5"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "The app is private by default, so only its creator can install and use it. To distribute it, enable sharing and send users its authorization URL; users installing an unapproved app see a warning.",
+      "facts": [
+        "F2",
+        "F3",
+        "F4"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Choose the required scopes",
+          "detail": "Identify the operations your app uses, then consult the Confluence REST API documentation for the scope each operation needs. Use fewer than 50 scopes and prefer classic scopes where available.",
+          "link": "https://developer.atlassian.com/cloud/confluence/scopes-for-oauth-2-3LO-and-forge-apps",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F41",
+            "F42",
+            "F45",
+            "F46"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create an OAuth integration",
+          "detail": "In the Developer console, choose Create > OAuth 2.0 integration. The new app is private by default.",
+          "link": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F1",
+            "F2"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Set the app scopes",
+          "detail": "Update the OAuth app scopes in the Developer console. Scopes limit what the app can request, but do not override a user's Confluence permissions.",
+          "link": "https://developer.atlassian.com/cloud/confluence/scopes-for-oauth-2-3LO-and-forge-apps",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F40",
+            "F43"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Test user authorization",
+          "detail": "Create an authorization link with the app's scopes and have a test user accept it. Handle the callback at your callback URL and exchange the returned code for a token using the app's client ID, client secret, and callback URL.",
+          "link": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F12",
+            "F13",
+            "F14",
+            "F15"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Check permitted page access",
+          "detail": "Use the access token to check that the app can see pages the test user is allowed to see. Scope selection does not override the user's Confluence permissions.",
+          "link": "https://developer.atlassian.com/cloud/confluence/scopes-for-oauth-2-3LO-and-forge-apps",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F16",
+            "F43"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Enable app sharing",
+          "detail": "Enable sharing for the app and send users its authorization URL. Users grant or deny access through the Atlassian authorization screen. For resource-level grants, users select a site; repeat the process for each additional site.",
+          "link": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F3",
+            "F6",
+            "F7"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Marketplace listing",
+      "when": "You want the app publicly listed in Atlassian Marketplace.",
+      "difference": "A listing is optional for submitting an integration for approval. Each app is reviewed before public listing; review usually starts within 5–10 business days and may take longer. A Marketplace partner profile is associated with every app and is a business entity.",
+      "facts": [
+        "F5",
+        "F17",
+        "F18",
+        "F20",
+        "F24"
+      ]
+    },
+    {
+      "label": "Marketplace profile setup",
+      "when": "You need to create a Marketplace partner profile for a Marketplace app.",
+      "difference": "Log in to Marketplace, manage the vendor account, register organization and contact details, and create a vendor. An Atlassian account is needed.",
+      "facts": [
+        "F19",
+        "F32"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Marketplace review questions",
+      "url": "https://developer.atlassian.com/platform/marketplace/creating-a-marketplace-listing"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps",
+      "title": "OAuth 2.0 (3LO) apps",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://community.developer.atlassian.com/t/trying-to-perform-user-impersonation-with-oauth2-but-i-can-only-access-public-pages/100636/7",
+      "title": "Trying to perform User Impersonation with OAuth2, but I can only access public pages",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.atlassian.com/platform/marketplace/creating-a-marketplace-listing",
+      "title": "Create your app listing on the Atlassian Marketplace",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://developer.atlassian.com/platform/marketplace/become-a-partner",
+      "title": "Become a partner on Atlassian Marketplace",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://developer.atlassian.com/cloud/confluence/scopes-for-oauth-2-3LO-and-forge-apps",
+      "title": "Confluence scopes for OAuth 2.0 (3LO) and Forge apps",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "In the Developer console, use Create > OAuth 2.0 integration to create an app.",
+      "quote": "In the Developer console, select the Create dropdown and choose OAuth 2.0 integration to create an OAuth 2.0 (3LO) app.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "pre_approval_limits",
+      "text": "A new OAuth 2.0 (3LO) app is private by default, so only its creator can install and use it.",
+      "quote": "When you create an OAuth 2.0 (3LO) app, it's private by default. This means that only you can install and use it.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "pre_approval_limits",
+      "text": "To distribute the app, enable sharing and send users its authorization URL.",
+      "quote": "If you want to distribute your app to other users, you must enable sharing.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "Users installing an unapproved OAuth 2.0 integration are warned it has not yet been reviewed by Atlassian.",
+      "quote": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "An informative Atlassian Marketplace listing is not required to submit an integration for approval.",
+      "quote": "Note, you don't need an informative Atlassian Marketplace listing to submit your integration for approval.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "admin_approval",
+      "text": "The user grants or denies access to their data through the Atlassian authorization screen.",
+      "quote": "The user grants (or denies) access to their data on the Atlassian site, via the screen.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "admin_approval",
+      "text": "For resource-level grants, the user must select the site where they want to install the app; installing on multiple sites requires repeating the process.",
+      "quote": "The consent screen currently requires the user to select the site where they want to install the app.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The author created an authorization link with the same scopes encoded in the URL.",
+      "quote": "Created an authorization link with those same scopes encoded in the URL:",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The author had a test user accept the authorization link.",
+      "quote": "Sent and made the test user accept the link.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The author received the callback at their callback URL and extracted the code from the response body.",
+      "quote": "Received the callback at my $yourCallbackURL, and extracted the $Code from the response body",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "The author exchanged the code for a token by calling Atlassian’s OAuth token endpoint with the app’s client ID, client secret, and callback URL.",
+      "quote": "Used $Code to call `https://auth.atlassian.com/oauth/token` (+ the clientID, clientSecret, and callbackURL for my app, the parameters needed are in the guide)",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Using the access token, the author could see pages the test user was allowed to see.",
+      "quote": "And I could see pages that the test user was allowed to see.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "Every app is associated with a Marketplace Partner profile.",
+      "quote": "Every app is associated with a Marketplace Partner profile.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "A partner profile is a business entity.",
+      "quote": "A partner profile is a business entity, like Adaptivist or John Smith.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "To create a partner profile, log in to Marketplace, manage the vendor account, register organization and contact details, and create a vendor.",
+      "quote": "Log in toÂ  https://marketplace.atlassian.com/ with your partner account. Click Manage vendor account from the profile menu in the upper right. Register your organization and contact details.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "Each app is reviewed by a Marketplace support team member before public listing.",
+      "quote": "Each app is reviewed by a Marketplace support team member before being publicly listed.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "The team usually starts a review within 5–10 business days, and the process can take longer depending on submissions ahead.",
+      "quote": "It usually takes 5-10 business days for our team to start a review.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S4",
+      "topic": "cost",
+      "text": "The page says an app can be listed for free.",
+      "quote": "Make money â or you can list your app for free.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "An Atlassian account is needed to create a Marketplace partner profile.",
+      "quote": "Create an Atlassian account if you haven't already done so.",
+      "verified": true
+    },
+    {
+      "id": "F39",
+      "sourceId": "S9",
+      "topic": "scopes",
+      "text": "OAuth 2.0 authorization code grants (3LO) are supported for Confluence apps.",
+      "quote": "The scopes below are for apps using OAuth 2.0 authorization code grants (3LO) for authorization and Forge apps.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S9",
+      "topic": "create_app",
+      "text": "OAuth app scopes are updated in the developer console.",
+      "quote": "Update the scopes required in the developer console.",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S9",
+      "topic": "scopes",
+      "text": "The page recommends using classic scopes where available.",
+      "quote": "Where available, the recommendation is to use classic scopes.",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S9",
+      "topic": "scopes",
+      "text": "The page recommends using fewer than 50 scopes in an application.",
+      "quote": "It's recommended that you use less than 50 scopes in an application.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S9",
+      "topic": "scopes",
+      "text": "Scopes restrict the level of access an app can request, but do not override Confluence permissions.",
+      "quote": "Confluence permissions also control access to data and aren't overridden by scopes.",
+      "verified": true
+    },
+    {
+      "id": "F45",
+      "sourceId": "S9",
+      "topic": "scopes",
+      "text": "An app should be reviewed to identify the operations it uses before selecting scopes.",
+      "quote": "Review your app to determine all of the operations used.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S9",
+      "topic": "scopes",
+      "text": "The Confluence Cloud REST API documentation can be consulted to determine the scope needed for each operation.",
+      "quote": "Consult the Confluence Cloud REST API documentation to determine the scope needed for each operation and create a list of scopes.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "confluence",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "write:content:confluence",
+      "delete:content:confluence",
+      "read:space-details:confluence",
+      "read:audit-log:confluence",
+      "read:page:confluence",
+      "write:page:confluence",
+      "delete:page:confluence",
+      "read:blogpost:confluence",
+      "delete:blogpost:confluence",
+      "read:whiteboard:confluence",
+      "write:whiteboard:confluence",
+      "read:comment:confluence",
+      "write:comment:confluence",
+      "read:content.restriction:confluence",
+      "write:content.restriction:confluence",
+      "read:content.metadata:confluence",
+      "read:inlinetask:confluence",
+      "write:inlinetask:confluence",
+      "read:task:confluence",
+      "write:task:confluence",
+      "offline_access"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/confluence",
+    "checkedOn": "2026-12-04"
+  }
+}

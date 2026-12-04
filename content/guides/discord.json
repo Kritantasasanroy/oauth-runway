@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "slug": "discord",
+  "name": "Discord",
+  "provider": "Discord",
+  "website": "https://discord.com",
+  "category": "Chat & meetings",
+  "composioToolkit": "discord",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Discord supports OAuth2, but some scopes require Discord approval; requesting them without approval may cause errors or undocumented behavior. The facts give no review timeline for the main path.",
+  "assumes": "This guide assumes a SaaS product or agent uses OAuth2 so users can connect their own Discord accounts and the app can act with their authorization.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F10"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F4"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review timeline is given for the main path.",
+      "facts": []
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Register a developer application",
+          "detail": "Create an application in the Discord Developer Portal and retrieve its client ID and client secret.",
+          "link": "https://docs.discord.com/developers/topics/oauth2",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Register the redirect URI",
+          "detail": "Add the redirect URI in the Developer Portal. Use the same registered URI in the authorization URL.",
+          "link": "https://docs.discord.com/developers/topics/oauth2",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F5",
+            "F12"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Request only needed scopes",
+          "detail": "Set up OAuth2 to request the scopes your product needs. Some scopes require Discord approval, and requesting them without approval may cause errors or undocumented behavior.",
+          "link": "https://docs.discord.com/developers/topics/oauth2",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F3",
+            "F10"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Test user authorization",
+          "detail": "Send a user to the authorization URL and verify that Discord prompts them to authorize the requested scopes.",
+          "link": "https://docs.discord.com/developers/topics/oauth2",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F13"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Store tokens durably",
+          "detail": "Use refresh tokens to obtain access tokens. Store tokens in persistent storage for production.",
+          "link": "https://docs.discord.com/developers/tutorials/configuring-app-metadata-for-linked-roles",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F7",
+            "F8"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [
+    {
+      "title": "Scope approval needed",
+      "symptom": "A requested scope may cause errors or undocumented behavior if it requires Discord approval and the app does not have it.",
+      "fix": "Check whether the requested scope needs approval. For scopes available only to approved partners, contact your Discord account representative to discuss fit.",
+      "contact": "https://docs.discord.com/developers/topics/oauth2",
+      "facts": [
+        "F10",
+        "F11"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Role connections",
+      "when": "The app updates a user's role connection information.",
+      "difference": "Set up OAuth2 and obtain the role_connections.write scope.",
+      "facts": [
+        "F3",
+        "F6"
+      ]
+    },
+    {
+      "label": "Discovery listing",
+      "when": "You also want the app listed in Discord Discovery.",
+      "difference": "The team owner must complete identity and application verification, then meet Discovery criteria and add app metadata and images. After Discovery is enabled, appearance in the directory and launcher may take up to 24 hours.",
+      "facts": [
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20"
+      ]
+    },
+    {
+      "label": "Privileged Intents",
+      "when": "The app needs Privileged Intents.",
+      "difference": "This is separate from OAuth app approval. Apps with fewer than 10,000 users can toggle Privileged Intents on; reaching 10,000 users requires an application for access.",
+      "facts": [
+        "F35",
+        "F36",
+        "F37"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Discord OAuth2 documentation",
+      "url": "https://docs.discord.com/developers/topics/oauth2"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://docs.discord.com/developers/tutorials/configuring-app-metadata-for-linked-roles",
+      "title": "Configuring App Metadata for Linked Roles",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://docs.discord.com/developers/topics/oauth2",
+      "title": "OAuth2",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://docs.discord.com/developers/discovery/enabling-discovery",
+      "title": "Enabling Discovery",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://support-dev.discord.com/hc/en-us/articles/40281523410967-Changes-to-Privileged-Intent-Access-for-Discord-Apps",
+      "title": "Changes to Privileged Intent Access for Discord Apps",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "Apps must set up an OAuth2 flow to authenticate users and obtain the `role_connections.write` scope.",
+      "quote": "Apps must also set up an [OAuth2 flow](https://docs.discord.com/developers/topics/oauth2.md) to allow users to authenticate and grant the required `role_connections.write` scope.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "admin_approval",
+      "text": "Installing users must approve the app to perform actions inside Discord.",
+      "quote": "Apps need approval from installing users to perform actions inside of Discord.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "The tutorial configures a redirect URL for the OAuth2 flow.",
+      "quote": "Now, we need to set the Redirect URL that will be used for our OAuth2 flow.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "The tutorial says `role_connections.write` is required for an app to update a user's role connection information.",
+      "quote": "When you connect your account, one of the scopes requested in the OAuth flow is `role_connections.write`, which is required for an app to update a user's role connection information.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "The tutorial's example uses refresh tokens to acquire access tokens and recommends persistent database storage for production.",
+      "quote": "This model of user based authentication relies on storing refresh tokens, and using them to acquire access tokens.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "For production deployments, the tutorial recommends a database with persistent storage.",
+      "quote": "The example code in [`src/storage.js`](https://github.com/discord/linked-roles-sample/blob/main/src/storage.js) uses in-memory storage to manage these tokens, but for any production deployment a database with persistent storage should be used.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Register a developer application and retrieve its client ID and client secret to begin implementing OAuth2.",
+      "quote": "The first step in implementing OAuth2 is registering a developer application and retrieving your client ID and client secret.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Some OAuth2 scopes require Discord approval; requesting them without approval may cause errors or undocumented behavior.",
+      "quote": "Some scopes require approval from Discord to use. Requesting them from a user without approval from Discord may cause errors or undocumented behavior in the OAuth2 flow.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "support_contact",
+      "text": "For scopes available only to approved partners, the page says to contact your Discord account representative to discuss fit.",
+      "quote": "To inquire about access about scopes that are only available to approved partners, speak to your Discord account representative to see if they are a fit for your needs.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The redirect URI used in the authorization URL is the URL registered when creating the application.",
+      "quote": "`redirect_uri` is whatever URL you registered when creating your application, url-encoded.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "A user who navigates to the authorization URL is prompted to authorize the application for the requested scopes.",
+      "quote": "When someone navigates to this URL, they will be prompted to authorize your application for the requested scopes.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "To enable Discovery, the team owner must complete identity and application verification.",
+      "quote": "To enable **Discovery** for your app, we require your team owner to complete identity and application verification.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The page directs developers to select their app in the Developer Portal and open App Verification to see the requirements.",
+      "quote": "Visit the [Developer Portal](https://discord.com/developers/applications) and select your app.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The page says to complete the listed App Verification qualification criteria and then submit the app for verification.",
+      "quote": "Complete the listed App Verification qualification criteria for your app.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "After verification, a developer can opt into Discovery in the Developer Portal.",
+      "quote": "After you've verified your app, you can opt into **Discovery** in the Developer Portal, which will make your app available in the App Directory and App Launcher.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "To enable Discovery, the developer must complete the listed Discovery qualification criteria and add app metadata and images.",
+      "quote": "Complete the listed **Discovery** qualification criteria for your app.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "After Discovery is enabled, the app may take up to 24 hours to appear in the App Directory and App Launcher.",
+      "quote": "Once you enable **Discovery**, it may take up to 24 hours for your app to appear in the App Directory and App Launcher.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S8",
+      "topic": "other",
+      "text": "This page covers Privileged Intent access review, not OAuth app approval.",
+      "quote": "These changes update the threshold for when Privileged Intent access requires review and add an annual reapplication process.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S8",
+      "topic": "other",
+      "text": "App Verification and Privileged Intent review are separate processes.",
+      "quote": "With this change, we have separated App Verification and the Privileged Intent review process.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S8",
+      "topic": "review_required",
+      "text": "Apps with fewer than 10,000 users can toggle Privileged Intents on in the Developer Portal; reaching 10,000 users requires an application for access.",
+      "quote": "If your app has fewer than 10,000 users, you can continue accessing Privileged Intents by toggling them on in the Developer Portal. Once your app reaches 10,000 users, you'll need to apply for Privileged Intent access.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "discord",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "identify",
+      "email",
+      "connections",
+      "guilds",
+      "guilds.join",
+      "guilds.members.read",
+      "messages.read",
+      "openid"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

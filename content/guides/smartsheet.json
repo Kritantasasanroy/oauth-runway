@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 1,
+  "slug": "smartsheet",
+  "name": "Smartsheet",
+  "provider": "Smartsheet",
+  "website": "https://smartsheet.com",
+  "category": "Project management",
+  "composioToolkit": "smartsheet",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Smartsheet supports OAuth 2.0 for products that connect to customers’ accounts. Register an app, request only the scopes it needs, and have each user authorize it; the facts give no review wait time.",
+  "assumes": "This guide assumes a product that reads or writes data in Smartsheet accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F1",
+      "F2",
+      "F7",
+      "F12"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F7"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review wait is stated for this path.",
+      "facts": []
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Create a developer account",
+          "detail": "A Smartsheet developer account is needed to build an OAuth flow.",
+          "link": "https://developers.smartsheet.com/blog/creating-a-smartsheet-o-auth-flow-in-node-js.html",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F30"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Register your application",
+          "detail": "In Smartsheet, go to Account → Developer Tools → Create New App. Provide the app name, description, URL, support information, redirect URL, publication preference, and logo.",
+          "link": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F1",
+            "F3",
+            "F31"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Set the redirect URL",
+          "detail": "Enter a redirect URL that receives OAuth credentials. It must be an address you control.",
+          "link": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F4",
+            "F32"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Choose necessary scopes",
+          "detail": "Request at least one access scope and keep the request to the scopes the product needs. The authorization request shows users the requested scopes.",
+          "link": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F5",
+            "F6",
+            "F13",
+            "F34"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Run the authorization flow",
+          "detail": "Use the three-legged authorization-code flow for users who log in with their own accounts. The user is taken to Smartsheet’s consent page and can allow or deny access.",
+          "link": "https://developers.smartsheet.com/blog/creating-a-smartsheet-o-auth-flow-in-node-js.html",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F7",
+            "F14",
+            "F33",
+            "F35"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Exchange the authorization code",
+          "detail": "Exchange the authorization code for an access token before the code expires, approximately ten minutes after it is issued.",
+          "link": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F8",
+            "F18"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Refresh access tokens",
+          "detail": "Access tokens expire after seven days. Use the refresh-token grant to obtain a new access token; refresh-token expiry depends on the Smartsheet plan configuration.",
+          "link": "https://smartsheet.com/content-center/managing-work/it-management/authentication-mastery-smartsheet-api",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F10",
+            "F17",
+            "F19"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [
+    {
+      "title": "Missing scope",
+      "symptom": "A token without a required scope causes a 403.",
+      "fix": "Re-authorize the app with the required scope.",
+      "contact": null,
+      "facts": [
+        "F21",
+        "F25"
+      ]
+    }
+  ],
+  "paths": [],
+  "contacts": [
+    {
+      "label": "Smartsheet Community or developer forum",
+      "url": "https://smartsheet.com/content-center/managing-work/it-management/authentication-mastery-smartsheet-api"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+      "title": "OAuth",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://smartsheet.com/content-center/managing-work/it-management/authentication-mastery-smartsheet-api",
+      "title": "Authentication Mastery with Smartsheet API",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.smartsheet.com/api/smartsheet/changelog",
+      "title": "Changelog",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.smartsheet.com/blog/creating-a-smartsheet-o-auth-flow-in-node-js.html",
+      "title": "Creating a Smartsheet OAuth Flow in Node.js",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Register for Developer Tools, create a developer profile, and then create a new app in Developer Tools.",
+      "quote": "A developer profile is a prerequisite for registering apps.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Developer Tools is where client applications are registered to use OAuth with user consent.",
+      "quote": "Developer Tools is a Smartsheet user interface for registering client applications that use OAuth to access Smartsheet user resources with the user's consent.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "To register an app, provide its name, description, URL, support information, redirect URL, publication preference, and logo.",
+      "quote": "In the **Create New App** form, enter the following information:",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "The app registration requires a redirect URL that receives OAuth credentials.",
+      "quote": "**App redirect URL:** Also known as a callback URL. The URL within your application that receives OAuth 2.0 credentials.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "The app must request at least one access scope and should request only necessary scopes.",
+      "quote": "You must request at least one access scope for your app, but should only request necessary ones.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "The authorization request presents the requested scopes to the user for consent.",
+      "quote": "Your app will present these access scopes to the user and request the user's consent to operate on the applicable resources on the user's behalf.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The end user can allow or deny the app access to their Smartsheet account.",
+      "quote": "At this point, the user can **allow** or **deny** your app access their Smartsheet account.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "The authorization code remains valid for approximately 10 minutes, and an access token must be obtained before it expires.",
+      "quote": "Number of milliseconds the code remains valid once issued; this is currently 599135 milliseconds, or approximately 10 minutes--you must obtain an access token within that time.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "An expired access token can be replaced by requesting a new access token and refresh token using the refresh token grant.",
+      "quote": "If the access token expired, you can call [`POST /token`](/api/smartsheet/openapi/tokens/tokens-getorrefresh) with `grant_type=refresh_token\"` to get a new access token and refresh token.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The page says OAuth is mandatory for products that connect to customers' Smartsheet accounts.",
+      "quote": "If you're building a product that connects to customers' Smartsheet accounts, OAuth is mandatory.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "OAuth scopes can be used to request least-privilege access.",
+      "quote": "scopes let you request least-privilege access — if your integration only needs to read sheets, you request read-only and that's all the token can do;",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The page describes OAuth 2.0 as using the authorization code flow, with the user approving requested scopes.",
+      "quote": "The user approves the requested scopes",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "An OAuth access token is valid for seven days.",
+      "quote": "Access token : valid for 7 days.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "An authorization code is valid for approximately ten minutes and should be exchanged immediately.",
+      "quote": "Authorization code : valid for approximately 10 minutes after it's issued. Exchange it immediately — don't store it, don't pass it around your application.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Refresh-token expiry depends on the Smartsheet plan configuration.",
+      "quote": "Refresh token : expires after a set period that depends on your Smartsheet plan configuration.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The page says an OAuth token missing a required scope causes a 403 and requires re-authorization with the needed scope.",
+      "quote": "4008 : \"The token is missing a required OAuth scope. Re-authorize the app with the scope it needs.\"",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S7",
+      "topic": "scopes",
+      "text": "An OAuth app can be re-authorized with the access scopes listed in an insufficient-scope error message.",
+      "quote": "To fix the error, re-authorize your OAuth app with the access scopes listed in the message.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "A Smartsheet developer account is needed to build an OAuth flow.",
+      "quote": "To build an OAuth flow, you need to have a Smartsheet developer account and register your application with Smartsheet.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "Register the application in Smartsheet under Account → Developer Tools → Create New App.",
+      "quote": "In Smartsheet, select Account → Developer Tools → Create New App and fill out the details to confirm your app registration.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "The registered redirect URL must be an address the developer controls.",
+      "quote": "The redirect URL will contain sensitive information and must be an address you as the developer has control over.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "An application that lets multiple users log in with their own accounts needs the full 3-legged OAuth flow.",
+      "quote": "However, if your application needs to let multiple users login with their own account, then you will need to implement the full 3-legged OAuth flow.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "The authorization request uses a scope to define the level of access to the user's Smartsheet data.",
+      "quote": "define the level of access that the user should have to their Smartsheet data (scope).",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "After the authorization request, the user is taken to Smartsheet’s consent page.",
+      "quote": "Once the request is sent, The user is taken to Smartsheet’s consent page (first image in next section).",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "smartsheet",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "ADMIN_SHEETS",
+      "ADMIN_SIGHTS",
+      "ADMIN_USERS",
+      "ADMIN_WEBHOOKS",
+      "ADMIN_WORKSPACES",
+      "CREATE_SHEETS",
+      "CREATE_SIGHTS",
+      "DELETE_SHEETS",
+      "DELETE_SIGHTS",
+      "READ_CONTACTS",
+      "READ_EVENTS",
+      "READ_SHEETS",
+      "READ_SIGHTS",
+      "READ_USERS",
+      "SHARE_SHEETS",
+      "SHARE_SIGHTS",
+      "WRITE_SHEETS"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

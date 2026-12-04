@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "slug": "canva",
+  "name": "Canva",
+  "provider": "Canva",
+  "website": "https://canva.com",
+  "category": "Design",
+  "composioToolkit": "canva",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "unclear",
+  "confidence": "high",
+  "summary": "The facts describe creating a public app and applying for Canva Marketplace inclusion, but do not explain OAuth setup or whether Marketplace approval is required for outside users to connect. No review timeline is given.",
+  "assumes": "This guide assumes a public app or integration for users outside the developer’s organization.",
+  "approval": {
+    "gate": "listing_only",
+    "gateFacts": [
+      "F6",
+      "F10"
+    ],
+    "admin": "never",
+    "adminFacts": [],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review duration is stated.",
+      "facts": []
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Create a public app",
+          "detail": "Log in to the Developer Portal and open Your integrations. Choose Everyone to create a public app.",
+          "link": "https://docs.developer.canva.com/apps/quick-start",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F22",
+            "F23",
+            "F24",
+            "F25"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Apply for Marketplace inclusion",
+          "detail": "Use Canva’s developer-site process to submit the app or integration for Marketplace inclusion. Canva decides whether to include it.",
+          "link": "https://canva.com/policies/for-marketplace-developers",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F6",
+            "F8",
+            "F10"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Request only permissions needed for the app’s features. If the app accesses end-user data, present a privacy policy explaining data practices and rights, along with applicable end-user terms and data processing addendums.",
+      "facts": [
+        "F13",
+        "F14",
+        "F15"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Identity cannot be verified",
+      "symptom": "Canva may suspend the app or integration if it cannot verify the developer using requested information.",
+      "fix": "Provide the requested information so Canva can verify the developer’s identity.",
+      "contact": null,
+      "facts": [
+        "F18"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Team app",
+      "when": "The app is only for members of the developer’s team.",
+      "difference": "Choose Your team when creating the app. Team apps are limited to the developer’s team, do not appear in the Apps Directory, and can be reviewed and released or rejected by a team owner or admin.",
+      "facts": [
+        "F1",
+        "F25",
+        "F26",
+        "F42",
+        "F43",
+        "F45",
+        "F46"
+      ]
+    },
+    {
+      "label": "Marketplace listing",
+      "when": "The developer wants the app included in Canva Apps for installation and use by Canva users worldwide.",
+      "difference": "Submit for inclusion; Canva decides whether to include the app. The facts do not state whether users can connect before inclusion or give a review timeline.",
+      "facts": [
+        "F6",
+        "F10"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://canva.com/help/release-or-reject-team-apps",
+      "title": "Release or reject team apps",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://canva.com/policies/for-marketplace-developers",
+      "title": "For marketplace developers",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://canva.com/policies/canva-developer-terms",
+      "title": "Canva API and App Developer Terms",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://docs.developer.canva.com/apps/quick-start",
+      "title": "Quickstart - Canva Extensions Documentation",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://canva.com/en_gb/help/release-or-reject-team-apps",
+      "title": "Canva Help Centre",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "Team apps are for use by the developer and their team, not for connecting users outside that team.",
+      "quote": "Team apps are apps that only you and your team can use.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S2",
+      "topic": "review_required",
+      "text": "Developers can apply to have their app included in Canva Apps for installation and use by Canva users worldwide.",
+      "quote": "This page explains the terms by which you can apply for your App to be included in Canva Apps for installation and use by Canva users around the world (“Terms”).",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S3",
+      "topic": "create_app",
+      "text": "Developers can submit an app or integration for Marketplace inclusion through the process at Canva’s developer site.",
+      "quote": "We invite developers to submit their App or Integration for inclusion on the Canva Apps Marketplace by following the process outlined at https://www.canva.com/developers/.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Canva decides at its discretion whether to include a submitted app or integration in the Marketplace.",
+      "quote": "The decision to include an App or Integration on the Canva Apps Marketplace is entirely at Canva’s discretion and may be withdrawn at any time without notice to you.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S3",
+      "topic": "scopes",
+      "text": "An app or integration must request only permissions necessary for its features or services.",
+      "quote": "only request access to the permissions necessary to implement your App or Integration’s features or services",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "If an app or integration collects or accesses end-user data, the developer must present a privacy policy explaining data practices and rights.",
+      "quote": "present a privacy policy to those individuals that explains how you will collect, use and disclose their Data and how they can exercise their data protection rights",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "Developers must provide applicable end-user terms, data processing addendums, and privacy policies for review and acceptance.",
+      "quote": "be responsible for creating, maintaining and making available to End-Users of your App or Integration for review and acceptance applicable terms of use, data processing addendums, and privacy policies",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "rejection_reasons",
+      "text": "Canva may suspend an app or integration if it cannot successfully verify the developer’s identity using requested information.",
+      "quote": "we are unable to use this information to successfully verify your identity",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S5",
+      "topic": "create_app",
+      "text": "Apps are created and managed in the Developer Portal.",
+      "quote": "The Developer Portal is where you can create, manage, and preview apps.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S5",
+      "topic": "create_app",
+      "text": "To create an app, log in to the Developer Portal and open Your integrations.",
+      "quote": "Log in to the Developer Portal. If you already have a Canva account, you can use the same credentials.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S5",
+      "topic": "create_app",
+      "text": "The app creation flow lets you choose an audience.",
+      "quote": "Choose a target audience for the app from the Who is this app for? page.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S5",
+      "topic": "create_app",
+      "text": "Selecting Everyone creates a public app for everyone.",
+      "quote": "Selecting Everyone creates a public app for everyone.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S5",
+      "topic": "create_app",
+      "text": "Selecting Your team creates an app for members of the developer's team.",
+      "quote": "Selecting Your team creates a team app for members of your team.",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S10",
+      "topic": "pre_approval_limits",
+      "text": "Team apps can only be used by the developer and their team.",
+      "quote": "Team apps are apps that only you and your team can use.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S10",
+      "topic": "pre_approval_limits",
+      "text": "Team apps do not appear in Canva’s Apps Directory.",
+      "quote": "Team apps will never appear on Canva’s Apps Directory .",
+      "verified": true
+    },
+    {
+      "id": "F45",
+      "sourceId": "S10",
+      "topic": "review_required",
+      "text": "Once ready, a team app is submitted for review and may be released or rejected by a team owner or admin.",
+      "quote": "Once the app is ready, submit it for review . Depending on whether or not the app meets expectations, it can be released or rejected by a team owner or admin.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S10",
+      "topic": "admin_approval",
+      "text": "Only team owners and admins can review apps.",
+      "quote": "Only team owners and admins can review apps.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "canva",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "asset:read",
+      "asset:write",
+      "brandtemplate:content:read",
+      "brandtemplate:meta:read",
+      "comment:read",
+      "comment:write",
+      "design:content:read",
+      "design:content:write",
+      "design:meta:read",
+      "folder:read",
+      "folder:write",
+      "folder:permission:write",
+      "profile:read"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/canva",
+    "checkedOn": "2026-12-04"
+  }
+}

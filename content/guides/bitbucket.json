@@ -1,0 +1,652 @@
+{
+  "schemaVersion": 1,
+  "slug": "bitbucket",
+  "name": "Bitbucket",
+  "provider": "Atlassian",
+  "website": "https://bitbucket.org",
+  "category": "Developer tools",
+  "composioToolkit": "bitbucket",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Bitbucket Cloud has OAuth documentation, and new publicly listed apps require Atlassian approval. The review generally takes about five business days after submission and making the app public.",
+  "assumes": "This guide assumes a Bitbucket Cloud app that connects to outside users’ accounts and reads and writes their repository data.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F22",
+      "F46"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F7"
+    ],
+    "flags": {
+      "businessVerification": true,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F50",
+      "F51"
+    ],
+    "wait": {
+      "minBusinessDays": 5,
+      "maxBusinessDays": 5,
+      "note": "The review process generally takes about five business days.",
+      "facts": [
+        "F19",
+        "F20"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Complete partner identity and business verification for a new Marketplace app submission.",
+        "facts": [
+          "F50",
+          "F51",
+          "F52"
+        ]
+      },
+      {
+        "text": "Complete the Privacy & Security Tab questions, including PAT disclosures and permission justification.",
+        "facts": [
+          "F56"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "The app can be saved as private, but it remains in a holding state and is not reviewed until made public.",
+      "facts": [
+        "F13",
+        "F17"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Choose the required scopes",
+          "detail": "Declare scopes in the app descriptor. Request only the scopes the app needs; repository:write grants repository write access and implies repository read access.",
+          "link": "https://developer.atlassian.com/cloud/bitbucket/bitbucket-cloud-rest-api-scopes",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F33",
+            "F35",
+            "F38"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Complete security requirements",
+          "detail": "Complete the app-specific security questionnaire and the partner security questionnaire. Fill in the Privacy & Security Tab questions.",
+          "link": "https://developer.atlassian.com/platform/marketplace/app-approval-security-workflow",
+          "minutes": {
+            "min": 60,
+            "max": 180
+          },
+          "facts": [
+            "F47",
+            "F49",
+            "F56"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Create a vendor identity",
+          "detail": "Complete and submit the Marketplace vendor form.",
+          "link": "https://developer.atlassian.com/cloud/bitbucket/listing-your-app",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F11",
+            "F12"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Prepare the app descriptor",
+          "detail": "Include the app key, name, and baseUrl. Provide scopes as a list of strings; invalid scope strings cause rejection and installation failure.",
+          "link": "https://developer.atlassian.com/cloud/bitbucket/bitbucket-cloud-rest-api-scopes",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F14",
+            "F33",
+            "F36"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Create a private add-on",
+          "detail": "Sign into Marketplace and choose Create an add-on from the profile menu. Provide a URL to the app artifact or JSON descriptor, then save the app as private.",
+          "link": "https://developer.atlassian.com/cloud/bitbucket/listing-your-app",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F15",
+            "F16",
+            "F17"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Make the app public",
+          "detail": "Choose Make Public to trigger review and listing on the Bitbucket Integrations and add-ons page.",
+          "link": "https://developer.atlassian.com/cloud/bitbucket/listing-your-app",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F18"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Wait for the review decision",
+          "detail": "Reviews are handled in chronological order, and multiple approval rounds are common.",
+          "link": "https://developer.atlassian.com/platform/marketplace/app-approval-guidelines",
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F26",
+            "F27"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "The app-specific security questionnaire covers authentication, authorization, data security, application security controls, secrets management, and vulnerability management.",
+      "facts": [
+        "F47",
+        "F48"
+      ]
+    },
+    {
+      "text": "The partner security questionnaire covers the partner’s security practices and processes.",
+      "facts": [
+        "F49"
+      ]
+    },
+    {
+      "text": "The review team checks requirements and guidelines for the app’s development platform and product.",
+      "facts": [
+        "F25"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Security questionnaire fails",
+      "symptom": "A fail signal blocks the app from being listed on the Marketplace.",
+      "fix": "Resolve the security questionnaire issues before proceeding with the listing.",
+      "contact": null,
+      "facts": [
+        "F55"
+      ]
+    },
+    {
+      "title": "Vulnerability findings",
+      "symptom": "Critical or certain high-severity vulnerabilities prevent approval.",
+      "fix": "Resolve the vulnerabilities before seeking approval.",
+      "contact": null,
+      "facts": [
+        "F53",
+        "F54"
+      ]
+    },
+    {
+      "title": "Review takes too long",
+      "symptom": "The review appears to be taking longer than expected.",
+      "fix": "Ask the review team a question.",
+      "contact": "https://developer.atlassian.com/platform/marketplace/app-approval-guidelines",
+      "facts": [
+        "F28"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Sign-in only",
+      "when": "When the app only needs to identify users and does not need to read or write their account data.",
+      "difference": "The available facts do not specify a separate sign-in-only setup or review path.",
+      "facts": [
+        "F1"
+      ]
+    },
+    {
+      "label": "Data Center or Server",
+      "when": "When connecting to a Bitbucket Data Center or Server instance instead of Bitbucket Cloud.",
+      "difference": "Register an incoming link in application links, enable scopes, and use the authorization flow with user consent. The available facts do not give a review timeline for this path.",
+      "facts": [
+        "F2",
+        "F3",
+        "F4",
+        "F7",
+        "F8"
+      ]
+    },
+    {
+      "label": "Marketplace listing",
+      "when": "When the app is to be publicly listed.",
+      "difference": "Making the app public triggers review and listing; review generally takes about five business days.",
+      "facts": [
+        "F18",
+        "F20",
+        "F21",
+        "F22"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Marketplace app approval guidelines",
+      "url": "https://developer.atlassian.com/platform/marketplace/app-approval-guidelines"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://support.atlassian.com/bitbucket-cloud/docs/use-oauth-on-bitbucket-cloud",
+      "title": "Use OAuth on Bitbucket Cloud | Bitbucket Cloud | Atlassian Support",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://confluence.atlassian.com/bitbucketserver089/bitbucket-oauth-2-0-provider-api-1236436692.html",
+      "title": "Bitbucket OAuth 2.0 provider API | Bitbucket Data Center 8.9",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developer.atlassian.com/cloud/bitbucket/listing-your-app",
+      "title": "Listing your app",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.atlassian.com/platform/marketplace/app-approval-guidelines",
+      "title": "App approval guidelines",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://developer.atlassian.com/cloud/bitbucket/bitbucket-cloud-rest-api-scopes",
+      "title": "Bitbucket Cloud REST API scopes",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developer.atlassian.com/platform/marketplace/app-approval-security-workflow",
+      "title": "New Security Workflow for App Approval Process",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The page is titled “Use OAuth on Bitbucket Cloud” and links to OAuth consumer examples.",
+      "quote": "Use OAuth on Bitbucket Cloud [OAuth consumer examples]",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The page documents OAuth 2.0 for Bitbucket Data Center and Server, allowing external services to access resources on a user’s behalf.",
+      "quote": "Bitbucket (Data Center and Server) provides APIs to allow external services to access resources on a user’s behalf with the OAuth 2.0 protocol.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Register an application by creating an incoming link in application links.",
+      "quote": "Register your application in Bitbucket by creating an incoming link in application links.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "During registration, scopes can be enabled to limit which resources the application can access.",
+      "quote": "During registration, you can enable proper scopes to limit the range of resources which the application can access.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "The authorization flow presents a consent screen asking the user to approve the application’s request to access their account.",
+      "quote": "This is the consent screen that asks the user to approve the application’s request to access their account with the scopes specified in scope .",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The page supports authorization code with PKCE and authorization code flows.",
+      "quote": "We support the following OAuth 2.0 flows: Authorization code with Proof Key for Code Exchange (PKCE) Authorization code",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "Submitting an app requires an Atlassian account and a Marketplace vendor identity.",
+      "quote": "To submit an app you'll need an Atlassian account and a Marketplace vendor identity.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S3",
+      "topic": "create_app",
+      "text": "Create a vendor identity by completing and submitting the Marketplace vendor form.",
+      "quote": "Go to Create vendor . Complete and submit the form.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Apps are submitted as private apps and can be submitted for approval when ready.",
+      "quote": "All apps are submitted as private apps. When you're ready you can submit your app for approval, we'll review it, and make it public when it's ready.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The submission requires details from the app descriptor, including its key, name, and baseUrl.",
+      "quote": "You'll need details from your descriptor like your key , name , and baseUrl to complete the submission.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "To submit, sign into Marketplace and choose Create an add-on from the profile menu.",
+      "quote": "Sign into Marketplace with your Atlassian account credentials. Select your profile avatar > Create an add-on .",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The app descriptor is submitted by providing a URL to the artifact or JSON descriptor.",
+      "quote": "Select Provide a URL to your artifact (.jar, .obr, .jwb or JSON descriptor)",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Saving an app as private places it in a holding state, and it is not reviewed until made public.",
+      "quote": "Save as Private : This places your entry into a holding state. We don't review your app until you move it to a Public state.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Choosing Make Public triggers review and listing on the Bitbucket Integrations and add-ons page.",
+      "quote": "Next: Make Public : We will review and list your app on the Bitbucket Integrations and add-ons page.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "After submission and making the app public, the team reviews it and tells the developer when it will be publicly available.",
+      "quote": "After you complete your submission, and make it public, our team will review the app and let you know when it will be made available to the public.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "The review process generally takes about five business days.",
+      "quote": "This process generally takes about 5 business days.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "other",
+      "text": "Once approved, the app is listed in the Atlassian Marketplace and Bitbucket Cloud add-on directory.",
+      "quote": "Once it's approved we'll list it in both the Atlassian Marketplace and the add-on directory inside Bitbucket Cloud.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "All new publicly listed apps need Atlassian approval.",
+      "quote": "All new publicly listed apps need to be approved by Atlassian.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The review team checks requirements and guidelines specific to the app’s development platform and product.",
+      "quote": "check the requirements and guidelines specific to your development platform and product.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The page says submissions are handled in chronological order.",
+      "quote": "The team works through submissions in chronological order, and when reviewing your app, they will",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The page says multiple rounds of approval are common.",
+      "quote": "It's common to experience a few rounds of the approval process, but if you believe your approval is",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S4",
+      "topic": "support_contact",
+      "text": "If approval seems to be taking too long, the page directs submitters to ask the team a question.",
+      "quote": "taking too long, submit a question to our team.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S6",
+      "topic": "scopes",
+      "text": "Scopes are declared in the app descriptor as a list of strings, each naming a unique scope.",
+      "quote": "Scopes are declared in the descriptor as a list of strings, with each string being the name of a unique scope.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S6",
+      "topic": "scopes",
+      "text": "The page recommends requesting only the scopes the app needs.",
+      "quote": "Our best practice suggests you add the scopes your app needs, but no more than it needs.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S6",
+      "topic": "scopes",
+      "text": "Invalid scope strings cause the descriptor to be rejected and installation to fail.",
+      "quote": "Invalid scope strings will cause the descriptor to be rejected and the installation to fail.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S6",
+      "topic": "scopes",
+      "text": "The repository:write scope grants write access to repositories the authorizing user can access and implies repository.",
+      "quote": "Gives the app write (not admin) access to all the repositories the authorizing user has access to. No distinction is made between public or private repos.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S10",
+      "topic": "review_required",
+      "text": "New app submissions go through Marketplace review after submission and completion of security requirements.",
+      "quote": "The Marketplace team will review your submission",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "Partners must complete an app-specific security questionnaire covering authentication, authorization, data security, application security controls, secrets management, and vulnerability management.",
+      "quote": "Authentication and authorization practices\nData security measures\nApplication security controls\nSecrets management\nVulnerability management processes",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "The app-specific security questionnaire varies by app type, including 3LO apps.",
+      "quote": "The questionnaire varies based on your app type:\n[Forge apps](https://developer.atlassian.com/platform/marketplace/app-security-questionnaires/#security-questionnaire-for-forge-apps)\n[Connect apps](https://developer.atlassian.com/platform/marketplace/app-security-questionnaires/#security-questionnaire-for-connect-apps)\n[3LO apps](https://developer.atlassian.com/platform/marketplace/app-security-questionnaires/#security-questionnaire-for-3lo-apps)",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "Partners must also complete a partner security questionnaire about their security practices and processes.",
+      "quote": "Partners must also complete a [partner security questionnaire](https://developer.atlassian.com/platform/marketplace/partner-security-questionnaire/) covering security practices, infrastructure, development processes, policy documentation, and vulnerability management.",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "All partners must complete third-party Know Your Customer and Know Your Business verification when onboarding new Marketplace apps.",
+      "quote": "All partners will be required to complete this process when onboarding new apps to the Marketplace.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "Partner verification requires an identity information form, individual identity verification, and business verification.",
+      "quote": "Identity Information Collection : Complete the Identity Information Collection form with business and personal information\nIndividual verification : Use our vendors Identity platform to confirm your identity with identification documents\nBusiness verification : Atlassian will verify your business identity using the information provided",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "Partner verification is required only for new app submissions and is not repeated after prior completion.",
+      "quote": "Only NEW APP submissions will require Partner Verification tickets. App updates (both major and minor) will NOT require this process.",
+      "verified": true
+    },
+    {
+      "id": "F53",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "New apps are automatically scanned for vulnerabilities during onboarding.",
+      "quote": "Automated vulnerability scanning is performed during app onboarding and app updates (major & minor).",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S10",
+      "topic": "review_required",
+      "text": "Critical or certain high-severity vulnerabilities must be resolved before an app can be approved.",
+      "quote": "Any detected critical or certain high severity vulnerabilities must be resolved before completing the app onboarding or publishing a new version.",
+      "verified": true
+    },
+    {
+      "id": "F55",
+      "sourceId": "S10",
+      "topic": "rejection_reasons",
+      "text": "Fail signals from the security questionnaire block an app from being listed on the Marketplace.",
+      "quote": "Fail signals will block your app from listing on the Marketplace.",
+      "verified": true
+    },
+    {
+      "id": "F56",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "Cloud app onboarding requires completion of Privacy & Security Tab questions, including disclosures about PATs and permission justification.",
+      "quote": "Completing questions for the Privacy & Security Tab will be mandatory for cloud app onboarding, new set of disclosures were added:",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "bitbucket",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "webhook",
+      "pullrequest:write",
+      "project:admin",
+      "runner:write",
+      "project:write",
+      "snippet:write",
+      "team:write",
+      "pipeline:variable",
+      "repository:delete",
+      "repository:admin",
+      "account:write",
+      "wiki",
+      "issue:write"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/bitbucket",
+    "checkedOn": "2026-12-04"
+  }
+}

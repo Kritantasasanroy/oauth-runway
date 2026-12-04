@@ -1,0 +1,527 @@
+{
+  "schemaVersion": 1,
+  "slug": "ramp",
+  "name": "Ramp",
+  "provider": "Ramp",
+  "website": "https://ramp.com",
+  "category": "Payments & finance",
+  "composioToolkit": "ramp",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Ramp supports OAuth, and apps used by other Ramp customers must use Authorization Code. Before production customers can connect, the app needs approval of both a partner application and a production access application; no review duration is stated.",
+  "assumes": "This guide assumes an app that reads or writes data for users in other Ramp businesses.",
+  "approval": {
+    "gate": "partner_program",
+    "gateFacts": [
+      "F3",
+      "F4"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F33"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F13"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "Ramp emails updates while the production access application is awaiting review.",
+      "facts": [
+        "F8"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "First-time partners must submit a partner application, receive Ramp approval, and wait for an email invite.",
+        "facts": [
+          "F4"
+        ]
+      },
+      {
+        "text": "Publishing for other Ramp businesses requires approval of both the partner application and the app's production access application.",
+        "facts": [
+          "F3"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Request partner approval",
+          "detail": "Submit a partner application. A first-time partner must wait for Ramp's approval and email invite.",
+          "link": "https://support.ramp.com/accessing-the-developer-api",
+          "minutes": {
+            "min": 15,
+            "max": 60
+          },
+          "facts": [
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create the app",
+          "detail": "In the Developer console, enter an app name, accept the Developer Terms of Service, and click Create app.",
+          "link": "https://support.ramp.com/accessing-the-developer-api",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F2",
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Set OAuth configuration",
+          "detail": "Use Authorization Code for an app used by other Ramp customers. Add the redirect URI to the app's redirect URI list; it must use HTTPS or localhost.",
+          "link": "https://developer-docs.ramp.com/docs/oauth-20",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F26",
+            "F29",
+            "F31"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Choose allowed scopes",
+          "detail": "Configure the scopes the app may request. Requested scopes cannot exceed the app's allowed scopes.",
+          "link": "https://developer-docs.ramp.com/docs/oauth-20",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F24",
+            "F32"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Test with sandbox credentials",
+          "detail": "Create a separate developer app to obtain sandbox-specific OAuth2 credentials.",
+          "link": "https://support.ramp.com/accessing-the-developer-api",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F12"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Apply for production access",
+          "detail": "Open the app's Production access tab, click Apply, and complete the application.",
+          "link": "https://support.ramp.com/accessing-the-developer-api",
+          "minutes": {
+            "min": 15,
+            "max": 60
+          },
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Wait for Ramp updates",
+          "detail": "No action is needed while the application awaits review. Ramp emails updates; if the application needs attention, Ramp sends feedback by email and it can be edited.",
+          "link": "https://support.ramp.com/accessing-the-developer-api",
+          "minutes": {
+            "min": 0,
+            "max": 5
+          },
+          "facts": [
+            "F7",
+            "F8"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Onboard production customers",
+          "detail": "After production access approval, production customers can be onboarded through OAuth.",
+          "link": "https://support.ramp.com/accessing-the-developer-api",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F1"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [
+    {
+      "title": "Production application needs attention",
+      "symptom": "Ramp emails feedback and the application may require changes.",
+      "fix": "Review the email, edit the application, and resubmit as needed.",
+      "contact": null,
+      "facts": [
+        "F7",
+        "F9"
+      ]
+    },
+    {
+      "title": "Rate limit reached",
+      "symptom": "API calls receive 429 responses when the request limit is reached.",
+      "fix": "Wait for the limit to replenish; contact a Ramp liaison to request an account limit increase.",
+      "contact": null,
+      "facts": [
+        "F14",
+        "F15",
+        "F16",
+        "F17"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Sign-in or internal use",
+      "when": "The app is not being used by other Ramp customers.",
+      "difference": "Ramp supports Client Credentials and Authorization Code; apps used by other Ramp customers must use Authorization Code.",
+      "facts": [
+        "F28",
+        "F29"
+      ]
+    },
+    {
+      "label": "Sandbox",
+      "when": "You need sandbox access.",
+      "difference": "Create a separate developer app for sandbox-specific OAuth2 credentials.",
+      "facts": [
+        "F12"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Ramp partner setup",
+      "url": "https://developer-docs.ramp.com/docs/app-connection"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://support.ramp.com/accessing-the-developer-api",
+      "title": "Ramp Help Center",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developer-docs.ramp.com/docs/rate-limiting",
+      "title": "Rate Limiting",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://developer-docs.ramp.com/docs/app-connection",
+      "title": "App Connection",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developer-docs.ramp.com/docs/oauth-20",
+      "title": "OAuth 2.0",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "After production access approval, production customers can be onboarded through OAuth.",
+      "quote": "After Ramp approves your production access application, onboard production customers through OAuth.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Create and publish the app from the Developer console, not Developer apps settings.",
+      "quote": "Create and publish the app from the Developer console, not from Developer apps settings.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Publishing an app for other Ramp businesses requires approval of both a partner application and a production access application for the app.",
+      "quote": "Publishing an app for other Ramp businesses takes two approvals: a partner application, which gives you access to a Developer console, and a production access application for your app, which you submit from the Developer console.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "A first-time partner must submit a partner application and wait for Ramp to approve it and email an invite.",
+      "quote": "First-time partners: If no one at your company has submitted a partner application, submit the one described in the partner integration guide. After Ramp approves it, we email an invite to the Work email on your application.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "In the Developer console, create an app by entering its name, accepting the Developer Terms of Service, and clicking Create app.",
+      "quote": "Enter an App name, accept the Developer Terms of Service, and click Create app.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "Submit the production access application from the app's Production access tab by clicking Apply and completing the application.",
+      "quote": "On your app's Production access tab, click Apply, then complete the application.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "An app's production access application may require attention, in which case Ramp's feedback is sent by email and the application can be edited.",
+      "quote": "Application requires attention: Check your email for Ramp's feedback, then click Edit application to update it.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "If the application is submitted and awaiting review, no action is needed and Ramp emails updates.",
+      "quote": "Application submitted: awaiting review: No action is needed. Ramp emails you with updates.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "support_contact",
+      "text": "For production application questions or missing feedback email, contact partnerships@ramp.com.",
+      "quote": "If you haven't received an email, contact partnerships@ramp.com.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "Sandbox access requires a separate developer app to obtain sandbox-specific OAuth2 credentials.",
+      "quote": "You will need to create a separate developer app in the sandbox environment to obtain sandbox-specific OAuth2 credentials (Client ID and Client Secret).",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S1",
+      "topic": "cost",
+      "text": "The page does not state a cost for creating or publishing an app.",
+      "quote": "Publishing an app for other Ramp businesses takes two approvals: a partner application, which gives you access to a Developer console, and a production access application for your app, which you submit from the Developer console.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S4",
+      "topic": "rate_limits",
+      "text": "The current limit is 200 requests per 10-second rolling window, subject to change.",
+      "quote": "The current limit (subject to change) is 200 requests, and gets refreshed in a 10 second rolling window.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S4",
+      "topic": "rate_limits",
+      "text": "API calls receive 429 responses when the limit is reached.",
+      "quote": "When the limit is reached, API calls will start getting `429 Too Many Requests` responses.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S4",
+      "topic": "rate_limits",
+      "text": "The request limit is replenished after a minute, but API calls during that window restart the clock and delay replenishment.",
+      "quote": "After a minute, the request limit will be replenished and you'll be able to make requests again. Note that any API calls made during this window will restart the clock, delaying the replenishment.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S4",
+      "topic": "support_contact",
+      "text": "Contact a Ramp liaison to request an account limit increase.",
+      "quote": "Please contact your Ramp liason if you would like to request a limit increase for your account.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S9",
+      "topic": "scopes",
+      "text": "Scopes define what may be granted to an access token.",
+      "quote": "Defines scopes that may be granted to access token.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S9",
+      "topic": "redirect_uri",
+      "text": "Redirect URIs must use HTTPS or be on localhost.",
+      "quote": "Redirect URIs must either use https protocol or be in localhost.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "Ramp supports Client Credentials and Authorization Code grant types.",
+      "quote": "Currently Ramp supports two grant types -- Client Credentials and Authorization Code.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "Apps used by other Ramp customers must use Authorization Code.",
+      "quote": "If your application is used by other Ramp customers, then you need to use Authorization Code",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "The redirect URI must be added to the application's redirect URIs list.",
+      "quote": "You need to make sure you have added the uri into the `redirect uris` list of your application.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "The requested scopes cannot exceed the application's allowed scopes.",
+      "quote": "Note that you cannot pick additional scopes that are outside of the App's allowed scopes",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "The user sees an authorization prompt and approves the app’s request for data access.",
+      "quote": "The user sees the authorization prompt and approves the app’s request for data access",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "ramp",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      },
+      {
+        "name": "full",
+        "label": "Base URL"
+      },
+      {
+        "name": "authorizationUrl",
+        "label": "Authorization URL"
+      }
+    ],
+    "defaultScopes": [
+      "accounting:read",
+      "accounting:write",
+      "bank_accounts:read",
+      "bills:read",
+      "bills:write",
+      "business:read",
+      "cards:read",
+      "cards:read_vault",
+      "cards:write",
+      "cashbacks:read",
+      "custom_records:read",
+      "custom_records:write",
+      "departments:read",
+      "departments:write",
+      "entities:read",
+      "item_receipts:read",
+      "leads:read",
+      "leads:write",
+      "limits:read",
+      "limits:write",
+      "locations:read",
+      "locations:write",
+      "memos:read",
+      "memos:write",
+      "merchants:read",
+      "purchase_orders:read",
+      "purchase_orders:write",
+      "receipt_integrations:read",
+      "receipt_integrations:write",
+      "receipts:read",
+      "receipts:write",
+      "reimbursements:read",
+      "spend_programs:read",
+      "spend_programs:write",
+      "statements:read",
+      "transactions:read",
+      "transfers:read",
+      "users:read",
+      "users:write",
+      "vendors:read",
+      "vendors:write"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/ramp",
+    "checkedOn": "2026-12-04"
+  }
+}

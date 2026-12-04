@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 1,
+  "slug": "gitlab",
+  "name": "GitLab",
+  "provider": "GitLab",
+  "website": "https://gitlab.com",
+  "category": "Developer tools",
+  "composioToolkit": "gitlab",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Register a GitLab OAuth application, request the scopes your product needs, and have each user authorize it. The facts give no review process or review wait for this path.",
+  "assumes": "This guide assumes a third-party product that reads and writes data in users’ GitLab accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F6",
+      "F8",
+      "F10",
+      "F20"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F6",
+      "F21"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review wait is specified for this path.",
+      "facts": [
+        "F6",
+        "F20"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "Users can authorize the app to access their accounts according to the requested scopes. OAuth tokens let the app make API requests on a user's behalf.",
+      "facts": [
+        "F10",
+        "F11"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Choose the required scopes",
+          "detail": "Decide which account resources the product needs to access. Enable the matching OAuth scopes during application registration.",
+          "link": "https://docs.gitlab.com/api/oauth2/index.md",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F8"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Set a redirect URI",
+          "detail": "Choose the callback location users return to after authorizing. Use HTTPS for production; insecure HTTP is allowed for development.",
+          "link": "https://docs.gitlab.com/api/oauth2/index.md",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F9",
+            "F23"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Register a user-owned application",
+          "detail": "In a GitLab user account, open the application registration page at `/user_settings/applications`. Enter an application name and redirect URI.",
+          "link": "https://docs.gitlab.com/api/oauth2/index.md",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F6",
+            "F21"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Save the application credentials",
+          "detail": "Save the application, then record the Application ID and copy the Client Secret. Store the secret securely in your product.",
+          "link": "https://docs.gitlab.com/17.0/ee/integration/oauth_provider.html",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F7",
+            "F24",
+            "F25"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Configure OAuth scopes",
+          "detail": "Enable the scopes your product needs in the application registration. Scopes limit which resources the application can access.",
+          "link": "https://docs.gitlab.com/api/oauth2/index.md",
+          "minutes": {
+            "min": 5,
+            "max": 20
+          },
+          "facts": [
+            "F8",
+            "F22"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Implement token refresh",
+          "detail": "Use the refresh token to obtain new access tokens. Access tokens expire after two hours, and refresh tokens are bound to the client that issued them.",
+          "link": "https://docs.gitlab.com/18.5/integration/oauth_provider",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F3",
+            "F18"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Test user authorization",
+          "detail": "Run the authorization flow and confirm the user sees a request based on the app's scopes. Confirm the resulting access token can make API requests on the user's behalf.",
+          "link": "https://docs.gitlab.com/api/oauth2/index.md",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F10",
+            "F11"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Deploy the production redirect",
+          "detail": "Use the HTTPS redirect URI configured for production. If you renew the application secret, update the stored credentials because the existing credentials will stop working.",
+          "link": "https://docs.gitlab.com/17.0/ee/integration/oauth_provider.html",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F9",
+            "F26",
+            "F27"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [
+    {
+      "title": "Secret renewal breaks the app",
+      "symptom": "The application stops functioning with its existing credentials after its secret is renewed.",
+      "fix": "Update the application credentials wherever the product stores them.",
+      "contact": null,
+      "facts": [
+        "F4",
+        "F27"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Sign-in only",
+      "when": "The product only needs users to sign in with GitLab.com.",
+      "difference": "Use GitLab as an OAuth identity provider for sign-in; the authorization flow still asks users to approve the requested account access.",
+      "facts": [
+        "F2",
+        "F10"
+      ]
+    },
+    {
+      "label": "Trusted instance-wide app",
+      "when": "The application is for internal use on a GitLab instance and is marked trusted.",
+      "difference": "The user authorization step is automatically skipped for instance-wide applications marked as trusted.",
+      "facts": [
+        "F5",
+        "F19"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "OAuth provider documentation",
+      "url": "https://docs.gitlab.com/18.5/integration/oauth_provider"
+    },
+    {
+      "label": "OAuth 2 API documentation",
+      "url": "https://docs.gitlab.com/api/oauth2/index.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://docs.gitlab.com/18.5/integration/oauth_provider",
+      "title": "Configure GitLab as an OAuth 2.0 authentication identity provider",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://docs.gitlab.com/api/oauth2/index.md",
+      "title": "docs.gitlab.com/api/oauth2/index.md",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://gitlab.com/gitlab-org/gitlab-vscode-extension/-/merge_requests/3476/pipelines",
+      "title": "fix: stop reading GITLAB_CLIENT_ID for OAuth (!3476) · Merge requests · GitLab.org / gitlab-vscode-extension · GitLab",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://docs.gitlab.com/17.0/ee/integration/oauth_provider.html",
+      "title": "Configure GitLab as an OAuth 2.0 authentication identity provider | GitLab",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "OAuth 2 can let users sign in to an application with their GitLab.com account.",
+      "quote": "Enable users to sign in to your application with their GitLab.com account.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "Access tokens expire after two hours, and integrations must generate new tokens using the refresh_token attribute.",
+      "quote": "Access tokens expire after two hours. Integrations that use access tokens must generate new ones using the refresh_token attribute.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "renewal",
+      "text": "GitLab 15.9 and later provides a function to generate a new application secret; renewing it disables the existing application until credentials are updated.",
+      "quote": "Renewing a secret prevents the existing application from functioning until the credentials are updated.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "admin_approval",
+      "text": "For instance-wide applications marked as trusted, the user authorization step is automatically skipped.",
+      "quote": "The user authorization step is automatically skipped for this application.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Authorization code flows require registering the application on the `/user_settings/applications` page in a user's account.",
+      "quote": "Authorization code (with or without PKCE) flow requires `application` to be registered first via the `/user_settings/applications` page in your user's account.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Creating the application provides an Application ID and Client Secret.",
+      "quote": "Upon creation, you obtain the\n`application` credentials:\n\n- Application ID\n- Client Secret",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Scopes can be enabled during registration to limit which resources the application can access.",
+      "quote": "During registration, by enabling proper scopes, you can limit the range of\nresources which the `application` can access.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "Production redirect URIs should use HTTPS; insecure HTTP redirect URIs are allowed for development.",
+      "quote": "For production, use HTTPS for your `redirect_uri`.\nFor development, GitLab allows insecure HTTP redirect URIs.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The authorization page asks the user to approve the app's request to access their account based on its requested scopes.",
+      "quote": "This page asks the user to approve the request from the app to access their\naccount based on the scopes specified in `REQUESTED_SCOPES`.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "An access token allows API requests on behalf of a user.",
+      "quote": "The `access token` allows you to make requests to the API on behalf of a user.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S7",
+      "topic": "tokens",
+      "text": "Refresh tokens are bound to the client that issued them, so refresh uses the stored client ID.",
+      "quote": "Refresh tokens are bound to the client that issued them, so refreshing with the stored ID keeps working if the oauthClientIds setting or a bundled ID changes after sign-in.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "GitLab can act as an OAuth 2 authentication identity provider using user-owned, group-owned, or instance-wide applications.",
+      "quote": "You can use GitLab as an OAuth 2 authentication identity provider by adding the following types of OAuth 2 application to an instance:",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "OAuth 2 applications allow third-party clients to receive access tokens with resource-owner or end-user approval.",
+      "quote": "OAuth 2 allows authorization servers to issue access tokens to third-party clients with the approval of the resource owner or the end-user.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "When creating a user-owned application, enter a name and redirect URI.",
+      "quote": "Enter a Name and Redirect URI .",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "Select OAuth 2 scopes as defined in Authorized Applications.",
+      "quote": "Select OAuth 2 Scopes as defined in Authorized Applications .",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "The redirect URI is where users go after authorizing with GitLab.",
+      "quote": "In the Redirect URI , enter the URL where users are sent after they authorize with GitLab.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "After saving the application, GitLab provides the OAuth 2 client ID in the Application ID field.",
+      "quote": "The OAuth 2 Client ID in the Application ID field.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S10",
+      "topic": "tokens",
+      "text": "The OAuth 2 client secret is accessible by selecting Copy in the Secret field.",
+      "quote": "The OAuth 2 Client Secret, accessible by selecting Copy in the Secret field.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S10",
+      "topic": "renewal",
+      "text": "GitLab 15.9 and later has a function to renew an application's secret.",
+      "quote": "The Renew secret function in GitLab 15.9 and later .",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S10",
+      "topic": "renewal",
+      "text": "Renewing an application's secret generates a new secret and stops the application from functioning with its existing credentials until they are updated.",
+      "quote": "Use this function to generate and copy a new secret for this application. Renewing a secret prevents the existing application from functioning until the credentials are upda",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "gitlab",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      },
+      {
+        "name": "full",
+        "label": "Base URL"
+      },
+      {
+        "name": "authorizationUrl",
+        "label": "Authorization URL"
+      }
+    ],
+    "defaultScopes": [
+      "api",
+      "read_api",
+      "read_user",
+      "read_repository",
+      "write_repository",
+      "profile",
+      "email"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/gitlab",
+    "checkedOn": "2026-12-04"
+  }
+}

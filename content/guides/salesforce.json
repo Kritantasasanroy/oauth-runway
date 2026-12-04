@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "slug": "salesforce",
+  "name": "Salesforce",
+  "provider": "Salesforce",
+  "website": "https://salesforce.com",
+  "category": "CRM & sales",
+  "composioToolkit": "salesforce",
+  "status": "reviewed",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Create an External Client App, set it to Packaged and ship it to customers in a managed package. There is no Salesforce review for connecting, but each customer's admin has to install or approve the app. Listing on AppExchange is a separate path with a paid security review.",
+  "assumes": "A SaaS product or agent whose customers connect their own Salesforce orgs.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F30",
+      "F49"
+    ],
+    "admin": "always",
+    "adminFacts": [
+      "F53"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No Salesforce review is needed to connect customers; each customer's admin has to install or approve the app.",
+      "facts": [
+        "F53"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "A local app works only in your own org; use a packaged app for customers.",
+      "facts": [
+        "F48",
+        "F49"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Create an External Client App",
+          "detail": "In Setup, open App Manager and choose New External Client App. New connected apps are restricted.",
+          "link": "https://trailhead.salesforce.com/content/learn/projects/build-integrations-with-external-client-apps/create-and-configure-an-external-client-app",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F47",
+            "F52"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Set distribution to Packaged",
+          "detail": "A Local app stays in your own org and can't be distributed.",
+          "link": "https://developer.salesforce.com/docs/service/messaging-api/guide/create-connected-app.html",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F49",
+            "F48"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Add the callback URL and scopes",
+          "detail": "Use a secure host for the callback and pick only the scopes you need, including offline access if you refresh tokens.",
+          "link": "https://trailhead.salesforce.com/content/learn/projects/build-integrations-with-external-client-apps/create-and-configure-an-external-client-app",
+          "minutes": {
+            "min": 20,
+            "max": 45
+          },
+          "facts": [
+            "F50",
+            "F51"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Package the app",
+          "detail": "Put the External Client App in a second-generation managed package so other orgs can install it.",
+          "link": "https://trailhead.salesforce.com/content/learn/modules/external-client-app-basics/package-and-distribute-external-client-apps",
+          "minutes": {
+            "min": 240,
+            "max": 480
+          },
+          "facts": [
+            "F1"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Install into a second org",
+          "detail": "Install the package in a separate test org and run the OAuth flow as a normal user.",
+          "link": null,
+          "minutes": {
+            "min": 60,
+            "max": 120
+          },
+          "facts": [
+            "F1",
+            "F53"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Send customers' admins the install",
+          "detail": "Their admin installs or approves the app before users can authorize it.",
+          "link": "https://admin.salesforce.com/blog/2025/get-ready-for-changes-to-connected-app-usage-restrictions",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F53"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [
+    {
+      "title": "Users can't authorize",
+      "symptom": "A customer's users are blocked when they try to connect.",
+      "fix": "Ask their Salesforce admin to install or approve your app.",
+      "contact": null,
+      "facts": [
+        "F53"
+      ]
+    },
+    {
+      "title": "No way to create a connected app",
+      "symptom": "New connected app creation is switched off in the org.",
+      "fix": "Create an External Client App instead. Contact Salesforce Support only if you must have a connected app.",
+      "contact": null,
+      "facts": [
+        "F46",
+        "F13"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "AppExchange listing",
+      "when": "You want to be listed publicly, which many enterprise buyers expect.",
+      "difference": "Adds Salesforce's security review: about six to nine weeks in the queue and $999 per attempt for paid apps (no fee stated for free apps). Very hard if you list.",
+      "facts": [
+        "F18",
+        "F34",
+        "F31"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Salesforce partner security review",
+      "url": "https://partners.salesforce.com/s/education/appinnovators/Security_Review"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://trailhead.salesforce.com/content/learn/modules/external-client-app-basics/package-and-distribute-external-client-apps",
+      "title": "trailhead.salesforce.com",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.salesforce.com/docs/platform/mobile-sdk/guide/connected-apps-howto.html",
+      "title": "Create a Connected App",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.salesforce.com/blogs/2023/04/prepare-your-app-to-pass-the-appexchange-security-review",
+      "title": "Prepare Your App to Pass the AppExchange Security Review",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://partners.salesforce.com/s/education/appinnovators/Security_Review",
+      "title": "partners.salesforce.com",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://docs.salesforce.com/admin/current/en-us/release-notes/262-0-0/rn_security_oauth_controls_new_apps.html",
+      "title": "OAuth Security Controls Are Enforced for New External Client Apps and Connected Apps",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://trailhead.salesforce.com/content/learn/projects/build-integrations-with-external-client-apps/create-and-configure-an-external-client-app",
+      "title": "trailhead.salesforce.com/content/learn/projects/build-integrations-with-external-client-apps/create-and-configure-an-external-client-app",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developer.salesforce.com/docs/service/messaging-api/guide/create-connected-app.html",
+      "title": "developer.salesforce.com/docs/service/messaging-api/guide/create-connected-app.html",
+      "official": true
+    },
+    {
+      "id": "S11",
+      "url": "https://developer.salesforce.com/docs/platform/mobile-sdk/guide/eca-create.html",
+      "title": "developer.salesforce.com/docs/platform/mobile-sdk/guide/eca-create.html",
+      "official": true
+    },
+    {
+      "id": "S12",
+      "url": "https://admin.salesforce.com/blog/2025/get-ready-for-changes-to-connected-app-usage-restrictions",
+      "title": "admin.salesforce.com/blog/2025/get-ready-for-changes-to-connected-app-usage-restrictions",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "External Client Apps can be distributed using second-generation managed packages.",
+      "quote": "the ability to distribute them with second-generation managed packages.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "support_contact",
+      "text": "If continued connected app creation is necessary, the page says to contact Salesforce Support.",
+      "quote": "If you must continue creating connected apps, contact Salesforce Support.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "The review queue time is six to nine weeks after initial checks.",
+      "quote": "Due to the labor-intensive process of performing the Security Review, there is a queue time of six to nine weeks.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S5",
+      "topic": "review_required",
+      "text": "The page says Salesforce reviews products before they are publicly listed on AgentExchange.",
+      "quote": "The Salesforce security team conducts rigorous reviews of all products before publicly listing them on AgentExchange.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S5",
+      "topic": "prerequisite",
+      "text": "Salesforce strongly recommends completing the partnership review and getting the application listing approved before submitting for Security Review.",
+      "quote": "Before submitting for Security Review, we strongly recommend waiting until your partnership review is complete and your application listing is approved.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S5",
+      "topic": "cost",
+      "text": "Security Review costs $999 per attempt for paid or freemium solutions.",
+      "quote": "Security Review costs $999 per attempt for paid or freemium solutions.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S8",
+      "topic": "create_app",
+      "text": "Salesforce blocks creation of new connected apps by default.",
+      "quote": "By default, Salesforce blocks you from creating new connected apps.",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S9",
+      "topic": "create_app",
+      "text": "Create the app from Setup through App Manager.",
+      "quote": "From Setup, enter `App` in the Quick Find box, then select **App Manager**.",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S9",
+      "topic": "pre_approval_limits",
+      "text": "A local external client app can't be distributed to other orgs.",
+      "quote": "A local external client app can’t be distributed, so your org owns any local apps you see on it.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "Set the distribution state to Packaged to use the app in other orgs.",
+      "quote": "To develop an external client app for packaging and distribution, set the Distribution State to **Packaged**.",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S9",
+      "topic": "redirect_uri",
+      "text": "Use a secure host for the callback URL.",
+      "quote": "Because sensitive information is transmitted in an authorization flow, it’s imperative to use a secure host for the callback URL.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S9",
+      "topic": "scopes",
+      "text": "OAuth scopes decide what the app can do, including offline access.",
+      "quote": "OAuth scopes define permissions for the external client app, such as whether the external client app can interact with the user’s data while the user is offline.",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S11",
+      "topic": "create_app",
+      "text": "Creating new connected apps is restricted since Spring '26.",
+      "quote": "Connected apps creation is restricted as of Spring ‘26.",
+      "verified": true
+    },
+    {
+      "id": "F53",
+      "sourceId": "S12",
+      "topic": "admin_approval",
+      "text": "Since September 2025 most users can't use a connected app their org hasn't installed.",
+      "quote": "uninstalled connected apps will no longer be accessible to most users. If an app isn’t installed in your org, it’s blocked.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "salesforce",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "full",
+      "refresh_token",
+      "openid"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/salesforce",
+    "checkedOn": "2026-12-04"
+  }
+}

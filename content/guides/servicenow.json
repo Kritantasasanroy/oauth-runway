@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "slug": "servicenow",
+  "name": "ServiceNow",
+  "provider": "ServiceNow",
+  "website": "https://servicenow.com",
+  "category": "Support",
+  "composioToolkit": "servicenow",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "medium",
+  "summary": "ServiceNow documents OAuth for external apps connecting to a personal Developer instance. The available facts do not give a production approval process or review wait for the main path.",
+  "assumes": "This guide assumes an external app connecting to a personal ServiceNow Developer instance, the closest documented path to a user connecting their own account.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F1"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F1",
+      "F5"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review timeline is given for this path.",
+      "facts": [
+        "F1"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Create an OAuth registry",
+          "detail": "In System OAuth > Application Registry, select the OAuth JWT API endpoint option for external clients. Complete required fields, including the User field, which defaults to email.",
+          "link": "https://support.servicenow.com/kb/kb?id=kb_article_view&sysparm_article=KB1275215",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F43",
+            "F44"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Set the redirect URI",
+          "detail": "Enter the external app's redirect URL under Authorized Redirect URIs.",
+          "link": "https://servicenow.com/community/developer-forum/can-you-connect-external-apps-to-developer-instance/m-p/2504363",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Choose API access",
+          "detail": "Configure the OAuth profile to specify which ServiceNow API endpoints the external app can access.",
+          "link": "https://servicenow.com/community/developer-forum/can-you-connect-external-apps-to-developer-instance/m-p/2504363",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Create an API user",
+          "detail": "Create an API user in the instance and assign the roles and permissions needed for the integration. The documented examples include rest_service, soap_service, and web_service_admin.",
+          "link": "https://servicenow.com/community/developer-forum/can-you-connect-external-apps-to-developer-instance/m-p/2504363",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F5",
+            "F6"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Use the client credentials",
+          "detail": "Use the generated client ID and secret in the external app.",
+          "link": "https://servicenow.com/community/developer-forum/can-you-connect-external-apps-to-developer-instance/m-p/2504363",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Obtain an access token",
+          "detail": "For the JWT API endpoint option, use a generated JWT to obtain an access token.",
+          "link": "https://support.servicenow.com/kb/kb?id=kb_article_view&sysparm_article=KB1275215",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F45"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Store listing",
+      "when": "If you want to publish the application on the ServiceNow Store.",
+      "difference": "You must be a Build Partner, and Store publication requires certification. App and listing review can be submitted together after required fields and documents are completed. The certification team provides an expected timeline; no fixed wait is given.",
+      "facts": [
+        "F7",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F18"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "OAuth setup guidance",
+      "url": "https://servicenow.com/community/developer-forum/can-you-connect-external-apps-to-developer-instance/m-p/2504363"
+    },
+    {
+      "label": "OAuth JWT API endpoint guidance",
+      "url": "https://support.servicenow.com/kb/kb?id=kb_article_view&sysparm_article=KB1275215"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://servicenow.com/community/developer-forum/can-you-connect-external-apps-to-developer-instance/m-p/2504363",
+      "title": "Can you connect external apps to Developer Instance?",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://servicenow.com/community/app-publisher-blog/recertifying-your-app-with-code-changes/bc-p/3475878",
+      "title": "Re: Recertifying your app with code changes",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://support.servicenow.com/kb/kb?id=kb_article_view&sysparm_article=KB1275215",
+      "title": "How to configure JWT authentication for inbound API calls",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The page says external apps can connect to a personal Developer instance and make API calls using OAuth.",
+      "quote": "Yes, it is possible to connect external apps to a personal Developer instance of ServiceNow to make API calls using OAuth authentication.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "The page says to enter the external app's redirect URL under Authorized Redirect URIs.",
+      "quote": "Under Authorized Redirect URIs, enter the URL where your external app will be redirected after the user authorizes the OAuth access.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "The page says an OAuth profile can specify which ServiceNow API endpoints the external app can access.",
+      "quote": "Under OAuth Scopes, select the ServiceNow API endpoints that your external app will be able to access.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The page says configuring the OAuth application generates a client ID and secret for the external app to use.",
+      "quote": "This will generate the necessary OAuth client ID and secret that your external apps will use to authenticate with your ServiceNow instance.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The page says an API user can be created in the instance and assigned the necessary roles and permissions.",
+      "quote": "To create an API user that can interact with the ITSM workspace, you can create a new user record in your ServiceNow instance and assign the necessary roles and permissions to the user.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The page gives rest_service, soap_service, and web_service_admin as examples of roles that may be needed.",
+      "quote": "Depending on the specific tasks the API user needs to perform, you may need to grant them roles such as \"rest_service\", \"soap_service\", or \"web_service_admin\".",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "All applications listed on the ServiceNow Store undergo certification before publication.",
+      "quote": "All applications on the ServiceNow Store undergo a certification process before publication.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "App review and listing review can be submitted simultaneously after required fields are completed.",
+      "quote": "Both these reviews can be submitted simultaneously",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "App review requires completing required fields and attaching required documents.",
+      "quote": "You must complete all required fields and attach required documents in order to be able to submit the app for re-certification.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Listing review requires completing all required fields.",
+      "quote": "You must complete all required fields in order to be able to submit the app for re-certification.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "The certification team provides an expected timeline and updates for app review.",
+      "quote": "For app review, our certification team will get in touch with you with an expected timeline and any updates required.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "A developer must be a Build Partner to list an application on the ServiceNow Store.",
+      "quote": "Note that you must be a Build Partner to list an application on the ServiceNow Store.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "Create an OAuth application registry from System OAuth > Application Registry by selecting the OAuth JWT API endpoint option for external clients.",
+      "quote": "Go to System OAuth > Application Registry . Select New . Select Create an OAuth JWT API endpoint for external clients.",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "The registry requires completing the required fields, including the User field, which defaults to email.",
+      "quote": "Complete the required fields, including the User field (default is email). Save the record.",
+      "verified": true
+    },
+    {
+      "id": "F45",
+      "sourceId": "S10",
+      "topic": "tokens",
+      "text": "A generated JWT can be used to obtain an access token.",
+      "quote": "After completing the setup, you can generate a JWT token and use it to obtain an access token.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "servicenow",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "useraccount"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

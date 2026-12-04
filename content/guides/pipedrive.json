@@ -1,0 +1,557 @@
+{
+  "schemaVersion": 1,
+  "slug": "pipedrive",
+  "name": "Pipedrive",
+  "provider": "Pipedrive",
+  "website": "https://pipedrive.com",
+  "category": "CRM & sales",
+  "composioToolkit": "pipedrive",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Pipedrive supports OAuth 2.0 apps created in Developer Hub. Marketplace Apps need Pipedrive approval even when distributed outside the Marketplace; reviews are described as taking 10–15 business days, but backlogs can make them longer.",
+  "assumes": "This guide assumes a commercial app that reads and writes data in customers’ Pipedrive accounts.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F9",
+      "F49"
+    ],
+    "admin": "sometimes",
+    "adminFacts": [
+      "F17",
+      "F18",
+      "F19",
+      "F20"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": 10,
+      "maxBusinessDays": 15,
+      "note": "Reported understanding; backlogs can make reviews longer.",
+      "facts": [
+        "F41",
+        "F22",
+        "F39"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Get a sandbox account",
+          "detail": "Sign up for a Pipedrive sandbox account. When requesting a Developer sandbox, select the option saying you are building an app that integrates with Pipedrive.",
+          "link": "https://developers.pipedrive.com/tutorials/build-your-first-pipedrive-hello-world-app",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F1",
+            "F2",
+            "F46"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Open Developer Hub",
+          "detail": "In Pipedrive, open the profile icon, then Tools and Integrations, and choose Developer Hub under Tools. Create an OAuth app there.",
+          "link": "https://developers.pipedrive.com/tutorials/build-your-first-pipedrive-hello-world-app",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F3",
+            "F4"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Enter app details",
+          "detail": "For a test app, enter a name and callback URL. Select scopes that match the data your app needs; the tutorial uses Deals with full access for reading and modifying deals.",
+          "link": "https://developers.pipedrive.com/tutorials/build-your-first-pipedrive-hello-world-app",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F6",
+            "F8",
+            "F33"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Save the app credentials",
+          "detail": "After creating the app, copy its Client ID and Client Secret into your app’s environment configuration.",
+          "link": "https://developers.pipedrive.com/tutorials/build-your-first-pipedrive-hello-world-app",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F10"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Test user authorization",
+          "detail": "Run the OAuth flow and check that the user can grant authorization and your app can access the selected data. Each user must install and authorize the integration for their own use.",
+          "link": "https://developers.pipedrive.com/tutorials/build-your-first-pipedrive-hello-world-app",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F11",
+            "F18",
+            "F19",
+            "F20"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Submit for approval",
+          "detail": "Submit the Marketplace App to Pipedrive for approval, including when you plan to distribute it outside the Marketplace. Consult the approval-process documentation for submission requirements.",
+          "link": "https://pipedrive.com/en/developer-agreement",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F49",
+            "F51"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Wait for a decision",
+          "detail": "Pipedrive’s review time has been described as 10–15 business days, especially when there is a backlog. Reported cases took longer.",
+          "link": "https://devcommunity.pipedrive.com/t/public-app-review-pending-for-2-months/20728",
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F41",
+            "F39",
+            "F44"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Maintain current company, contact, and client-support information; an up-to-date privacy policy; and listing information and documentation that accurately describe the app.",
+      "facts": [
+        "F53",
+        "F54",
+        "F55"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Review is delayed",
+      "symptom": "Your app remains in the review queue without an update.",
+      "fix": "Contact marketplace.devs@pipedrive.com about an app stuck in review.",
+      "contact": "https://devcommunity.pipedrive.com/t/public-app-callpal-in-review-since-august-24-any-update/20746/3",
+      "facts": [
+        "F23",
+        "F40"
+      ]
+    },
+    {
+      "title": "Users cannot authorize",
+      "symptom": "OAuth authorization reports that app permissions have changed or cannot be completed.",
+      "fix": "Check that the scope parameter includes the required permission; a reported case was fixed by removing the scope parameter.",
+      "contact": "https://devcommunity.pipedrive.com/t/oauth-authorization-shows-app-permissions-have-changed-cannot-complete-authorization/19967",
+      "facts": [
+        "F15",
+        "F16"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Private or internal use",
+      "when": "The app is for internal use or specific clients or partners without broader commercial distribution.",
+      "difference": "A Private App is for non-commercial use. Apps using API keys are limited to internal or private use by users of the same company.",
+      "facts": [
+        "F25",
+        "F48"
+      ]
+    },
+    {
+      "label": "Unlisted distribution",
+      "when": "You want to share an app directly with customers rather than show it publicly.",
+      "difference": "Users need the app URL to install it, but Marketplace Apps still need approval when distributed through other channels.",
+      "facts": [
+        "F29",
+        "F30",
+        "F49"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Marketplace review contact",
+      "url": "https://devcommunity.pipedrive.com/t/public-app-callpal-in-review-since-august-24-any-update/20746/3"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.pipedrive.com/tutorials/build-your-first-pipedrive-hello-world-app",
+      "title": "➤ Building Your First API App",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://devcommunity.pipedrive.com/t/oauth-authorization-shows-app-permissions-have-changed-cannot-complete-authorization/19967",
+      "title": "OAuth Authorization shows \"App permissions have changed\" - cannot complete authorization",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://support.pipedrive.com/en/article/adding-apps-to-other-users.md",
+      "title": "support.pipedrive.com/en/article/adding-apps-to-other-users.md",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://devcommunity.pipedrive.com/t/public-app-callpal-in-review-since-august-24-any-update/20746/3",
+      "title": "Public app \"CallPal\" in review since August 24 — any update?",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://devcommunity.pipedrive.com/t/is-enabling-the-installation-for-not-logged-in-users-a-requirement-to-get-an-unlisted-app-approved/4980",
+      "title": "Is enabling the installation for not-logged-in users a requirement to get an unlisted app approved?",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://devcommunity.pipedrive.com/t/public-app-review-pending-for-2-months/20728",
+      "title": "Public App Review Pending for 2+ Months",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://pipedrive.com/en/developer-agreement",
+      "title": "Pipedrive Developer Agreement",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "The tutorial says to have a Pipedrive sandbox account before starting.",
+      "quote": "Before we venture on a journey to build our first Pipedrive App, make sure you have a sandbox account",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "When requesting a Developer sandbox account, select the option indicating that you are building an app that integrates with Pipedrive to get access to Developer Hub.",
+      "quote": "When you request a Developer sandbox account, make sure you select the option \"I'm building an app that integrates with Pipedrive\" as this option gives you access to the Developer Hub.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "A Pipedrive OAuth app can be created from Developer Hub.",
+      "quote": "You can create a Pipedrive OAuth App from the Developer Hub.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Developer Hub is accessed through the profile icon, Tools and Integrations, and Developer Hub under Tools.",
+      "quote": "Clicking on Profile icon in the top right corner > Tools and Integrations > Developer Hub from the Tools section.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "A test app needs a name and callback URL.",
+      "quote": "For a test app, all you need to provide is the Name and callback URL.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "The sample app selects Deals with full access because it is expected to read and modify deals.",
+      "quote": "In our case, the sample app is expected to read and modify deals. Hence we select Deals - Full Access in the scopes section.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "Pipedrive apps use OAuth 2.0 for authorization to access data and perform operations through the REST API.",
+      "quote": "They use OAuth 2.0 for authorization which lets you access data and perform operations through the Pipedrive RESTful API.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "Creating the app generates a Client ID and Client Secret, which the tutorial says to put in the Glitch app's .env file.",
+      "quote": "Once you have successfully created the app, it would generate a Client ID and Client Secret that you need to copy and paste in the .env file of our Glitch app.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S1",
+      "topic": "admin_approval",
+      "text": "The tutorial says the user is asked to grant authorization during the OAuth flow; it does not specify that the user must be an administrator.",
+      "quote": "The OAuth flow will be initiated, and the user will be requested to grant authorization.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "A reply suggested that the app’s deals:full permission might need to be included in the scope parameter, or that the scope parameter could be omitted.",
+      "quote": "i can see that your app also has deals:full toggled in the developer hub ui , can you try either including it in the scope param you’re sending or omit sending the scope param",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The poster suspected the issue was that Basic information was enabled by default but absent from the scope parameter, and said removing the scope parameter fixed it.",
+      "quote": "I suspect my issue was related to the “Basic information” permission, which is enabled by default but wasn’t included in the scope parameter of the URL. I fixed it by removing the scope parameter from the URL entirely.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S3",
+      "topic": "admin_approval",
+      "text": "Only users with global admin permissions can add apps for other users.",
+      "quote": "This action is only available to users with global admin permissions.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "admin_approval",
+      "text": "Each user must install and authorize an integration to use it.",
+      "quote": "To use an integration, each user must install and authorize the app.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "admin_approval",
+      "text": "App permissions are approved per user, and installing the app grants it only to the installing admin's account.",
+      "quote": "These permissions are approved per user. When you click “Allow and install“, the app is installed only for your account.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S3",
+      "topic": "admin_approval",
+      "text": "Other selected users must authorize the app themselves to complete setup.",
+      "quote": "Other selected users must authorize the app themselves in Installed apps or through the email notification to complete setup.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "The poster said the delay was attributed to a high number of submissions.",
+      "quote": "They put the delay down to a high number of submissions.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S4",
+      "topic": "support_contact",
+      "text": "The poster recommended contacting marketplace.devs@pipedrive.com about an app stuck in review.",
+      "quote": "If your app is stuck in review, that address is what moved ours.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S5",
+      "topic": "pre_approval_limits",
+      "text": "Apps using API keys are only for internal or private use by users of the same company within Pipedrive.",
+      "quote": "Apps with API keys are only for internal/private use, meaning for users of the same company within Pipedrive.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S5",
+      "topic": "other",
+      "text": "Unlisted apps are not publicly shown; their URL must be shared directly with users.",
+      "quote": "Kindly note that unlisted apps will not be shown publicly. The URL has to be shared with the users directly",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S5",
+      "topic": "other",
+      "text": "Users who have the unlisted app URL can install it, and are assumed to know the app exists, such as because they are already customers.",
+      "quote": "Users who only have the URL can install the app & those users are assumed to possess knowledge of its existence (say, they are already your customers).",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S5",
+      "topic": "scopes",
+      "text": "OAuth lets developers define the level of access through scopes and is described as very secure compared with an API key.",
+      "quote": "It is recommended to stick to OAuth as it lets you define the level of access (through scopes) and as you rightfully mentioned, is very secure compared to API key.",
+      "verified": true
+    },
+    {
+      "id": "F39",
+      "sourceId": "S8",
+      "topic": "review_timeline",
+      "text": "On October 15, 2026, the author said the app had been in review for more than two months without feedback or an update.",
+      "quote": "It has been showing “In Review” ever since, and it’s now been more than 2 months without any reviewer feedback or update.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S8",
+      "topic": "review_timeline",
+      "text": "The author says support told them the app was in the review queue.",
+      "quote": "We were told that the app is in the review queue, but there hasn’t been any movement since then.",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S8",
+      "topic": "review_timeline",
+      "text": "The author says they understand reviews can take 10–15 business days, especially when there is a backlog.",
+      "quote": "I understand that reviews can take 10–15 business days, especially when there’s a backlog",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S8",
+      "topic": "review_timeline",
+      "text": "Another commenter said their app had been in review for more than 21 days on November 23, 2026.",
+      "quote": "We also submitted an App and it is in review for more then 21 days.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S9",
+      "topic": "create_app",
+      "text": "Developers may sign up for a sandbox account at developers.pipedrive.com.",
+      "quote": "Developer may sign-up for a sandbox account at https://developers.pipedrive.com/",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S9",
+      "topic": "pre_approval_limits",
+      "text": "A Private App is for non-commercial use, including internal use or use by specific clients or partners without broader commercial distribution.",
+      "quote": "“Private App” means the one or more applications that are developed by Developer and designed to interoperate with the Pipedrive Services for non-commercial use, including internal use by Developer or use by specific clients or partners without broader commercial distribution.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "Marketplace Apps must be submitted for Pipedrive approval whether listed on the Marketplace or distributed through other channels.",
+      "quote": "If Developer wishes to develop a Marketplace App (whether for listing on the Marketplace, or for distribution through other channels), Developer must submit the Marketplace App for approval by Pipedrive",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "Pipedrive's approval process is described in its Marketplace app approval process documentation.",
+      "quote": "as more particularly described at https://pipedrive.readme.io/docs/marketplace-app-approval-process.",
+      "verified": true
+    },
+    {
+      "id": "F53",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "Marketplace Apps must provide and maintain current company, contact, and client-support information.",
+      "quote": "provide and maintain accurate and current contact information in each Marketplace App, including full company name, contact information (including e-mail and phone number), details for contacting Developer’s client support, and any other information requested by Pipedrive",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "Developers must maintain an up-to-date webpage privacy policy that meets legal requirements and accurately describes data practices.",
+      "quote": "provide and maintain an up-to-date privacy policy on their webpage that (A) complies with all applicable laws and regulations and (B) accurately and completely describes the collection, processing, disclosure and use of Client Data and other information obtained from the Marketplace App",
+      "verified": true
+    },
+    {
+      "id": "F55",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "Marketplace listing information and documentation must accurately describe the app's functionality and usability.",
+      "quote": "ensure that any and all information provided for the listing and on the Marketplace App’s Marketplace page, and any and all documentation relating to the Marketplace App, accurately describes the Marketplace App including its functionality and usability",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "pipedrive",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/pipedrive",
+    "checkedOn": "2026-12-04"
+  }
+}

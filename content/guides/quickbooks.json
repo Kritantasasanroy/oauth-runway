@@ -1,0 +1,534 @@
+{
+  "schemaVersion": 1,
+  "slug": "quickbooks",
+  "name": "QuickBooks Online",
+  "provider": "Intuit",
+  "website": "https://quickbooks.intuit.com",
+  "category": "Payments & finance",
+  "composioToolkit": "quickbooks",
+  "status": "reviewed",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Create the app on Intuit's developer portal, fill in the app assessment questionnaire to get production keys, and ask each customer's QuickBooks admin to connect. App Store listing is optional and adds its own reviews.",
+  "assumes": "A product that reads and writes customers' QuickBooks Online data without an App Store listing.",
+  "approval": {
+    "gate": "questionnaire",
+    "gateFacts": [
+      "F60"
+    ],
+    "admin": "usually",
+    "adminFacts": [
+      "F65"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review is needed to connect once you have production keys; App Store listing is separate.",
+      "facts": [
+        "F2"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "The free Builder tier includes 500,000 CorePlus API calls a month; calls beyond that are blocked unless you move to a paid tier.",
+      "facts": [
+        "F64"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Create a developer account",
+          "detail": "Create an Intuit Developer account. This also creates a QuickBooks Online test company; you can create up to 10 sandbox companies.",
+          "link": "https://developer.intuit.com/app/developer/qbo/docs/develop/sdks-and-samples-collections/php",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F12"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create a QuickBooks app",
+          "detail": "In the Intuit Developer portal, create an app and enter its name. Select the scope your integration needs.",
+          "link": "https://developer.intuit.com/app/developer/qbo/docs/develop/sdks-and-samples-collections/php",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F10",
+            "F11"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Implement OAuth authorization",
+          "detail": "Have each user authorize the app to access their QuickBooks Online company data. Exchange the authorization code for tokens and use refresh tokens to obtain fresh access tokens after they expire.",
+          "link": "https://static.developer.intuit.com/output_html/qbo/docs/develop/authentication-and-authorization/oauth-2.0.html",
+          "minutes": {
+            "min": 60,
+            "max": 180
+          },
+          "facts": [
+            "F14",
+            "F16",
+            "F19"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Test with a sandbox company",
+          "detail": "Use the test company created with your developer account, or create a sandbox company, to develop and test the app.",
+          "link": "https://developer.intuit.com/app/developer/qbo/docs/develop/sdks-and-samples-collections/php",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F12",
+            "F17"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Complete the app assessment questionnaire",
+          "detail": "In your app's keys and credentials, switch to Production, add the app details and answer the compliance questionnaire.",
+          "link": "https://docs.codat.io/integrations/accounting/quickbooksonline/qbo-app-assessment-questionnaire",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F60",
+            "F62",
+            "F61"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Connect customer companies",
+          "detail": "Use the authorization flow in your product so each customer grants permission to access their QuickBooks Online company and data.",
+          "link": "https://static.developer.intuit.com/output_html/qbo/docs/develop/authentication-and-authorization/oauth-2.0.html",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F14",
+            "F19"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "An end-user licence agreement and a privacy policy.",
+      "facts": [
+        "F61"
+      ]
+    },
+    {
+      "text": "Your host domain, launch URL and disconnect URL.",
+      "facts": [
+        "F62"
+      ]
+    },
+    {
+      "text": "Answers on how you store credentials and handle token errors.",
+      "facts": [
+        "F63"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "A user can't connect",
+      "symptom": "A non-admin user cannot connect your app.",
+      "fix": "Ask the company's QuickBooks admin to connect it.",
+      "contact": null,
+      "facts": [
+        "F65"
+      ]
+    },
+    {
+      "title": "No production keys",
+      "symptom": "You only have development keys.",
+      "fix": "Finish the assessment questionnaire in the Compliance tab.",
+      "contact": null,
+      "facts": [
+        "F60"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "App Store listing",
+      "when": "You want QuickBooks users to find the app in the App Store.",
+      "difference": "Listing requires technical, security, and marketing reviews. The average time to pass technical review is about 20 days from its start, and listed apps undergo annual review.",
+      "facts": [
+        "F3",
+        "F24",
+        "F28",
+        "F33"
+      ]
+    },
+    {
+      "label": "Sales Orders",
+      "when": "The app needs to read or write Sales Orders.",
+      "difference": "This API is unavailable to Builder workspaces. Production use requires the app assessment and production keys; the workspace must reach a qualifying partner tier, the scopes must be enabled and requested, and Sales Orders must be turned on in the company.",
+      "facts": [
+        "F54",
+        "F56",
+        "F57",
+        "F58",
+        "F59"
+      ]
+    },
+    {
+      "label": "QuickBooks Online Accountant",
+      "when": "You want the app to appear in QuickBooks Online Accountant.",
+      "difference": "Intuit Single Sign-on is required for appearance in Accountant. You do not need QuickBooks Online Accountant to create and test an app intended for it.",
+      "facts": [
+        "F29",
+        "F39",
+        "F40"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/list-on-the-app-store",
+      "title": "developer.intuit.com",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/sdks-and-samples-collections/php",
+      "title": "Intuit Developer",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://static.developer.intuit.com/output_html/qbo/docs/develop/authentication-and-authorization/oauth-2.0.html",
+      "title": "Set up OAuth 2.0",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/list-on-the-app-store",
+      "title": "List your app on our marketplaces",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/list-on-the-app-store/technical-requirements",
+      "title": "Intuit Developer",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://help.developer.intuit.com/s/question/0D5TR00001bsykl0AA/how-can-a-private-quickbooks-online-plus-app-get-production-access-to-create-sales-orders?nocache=https://help.developer.intuit.com/s/question/0D5TR00001bsykl0AA/how-can-a-private-quickbooks-online-plus-app-get-production-access-to-create-sales-orders",
+      "title": "How can a private QuickBooks Online Plus app get production access to create sales orders?",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://docs.codat.io/integrations/accounting/quickbooksonline/qbo-app-assessment-questionnaire",
+      "title": "docs.codat.io/integrations/accounting/quickbooksonline/qbo-app-assessment-questionnaire",
+      "official": false
+    },
+    {
+      "id": "S11",
+      "url": "https://help.developer.intuit.com/s/article/platform-service-fees",
+      "title": "help.developer.intuit.com/s/article/platform-service-fees",
+      "official": true
+    },
+    {
+      "id": "S12",
+      "url": "https://quickbooks.intuit.com/learn-support/en-us/apps/disconnecting-an-app/00/238792",
+      "title": "quickbooks.intuit.com/learn-support/en-us/apps/disconnecting-an-app/00/238792",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "An app can be marketed privately without being listed or reviewed.",
+      "quote": "Remember, if you don't want to list your app to the QuickBooks App Store, you're free to market your app privately and skip the review.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "The review consists of technical, security, and marketing reviews.",
+      "quote": "The app review has three parts: a technical review, a security review, and a marketing review.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Create an app on the Intuit Developer portal to connect an application to a QuickBooks Online company.",
+      "quote": "To connect your application to a QuickBooks Online company, you need to create an app on the developer portal.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "The app creation flow asks the developer to enter an app name and select a scope.",
+      "quote": "Enter a name for your app and select Next. Select a scope, either Accounting or Payments, and select Done.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "Creating a developer account also creates a QuickBooks Online test company, and up to 10 sandbox companies can be created.",
+      "quote": "Creating a developer account also creates a QuickBooks Online test company (also referred to as a sandbox company). You can create up to 10 sandbox companies.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "A user must authorize the app through an authorization flow to access QuickBooks Online company data.",
+      "quote": "To access the data of a QuickBooks Online company, a user must authorize your app through an authorization flow.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "The authorization code is exchanged for an access or refresh token; refresh tokens are used to get fresh short-lived access tokens after they expire.",
+      "quote": "This authorization code is exchanged for an access or refresh token using the TokenEndpoint. We set the tokens into a session variable.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The tutorial says the developer is ready to develop an app with QuickBooks Online after completing its steps.",
+      "quote": "You are now set to develop your app with QuickBooks Online.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "other",
+      "text": "Users authorize the app by granting permission to access their QuickBooks Online company and its data.",
+      "quote": "The user gets redirected to an authorization page where they can give your app permission to access their QuickBooks Online company and its data.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "Apps must pass a three-part review to be listed on the QuickBooks App Store.",
+      "quote": "Apps need to pass a three part app review before we list them on the QuickBooks App Store.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S4",
+      "topic": "renewal",
+      "text": "Listed apps undergo an annual review on the anniversary of publication.",
+      "quote": "All apps listed on the QuickBooks App Store go through an annual review on the anniversary of publicatio to ensure they continue to meet Intuit’s standards.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "Single sign-on is not required for all apps, but Intuit Single Sign-on is required for appearance in QuickBooks Online Accountant.",
+      "quote": "Single sign-on isn’t required for all apps. However, it can make the authorization flow much easier for your end-users.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S5",
+      "topic": "review_timeline",
+      "text": "The average time to pass a technical review is about 20 days from its start; actual timing varies.",
+      "quote": "The average time to pass a technical review is about 20 days from the date it is initiated.",
+      "verified": true
+    },
+    {
+      "id": "F39",
+      "sourceId": "S5",
+      "topic": "review_steps",
+      "text": "Apps intended for QuickBooks Online Accountant must support Intuit single sign-on to appear in its apps tab.",
+      "quote": "Your app must support Intuit single sign-on in order to appear in the QuickBooks Online Accountant apps tab.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S5",
+      "topic": "prerequisite",
+      "text": "Developers do not need QuickBooks Online Accountant to create and test apps intended for it.",
+      "quote": "You don’t need to have QuickBooks Online Accountant in order to create and test apps intended for it.",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S9",
+      "topic": "prerequisite",
+      "text": "The Sales Order API is available to Silver, Gold, and Platinum partners, but Builder workspaces do not have access.",
+      "quote": "Intuit's Premium APIs page lists the Sales Order API for Silver, Gold and Platinum partners, and says Builder workspaces don't have access.",
+      "verified": true
+    },
+    {
+      "id": "F56",
+      "sourceId": "S9",
+      "topic": "scopes",
+      "text": "The sales order read and write scopes are not enabled automatically; after the workspace reaches a qualifying tier, they appear under Restricted scopes on the app's Permissions page.",
+      "quote": "The scopes sales.sales-order.read and sales.sales-order.write are not enabled automatically. Once your workspace is on a qualifying tier, they appear under Restricted scopes on the app's Permissions page.",
+      "verified": true
+    },
+    {
+      "id": "F57",
+      "sourceId": "S9",
+      "topic": "scopes",
+      "text": "The developer must enable the scopes on the Permissions page and add them to authorization requests.",
+      "quote": "You enable them there and add them to your authorization requests.",
+      "verified": true
+    },
+    {
+      "id": "F58",
+      "sourceId": "S9",
+      "topic": "prerequisite",
+      "text": "Sales Orders must be turned on in the QuickBooks company.",
+      "quote": "Sales Orders also has to be turned on in the QuickBooks company, which you already use in the browser.",
+      "verified": true
+    },
+    {
+      "id": "F59",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "Using the app in production requires completing the app assessment and getting production keys.",
+      "quote": "To use the app in production, you also need to complete the app assessment and get production keys.",
+      "verified": true
+    },
+    {
+      "id": "F60",
+      "sourceId": "S10",
+      "topic": "review_required",
+      "text": "Every app that wants production data must complete Intuit's assessment questionnaire.",
+      "quote": "All apps that intend to access QuickBooks Online production data must fill in a questionnaire as part of Intuit's app assessment process.",
+      "verified": true
+    },
+    {
+      "id": "F61",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "The questionnaire needs an end-user licence agreement and a privacy policy.",
+      "quote": "Add your app's end-user license agreement and privacy policy",
+      "verified": true
+    },
+    {
+      "id": "F62",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "Give your host domain, launch URL and disconnect URL.",
+      "quote": "Add your app's host domain, launch URL, and disconnect URL",
+      "verified": true
+    },
+    {
+      "id": "F63",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "The questionnaire asks how you store your client credentials.",
+      "quote": "Are the client ID and client secret for your app stored securely (i.e. not hardcoded within your app or displayed in browser console logs)?",
+      "verified": true
+    },
+    {
+      "id": "F64",
+      "sourceId": "S11",
+      "topic": "pre_approval_limits",
+      "text": "The free Builder tier includes 500,000 CorePlus calls a month; more are blocked.",
+      "quote": "The Builder tier will include 500,000 CorePlus API credits per month. Any CorePlus calls made above the included monthly credit will be blocked.",
+      "verified": true
+    },
+    {
+      "id": "F65",
+      "sourceId": "S12",
+      "topic": "admin_approval",
+      "text": "Only an admin of the QuickBooks company can connect an app.",
+      "quote": "Only QuickBooks Online Admin users can connect and manage apps for their company or firm.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "quickbooks",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "com.intuit.quickbooks.accounting",
+      "openid",
+      "profile",
+      "email",
+      "phone",
+      "address"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

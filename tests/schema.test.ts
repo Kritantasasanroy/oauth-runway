@@ -35,6 +35,7 @@ describe("guide record schema", () => {
     ],
     ["a reversed step time", (r) => (r.phases[0]!.steps[0]!.minutes = { min: 20, max: 5 }), /step s1 has/],
     ["repeated step ids", (r) => (r.phases[1]!.steps[0]!.id = "s1"), /step ids must be unique/],
+    ["an OAuth guide without any step", (r) => (r.phases = []), /needs a checklist/],
     ["phases out of order", (r) => r.phases.reverse(), /phases must appear once each/],
     ["an unverified fact", (r) => Object.assign(r.facts[0]!, { verified: false }), /facts\.0\.verified/],
     ["a slug with spaces", (r) => (r.slug = "drop box"), /slug/],

@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "slug": "workday",
+  "name": "Workday",
+  "provider": "Workday",
+  "website": "https://workday.com",
+  "category": "HR & recruiting",
+  "composioToolkit": "workday",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "medium",
+  "summary": "Workday lets developers create API clients in the Developer Site Console, then use the generated client ID and secret with selected REST API scopes. The facts give no review wait for this API-client path; each target tenant must be allowlisted by a Company Administrator.",
+  "assumes": "This guide assumes an agent or SaaS product uses a Workday API client to read and write data in customer tenants.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F1",
+      "F2",
+      "F4"
+    ],
+    "admin": "always",
+    "adminFacts": [
+      "F6",
+      "F7"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review wait is specified for this API-client path.",
+      "facts": [
+        "F1",
+        "F2",
+        "F6"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Get Developer Site access",
+          "detail": "Make sure you can access the Workday Developer Site before creating an API client.",
+          "link": "https://developer.workday.com/documentation/zwx1518028675482/CreateYourAPIClient",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F1",
+            "F14"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Choose REST API scopes",
+          "detail": "Identify the REST API resources your product will use. Use the REST API Explorer endpoint descriptions to find appropriate scopes.",
+          "link": "https://developer.workday.com/documentation/zwx1518028675482/CreateYourAPIClient",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F4",
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Create an API client",
+          "detail": "In the Developer Site Console, open API Clients and create a client. Workday generates a client ID and secret.",
+          "link": "https://developer.workday.com/documentation/zwx1518028675482/CreateYourAPIClient",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F1",
+            "F2"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Set redirect URL and scopes",
+          "detail": "Enter a secure redirect URL for OAuth authentication and select the scopes that match your product's functionality.",
+          "link": "https://developer.workday.com/documentation/zwx1518028675482/CreateYourAPIClient",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F3",
+            "F4"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Request tenant allowlisting",
+          "detail": "Have a Company Administrator add the customer's tenant to the API client's allowlist. The client ID must also be allowed on each target nondevelopment tenant.",
+          "link": "https://developer.workday.com/documentation/zwx1518028675482/CreateYourAPIClient",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F6",
+            "F7"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [
+    {
+      "title": "Tenant is not allowlisted",
+      "symptom": "The API client is not allowed on the target tenant.",
+      "fix": "Ask a Company Administrator to add the tenant to the API client's allowlist. For a nondevelopment tenant, have the administrator allow the client ID on that tenant.",
+      "contact": "https://developer.workday.com/documentation/zwx1518028675482/CreateYourAPIClient",
+      "facts": [
+        "F6",
+        "F7"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Built on Workday distribution",
+      "when": "You create and distribute a Built on Workday App to multiple customers.",
+      "difference": "This path requires Workday approval before distribution and Released promotion level for customer access. Submit through the Approval Status section of the Overview tab; the facts give no review duration.",
+      "facts": [
+        "F3",
+        "F17",
+        "F18",
+        "F22",
+        "F24",
+        "F29"
+      ]
+    },
+    {
+      "label": "Internal tenant use",
+      "when": "You are migrating an API client to an implementation or production tenant.",
+      "difference": "The client ID must be allowed on the target tenant by a Company Administrator.",
+      "facts": [
+        "F6",
+        "F7"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.workday.com/documentation/zwx1518028675482/CreateYourAPIClient",
+      "title": "developer.workday.com/documentation/zwx1518028675482/CreateYourAPIClient",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developer.workday.com/documentation/GUID-14830fd0-75ea-44a8-990a-ecaed15f494e/StepsDistributeBuiltonWorkdayAppsforIntegrations",
+      "title": "developer.workday.com/documentation/GUID-14830fd0-75ea-44a8-990a-ecaed15f494e/StepsDistributeBuiltonWorkdayAppsforInt...",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.workday.com/documentation/GUID-dbf7dcc5-c295-45f2-a124-cefc8d6ac089/ConceptBuiltonWorkdayApps",
+      "title": "developer.workday.com/documentation/GUID-dbf7dcc5-c295-45f2-a124-cefc8d6ac089/ConceptBuiltonWorkdayApps",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Create and manage the API client from API Clients in the Developer Site Console.",
+      "quote": "From the Console section of the Developer Site menu, select API Clients to create and manage API clients.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "After creating the client, Workday Extend generates a client ID and secret for accessing its REST APIs.",
+      "quote": "After you create your client, Workday Extend generates your client ID and secret for accessing the Workday Extend REST APIs.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "Enter a secure redirect URL for OAuth authentication.",
+      "quote": "Enter a secure URL for OAuth to redirect your app users during authentication.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "Select one or more scopes that apply to the client's functionality.",
+      "quote": "Select 1 or more scopes that apply to the functionality of your client.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "The REST API Explorer endpoint descriptions identify appropriate scopes for the REST API resources the client will use.",
+      "quote": "In the REST API Explorer, view the REST API resources you want your API client to use. You'll find the appropriate scopes in the endpoint descriptions.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "admin_approval",
+      "text": "A Company Administrator must add a tenant to or remove it from an API client's allowlist.",
+      "quote": "Only a Company Administrator can add or remove tenants from an API client's allowlist.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "When migrating the client to a nondevelopment tenant, such as an implementation or production tenant, the client ID must be allowed on the target tenant.",
+      "quote": "When you migrate your client to a nondevelopment tenant such as an implementation or production tenant, you must allow the client ID on the target tenant.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "The developer must have access to the Workday Developer Site.",
+      "quote": "Access to the Workday Developer Site.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Submit the app for review using the button in the Approval Status section of the Overview tab.",
+      "quote": "In the Approval Status section of the Overview tab, click the Submit to Review button.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "The documented distribution steps require Workday approval before promoting the app to Production release.",
+      "quote": "After Workday approves your app, promote the app to Production release.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S4",
+      "topic": "create_app",
+      "text": "Apps can be created in Workday Extend and Workday Orchestrate for Integrations and distributed to multiple customers.",
+      "quote": "You can create apps in Workday Extend and Workday Orchestrate for Integrations and distribute them to multiple customers.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "Producers can distribute apps only after Workday approval.",
+      "quote": "Producers can distribute apps only after approval by Workday.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "Customers can access a Built on Workday App only at Released promotion level.",
+      "quote": "Customers can only access a Built on Workday App when it's at Released promotion level.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "workday",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "System"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/workday",
+    "checkedOn": "2026-12-04"
+  }
+}

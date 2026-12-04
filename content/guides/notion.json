@@ -6,25 +6,22 @@
   "website": "https://notion.com",
   "category": "Productivity",
   "composioToolkit": "notion",
-  "status": "generated",
+  "status": "reviewed",
   "checkedOn": "2026-12-04",
   "oauth": "offered",
   "confidence": "high",
-  "summary": "Create a public OAuth integration with an installation scope of Any workspace, then configure its redirect URIs and needed capabilities. Users authorize individually; Marketplace review is not required for the OAuth flow.",
-  "assumes": "This guide assumes a public integration that reads and writes data in users’ workspaces outside the developer’s organization.",
+  "summary": "Create a public OAuth connection with an Any workspace installation scope, configure redirect URIs and capabilities, and let each user authorize it. Marketplace review is not required to start authorization; listing is optional.",
+  "assumes": "This guide assumes a public OAuth connection that reads and writes data in workspaces outside the developer’s organization.",
   "approval": {
-    "gate": "none",
+    "gate": "listing_only",
     "gateFacts": [
-      "F7",
-      "F12",
-      "F24",
-      "F44"
+      "F19",
+      "F23"
     ],
-    "admin": "never",
+    "admin": "sometimes",
     "adminFacts": [
-      "F10",
-      "F15",
-      "F48"
+      "F1",
+      "F2"
     ],
     "flags": {
       "businessVerification": false,
@@ -36,10 +33,9 @@
     "wait": {
       "minBusinessDays": null,
       "maxBusinessDays": null,
-      "note": "No review wait is specified for the OAuth flow.",
+      "note": "No review is needed to connect users; only a Marketplace listing is reviewed.",
       "facts": [
-        "F12",
-        "F24"
+        "F19"
       ]
     },
     "milestones": []
@@ -47,34 +43,42 @@
   "beforeApproval": [],
   "phases": [
     {
-      "phase": "create",
+      "phase": "prepare",
       "steps": [
         {
           "id": "s1",
-          "title": "Create a public connection",
-          "detail": "In the Developer portal, create a new connection. Choose an installation scope of Any workspace so users in any workspace can authorize it.",
-          "link": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
+          "title": "Choose the installation scope",
+          "detail": "Choose Any workspace for a public connection that users can install in any workspace. The scope cannot be changed after creation.",
+          "link": "https://developers.notion.com/guides/get-started/authorization",
           "minutes": {
             "min": 5,
-            "max": 15
+            "max": 10
           },
           "facts": [
-            "F1",
-            "F7",
-            "F44"
+            "F54",
+            "F64",
+            "F65",
+            "F68"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
         {
           "id": "s2",
-          "title": "Choose OAuth authentication",
-          "detail": "When configuring the integration, select OAuth as the authentication method.",
+          "title": "Create an OAuth connection",
+          "detail": "In Notion’s Developer portal, select New connection and choose OAuth as the authentication method. Set the installation scope to Any workspace.",
           "link": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
           "minutes": {
-            "min": 2,
-            "max": 5
+            "min": 10,
+            "max": 20
           },
           "facts": [
-            "F2"
+            "F5",
+            "F6",
+            "F54"
           ]
         }
       ]
@@ -84,29 +88,31 @@
       "steps": [
         {
           "id": "s3",
-          "title": "Set redirect URIs",
-          "detail": "Enter the redirect URIs in the OAuth configuration section.",
-          "link": "https://developers.notion.com/guides/authorization/overview",
+          "title": "Add redirect URIs",
+          "detail": "Enter one or more redirect URIs in the OAuth configuration when creating the connection.",
+          "link": "https://developers.notion.com/guides/get-started/authorization",
           "minutes": {
             "min": 5,
-            "max": 15
+            "max": 10
           },
           "facts": [
-            "F3",
-            "F13"
+            "F17",
+            "F55",
+            "F66"
           ]
         },
         {
           "id": "s4",
-          "title": "Choose required capabilities",
-          "detail": "On the Configuration tab, choose the capabilities the app needs.",
+          "title": "Choose capabilities",
+          "detail": "On the Configuration tab, select the capabilities the connection needs.",
           "link": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
           "minutes": {
             "min": 5,
             "max": 15
           },
           "facts": [
-            "F4"
+            "F10",
+            "F56"
           ]
         }
       ]
@@ -116,17 +122,32 @@
       "steps": [
         {
           "id": "s5",
-          "title": "Test individual authorization",
-          "detail": "Run the OAuth flow and confirm that each user authorizes the connection. Users select pages in the OAuth page picker.",
-          "link": "https://developers.notion.com/docs/getting-started",
+          "title": "Complete OAuth authorization",
+          "detail": "Have a user authorize the connection and select pages or databases to grant access to. Exchange the temporary authorization code for an access token; Notion also returns a refresh token.",
+          "link": "https://developers.notion.com/guides/get-started/authorization",
           "minutes": {
             "min": 10,
-            "max": 30
+            "max": 20
           },
           "facts": [
-            "F10",
-            "F15",
-            "F48"
+            "F58",
+            "F59",
+            "F69",
+            "F70",
+            "F71"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Handle API rate limits",
+          "detail": "Handle HTTP 429 and 529 responses and respect the Retry-After response header.",
+          "link": "https://developers.notion.com/reference/request-limits",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F49"
           ]
         }
       ]
@@ -135,17 +156,19 @@
       "phase": "launch",
       "steps": [
         {
-          "id": "s6",
-          "title": "Use returned tokens",
-          "detail": "Use the access token tied to the authorizing user. The OAuth response also includes a refresh token that can generate a new access token.",
+          "id": "s7",
+          "title": "Let each user authorize",
+          "detail": "Each user who wants to use the connection must authorize it individually. Users select which pages to grant it access to.",
           "link": "https://developers.notion.com/guides/authorization/overview",
           "minutes": {
             "min": 5,
-            "max": 15
+            "max": 10
           },
           "facts": [
-            "F5",
-            "F16"
+            "F12",
+            "F20",
+            "F63",
+            "F69"
           ]
         }
       ]
@@ -154,73 +177,96 @@
   "reviewNeeds": [],
   "blockers": [
     {
-      "title": "Wrong installation scope",
-      "symptom": "A connection restricted to selected workspaces cannot be installed outside those workspaces.",
-      "fix": "Create a new integration with an installation scope of Any workspace; installation scope cannot be changed after creation.",
-      "contact": null,
+      "title": "Workspace approval settings",
+      "symptom": "A user may be unable to install the connection if the workspace allows only approved or Notion-verified connections, or if its approval settings do not allow the connection.",
+      "fix": "Check the workspace’s connection approval settings and whether the developer allows that workspace.",
+      "contact": "https://notion.com/help/enterprise-connection-settings",
       "facts": [
-        "F6",
-        "F8",
-        "F14"
+        "F1",
+        "F2"
       ]
     },
     {
-      "title": "Rate limits reached",
-      "symptom": "API requests may be subject to per-connection, per-workspace, or endpoint-specific rate limits.",
-      "fix": "Account for the applicable rate limits when making API requests.",
+      "title": "Rate limit exceeded",
+      "symptom": "Requests that exceed a rate limit return HTTP 429 with a rate-limited error code.",
+      "fix": "Handle HTTP 429 and 529 responses and respect the Retry-After response header.",
       "contact": "https://developers.notion.com/reference/request-limits",
       "facts": [
-        "F38"
+        "F48",
+        "F49"
+      ]
+    },
+    {
+      "title": "Wrong installation scope",
+      "symptom": "Other workspaces cannot install your connection.",
+      "fix": "The scope is fixed at creation. Create a new connection with Any workspace.",
+      "contact": null,
+      "facts": [
+        "F9",
+        "F18"
       ]
     }
   ],
   "paths": [
     {
       "label": "Marketplace listing",
-      "when": "Use this path if you want the public connection listed in the Marketplace.",
-      "difference": "Listing is optional and requires review. Submit a complete listing; Notion expects to respond by email within 5–10 business days. Only public connections with an Any workspace scope are eligible.",
+      "when": "If you want the connection listed in the Marketplace.",
+      "difference": "Listing is optional for OAuth use. Only public connections with Any workspace scope are eligible, and each listing is reviewed. The team expects to respond by email within 5–10 business days after submission.",
       "facts": [
-        "F17",
-        "F20",
-        "F21",
         "F22",
         "F24",
-        "F27",
-        "F29"
+        "F30",
+        "F32",
+        "F41"
       ]
     },
     {
       "label": "Selected workspaces",
-      "when": "Use this path for an integration limited to selected workspaces.",
-      "difference": "The connection can be installed only in those workspaces and cannot be listed in the Marketplace.",
+      "when": "If the connection is intended only for selected workspaces.",
+      "difference": "Choose the selected-workspace scope at creation. The connection is limited to those workspaces and cannot be listed on the Marketplace; changing to Any workspace requires a new integration.",
       "facts": [
-        "F6",
-        "F28"
+        "F7",
+        "F9",
+        "F16",
+        "F18",
+        "F25"
       ]
     },
     {
-      "label": "Security and Compliance partner",
-      "when": "Use this path for a security or compliance integration for shared customers.",
-      "difference": "This is a separate partner program with eligibility requirements. The program is not accepting new applications right now.",
+      "label": "Internal use",
+      "when": "If the connection is for internal use.",
+      "difference": "Business and Enterprise workspace owners can control who can create internal connections and tokens.",
       "facts": [
-        "F41",
-        "F42",
-        "F43"
+        "F3",
+        "F25"
+      ]
+    },
+    {
+      "label": "Security and Compliance Partner Program",
+      "when": "If you are pursuing the partner program.",
+      "difference": "Applicants need shared Notion customers, a supported security and compliance use case, and an integration for shared customers. The program is not currently accepting new applications.",
+      "facts": [
+        "F50",
+        "F52"
+      ]
+    },
+    {
+      "label": "Marketplace review time",
+      "when": "You also want to be listed.",
+      "difference": "Notion expects to respond within 5-10 business days.",
+      "facts": [
+        "F32"
       ]
     }
   ],
   "contacts": [
     {
-      "label": "OAuth integration overview",
+      "label": "OAuth integration guide",
       "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview"
     },
     {
-      "label": "Authorization overview",
-      "url": "https://developers.notion.com/guides/authorization/overview"
-    },
-    {
-      "label": "Marketplace listing guide",
-      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing"
+      "label": "Enterprise connection settings",
+      "url": "https://notion.com/help/enterprise-connection-settings"
     },
     {
       "label": "API request limits",
@@ -230,44 +276,56 @@
   "sources": [
     {
       "id": "S1",
+      "url": "https://notion.com/help/enterprise-connection-settings",
+      "title": "notion.com",
+      "official": true
+    },
+    {
+      "id": "S2",
       "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
       "title": "OAuth integrations",
       "official": true
     },
     {
-      "id": "S2",
+      "id": "S3",
       "url": "https://developers.notion.com/guides/authorization/overview",
       "title": "Authorization",
       "official": true
     },
     {
-      "id": "S3",
+      "id": "S4",
       "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
-      "title": "List on the Marketplace",
+      "title": "developers.notion.com",
       "official": true
     },
     {
-      "id": "S4",
+      "id": "S5",
       "url": "https://developers.notion.com/guides/get-started/marketplace-listing.md",
       "title": "developers.notion.com/guides/get-started/marketplace-listing.md",
       "official": true
     },
     {
-      "id": "S5",
+      "id": "S6",
       "url": "https://developers.notion.com/reference/request-limits",
       "title": "Request limits",
       "official": true
     },
     {
-      "id": "S6",
+      "id": "S7",
       "url": "https://notion.com/partners/security-compliance-partner-program",
       "title": "Your connected workspace for wiki, docs & projects | Notion",
       "official": true
     },
     {
-      "id": "S8",
-      "url": "https://developers.notion.com/docs/getting-started",
-      "title": "Connections and tokens",
+      "id": "S9",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+      "title": "developers.notion.com",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.notion.com/guides/get-started/authorization",
+      "title": "Authorization",
       "official": true
     }
   ],
@@ -275,225 +333,305 @@
     {
       "id": "F1",
       "sourceId": "S1",
-      "topic": "create_app",
-      "text": "Create an OAuth integration from Developer connections in the Developer portal by selecting New connection.",
-      "quote": "Go to [Developer connections](https://app.notion.com/developers/connections) in the Developer portal and select **New connection**.",
+      "topic": "admin_approval",
+      "text": "Enterprise workspace owners can set policies that allow only approved or Notion-verified connections.",
+      "quote": "Workspace aApproved or Notion verified : Approved or Notion-verified connections are allowed.",
       "verified": true
     },
     {
       "id": "F2",
       "sourceId": "S1",
-      "topic": "create_app",
-      "text": "Choose OAuth as the authentication method when configuring the integration.",
-      "quote": "Under **Authentication method**, choose **OAuth**, and add your [redirect URIs](https://www.oauth.com/oauth2-servers/redirect-uris/).",
+      "topic": "admin_approval",
+      "text": "A connection can be installed only if the developer allows the workspace and the workspace’s approval settings allow it.",
+      "quote": "For someone in your workspace to install a connection, both have to allow it. Your workspace has to be on the developer's list, and your approval settings have to allow the connection.",
       "verified": true
     },
     {
       "id": "F3",
       "sourceId": "S1",
-      "topic": "redirect_uri",
-      "text": "The integration configuration requires redirect URIs.",
-      "quote": "Under **Authentication method**, choose **OAuth**, and add your [redirect URIs](https://www.oauth.com/oauth2-servers/redirect-uris/).",
-      "verified": true
-    },
-    {
-      "id": "F4",
-      "sourceId": "S1",
-      "topic": "scopes",
-      "text": "Choose the capabilities the app needs on the Configuration tab.",
-      "quote": "Choose the [capabilities](/reference/capabilities) your app needs on the **Configuration** tab.",
+      "topic": "admin_approval",
+      "text": "Business and Enterprise workspace owners can control who can create internal connections and tokens.",
+      "quote": "Business and Enterprise workspace owners can control who can create internal connections, personal access tokens and custom MCP servers.",
       "verified": true
     },
     {
       "id": "F5",
-      "sourceId": "S1",
-      "topic": "tokens",
-      "text": "The app uses an access token tied to the user who authorized it.",
-      "quote": "Your app uses an access token tied to that user.",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Create the connection in Notion’s Developer portal by selecting New connection.",
+      "quote": "Go to Developer connections in the Developer portal and select **New connection**.",
       "verified": true
     },
     {
       "id": "F6",
-      "sourceId": "S1",
-      "topic": "pre_approval_limits",
-      "text": "An integration restricted to selected workspaces can only be installed in those workspaces and cannot be listed on the Marketplace.",
-      "quote": "Only those workspaces can install it, and it cannot be listed on the Marketplace.",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Choose OAuth as the authentication method and provide redirect URIs when configuring the integration.",
+      "quote": "Under **Authentication method**, choose **OAuth**, and add your [redirect URIs](https://www.oauth.com/oauth2-servers/redirect-uris/).",
       "verified": true
     },
     {
       "id": "F7",
-      "sourceId": "S1",
-      "topic": "other",
-      "text": "To make the app available to any workspace, create a public integration.",
-      "quote": "To make your app available to any workspace, create a [public integration](/guides/connections-and-tokens/public-integrations/overview).",
+      "sourceId": "S2",
+      "topic": "pre_approval_limits",
+      "text": "An integration limited to selected workspaces can only be installed in those workspaces and cannot be listed on the Marketplace.",
+      "quote": "Only those workspaces can install it, and it cannot be listed on the Marketplace.",
       "verified": true
     },
     {
-      "id": "F8",
-      "sourceId": "S1",
+      "id": "F9",
+      "sourceId": "S2",
       "topic": "other",
-      "text": "Installation scope cannot be changed after the integration is created; a new integration is needed to make it available to any workspace later.",
+      "text": "Installation scope cannot be changed after creation; a new integration is needed to make the app available to any workspace later.",
       "quote": "Installation scope cannot be changed after creation. If you later need to make the app available to any workspace, create a new integration.",
       "verified": true
     },
     {
       "id": "F10",
-      "sourceId": "S1",
-      "topic": "admin_approval",
-      "text": "Each user who wants to use the OAuth integration must complete the authorization flow individually.",
-      "quote": "If multiple members in a workspace want to use the same OAuth integration, each user needs to complete the authorization flow individually.",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Choose the capabilities the app needs on the Configuration tab.",
+      "quote": "Choose the [capabilities](https://developers.notion.com/reference/capabilities.md) your app needs on the **Configuration** tab.",
       "verified": true
     },
     {
       "id": "F12",
       "sourceId": "S2",
-      "topic": "review_required",
-      "text": "Marketplace submission or review is not required to start the authorization flow.",
-      "quote": "You can start authorization as soon as you configure the integration’s client credentials and redirect URI; Marketplace submission or review is not required.",
-      "verified": true
-    },
-    {
-      "id": "F13",
-      "sourceId": "S2",
-      "topic": "redirect_uri",
-      "text": "Specify redirect URIs in the OAuth configuration section when creating the integration.",
-      "quote": "Fill out the form with your connection details, including your redirect URI(s) under the OAuth configuration section and the connection’s installation scope",
-      "verified": true
-    },
-    {
-      "id": "F14",
-      "sourceId": "S2",
-      "topic": "pre_approval_limits",
-      "text": "The installation scope cannot be changed after creation.",
-      "quote": "This can’t be changed after creation.",
-      "verified": true
-    },
-    {
-      "id": "F15",
-      "sourceId": "S2",
       "topic": "admin_approval",
-      "text": "Each prospective user must individually authorize the connection to use it.",
-      "quote": "Unlike internal connections, if multiple members in a workspace want to use an OAuth integration, each prospective user needs to individually follow the auth flow for the connection.",
+      "text": "Each user authorizes the app separately and selects which pages to grant it access to.",
+      "quote": "The user selects which pages to grant the connection access to using the page picker.",
       "verified": true
     },
     {
       "id": "F16",
-      "sourceId": "S2",
-      "topic": "tokens",
-      "text": "The OAuth response includes access and refresh tokens; the refresh token is used to generate a new access token.",
-      "quote": "The `refresh_token` will be used to refresh the access token, which generates a new `access_token`.",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "Public integrations can be installed in any workspace; scoped integrations are limited to selected workspaces.",
+      "quote": "An OAuth integration can be installed in any Notion workspace within its installation scope — a specific set chosen at creation time for scoped integrations, or any workspace for public integrations.",
       "verified": true
     },
     {
       "id": "F17",
       "sourceId": "S3",
-      "topic": "prerequisite",
-      "text": "Only public connections with an installation scope of Any workspace can be listed in the Marketplace.",
-      "quote": "Only public connections with an installation scope of Any workspace can be listed on the Marketplace.",
+      "topic": "redirect_uri",
+      "text": "Provide redirect URIs in the OAuth configuration when creating the integration.",
+      "quote": "Fill out the form with your connection details, including your redirect URI(s) under the OAuth configuration section and the connection's installation scope",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "other",
+      "text": "Choose the installation scope at creation; it cannot be changed afterward.",
+      "quote": "This can't be changed after creation.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Marketplace submission or review is not required to begin OAuth authorization.",
+      "quote": "You can start authorization as soon as you configure the integration’s client credentials and redirect URI; Marketplace submission or review is not required.",
       "verified": true
     },
     {
       "id": "F20",
       "sourceId": "S3",
-      "topic": "review_steps",
-      "text": "Before submission, the developer should ensure all listing details are complete and accurate.",
-      "quote": "Review all listing details to ensure they are complete and accurate.",
+      "topic": "admin_approval",
+      "text": "Each prospective user must individually authorize the OAuth integration to use it in a workspace.",
+      "quote": "Unlike internal connections, if multiple members in a workspace want to use an OAuth integration, each prospective user needs to individually follow the auth flow for the connection.",
       "verified": true
     },
     {
-      "id": "F21",
-      "sourceId": "S3",
+      "id": "F22",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "Marketplace listing is separate from building a public connection, and listing is optional for using its OAuth flow.",
+      "quote": "Listing your connection there puts it in front of every Notion user — and it's a separate step from building the connection itself, so you can ship whenever you're ready.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "A public connection can be used via OAuth without being listed on the Marketplace.",
+      "quote": "Public connections work independently of Marketplace listings. Listing on the Marketplace is optional and helps your connection reach a wider audience, but your connection can be used via its OAuth flow without being listed.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "Only public connections with an installation scope of Any workspace can be listed.",
+      "quote": "Only public connections with an installation scope of **Any workspace** can be listed on the Marketplace.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "Internal connections and OAuth integrations limited to selected workspaces are not eligible for Marketplace listing.",
+      "quote": "Internal connections and [OAuth integrations](https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview) limited to selected workspaces aren't eligible.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S4",
       "topic": "review_required",
       "text": "The Notion team reviews every listing submission.",
       "quote": "The Notion team reviews every listing submission.",
       "verified": true
     },
     {
-      "id": "F22",
-      "sourceId": "S3",
+      "id": "F32",
+      "sourceId": "S4",
       "topic": "review_timeline",
-      "text": "Notion expects to respond by email within 5–10 business days after submission.",
+      "text": "After submission, the team expects to respond by email within 5–10 business days.",
       "quote": "After submission, expect to hear back from our team within 5-10 business days via email.",
       "verified": true
     },
     {
-      "id": "F24",
-      "sourceId": "S3",
-      "topic": "other",
-      "text": "A connection can be used through its OAuth flow without being listed in the Marketplace.",
-      "quote": "Listing on the Marketplace is optional and helps your connection reach a wider audience, but your connection can be used via its OAuth flow without being listed.",
-      "verified": true
-    },
-    {
-      "id": "F27",
-      "sourceId": "S4",
-      "topic": "prerequisite",
-      "text": "Only public connections with an installation scope of Any workspace are eligible for Marketplace listing.",
-      "quote": "Only public connections with an installation scope of **Any workspace** can be listed on the Marketplace.",
-      "verified": true
-    },
-    {
-      "id": "F28",
-      "sourceId": "S4",
-      "topic": "prerequisite",
-      "text": "OAuth integrations limited to selected workspaces are not eligible for Marketplace listing.",
-      "quote": "Internal connections and [OAuth integrations](https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview) limited to selected workspaces aren't eligible.",
-      "verified": true
-    },
-    {
-      "id": "F29",
-      "sourceId": "S4",
-      "topic": "other",
-      "text": "Marketplace listing is optional; public connections work independently of listings.",
-      "quote": "Listing on the Marketplace is optional and helps your connection reach a wider audience, but your connection can be used via its OAuth flow without being listed.",
-      "verified": true
-    },
-    {
-      "id": "F38",
-      "sourceId": "S5",
-      "topic": "rate_limits",
-      "text": "The API enforces per-connection and per-workspace rate limits, and some endpoints have separate limits.",
-      "quote": "The Notion API enforces two rate limits: a per-connection limit and a per-workspace limit. Some endpoints also have their own limit.",
-      "verified": true
-    },
-    {
       "id": "F41",
-      "sourceId": "S6",
-      "topic": "prerequisite",
-      "text": "Eligible partners must reach a threshold of shared Notion customers, specialize in a supported use case, and plan to build an integration for shared customers.",
-      "quote": "Eligible Security and Compliance partners will need to reach a threshold of shared customers of Notion, specialize in a supported security and compliance use case as outlined on this page, and have plans to build a Notion integration for shared customers.",
-      "verified": true
-    },
-    {
-      "id": "F42",
-      "sourceId": "S6",
-      "topic": "review_timeline",
-      "text": "The program is not accepting new applications right now; the page says applicants can share information and Notion will reach out when it reopens.",
-      "quote": "We're not accepting new applications to the Security and Compliance Partner Program right now. If you'd like, you can still share more about your company and integration in the form above, and we'll reach out as soon as the program reopens.",
-      "verified": true
-    },
-    {
-      "id": "F43",
-      "sourceId": "S6",
+      "sourceId": "S5",
       "topic": "other",
-      "text": "The page describes a Security and Compliance partner program for specific security and compliance use cases.",
-      "quote": "If you're building towards one of these use cases, you may be eligible to join Notion's Security & Compliance partner program.",
-      "verified": true
-    },
-    {
-      "id": "F44",
-      "sourceId": "S8",
-      "topic": "other",
-      "text": "A public integration lets users in any workspace authorize the app through OAuth.",
-      "quote": "Use a public integration so users in any workspace can authorize your app through OAuth.",
+      "text": "A public connection does not need a Marketplace listing and can be used through its OAuth flow without one.",
+      "quote": "Public connections work independently of Marketplace listings. Listing on the Marketplace is optional and helps your connection reach a wider audience, but your connection can be used via its OAuth flow without being listed.",
       "verified": true
     },
     {
       "id": "F48",
-      "sourceId": "S8",
+      "sourceId": "S6",
+      "topic": "rate_limits",
+      "text": "Requests exceeding a rate limit return an HTTP 429 response and a rate-limited error code.",
+      "quote": "Requests that exceed a limit return a \"rate_limited\" error code and an HTTP 429 response.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S6",
+      "topic": "rate_limits",
+      "text": "Connections should handle HTTP 429 and 529 responses and respect the Retry-After response header.",
+      "quote": "Connections should handle HTTP 429 and 529 responses and respect the `Retry-After` response header.",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S7",
+      "topic": "prerequisite",
+      "text": "Eligible program partners must reach a threshold of shared Notion customers, specialize in a supported security and compliance use case, and plan to build an integration for shared customers.",
+      "quote": "Eligible Security and Compliance partners will need to reach a threshold of shared customers of Notion, specialize in a supported security and compliance use case as outlined on this page, and have plans to build a Notion integration for shared customers.",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S7",
+      "topic": "review_timeline",
+      "text": "The page says the program is not currently accepting new applications and that interested companies may share information and be contacted when it reopens.",
+      "quote": "We're not accepting new applications to the Security and Compliance Partner Program right now. If you'd like, you can still share more about your company and integration in the form above, and we'll reach out as soon as the program reopens.",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S9",
+      "topic": "create_app",
+      "text": "Choose OAuth as the authentication method and set the installation scope to Any workspace.",
+      "quote": "Under Authentication method, choose OAuth. Add your redirect URIs, set Installable in to Any workspace, and select Create connection.",
+      "verified": true
+    },
+    {
+      "id": "F55",
+      "sourceId": "S9",
+      "topic": "redirect_uri",
+      "text": "Add redirect URIs when creating the connection.",
+      "quote": "Add your redirect URIs, set Installable in to Any workspace, and select Create connection.",
+      "verified": true
+    },
+    {
+      "id": "F56",
+      "sourceId": "S9",
+      "topic": "scopes",
+      "text": "Choose the connection’s capabilities on the Configuration tab after creation.",
+      "quote": "After creation, choose the connection's capabilities on the Configuration tab.",
+      "verified": true
+    },
+    {
+      "id": "F58",
+      "sourceId": "S9",
+      "topic": "tokens",
+      "text": "After approval, Notion redirects the user to the redirect URI with a temporary authorization code.",
+      "quote": "After the user approves, Notion redirects them to your redirect URI with a temporary authorization code.",
+      "verified": true
+    },
+    {
+      "id": "F59",
+      "sourceId": "S9",
+      "topic": "tokens",
+      "text": "The connection exchanges the authorization code for an access token used for subsequent API requests on the user’s behalf.",
+      "quote": "Your connection exchanges the code for an access token, which is used for all subsequent API requests on behalf of that user.",
+      "verified": true
+    },
+    {
+      "id": "F63",
+      "sourceId": "S9",
       "topic": "other",
-      "text": "Each user grants access during authorization and selects pages in the OAuth page picker.",
-      "quote": "Each user selects pages in the OAuth page picker when authorizing the app.",
+      "text": "Each user who wants to use the same OAuth integration in a workspace must authorize it individually.",
+      "quote": "If multiple members in a workspace want to use the same OAuth integration, each user needs to complete the authorization flow individually.",
+      "verified": true
+    },
+    {
+      "id": "F64",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "Choose an installation scope when creating the integration: any workspace or one or more selected workspaces.",
+      "quote": "Fill out the form with your connection details, including your redirect URI(s) under the OAuth configuration section and the connection's installation scope — either Any workspace or Or select 1 or more workspaces.",
+      "verified": true
+    },
+    {
+      "id": "F65",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "The installation scope cannot be changed after the integration is created.",
+      "quote": "This can't be changed after creation.",
+      "verified": true
+    },
+    {
+      "id": "F66",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "Enter one or more redirect URIs in the OAuth configuration when creating the integration.",
+      "quote": "Fill out the form with your connection details, including your redirect URI(s) under the OAuth configuration section",
+      "verified": true
+    },
+    {
+      "id": "F68",
+      "sourceId": "S10",
+      "topic": "pre_approval_limits",
+      "text": "Public integrations can be installed in any workspace.",
+      "quote": "An OAuth integration can be installed in any Notion workspace within its installation scope — a specific set chosen at creation time for scoped integrations, or any workspace for public integrations.",
+      "verified": true
+    },
+    {
+      "id": "F69",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "During authorization, users can select pages to grant the connection access to or cancel the request.",
+      "quote": "A user can either select pages to grant the connection access to, or cancel the request.",
+      "verified": true
+    },
+    {
+      "id": "F70",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "The authorization page picker lets users select pages and databases they have full access to.",
+      "quote": "The page picker only displays pages or databases to which a user has full access, because a user needs full access to a resource in order to be able to share it with a connection.",
+      "verified": true
+    },
+    {
+      "id": "F71",
+      "sourceId": "S10",
+      "topic": "tokens",
+      "text": "The authorization code is exchanged for an access token, and Notion also returns a refresh token.",
+      "quote": "Notion responds to the request with an access_token, refresh_token, and additional information.",
       "verified": true
     }
   ],

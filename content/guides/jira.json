@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 1,
+  "slug": "jira",
+  "name": "Jira",
+  "provider": "Atlassian",
+  "website": "https://www.atlassian.com/software/jira",
+  "category": "Project management",
+  "composioToolkit": "jira",
+  "status": "reviewed",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Create an OAuth 2.0 integration, add the scopes your app needs, and enable sharing so users can authorize it. Users can connect before Atlassian reviews the app, but they will see a warning; public Marketplace listing requires review.",
+  "assumes": "This guide assumes a Jira Cloud app that reads and writes data in accounts outside your organization.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F3",
+      "F4"
+    ],
+    "admin": "sometimes",
+    "adminFacts": [
+      "F6"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review is needed to connect users.",
+      "facts": [
+        "F4"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "You can share the Authorization URL and let users install the unapproved integration. Users are warned that Atlassian has not reviewed it.",
+      "facts": [
+        "F3",
+        "F4"
+      ]
+    },
+    {
+      "text": "The default Global Pool quota is 65,000 points per hour, shared across all tenants. Apps with exceptionally high or concentrated usage may be assigned to the Per-Tenant Pool after review.",
+      "facts": [
+        "F46",
+        "F47"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Choose the required scopes",
+          "detail": "Map the operations your app performs to their required scopes. Use fewer than 50 scopes where possible, and remember that Jira permissions still control access.",
+          "link": "https://developer.atlassian.com/cloud/jira/platform/scopes-for-oauth-2-3LO-and-forge-apps",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F59",
+            "F61",
+            "F62",
+            "F64"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create an OAuth integration",
+          "detail": "Open the Atlassian Developer Console and choose OAuth 2.0 integration from the Create dropdown.",
+          "link": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Add your app scopes",
+          "detail": "In the app's Permission settings, add at least one scope. Scope titles and descriptions appear to users on the consent screen.",
+          "link": "https://developer.atlassian.com/cloud/jira/platform/scopes-for-oauth-2-3LO-and-forge-apps",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F9",
+            "F63"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Save your client credentials",
+          "detail": "Open the app's Settings page and store its Client ID and secret securely.",
+          "link": "https://support.atlassian.com/jira/kb/how-to-use-oauth20-in-postman-client-for-jira-cloud-apis",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F12"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Enable app sharing",
+          "detail": "In the app's Distribution settings, enable sharing. Share the app's Authorization URL with users so they can install it.",
+          "link": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F2",
+            "F3"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Report stored personal data",
+          "detail": "If your app stores Atlassian users' personal data, add the Personal Data Reporting API and build the periodic report of stored account ids.",
+          "link": "https://developer.atlassian.com/cloud/jira/platform/user-privacy-developer-guide",
+          "minutes": {
+            "min": 120,
+            "max": 480
+          },
+          "facts": [
+            "F65"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Test user authorization",
+          "detail": "Run the authorization flow and confirm that the user can authorize access. A read scope is sufficient for testing the flow described in the guide.",
+          "link": "https://support.atlassian.com/jira/kb/how-to-use-oauth20-in-postman-client-for-jira-cloud-apis",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F11",
+            "F13"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Share the Authorization URL",
+          "detail": "Give users the Authorization URL. They choose the site where they want to install the app and approve the requested access.",
+          "link": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F3",
+            "F6",
+            "F13"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [
+    {
+      "title": "Users see an unreviewed-app warning",
+      "symptom": "The consent screen says Atlassian has not reviewed your app.",
+      "fix": "Users can still continue. A Marketplace listing, which Atlassian approves, is the way to be listed.",
+      "contact": null,
+      "facts": [
+        "F4",
+        "F24"
+      ]
+    },
+    {
+      "title": "Only you can use the app",
+      "symptom": "Other people cannot install or authorize it.",
+      "fix": "Turn on sharing under Distribution and send them the Authorization URL.",
+      "contact": null,
+      "facts": [
+        "F2",
+        "F3"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Public Marketplace listing",
+      "when": "You want the app to be publicly listed in Atlassian Marketplace.",
+      "difference": "Public listing requires Atlassian approval. The stated approval time is 10–15 business days, and an informative listing is not required just to submit an integration for approval.",
+      "facts": [
+        "F5",
+        "F24",
+        "F31"
+      ]
+    },
+    {
+      "label": "Marketplace partner listing",
+      "when": "You plan to upload a Marketplace app as a partner.",
+      "difference": "You must complete identity and business verification before uploading an app. The partner must submit the specified forms within 14 days of the verification ticket or it will be rejected.",
+      "facts": [
+        "F50",
+        "F53",
+        "F55"
+      ]
+    },
+    {
+      "label": "Jira Data Center",
+      "when": "You are integrating with Jira Data Center rather than Jira Cloud.",
+      "difference": "This uses Jira application links to create an incoming link; the cited documentation does not describe a centralized public app-registration or approval process.",
+      "facts": [
+        "F15",
+        "F16"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Marketplace approval questions",
+      "url": "https://developer.atlassian.com/platform/marketplace/app-approval-guidelines"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps",
+      "title": "developer.atlassian.com",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://support.atlassian.com/jira/kb/how-to-use-oauth20-in-postman-client-for-jira-cloud-apis",
+      "title": "Use OAuth 2.0 in Postman for Jira Cloud APIs | Jira and Jira Service Management | Atlassian Support",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://confluence.atlassian.com/adminjiraserver/jira-oauth-2-0-provider-api-1115659070.html",
+      "title": "Jira OAuth 2.0 provider API | Administering Jira applications Data Center 11.3",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.atlassian.com/platform/marketplace/app-approval-guidelines",
+      "title": "App approval guidelines",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/rate-limiting",
+      "title": "Rate limiting",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://developer.atlassian.com/platform/marketplace/partner-due-diligence",
+      "title": "Due diligence business and identity verification for Marketplace Partners",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/scopes-for-oauth-2-3LO-and-forge-apps",
+      "title": "Jira scopes for OAuth 2.0 (3LO) and Forge apps",
+      "official": true
+    },
+    {
+      "id": "S11",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/user-privacy-developer-guide",
+      "title": "developer.atlassian.com/cloud/jira/platform/user-privacy-developer-guide",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "To create an app, open Developer console and choose OAuth 2.0 integration from the Create dropdown.",
+      "quote": "In the Developer console, select the Create dropdown and choose OAuth 2.0 integration to create an OAuth 2.0 (3LO) app.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "An app is private by default, so only its creator can install and use it until sharing is enabled.",
+      "quote": "When you create an OAuth 2.0 (3LO) app, it's private by default. This means that only you can install and use it.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "To distribute the app, enable sharing in the app's Distribution settings and share its Authorization URL with users.",
+      "quote": "Select Distribution in the left menu. Enable sharing using the toggle switch in the Enable sharing section.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "Users attempting to install an unapproved OAuth 2.0 integration are warned that Atlassian has not reviewed it.",
+      "quote": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "An informative Atlassian Marketplace listing is not required to submit the integration for approval.",
+      "quote": "Note, you don't need an informative Atlassian Marketplace listing to submit your integration for approval.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "admin_approval",
+      "text": "The consent screen requires the user to select the site where they want to install the app.",
+      "quote": "The consent screen currently requires the user to select the site where they want to install the app.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Add at least one scope in the app’s Permission settings.",
+      "quote": "In the Sidebar, select Permission and add at least one scope .",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "For testing, any read scope is enough, although the dialog asks for granular scopes.",
+      "quote": "NOTE: The dialog will ask for granular scopes, but for our testing, any read scope is enough.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The app’s Settings page contains its Client ID and secret.",
+      "quote": "On the Settings page you can find the Client ID and secret in the Settings page.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The authorization flow asks the user to authorize and allow access.",
+      "quote": "It will ask for Authorisation Provide the site details and select Allow .",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S3",
+      "topic": "other",
+      "text": "This page documents Jira Data Center's OAuth 2.0 provider API, not an app approval or marketplace review process.",
+      "quote": "Jira Data Center provides APIs to allow external services to access resources on a user’s behalf with the OAuth 2.0 protocol.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S3",
+      "topic": "create_app",
+      "text": "Register the application by creating an incoming link in Jira application links; the page does not describe a centralized public app-registration process.",
+      "quote": "Register your application in Jira by creating an incoming link in application links.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "All new publicly listed apps must be approved by Atlassian.",
+      "quote": "All new publicly listed apps need to be approved by Atlassian.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "Approval takes 10–15 business days, but timing varies with volume and team availability.",
+      "quote": "Approvals take 10-15 business days, but approval times vary depending on current volume and the Marketplace teamâs availability.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S6",
+      "topic": "rate_limits",
+      "text": "The default Global Pool quota is 65,000 points per hour shared across all tenants.",
+      "quote": "Your app shares a single 65,000 point hourly quota across all tenants.",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S6",
+      "topic": "review_required",
+      "text": "Apps with exceptionally high or concentrated usage may be assigned to the Per-Tenant Pool after review.",
+      "quote": "Only apps with exceptionally high or concentrated usage patterns may be assigned to the Per-Tenant Pool after review.",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S7",
+      "topic": "prerequisite",
+      "text": "Marketplace partners must complete identity and business verification as a one-time prerequisite to upload an app.",
+      "quote": "All Partners who want to upload an app to the Atlassian Marketplace will be assigned this ticket to guide them through the process as a one-time prerequisite.",
+      "verified": true
+    },
+    {
+      "id": "F53",
+      "sourceId": "S7",
+      "topic": "review_steps",
+      "text": "The partner must submit the Identity Information Collection form and Partner Security Questionnaire within 14 days or the ticket will be rejected.",
+      "quote": "You will need to complete and submit this step within two weeks (14 days), otherwise the ticket will be rejected.",
+      "verified": true
+    },
+    {
+      "id": "F55",
+      "sourceId": "S7",
+      "topic": "pre_approval_limits",
+      "text": "Partners with rejected tickets cannot upload Marketplace apps, and partners must be verified to obtain app approvals and launch apps.",
+      "quote": "Partners with Rejected tickets won't be able to upload apps to the Atlassian Marketplace. Partners must be Verified in order to obtain app approvals and launch their apps in the Marketplace.",
+      "verified": true
+    },
+    {
+      "id": "F59",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "OAuth 2.0 apps must determine the operations they use and identify the scopes required for each operation.",
+      "quote": "Review your app to determine all of the operations used. Consult the Jira Cloud platform REST API documentation to determine the scope needed for each operation",
+      "verified": true
+    },
+    {
+      "id": "F61",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "The page recommends using classic scopes where available.",
+      "quote": "When choosing your scopes, the recommendation is to use classic scopes.",
+      "verified": true
+    },
+    {
+      "id": "F62",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "The page recommends using fewer than 50 scopes in an application.",
+      "quote": "It's recommended that you use less than 50 scopes in an application.",
+      "verified": true
+    },
+    {
+      "id": "F63",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "Scope titles and descriptions are displayed to users on the consent screen during authorization.",
+      "quote": "The title and description are displayed to the user on the consent screen during the authorization flow.",
+      "verified": true
+    },
+    {
+      "id": "F64",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "Jira permissions still control access to data and are not overridden by scopes.",
+      "quote": "Jira permissions also control access to data and aren't overridden by scopes.",
+      "verified": true
+    },
+    {
+      "id": "F65",
+      "sourceId": "S11",
+      "topic": "prerequisite",
+      "text": "Apps that store personal data must report it to Atlassian periodically.",
+      "quote": "As an app developer, you are required to periodically report the user personal data that your apps are storing.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "jira",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "read:jira-work",
+      "write:jira-work",
+      "manage:jira-project",
+      "manage:jira-configuration",
+      "read:jira-user",
+      "manage:jira-webhook",
+      "manage:jira-data-provider",
+      "read:servicedesk-request",
+      "manage:servicedesk-customer",
+      "write:servicedesk-request",
+      "read:servicemanagement-insight-objects",
+      "offline_access",
+      "read:sprint:jira-software",
+      "write:sprint:jira-software",
+      "read:board-scope:jira-software",
+      "write:board-scope:jira-software",
+      "read:project:jira",
+      "read:issue-type-scheme:jira"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/jira",
+    "checkedOn": "2026-12-04"
+  }
+}

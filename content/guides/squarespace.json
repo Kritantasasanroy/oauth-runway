@@ -1,0 +1,414 @@
+{
+  "schemaVersion": 1,
+  "slug": "squarespace",
+  "name": "Squarespace",
+  "provider": "Squarespace",
+  "website": "https://squarespace.com",
+  "category": "Commerce",
+  "composioToolkit": "squarespace",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "medium",
+  "summary": "Squarespace offers OAuth for third-party integrations. Create an app, accept the Developer Terms, and request review to take it out of Demo Mode; no review turnaround time is stated.",
+  "assumes": "This guide assumes an agent or SaaS product that reads and writes data in customers’ Squarespace accounts.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F3",
+      "F5",
+      "F6"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F17"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review turnaround time is stated.",
+      "facts": [
+        "F5"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "New apps created with the self-service tool enter Demo Mode by default. The facts do not specify Demo Mode’s limits.",
+      "facts": [
+        "F4"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Accept the Developer Terms",
+          "detail": "Accept the Developer Terms of Use to unlock the new functionality in the dashboard.",
+          "link": "https://developers.squarespace.com/changes/self-service-oauth-credential-management",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create a dashboard app",
+          "detail": "Open the Developers tab in the Account Dashboard and create an OAuth app. The self-service tool generates client IDs and secrets immediately for development and testing.",
+          "link": "https://developers.squarespace.com/changes/self-service-oauth-credential-management",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F1",
+            "F2"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Set the OAuth permissions",
+          "detail": "Use a comma-separated list of client permission values in the authorization request. Use the same full redirect URI that was supplied during registration.",
+          "link": "https://commerce-apis.squarespace.com/oauth",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F15",
+            "F16"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Configure token handling",
+          "detail": "Include access_type=offline to obtain a refresh token. Access tokens last 30 minutes; refresh tokens expire after seven days, and each refresh request returns a new refresh token and access token.",
+          "link": "https://commerce-apis.squarespace.com/oauth",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F19",
+            "F20",
+            "F21",
+            "F22"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Test user authorization",
+          "detail": "Have a user authorize or deny access on the Squarespace confirmation page. Test the requested permissions and redirect flow.",
+          "link": "https://commerce-apis.squarespace.com/oauth",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F17",
+            "F15",
+            "F16"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Request an app review",
+          "detail": "Open the app details page in the dashboard and request review to take the integration live.",
+          "link": "https://developers.squarespace.com/changes/self-service-oauth-credential-management",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F5",
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Wait for approval",
+          "detail": "Approval takes the app out of Demo Mode. Squarespace does not state a decision time in the supplied facts.",
+          "link": "https://developers.squarespace.com/changes/self-service-oauth-credential-management",
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Launch the integration",
+          "detail": "After approval, use OAuth credentials to authorize the application and integrate with Squarespace APIs.",
+          "link": "https://commerce-apis.squarespace.com/commerce-apis/authentication-and-permissions",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F6",
+            "F64"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Extensions listing",
+      "when": "You want the app listed in Squarespace Extensions.",
+      "difference": "Listing has a separate process; OAuth approval does not list the app.",
+      "facts": [
+        "F7"
+      ]
+    },
+    {
+      "label": "Existing OAuth users",
+      "when": "You already use OAuth and want self-service credential management.",
+      "difference": "Create a new dashboard app and request review.",
+      "facts": [
+        "F10"
+      ]
+    },
+    {
+      "label": "Partner app",
+      "when": "The app is a Squarespace partner app.",
+      "difference": "An initiate URL is required only for partner apps.",
+      "facts": [
+        "F13"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.squarespace.com/changes/self-service-oauth-credential-management",
+      "title": "Squarespace Developer Platform: APIs, Apps, and Docs",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://commerce-apis.squarespace.com/oauth",
+      "title": "Oauth — Squarespace Developers",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://commerce-apis.squarespace.com/commerce-apis/authentication-and-permissions",
+      "title": "Authentication and permissions — Squarespace Developers",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Developers can create OAuth apps through the Developers tab in the Account Dashboard.",
+      "quote": "Access the Developers tab in your Account Dashboard to begin creating your first app.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The page says developers can generate OAuth client IDs and secrets immediately for development and testing.",
+      "quote": "Generate OAuth client IDs and secrets immediately for development and testing.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Developers must accept the Developer Terms of Use to unlock the new functionality.",
+      "quote": "You will be prompted to accept the mandatory Developer Terms of Use to unlock the new functionality.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "pre_approval_limits",
+      "text": "New applications created with the self-service tool enter Demo Mode by default.",
+      "quote": "all new applications created via the self-service tool will enter Demo Mode by default.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "To take an integration live, developers request a review from the app details page in the dashboard.",
+      "quote": "When you are ready to take your integration live, simply request a review directly from the app details page in your dashboard.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "Approval takes an app out of Demo Mode.",
+      "quote": "Approval takes your app out of Demo Mode.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "Approval does not list the app in Squarespace Extensions; that listing process is separate.",
+      "quote": "It doesn't list your app in Squarespace Extensions, which is a separate process.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "Existing OAuth users who want to use self-service management must create a new dashboard app and request a review.",
+      "quote": "Existing OAuth users who wish to utilize the self-service management screen should create a new app through the dashboard and request a review.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "An initiate URL is required only for Squarespace partner apps.",
+      "quote": "*Applies only to Squarespace partner apps. These will be linked from inside Squarespace.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The redirect URI supplied during registration must be used in the authorization request.",
+      "quote": "redirect_uri Required String; the full redirect URI sent to Squarespace in Step 1.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The authorization request requires a comma-separated list of client permission values.",
+      "quote": "scope Required String; comma-separated list of client permission values (see below)\nfor API access.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "The user authorizes or denies the client's access on a Squarespace confirmation page.",
+      "quote": "The /authorize URL prompts the user to authorize client access to their Squarespace data and serves as the confirmation page.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Access tokens are valid for 30 minutes.",
+      "quote": "Access tokens in the response are only valid for 30 minutes.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "To obtain a refresh token, include access_type=offline in the authorization request.",
+      "quote": "To get a refresh token, add access_type=offline as a parameter to the GET /authorize request.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Refresh tokens expire after seven days and each refresh-token request produces a new refresh token and access token.",
+      "quote": "The refresh token expires after seven days.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Refresh tokens are effectively single-use, and the original is invalidated when the new access token is used.",
+      "quote": "Refresh tokens are effectively one-time use—the original refresh token is invalidated as soon as the new access token is used.",
+      "verified": true
+    },
+    {
+      "id": "F64",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "After obtaining OAuth credentials, developers can use the OAuth 2.0 Guide to authorize the application and integrate with Squarespace APIs.",
+      "quote": "Once you've obtained OAuth credentials, you can use our OAuth 2.0 Guide to learn how to authorize your application to integrate with Squarespace and use Squarespace APIs.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "squarespace",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "website.orders",
+      "website.products",
+      "website.inventory",
+      "website.transactions.read",
+      "website.contacts",
+      "website.discounts"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

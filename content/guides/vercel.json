@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "slug": "vercel",
+  "name": "Vercel",
+  "provider": "Vercel",
+  "website": "https://vercel.com",
+  "category": "Developer tools",
+  "composioToolkit": "vercel",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Vercel offers OAuth 2.0 and OpenID Connect for sign-in, with scopes for identity and offline access. The documented scopes do not establish read/write access to Vercel account data, and no review wait for the assumed path is given.",
+  "assumes": "This guide assumes an agent or SaaS product needs to read and write data in users’ Vercel accounts.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F4",
+      "F9"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F9"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review wait is given for this path.",
+      "facts": []
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Create a Vercel App",
+          "detail": "In your team's Settings, select Apps and click Create. Choose a name that is unique across Vercel applications.",
+          "link": "https://vercel.com/docs/sign-in-with-vercel/manage-from-dashboard",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F1",
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Configure permissions",
+          "detail": "Open the app's Permissions page and configure the scopes you need. The documented scopes are openid, email, profile, and offline_access; users see the configured permissions on the consent page.",
+          "link": "https://vercel.com/docs/sign-in-with-vercel/manage-from-dashboard",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F6",
+            "F7",
+            "F9"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Set callback and client ID",
+          "detail": "On the app's Manage page, set the Authorization Callback URLs and find the client ID.",
+          "link": "https://vercel.com/docs/sign-in-with-vercel/authorization-server-api",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F13",
+            "F14"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Implement the OAuth flow",
+          "detail": "Send users to Vercel’s Authorization Endpoint. Handle the short-lived authorization code at your redirect URI and exchange it at the Token Endpoint. The documented scopes cover identity and refresh access; they do not establish read/write access to Vercel account data.",
+          "link": "https://vercel.com/docs/sign-in-with-vercel/authorization-server-api",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F11",
+            "F17",
+            "F18",
+            "F7"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Sign-in only",
+      "when": "The product only needs users to authenticate with Vercel.",
+      "difference": "By default, anyone with a Vercel account can sign in; access can instead be restricted to the app-owning team's members.",
+      "facts": [
+        "F4",
+        "F5",
+        "F35",
+        "F36"
+      ]
+    },
+    {
+      "label": "Vercel MCP with CIMD",
+      "when": "The client connects to Vercel MCP and publishes a Client ID Metadata Document on its own domain.",
+      "difference": "The client uses the metadata document's HTTPS URL as its client ID and does not need Vercel review before connecting. Users still approve each connection.",
+      "facts": [
+        "F26",
+        "F27",
+        "F29",
+        "F30",
+        "F31"
+      ]
+    },
+    {
+      "label": "Native integration review",
+      "when": "The product is a native integration subject to Vercel's integration review.",
+      "difference": "Complete the relevant checklist and email Vercel to request review; Vercel may provide feedback or request more testing. No decision time is given.",
+      "facts": [
+        "F22",
+        "F23",
+        "F24"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://vercel.com/docs/sign-in-with-vercel/manage-from-dashboard",
+      "title": "Manage Sign in with Vercel from the Dashboard",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://vercel.com/docs/sign-in-with-vercel/authorization-server-api",
+      "title": "Authorization Server API",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://vercel.com/docs/integrations/create-integration/approval-checklist",
+      "title": "Integration Approval Checklist",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://vercel.com/changelog/vercel-mcp-now-supports-client-id-metadata-documents",
+      "title": "Vercel MCP now supports Client ID Metadata Documents",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://vercel.com/docs/cli/oauth-apps?from=graph&relationship=inbound&source_path=/docs/cli/global-options&source_site=vercel-docs&surface=html",
+      "title": "vercel oauth-apps",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Create an App from your team's Settings by selecting Apps and clicking Create.",
+      "quote": "Navigate to your team's **Settings** section in the sidebar",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The app name must be unique across all Vercel applications.",
+      "quote": "The name of your app. It must be unique across all Vercel applications.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "By default, anyone with a Vercel account can complete Sign in with Vercel for the app.",
+      "quote": "By default, anyone with a Vercel account can complete Sign in with Vercel for your app.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Sign-in access can instead be restricted to members of the team that owns the app.",
+      "quote": "You can instead restrict sign-in to members of the team that owns the app.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "Permissions are configured on the app's Permissions page.",
+      "quote": "Configure them from the **Permissions** page in your app settings.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "The page lists openid, email, profile, and offline_access as available scopes and permissions.",
+      "quote": "Enable the scopes and permissions your app needs:",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "Users see the configured permissions on the consent page and decide whether to grant access.",
+      "quote": "When users authorize your app, they'll see these permissions on the consent page and decide whether to grant access.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "An application should send users to Vercel’s Authorization Endpoint to begin the Sign in with Vercel flow.",
+      "quote": "When the user clicks your Sign in with Vercel button, your application should redirect the user to the Authorization Endpoint (`https://vercel.com/oauth/authorize`) with the required parameters.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "The app’s client ID is located on its Manage page.",
+      "quote": "The ID of the App, located in the **Manage** page of the App.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The redirect URI is configured on the app’s Manage page under Authorization Callback URLs.",
+      "quote": "The URL used to redirect users back to the application after granting authorization, located in the **Manage** page of the App under **Authorization Callback URLs**.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "After authorization, Vercel redirects the user to the app’s redirect URI with a short-lived authorization code.",
+      "quote": "After approval, Vercel redirects the user back to your application's `redirect_uri` with a short lived `code` in the `code` query parameter.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "The app exchanges the authorization code for tokens using the Token Endpoint.",
+      "quote": "After Vercel redirects the user back to your application's `redirect_uri` with a `code`, your application should call the [Token Endpoint](#token-endpoint) to exchange the `code` for tokens.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "The page says to complete the relevant checklist and email Vercel to request a review.",
+      "quote": "Complete the relevant checklist, then email integrations@vercel.com with your request to be reviewed.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "For native integrations, Vercel reviews the integration and may provide feedback or request more testing.",
+      "quote": "Vercel reviews your integration and provides feedback or requests additional testing.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S4",
+      "topic": "support_contact",
+      "text": "The page gives integrations@vercel.com as the address for requesting review.",
+      "quote": "Complete the relevant checklist, then email integrations@vercel.com with your request to be reviewed.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S7",
+      "topic": "other",
+      "text": "Any MCP client can ask to connect to Vercel MCP.",
+      "quote": "Any MCP client can now ask to connect to Vercel MCP.",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S7",
+      "topic": "review_required",
+      "text": "A client using a Client ID Metadata Document does not need Vercel review before connecting.",
+      "quote": "You still log in and approve each connection, but the client no longer has to be reviewed by Vercel first.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S7",
+      "topic": "prerequisite",
+      "text": "A client publishes a Client ID Metadata Document as a JSON file on its own domain.",
+      "quote": "a JSON file on its own domain that describes it",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S7",
+      "topic": "other",
+      "text": "The client uses the HTTPS URL of its metadata document as its OAuth client_id.",
+      "quote": "uses that file's HTTPS URL as its OAuth `client_id`.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S7",
+      "topic": "admin_approval",
+      "text": "The user still logs in and approves each connection.",
+      "quote": "You still log in and approve each connection",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "Sign in with Vercel uses OAuth 2.0 and OpenID Connect for authentication.",
+      "quote": "Vercel's IdP uses the OAuth 2.0 authorization framework, a widely adopted industry standard for securing and delegating access to resources on behalf of users.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "Users must have a Vercel account to use Sign in with Vercel.",
+      "quote": "For users to be able to use Sign in with Vercel in your application, they must have a Vercel account.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "vercel",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      },
+      {
+        "name": "subdomain",
+        "label": "Vercel Integration Slug"
+      }
+    ],
+    "defaultScopes": [],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

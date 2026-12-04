@@ -1,0 +1,859 @@
+{
+  "schemaVersion": 1,
+  "slug": "amazon-seller",
+  "name": "Amazon Selling Partner",
+  "provider": "Amazon",
+  "website": "https://sellercentral.amazon.com",
+  "category": "Commerce",
+  "composioToolkit": null,
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Public SP-API applications use OAuth 2.0 through Login with Amazon. Unlisted public seller apps are limited to 25 seller authorizations; listing review takes three to four weeks.",
+  "assumes": "This guide assumes a public app that reads and writes data for users outside the developer’s organization.",
+  "approval": {
+    "gate": "limited_until_approved",
+    "gateFacts": [
+      "F53",
+      "F54",
+      "F57"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F63"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": 15,
+      "maxBusinessDays": 20,
+      "note": "Amazon reviews the listing within three to four weeks after submission.",
+      "facts": [
+        "F39"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Obtain an approved public developer profile before registering the app.",
+        "facts": [
+          "F1",
+          "F2",
+          "F21"
+        ]
+      },
+      {
+        "text": "Have a list of the roles the app needs.",
+        "facts": [
+          "F3"
+        ]
+      },
+      {
+        "text": "Complete testing and comply with required policies and agreements before listing.",
+        "facts": [
+          "F23",
+          "F35",
+          "F40"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "A public seller app can have up to 25 seller authorizations before it is listed. Once listed, it can have unlimited authorizations.",
+      "facts": [
+        "F53",
+        "F54"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Create a portal account",
+          "detail": "Sign in to the Solution Provider Portal with Amazon credentials and register if you are not already authorized. Select the option to build applications that use SP APIs.",
+          "link": "https://developer-docs.amazon.com/sp-api/docs/onboarding-step-2-create-an-spp-account",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F46",
+            "F48",
+            "F49"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Prepare roles and OAuth URIs",
+          "detail": "List the roles the app needs and prepare its OAuth login and redirect URIs. Do not use localhost as a redirect URI.",
+          "link": "https://developer-docs.amazon.com/sp-api/docs/onboarding-step-7-register-your-first-production-application",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F3",
+            "F4",
+            "F9",
+            "F11"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Register the public app",
+          "detail": "In Developer Central, create an application client. Select the application type, intended users, required roles, SP-API, and Production. For a public app, choose the relevant business-entity types.",
+          "link": "https://developer-docs.amazon.com/sp-api/docs/onboarding-step-7-register-your-first-production-application",
+          "minutes": {
+            "min": 20,
+            "max": 45
+          },
+          "facts": [
+            "F1",
+            "F5",
+            "F6",
+            "F7"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Enter OAuth URIs",
+          "detail": "Provide the OAuth login URI and redirect URI during registration. Amazon uses these to redirect sellers to your website during authorization; you can specify multiple redirect URIs.",
+          "link": "https://developer-docs.amazon.com/sp-api/docs/onboarding-step-7-register-your-first-production-application",
+          "minutes": {
+            "min": 10,
+            "max": 25
+          },
+          "facts": [
+            "F9",
+            "F10",
+            "F15"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Request necessary permissions",
+          "detail": "Request only the roles the app needs and explain why each permission is needed. The app can use only roles Amazon approved for the developer account.",
+          "link": "https://developer-docs.amazon.com/sp-api/docs/onboarding-step-7-register-your-first-production-application",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F8",
+            "F20"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Implement public authorization",
+          "detail": "Configure OAuth through the Selling Partner Appstore workflow or your own website. Sellers can start authorization through the Appstore or an authorization button on your website.",
+          "link": "https://developer-docs.amazon.com/sp-api/docs/authorize-public-applications",
+          "minutes": {
+            "min": 60,
+            "max": 240
+          },
+          "facts": [
+            "F12",
+            "F13",
+            "F22",
+            "F50",
+            "F62",
+            "F64",
+            "F65"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Self-authorize for testing",
+          "detail": "Use the private application authorization workflow to self-authorize the public app for testing. Public apps may use up to 10 self-authorizations.",
+          "link": "https://developer-docs.amazon.com/sp-api/docs/authorize-public-applications",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F14",
+            "F52"
+          ]
+        },
+        {
+          "id": "s8",
+          "title": "Complete application testing",
+          "detail": "Finish testing before listing. The app’s website features and services must comply with Amazon’s Acceptable Use Policy and Data Protection Policy.",
+          "link": "https://developer-docs.amazon.com/sp-api/docs/list-your-app-on-the-selling-partner-appstore",
+          "minutes": {
+            "min": 60,
+            "max": 240
+          },
+          "facts": [
+            "F23",
+            "F35"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Prepare the listing",
+          "detail": "Include the app name, category, descriptions, features and benefits, target audience, support contact, pricing information, a business logo at least 300 by 300 pixels, and at least three screenshots. Avoid personally identifiable information, customer quotes, Amazon trademarks, and claims such as “best” or “only.”",
+          "link": "https://developer-docs.amazon.com/sp-api/docs/onboarding-step-10-list-your-application",
+          "minutes": {
+            "min": 45,
+            "max": 120
+          },
+          "facts": [
+            "F36",
+            "F37",
+            "F38",
+            "F41"
+          ]
+        },
+        {
+          "id": "s10",
+          "title": "Submit the listing request",
+          "detail": "Sign in to the Solution Provider Portal with developer credentials and submit the listing request. The Thank you page links to a case log for tracking it.",
+          "link": "https://developer-docs.amazon.com/sp-api/docs/list-your-app-on-the-selling-partner-appstore",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F26",
+            "F27"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s11",
+          "title": "Track the listing review",
+          "detail": "Track the request in the case log. Amazon sends the result as a case log notification; if the app is approved, it is published in the Appstore in three to four weeks.",
+          "link": "https://developer-docs.amazon.com/sp-api/docs/list-your-app-on-the-selling-partner-appstore",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F28",
+            "F29",
+            "F39"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s12",
+          "title": "Handle authorization tokens",
+          "detail": "Exchange authorization codes promptly because they expire after five minutes. Access tokens typically last about one hour, and the selling partner must re-authorize every 365 days to generate a new refresh token.",
+          "link": "https://developer-docs.amazon.com/sp-api/docs/authorize-public-applications",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F16",
+            "F17",
+            "F18"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "The listing must include the app’s name, category, descriptions, features and benefits, target audience, support contact, pricing model information, a business logo, and at least three screenshots.",
+      "facts": [
+        "F32",
+        "F36",
+        "F37",
+        "F38"
+      ]
+    },
+    {
+      "text": "The listing should comply with required policies and agreements and must not include personally identifiable information, customer quotes, Amazon trademarks, or claims such as “best” or “only.”",
+      "facts": [
+        "F23",
+        "F40",
+        "F41"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Roles not approved",
+      "symptom": "The app cannot use a role that Amazon has not approved for the developer account.",
+      "fix": "Request the necessary roles and use only roles approved for the developer account.",
+      "contact": null,
+      "facts": [
+        "F3",
+        "F8"
+      ]
+    },
+    {
+      "title": "Redirect URI rejected",
+      "symptom": "A localhost URI is not accepted as an OAuth redirect URI.",
+      "fix": "Register a non-localhost redirect URI.",
+      "contact": "https://developer-docs.amazon.com/sp-api/docs/onboarding-step-7-register-your-first-production-application",
+      "facts": [
+        "F9",
+        "F11"
+      ]
+    },
+    {
+      "title": "Listing not approved",
+      "symptom": "The case log notification identifies violations when the app is not approved.",
+      "fix": "Make the necessary updates and request to submit a new case.",
+      "contact": "https://developer-docs.amazon.com/sp-api/docs/list-your-app-on-the-selling-partner-appstore",
+      "facts": [
+        "F30",
+        "F31"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Optional directory listing",
+      "when": "The app is not sold or offered for use to Solution Providers.",
+      "difference": "The cited listing requirement applies when the app is sold or offered for use to Solution Providers; listing review takes three to four weeks after submission.",
+      "facts": [
+        "F24",
+        "F39"
+      ]
+    },
+    {
+      "label": "Sign-in only",
+      "when": "The product only needs a selling partner to authorize a public app.",
+      "difference": "The seller can start authorization from the developer’s website or the Appstore.",
+      "facts": [
+        "F13",
+        "F63",
+        "F64"
+      ]
+    },
+    {
+      "label": "Internal use",
+      "when": "The app is for exclusive use by one organization.",
+      "difference": "Use a private application with self-authorization; private applications cannot be listed in the Appstore. Self-authorization is limited to 10 per selling partner type.",
+      "facts": [
+        "F51",
+        "F55",
+        "F67",
+        "F68"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "SP-API application registration",
+      "url": "https://developer-docs.amazon.com/sp-api/docs/onboarding-step-7-register-your-first-production-application"
+    },
+    {
+      "label": "Appstore listing",
+      "url": "https://developer-docs.amazon.com/sp-api/docs/list-your-app-on-the-selling-partner-appstore"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer-docs.amazon.com/sp-api/docs/onboarding-step-7-register-your-first-production-application",
+      "title": "Step 7: Register Your Production Application",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developer-docs.amazon.com/sp-api/docs/authorize-public-applications",
+      "title": "Authorize Public Applications",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developer-docs.amazon.com/sp-api/docs/list-your-app-on-the-selling-partner-appstore",
+      "title": "List Your App on the Selling Partner Appstore",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developer-docs.amazon.com/sp-api/docs/onboarding-step-10-list-your-application",
+      "title": "Step 10: List Your Application",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://developer-docs.amazon.com/sp-api/docs/onboarding-step-2-create-an-spp-account",
+      "title": "Step 2: Create a Solution Provider Portal Account",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://developer-docs.amazon.com/sp-api/changelog/application-authorization-limits-and-listing-restrictions",
+      "title": "Application Authorization Limits and Listing Restrictions",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://developer-docs.amazon.com/sp-api/docs/authorizing-selling-partner-api-applications",
+      "title": "Authorize Applications",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "After the developer profile is approved, register an application by creating an application client.",
+      "quote": "After your developer profile is approved, you can register an application. To register, you create an application client in the >.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "An approved developer profile in the Solution Provider Portal is required before registering an application.",
+      "quote": "An approved developer profile in the Solution Provider Portal.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Applicants must have a list of the roles they want the application to use.",
+      "quote": "A list of >s that you want your application to use.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "For public applications, developers should read about authorization and prepare their OAuth URIs before registration.",
+      "quote": "Plan your OAuth > and > and have these URIs ready before you start registration.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Applications are registered in Developer Central, with settings for application type, intended users, and required roles.",
+      "quote": "In the following steps, you create an application in Developer Central and configure its basic settings, including its type, intended users, and required roles.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The registration form asks for an application name and lets the developer select SP-API and Production.",
+      "quote": "Enter an application name. For **API type** , select **SP-API** . For **Application type** , select **Production** .",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "For a public application, select whether its business entities are sellers, vendors, or other Solution Provider Customer types.",
+      "quote": "For **User Access** , if your application is public, select whether your business entities are sellers, vendors, or other Solution Provider Customer types",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "The application can only use roles that Amazon approved for the developer account.",
+      "quote": "You can only select roles that Amazon approved for your developer account.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "Public applications must provide a log-in URI and a redirect URI.",
+      "quote": "For public applications, enter a log-in URI and a redirect URI.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "The log-in and redirect URIs let Amazon redirect sellers to the developer's website during authorization.",
+      "quote": "These URIs enable Amazon to redirect sellers to your website during authorization.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "OAuth Redirect URIs do not accept localhost URIs.",
+      "quote": "When you configure your app, pass the desired redirect URI as a query parameter in Step 3 of the Selling Partner Appstore authorization workflow.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Public applications can use the Selling Partner Appstore authorization workflow or a website authorization workflow.",
+      "quote": "Depending on your implementation, selling partners can authorize your public application in two ways.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Selling partners can authorize through the Appstore or an Authorize button on the developer’s website.",
+      "quote": "selling partners follow an authorization flow based on Login with Amazon (LWA), which is Amazon's implementation of OAuth 2.0.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "A developer can self-authorize a public application for testing using the private application authorization workflow.",
+      "quote": "For testing purposes, you can also self-authorize your public application through the private application authorization workflow.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The developer specifies the OAuth Redirect URI when registering the application and can specify multiple redirect URIs.",
+      "quote": "You specify this URI as the OAuth Redirect URI when you register your application. You can specify multiple redirect URIs.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Authorization codes expire after five minutes, so they should be exchanged for refresh tokens promptly.",
+      "quote": "Authorization codes expire after five minutes, so exchange authorization codes for refresh tokens promptly.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Access tokens are typically short-lived, lasting about one hour.",
+      "quote": "Access tokens are short-lived (typically one hour).",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S2",
+      "topic": "renewal",
+      "text": "The selling partner must re-authorize the application every 365 days to generate a new refresh token.",
+      "quote": "The selling partner must re-authorize your application (a process that generates a new refresh token) every 365 days.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The application should request only necessary permissions and explain why each permission is needed.",
+      "quote": "Request only the necessary permissions. Explain why each permission is needed.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "You must register as a public developer for a public SP-API application.",
+      "quote": "You have registered as a public developer for a public SP-API application.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "You must configure an OAuth authorization workflow through the Selling Partner Appstore or your own website.",
+      "quote": "You have configured an OAuth authorization workflow through the Selling Partner Appstore or your own website.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "Your website’s features and services must comply with Amazon’s Acceptable Use Policy and Data Protection Policy.",
+      "quote": "All the features and services offered on your website are compliant with the Acceptable Use Policy (AUP) and Data Protection Policy (DPP).",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "You must list the app if you sell or offer it for use to Solution Providers.",
+      "quote": "You must list your app on the Selling Partner Appstore if you sell or offer it for use to Solution Providers, as required by Section D-1 of the Solution Provider Portal Agreement.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S3",
+      "topic": "create_app",
+      "text": "To start a listing, sign in to the Solution Provider Portal using developer credentials.",
+      "quote": "Sign in to the Solution Provider Portal using your developer credentials.",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "After submitting the form, the Thank you page links to a case log where you can track the listing request.",
+      "quote": "The Thank you! page includes a link to your case log, where you can view the progress of your listing request.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "After review, the results are sent as a case log notification.",
+      "quote": "After the review is complete, you will receive a case log notification with the results.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "If approved, the app is published in the Selling Partner Appstore in three to four weeks.",
+      "quote": "If your app is approved, the Selling Partner Appstore team will publish your app in the Selling Partner Appstore in three to four weeks.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S3",
+      "topic": "rejection_reasons",
+      "text": "If the app is not approved, the notification identifies violations.",
+      "quote": "If your app is not approved, you will receive a notification that provides the identified violations.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "After making necessary updates, you can request to submit a new case.",
+      "quote": "You can make a request to submit a new case after you make the necessary updates.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S3",
+      "topic": "support_contact",
+      "text": "The listing requires a support email where customers can contact the developer with questions or concerns.",
+      "quote": "Enter an email address where customers can contact you with questions or concerns.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "The developer must comply with required policies and agreements and complete all testing before listing.",
+      "quote": "Compliance with the required policies and agreements",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "The listing must include the application's name, category, descriptions, features and benefits, target audience, and support contact information.",
+      "quote": "Application name Category (such as Inventory Management or Analytics) Short description (200 characters maximum) Detailed description Features and benefits Target audience Support contact information",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "The listing must provide pricing model information and any applicable free trial or subscription details.",
+      "quote": "Pricing model Free trial information (if offered) Subscription details (if applicable)",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "The listing requires a business logo of at least 300 by 300 pixels and at least three screenshots.",
+      "quote": "Business logo (300 x 300 pixels minimum) Screenshots (at least three)",
+      "verified": true
+    },
+    {
+      "id": "F39",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "Amazon reviews the listing within three to four weeks after submission.",
+      "quote": "After you submit your listing, Amazon reviews it within three to four weeks.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "The listing should comply with required policies and agreements.",
+      "quote": "Make sure to comply with required policies and agreements.",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S4",
+      "topic": "rejection_reasons",
+      "text": "The listing should not include personally identifiable information, customer quotes, Amazon trademarks, or claims such as “best” or “only”.",
+      "quote": "Make sure that your listing doesn't include personally identifiable information, customer quotes, Amazon trademarks, or claims like \"best\" or \"only\".",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "A Solution Provider Portal account is required before developing applications that integrate with SP-API.",
+      "quote": "Before you develop applications that integrate with the Selling Partner API (SP-API), create a > account.",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S6",
+      "topic": "create_app",
+      "text": "To create an account, sign in to the Solution Provider Portal with Amazon credentials and register if not already authorized.",
+      "quote": "Sign in to Solution Provider Portal with your Amazon credentials. If the display shows Not Authorized , you don't already have a Solution Provider Portal account, so continue with this procedure.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S6",
+      "topic": "create_app",
+      "text": "During setup, select the option to build applications that use SP APIs.",
+      "quote": "Select one or more of the following options: Build applications that use SP APIs Offer services",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S7",
+      "topic": "scopes",
+      "text": "Public applications can configure and use OAuth through the Amazon Selling Partner Appstore authorization workflow for sellers or the Website authorization workflow.",
+      "quote": "All public applications will be allowed to configure and use OAuth via the Amazon Selling Partner Appstore authorization workflow (for sellers only) or the Website authorization workflow.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S7",
+      "topic": "pre_approval_limits",
+      "text": "Private applications are restricted to self-authorization, with a limit of 10 self-authorizations per selling partner type.",
+      "quote": "Private applications will be restricted to the self-authorization workflow and will have a limit of 10 self-authorizations per selling partner type.",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S7",
+      "topic": "pre_approval_limits",
+      "text": "Public applications may use self-authorization for up to 10 authorizations, which may be used for internal testing.",
+      "quote": "Self-authorization will be limited to 10 authorizations that may be used for internal testing.",
+      "verified": true
+    },
+    {
+      "id": "F53",
+      "sourceId": "S7",
+      "topic": "pre_approval_limits",
+      "text": "Public seller applications are limited to 25 seller authorizations before being listed on the Amazon Selling Partner Appstore.",
+      "quote": "Public seller applications will be limited to 25 seller authorizations prior to listing on the Amazon Selling Partner Appstore.",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S7",
+      "topic": "pre_approval_limits",
+      "text": "Once listed, public applications can have unlimited authorizations.",
+      "quote": "Once listed, this limit will be removed and applications can possess unlimited authorizations.",
+      "verified": true
+    },
+    {
+      "id": "F55",
+      "sourceId": "S7",
+      "topic": "create_app",
+      "text": "Private developers cannot list their applications on the Amazon Selling Partner Appstore.",
+      "quote": "Private developers will no longer be able to list their applications on the Amazon Selling Partner Appstore.",
+      "verified": true
+    },
+    {
+      "id": "F57",
+      "sourceId": "S7",
+      "topic": "review_required",
+      "text": "To access unlimited authorizations for a new application, a public developer should configure OAuth and list the application on the Amazon Selling Partner Appstore.",
+      "quote": "If you are registered as a public developer and want access to unlimited OAuthorizations for your new application, be prepared to configure OAuth on the application and list your application on the Amazon Selling Partner Appstore.",
+      "verified": true
+    },
+    {
+      "id": "F62",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "Public applications use OAuth 2.0 through Login with Amazon.",
+      "quote": "Authorization method: OAuth 2.0 through Login with Amazon (LWA).",
+      "verified": true
+    },
+    {
+      "id": "F63",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "The selling partner authorizes a public application.",
+      "quote": "Who authorizes the application: The selling partner.",
+      "verified": true
+    },
+    {
+      "id": "F64",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "A selling partner can start authorization from the developer's website or the Selling Partner Appstore.",
+      "quote": "The selling partner starts either from your website or from the Selling Partner Appstore.",
+      "verified": true
+    },
+    {
+      "id": "F65",
+      "sourceId": "S9",
+      "topic": "redirect_uri",
+      "text": "The developer must implement an authorization flow that includes an OAuth login URI and an OAuth redirect URI.",
+      "quote": "The implementation involves setting up an OAuth login URI, an OAuth redirect URI, and so on.",
+      "verified": true
+    },
+    {
+      "id": "F67",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "Private applications are intended for exclusive use by a single organization.",
+      "quote": "Private applications are for exclusive use by a single organization.",
+      "verified": true
+    },
+    {
+      "id": "F68",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "Private applications use self-authorization, which the developer performs through Seller Central, Vendor Central, or the Solution Provider Portal.",
+      "quote": "You perform a self-authorization process through Seller Central, Vendor Central, or the Solution Provider Portal.",
+      "verified": true
+    }
+  ],
+  "composio": null
+}

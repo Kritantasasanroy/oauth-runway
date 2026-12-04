@@ -1,0 +1,717 @@
+{
+  "schemaVersion": 1,
+  "slug": "tiktok",
+  "name": "TikTok",
+  "provider": "TikTok",
+  "website": "https://tiktok.com",
+  "category": "Social & content",
+  "composioToolkit": "tiktok",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "TikTok Login Kit provides OAuth 2.0 user authorization. For outside users to connect, the app must be reviewed and approved; review may take several days to two weeks after submission.",
+  "assumes": "This guide assumes a web app using Login Kit to read or write data in users’ accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F5",
+      "F56",
+      "F57"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F15",
+      "F22"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": true,
+      "verifiedDomain": true
+    },
+    "flagFacts": [
+      "F9",
+      "F11",
+      "F33"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": 10,
+      "note": "TikTok says review may take several days to two weeks after submission.",
+      "facts": [
+        "F62"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Have a fully developed, externally facing website. A landing page or login page does not qualify.",
+        "facts": [
+          "F30"
+        ]
+      },
+      {
+        "text": "Show active Privacy Policy and Terms of Service pages linked from the website.",
+        "facts": [
+          "F31"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "Use the Developer Portal sandbox to demonstrate an integration if the app has not been approved before.",
+      "facts": [
+        "F34"
+      ]
+    },
+    {
+      "text": "Additional user data requires pre-approval in the TikTok app configuration.",
+      "facts": [
+        "F19"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Create a developer account",
+          "detail": "Create a TikTok developer account with an email before registering an app. Joining or creating an organization is recommended but not required.",
+          "link": "https://developers.tiktok.com/doc/getting-started-create-an-app",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F1",
+            "F2"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Prepare the public website",
+          "detail": "Use a fully developed, externally facing website. Link active Privacy Policy and Terms of Service pages from it.",
+          "link": "https://developers.tiktok.com/doc/app-review-guidelines",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F30",
+            "F31"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Register the app",
+          "detail": "Open Manage apps and choose Connect an app. Register under an organization or an individual developer account; organization ownership is recommended for real integrations.",
+          "link": "https://developers.tiktok.com/doc/getting-started-create-an-app",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F3",
+            "F4"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Add Login Kit",
+          "detail": "Add the Login Kit product and configure at least one redirect URI in its settings.",
+          "link": "https://developers.tiktok.com/docs/en/login-kit-overview",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F17"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Choose required scopes",
+          "detail": "Select only the permissions and features the app needs. Users may grant only a subset of requested scopes.",
+          "link": "https://developers.tiktok.com/docs/en/login-kit-overview",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F20",
+            "F27"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Set the web redirect URI",
+          "detail": "Enter a valid web redirect URI in Login Kit settings. It must use HTTPS, be absolute and static, have no query parameters or fragments, and be one of at most 10 URIs.",
+          "link": "https://developers.tiktok.com/docs/en/login-kit-overview",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F8",
+            "F24",
+            "F26"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Verify configured URLs",
+          "detail": "Verify URL properties for all URLs in the app configuration before review.",
+          "link": "https://developers.tiktok.com/doc/getting-started-create-an-app",
+          "minutes": {
+            "min": 5,
+            "max": 20
+          },
+          "facts": [
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Test the authorization flow",
+          "detail": "Use the Developer Portal sandbox to demonstrate the integration if the app has not been approved before.",
+          "link": "https://developers.tiktok.com/doc/app-review-guidelines",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F34"
+          ]
+        },
+        {
+          "id": "s9",
+          "title": "Store tokens server-side",
+          "detail": "Exchange the authorization code server-side for access and refresh tokens. Keep the client secret and refresh token server-side only.",
+          "link": "https://developers.tiktok.com/docs/en/login-kit-overview",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F21",
+            "F23"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s10",
+          "title": "Explain products and scopes",
+          "detail": "In the review submission, explain how each product and scope works in the app or website.",
+          "link": "https://developers.tiktok.com/doc/app-review-guidelines",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F10",
+            "F32"
+          ]
+        },
+        {
+          "id": "s11",
+          "title": "Record the integration demo",
+          "detail": "Include at least one end-to-end video showing the current integration, interface, and user interactions. Show every selected product and scope; upload no more than five videos, each no larger than 50 MB. For a web integration, the demo website domain must match the submitted website URL.",
+          "link": "https://developers.tiktok.com/doc/app-review-guidelines",
+          "minutes": {
+            "min": 60,
+            "max": 240
+          },
+          "facts": [
+            "F33",
+            "F35",
+            "F36",
+            "F37"
+          ]
+        },
+        {
+          "id": "s12",
+          "title": "Submit for review",
+          "detail": "Complete the submission information, save changes, and choose Submit for review.",
+          "link": "https://developers.tiktok.com/doc/getting-started-create-an-app",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F12"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s13",
+          "title": "Wait for the review decision",
+          "detail": "TikTok begins reviewing after submission. Review may take several days to two weeks.",
+          "link": "https://developers.tiktok.com/docs/en/getting-started-faq",
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F13",
+            "F62"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s14",
+          "title": "Release after approval",
+          "detail": "Use the approved app for API access. Submit changes to an approved live app for review and approval before they appear in the live release.",
+          "link": "https://developers.tiktok.com/docs/en/getting-started-faq",
+          "minutes": {
+            "min": 15,
+            "max": 60
+          },
+          "facts": [
+            "F56",
+            "F64"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Explain in detail how each product and scope works in the app or website.",
+      "facts": [
+        "F10",
+        "F74"
+      ]
+    },
+    {
+      "text": "Show a complete, current end-to-end integration in a demo video. The video must clearly show the interface and user interactions, demonstrate selected products and scopes, and match the submitted website domain for web integrations.",
+      "facts": [
+        "F33",
+        "F36",
+        "F37",
+        "F79"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "App is still in testing",
+      "symptom": "An app still in development or testing will not be approved.",
+      "fix": "Finish development before submitting for review.",
+      "contact": null,
+      "facts": [
+        "F28",
+        "F29"
+      ]
+    },
+    {
+      "title": "App is rejected",
+      "symptom": "The app does not receive approval.",
+      "fix": "Review TikTok’s comments, make suggested changes, and resubmit.",
+      "contact": "https://developers.tiktok.com/docs/en/getting-started-faq",
+      "facts": [
+        "F63"
+      ]
+    }
+  ],
+  "paths": [],
+  "contacts": [
+    {
+      "label": "TikTok developer support",
+      "url": "https://developers.tiktok.com/docs/en/getting-started-faq"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.tiktok.com/doc/getting-started-create-an-app",
+      "title": "Register Your App | TikTok for Developers",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.tiktok.com/docs/en/login-kit-overview",
+      "title": "Overview | TikTok for Developers",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.tiktok.com/doc/app-review-guidelines",
+      "title": "App Review Guidelines | TikTok for Developers",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://developers.tiktok.com/docs/en/getting-started-faq",
+      "title": "App Review FAQ | TikTok for Developers",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://developers.tiktok.com/docs/en/app-review-guidelines",
+      "title": "App Review Guidelines | TikTok for Developers",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "A developer account created with an email is required before registering an app.",
+      "quote": "Create a TikTok developer account from our signup page using your email.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Creating or joining an organization is recommended but not required.",
+      "quote": "Create or join an organization representing the owning group of the app. This step is highly recommended but not required.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Apps are registered through the Manage apps page by choosing Connect an app.",
+      "quote": "Click the profile icon in the main navigation bar, then click Manage apps to access a list of your apps.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "An app can be registered under an organization or an individual developer account, though individual ownership is not recommended for real integrations.",
+      "quote": "You may also register the app directly under your individual developer account, but this is not recommended for real app integrations.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "The app registration must be submitted for review to integrate with TikTok products.",
+      "quote": "To integrate with our products, you must connect your app to TikTok for Developers and submit your app registration for review.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "Login Kit settings require a Redirect URI for Web, iOS, Android, and Desktop to return an authorization code.",
+      "quote": "Web, iOS, Android and Desktop require a Redirect URI to return an authorization code back to your app.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "Before review, URL properties for all URLs in the app configuration must be verified.",
+      "quote": "Before submitting your app for review, you must verify URL properties for all URLs in your app configuration.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "The review submission must explain how each product and scope works in the app or website.",
+      "quote": "In detail, explain how each product and scope works within your app or website.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "The submission must include at least one end-to-end integration demo video, with a maximum of five videos.",
+      "quote": "Upload at least one demo video that shows the complete end-to-end flow of the integrations. You may upload a maximum of 5 videos, up to 50 MB each.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "After completing submission information and saving changes, the developer submits using the Submit for review button.",
+      "quote": "Once you are satisfied with your app configuration, click the Submit for review button.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S1",
+      "topic": "review_timeline",
+      "text": "TikTok begins reviewing the app after it is submitted.",
+      "quote": "TikTok for Developers will start reviewing your app once it is submitted.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "TikTok Login Kit provides OAuth 2.0 user authorization and API authentication.",
+      "quote": "Login Kit is based on OAuth 2.0 for user authorization and API authentication.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "Add the Login Kit product and configure at least one redirect URI in its settings.",
+      "quote": "Add the Login Kit product : Configure at least one redirect URI in the Login Kit product settings.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S2",
+      "topic": "pre_approval_limits",
+      "text": "Access to additional user data requires pre-approval in the TikTok app configuration.",
+      "quote": "For requesting access to additional data from users, pre-approval will be required in your TikTok app on developers.tiktok.com.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Users may grant only a subset of the scopes requested by the app.",
+      "quote": "Users can grant a subset of what you request.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "The authorization code is exchanged server-side for an access token and refresh token.",
+      "quote": "The goal is the same: get the user to authorize your app on TikTok, receive an authorization code, then exchange that code server-side for an access token (plus a refresh token).",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "The access token allows the app to call Display API and other endpoints on the user's behalf.",
+      "quote": "The access token is what lets you call Display API and other endpoints on the user's behalf.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "The client secret and refresh token must be stored server-side only.",
+      "quote": "client secret and refresh token must live server-side only, and you must protect against request forgery.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "Web redirect URIs must use HTTPS, be absolute and static, have no query parameters or fragments, and be limited to 10 URIs.",
+      "quote": "Redirect URIs here must be https , absolute, static (no query params or fragments), max 10 URIs.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S3",
+      "topic": "redirect_uri",
+      "text": "Web apps must provide a valid redirect URI in their configuration.",
+      "quote": "You must provide a valid redirect URI under the web app configuration section.",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S3",
+      "topic": "scopes",
+      "text": "Apps should request only the permissions and features they need.",
+      "quote": "Only request permissions and features that your app needs.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Apps still in development or testing will not be approved.",
+      "quote": "Apps that are still in development or testing will not be approved.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Apps must not be for private or personal use.",
+      "quote": "Apps must not be for private or personal use.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "The app must have a fully developed, externally facing website; a landing page or login page is not acceptable.",
+      "quote": "Your website URL cannot be a landing page or login page. You must have an externally facing fully developed website.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "The website must visibly link to active Privacy Policy and Terms of Service pages.",
+      "quote": "Your Privacy Policy and Terms of Service links must be visible on the website URL without having to open a menu to view them, and the links must be active.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The app review submission must explain how each product and scope works in the app or website.",
+      "quote": "A detailed explanation of how each product and scope works within your app or website.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The submission must include at least one demo video showing the complete, up-to-date integration flow; at most five videos of up to 50 MB each may be uploaded.",
+      "quote": "At least one demo video that shows the complete end-to-end flow of the up-to-date integrations. You may upload a maximum of 5 videos, up to 50 MB each.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Apps not previously approved must demonstrate their integration using a Developer Portal sandbox environment.",
+      "quote": "If your app has not been approved before, you are required to use a sandbox environment on the Developer Portal to demonstrate the integration.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The demo must clearly demonstrate all selected products and scopes; leaving unneeded ones selected can delay the review result.",
+      "quote": "All selected products and scopes must be clearly demonstrated in the video. If you don't need certain products or scopes, make sure to remove them before review. Otherwise, it will delay the review result.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The demo video must clearly show the user interface and user interactions.",
+      "quote": "The video should clearly show the user interface and user interactions.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "For a web integration, the demo video's website domain must match the submitted website URL.",
+      "quote": "If you intend to integrate with a web app, make sure the domain of the website shown in the demo video matches the website URL you provide.",
+      "verified": true
+    },
+    {
+      "id": "F56",
+      "sourceId": "S8",
+      "topic": "review_required",
+      "text": "A TikTok for Developers app must be submitted for review to obtain API access, and API access starts after approval.",
+      "quote": "The first step to obtain access to our developer tools is to submit an app for review with your TikTok for Developers account.",
+      "verified": true
+    },
+    {
+      "id": "F57",
+      "sourceId": "S8",
+      "topic": "review_required",
+      "text": "The app must be reviewed and approved before it can access the APIs and requested products and scopes.",
+      "quote": "Please note that you will not have access to the APIs until your application has been approved.",
+      "verified": true
+    },
+    {
+      "id": "F62",
+      "sourceId": "S8",
+      "topic": "review_timeline",
+      "text": "App review may take several days to two weeks after submission.",
+      "quote": "App review may take several days to two weeks after submission.",
+      "verified": true
+    },
+    {
+      "id": "F63",
+      "sourceId": "S8",
+      "topic": "rejection_reasons",
+      "text": "If an app is not approved, the developer can review comments, make suggested changes, and resubmit it.",
+      "quote": "Complete the suggested actions and resubmit your app for review.",
+      "verified": true
+    },
+    {
+      "id": "F64",
+      "sourceId": "S8",
+      "topic": "review_required",
+      "text": "Changes made after an app is approved and live must be submitted for review and approved before appearing in the live release.",
+      "quote": "Once your app is approved and live, any subsequent changes must be submitted for review and approved to appear in the live release.",
+      "verified": true
+    },
+    {
+      "id": "F74",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "The review submission must explain in detail how each product and scope works in the app or website.",
+      "quote": "A detailed explanation of how each product and scope works within your app or website.",
+      "verified": true
+    },
+    {
+      "id": "F79",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "Selected products and scopes must be demonstrated; unneeded ones should be removed or review may be delayed.",
+      "quote": "All selected products and scopes must be clearly demonstrated in the video. If you don't need certain products or scopes, make sure to remove them before review. Otherwise, it will delay the review result.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "tiktok",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "user.info.basic",
+      "user.info.profile",
+      "user.info.stats",
+      "video.list",
+      "video.upload",
+      "video.publish"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

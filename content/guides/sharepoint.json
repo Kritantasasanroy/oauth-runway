@@ -8,93 +8,254 @@
   "composioToolkit": "share_point",
   "status": "generated",
   "checkedOn": "2026-12-04",
-  "oauth": "unclear",
+  "oauth": "offered",
   "confidence": "high",
-  "summary": "The documented SharePoint Add-in OAuth flow no longer works for SharePoint Online. The sources suggest SharePoint Framework solutions instead, but do not explain their OAuth setup or approval requirements for this use case.",
-  "assumes": "This guide assumes a product for users in other organizations that needs to read and write their SharePoint data.",
+  "summary": "SharePoint Add-ins use OAuth, but they are deprecated, reached end of life in SharePoint Online on April 2, 2026, and are no longer available to sell in Microsoft Marketplace. The documented production path requires Marketplace publication, so these facts do not establish a currently available production path for this add-in.",
+  "assumes": "This guide assumes a third-party SharePoint Add-in that needs to read and write data in users’ organizations.",
   "approval": {
-    "gate": "identity_verification",
+    "gate": "app_review",
     "gateFacts": [
-      "F70",
-      "F77",
-      "F78"
+      "F8",
+      "F30",
+      "F35"
     ],
-    "admin": "usually",
+    "admin": "sometimes",
     "adminFacts": [
-      "F29",
-      "F30"
+      "F7",
+      "F20",
+      "F26"
     ],
     "flags": {
       "businessVerification": false,
       "feeOrPaidPlan": false,
       "demoVideo": false,
-      "verifiedDomain": false
+      "verifiedDomain": true
     },
-    "flagFacts": [],
+    "flagFacts": [
+      "F4"
+    ],
     "wait": {
       "minBusinessDays": null,
       "maxBusinessDays": null,
-      "note": "No review time is given for the assumed path.",
-      "facts": []
+      "note": "No wait is established for publishing this add-in; it is no longer available to sell in Microsoft Marketplace.",
+      "facts": [
+        "F8",
+        "F30"
+      ]
     },
-    "milestones": []
+    "milestones": [
+      {
+        "text": "Have an Azure AD/Entra tenant to continue using the service without disruption after March 1, 2023.",
+        "facts": [
+          "F3"
+        ]
+      },
+      {
+        "text": "Own a valid domain name for the app domain.",
+        "facts": [
+          "F4"
+        ]
+      },
+      {
+        "text": "Host the app separately from SharePoint and have a URL that can be registered with ACS.",
+        "facts": [
+          "F14",
+          "F15"
+        ]
+      }
+    ]
   },
   "beforeApproval": [
     {
-      "text": "Risk-based step-up consent can prevent users outside your tenant from consenting to certain newly registered multitenant apps that request more than basic sign-in and profile-reading permissions.",
+      "text": "The documented production path requires the offer to be published on Microsoft Marketplace before client IDs are used in production. SharePoint Add-ins are no longer available to sell there.",
       "facts": [
-        "F77",
-        "F78"
+        "F8",
+        "F30"
       ]
     }
   ],
-  "phases": [],
-  "reviewNeeds": [],
-  "blockers": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Prepare the app host",
+          "detail": "Host the web application or service separately from SharePoint. Use a URL that can be registered with ACS.",
+          "link": "https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/authorization-code-oauth-flow-for-sharepoint-add-ins",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F15"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Choose the app domain",
+          "detail": "Provide a valid domain name that you own for the app domain.",
+          "link": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/create-or-update-client-ids-and-secrets",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Register the add-in",
+          "detail": "Register the add-in through the Seller Dashboard or AppRegNew.aspx. Registration provides a client ID, client secret, add-in domain, and redirect URI.",
+          "link": "https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/authorization-code-oauth-flow-for-sharepoint-add-ins",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F13",
+            "F16"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Create the client ID",
+          "detail": "For the documented Partner Center process, create and manage the client ID in Partner Center.",
+          "link": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/create-or-update-client-ids-and-secrets",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F2"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Set the redirect URI",
+          "detail": "Use the endpoint listed when the app was created in AppRegNew.aspx. The redirect URL must use HTTPS, HTTP, or the ms-app scheme.",
+          "link": "https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/authorization-code-oauth-flow-for-sharepoint-add-ins",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F5",
+            "F17"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Request permission scopes",
+          "detail": "Enter the requested permission scopes as a space-delimited list in shorthand format.",
+          "link": "https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/authorization-code-oauth-flow-for-sharepoint-add-ins",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F18"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Test user consent",
+          "detail": "Check that the consent page presents the requested permissions. Users can grant or deny them, but can grant only permissions they have.",
+          "link": "https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/authorization-code-oauth-flow-for-sharepoint-add-ins",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F7",
+            "F19"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Marketplace submissions go through automated checks and review by the validation team.",
+      "facts": [
+        "F35"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Marketplace publication unavailable",
+      "symptom": "The production guidance requires Marketplace publication before client IDs are used in production, but SharePoint Add-ins are no longer available to sell there.",
+      "fix": "Use a SharePoint Framework solution instead for SharePoint users.",
+      "contact": null,
+      "facts": [
+        "F8",
+        "F30",
+        "F31"
+      ]
+    },
+    {
+      "title": "Insufficient resource permissions",
+      "symptom": "A user without Manage permissions to the resources cannot run this type of add-in.",
+      "fix": "Have a user with the required resource permissions run the add-in.",
+      "contact": null,
+      "facts": [
+        "F20"
+      ]
+    }
+  ],
   "paths": [
     {
-      "label": "Marketplace listing",
-      "when": "You want to submit a SharePoint solution to Microsoft Marketplace.",
-      "difference": "The publisher must be enrolled in the Microsoft 365 and Copilot program. Submission and approval typically take four to six weeks and may require multiple submissions.",
+      "label": "SharePoint Framework",
+      "when": "You need a SharePoint solution for users instead of a SharePoint Add-in.",
+      "difference": "Microsoft suggests providing a SharePoint Framework solution. The cited validation guide says Teams and SPFx submissions are validated in 24 hours.",
       "facts": [
-        "F63",
-        "F65",
-        "F68"
+        "F31",
+        "F36"
       ]
     },
     {
-      "label": "Sign-in and profile",
-      "when": "Your multitenant app only needs basic sign-in and profile-reading permissions.",
-      "difference": "The stated risk-based consent restriction applies to permissions beyond basic sign-in and profile reading.",
+      "label": "Marketplace submission",
+      "when": "You are submitting a SharePoint solution through Partner Center.",
+      "difference": "The guide gives a typical submission and approval time of four to six weeks and says multiple submissions are often needed.",
       "facts": [
-        "F78"
+        "F41",
+        "F45"
       ]
     },
     {
-      "label": "Internal app-only writes",
-      "when": "An affected workflow uses app-only authentication for direct SharePoint writes.",
-      "difference": "It needs the SharePointTenantSettings.ReadWrite.All application permission and tenant administrator consent. After granting it, refresh authentication so the workflow gets a new SharePoint access token.",
+      "label": "Organization-level permissions",
+      "when": "The app requires organization-level permissions.",
+      "difference": "A Microsoft 365 admin must approve before installation can continue.",
       "facts": [
-        "F56",
-        "F57",
-        "F58",
-        "F59",
-        "F60",
-        "F61"
-      ]
-    },
-    {
-      "label": "SharePoint Server add-ins",
-      "when": "You use SharePoint Server rather than SharePoint Online.",
-      "difference": "SharePoint Server Add-ins deployed through an on-premises app catalog are not covered by the SharePoint Online retirement. Acquiring SharePoint Add-ins from the public marketplace ended for SharePoint Server on April 2, 2026.",
-      "facts": [
-        "F24",
-        "F25"
+        "F26"
       ]
     }
   ],
   "contacts": [],
   "sources": [
+    {
+      "id": "S1",
+      "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/create-or-update-client-ids-and-secrets",
+      "title": "Create or Update Client IDs and Secrets in Partner Center - Marketplace publisher",
+      "official": true
+    },
     {
       "id": "S2",
       "url": "https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/authorization-code-oauth-flow-for-sharepoint-add-ins",
@@ -108,9 +269,9 @@
       "official": true
     },
     {
-      "id": "S7",
-      "url": "https://devblogs.microsoft.com/microsoft365dev/action-required-update-app-only-permissions-for-sharepoint-tenant-app-catalog-writes?wt_mc_id=developermscom",
-      "title": "Action required: Update app-only permissions for SharePoint tenant App Catalog writes",
+      "id": "S4",
+      "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/submit-to-appsource-via-partner-center",
+      "title": "Make your solutions available in Microsoft Marketplace and within Office - Marketplace publisher",
       "official": true
     },
     {
@@ -118,97 +279,163 @@
       "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/add-in-submission-guide",
       "title": "Microsoft Marketplace step-by-step submission guide - Marketplace publisher",
       "official": true
-    },
-    {
-      "id": "S9",
-      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
-      "title": "Publisher verification overview - Microsoft identity platform",
-      "official": true
     }
   ],
   "facts": [
     {
-      "id": "F24",
-      "sourceId": "S2",
-      "topic": "other",
-      "text": "The page says SharePoint Server Add-ins deployed through an on-premises app catalog are not retired by the SharePoint Online retirement.",
-      "quote": "SharePoint Server Add-ins deployed through an on-premises app catalog are not retired by this change.",
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The developer creates and manages the client ID in Partner Center.",
+      "quote": "Sign in to Partner Center with your developer account and go to the **Product overview** page for your add-in.",
       "verified": true
     },
     {
-      "id": "F25",
-      "sourceId": "S2",
-      "topic": "other",
-      "text": "Acquiring SharePoint Add-ins from the public marketplace ended on April 2, 2026 for SharePoint Server.",
-      "quote": "Acquiring SharePoint Add-ins from the public marketplace ended on April 2, 2026 for SharePoint Server.",
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "A Microsoft Azure AD/Entra tenant is needed to continue using the service without disruption after March 1, 2023.",
+      "quote": "You need a Microsoft Azure AD/Entra tenant to continue to use the service without disruption after **March 1 2023**.",
       "verified": true
     },
     {
-      "id": "F29",
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "The developer must provide a valid domain name that they own for the app domain.",
+      "quote": "It must be a valid domain name that you own; it must not include `http://` or `https://`,and it must not be an international domain name",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "The redirect URL must use HTTPS, HTTP, or the ms-app scheme.",
+      "quote": "This URL must start with `https://`, `http://`, or `ms-app://`",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "admin_approval",
+      "text": "When a user installs an add-in with an associated client ID and secret, the user sees a consent dialog and can grant only permissions they have.",
+      "quote": "When a user installs an add-in that has an associated client ID and client secret, a consent dialog box appears.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "pre_approval_limits",
+      "text": "The page says the offer must be published on Microsoft Marketplace before client IDs are used in production.",
+      "quote": "The offer must be published on Microsoft Marketplace before using the client IDs in production",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "To call SharePoint, this kind of add-in must be registered through the Seller Dashboard or AppRegNew.aspx.",
+      "quote": "To be able to call in to SharePoint, this type of add-in must first be registered through the Seller Dashboard or the AppRegNew.aspx page.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "The flow requires SharePoint Online or an internet-connected SharePoint farm so it can communicate with ACS.",
+      "quote": "So the flow requires either SharePoint Online or a SharePoint farm that is connected to the Internet, so it can communicate with ACS.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "The add-in needs a web application or service hosted separately from SharePoint, with a URL that can be registered with ACS.",
+      "quote": "There has to be a web application or service that is hosted separately from SharePoint.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Registration provides a client ID, client secret, add-in domain, and redirect URI for the add-in principal.",
+      "quote": "When you register the add-in, you'll get a client ID, client secret, add-in domain, and redirect URI for the add-in principal.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The redirect URI must match the endpoint listed when the app was created in AppRegNew.aspx.",
+      "quote": "The RedirectUri must be the same endpoint as listed when you created the app in the AppRegNew.aspx page.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Permission scopes are a space-delimited list of permissions requested in shorthand format.",
+      "quote": "the second parameter is a permission scope parameter, which is a space-delimited list of permissions the add-in requests in shorthand format.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "Users can grant or deny the permissions requested by the add-in on the consent page.",
+      "quote": "The consent page prompts the user to grant (or deny) the Contoso photo-printing add-in the permissions that the add-in requests.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "The page says only users with Manage permissions to the resources can run this type of add-in.",
+      "quote": "This type of add-in can only be run by users who have Manage permissions to the resources the add-in wants to access.",
+      "verified": true
+    },
+    {
+      "id": "F26",
       "sourceId": "S3",
       "topic": "admin_approval",
-      "text": "Apps that require organization-level permissions need approval from a Microsoft 365 admin before installation can continue.",
+      "text": "An app requiring organization-level permissions needs approval from a Microsoft 365 admin before installation can continue.",
       "quote": "When the app requires organization-level permissions, the requestor will need approval from a Microsoft 365 admin to continue with the installation.",
       "verified": true
     },
     {
       "id": "F30",
-      "sourceId": "S3",
-      "topic": "review_steps",
-      "text": "The approval process uses a workflow called the permission request flow to direct installation requests to the right person.",
-      "quote": "The approval process includes a workflow, called the permission request flow, which ensures installation requests are directed to the right person.",
-      "verified": true
-    },
-    {
-      "id": "F56",
-      "sourceId": "S7",
-      "topic": "create_app",
-      "text": "For an affected app-only workflow, identify the Microsoft Entra application registration it uses.",
-      "quote": "Identify the Microsoft Entra application registration used by the app-only workflow.",
-      "verified": true
-    },
-    {
-      "id": "F57",
-      "sourceId": "S7",
-      "topic": "scopes",
-      "text": "Affected direct app-only writes require the SharePointTenantSettings.ReadWrite.All application permission on the Office 365 SharePoint Online resource.",
-      "quote": "For affected direct app-only writes, the calling application must have the SharePointTenantSettings.ReadWrite.All application permission on the Office 365 SharePoint Online resource.",
-      "verified": true
-    },
-    {
-      "id": "F58",
-      "sourceId": "S7",
-      "topic": "admin_approval",
-      "text": "The permission requires tenant administrator consent.",
-      "quote": "3. Obtain tenant administrator consent for the permission.",
-      "verified": true
-    },
-    {
-      "id": "F59",
-      "sourceId": "S7",
-      "topic": "tokens",
-      "text": "After granting the permission, refresh authentication so the workflow obtains a new SharePoint access token.",
-      "quote": "Reconnect or refresh authentication so the workflow acquires a new SharePoint access token.",
-      "verified": true
-    },
-    {
-      "id": "F60",
-      "sourceId": "S7",
-      "topic": "tokens",
-      "text": "For direct SharePoint calls, the required permission must be present in the SharePoint access token.",
-      "quote": "The application must have the permission for the Office 365 SharePoint Online resource, and the permission must be present in the SharePoint access token.",
-      "verified": true
-    },
-    {
-      "id": "F61",
-      "sourceId": "S7",
+      "sourceId": "S4",
       "topic": "other",
-      "text": "The change applies to affected workflows using app-only authentication, not workflows using delegated authentication.",
-      "quote": "Whether a workflow is affected depends on its authentication mode and the operation it performs, not on the tool alone.",
+      "text": "SharePoint Add-ins are deprecated and are no longer available to be sold in Microsoft Marketplace.",
+      "quote": "Sharepoint Add-ins have been deprecated and are no longer available to be sold in Microsoft Marketplace.",
       "verified": true
     },
     {
-      "id": "F63",
+      "id": "F31",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "The page suggests providing a SharePoint Framework solution instead to reach SharePoint users.",
+      "quote": "To make your product available to SharePoint users, consider providing a Sharepoint framework solution instead.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "Submissions go through automated checks and review by the validation team.",
+      "quote": "Your submission goes through a series of automated checks to ensure that it complies with the certification policies.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "The validation team review can take three to five working days, depending on queue volume; Teams and SPFx submissions are validated in 24 hours.",
+      "quote": "The review can take 3-5 working days, depending on the volume of submissions in the queue. (Teams and SPFx apps submissions are validated in 24 hours.)",
+      "verified": true
+    },
+    {
+      "id": "F41",
       "sourceId": "S8",
       "topic": "other",
       "text": "The guide says its submission steps apply to SharePoint solutions.",
@@ -216,43 +443,11 @@
       "verified": true
     },
     {
-      "id": "F65",
-      "sourceId": "S8",
-      "topic": "prerequisite",
-      "text": "The publisher associated with the offer must be enrolled in the Microsoft 365 and Copilot program.",
-      "quote": "The selected publisher must be enrolled in the Microsoft 365 and Copilot program and can't be modified after the offer is created.",
-      "verified": true
-    },
-    {
-      "id": "F68",
+      "id": "F45",
       "sourceId": "S8",
       "topic": "review_timeline",
-      "text": "The guide says submission and approval typically take four to six weeks and may require multiple submissions.",
+      "text": "The guide says submission and approval typically take four to six weeks and often require multiple submissions.",
       "quote": "It typically takes four to six weeks to complete an app submission and get it approved, and often require multiple submissions.",
-      "verified": true
-    },
-    {
-      "id": "F70",
-      "sourceId": "S9",
-      "topic": "other",
-      "text": "Publisher verification primarily applies to developers building multitenant apps that use OAuth 2.0 and OpenID Connect with the Microsoft identity platform.",
-      "quote": "Publisher verification primarily is for developers who build multitenant apps that use OAuth 2.0 and OpenID Connect with the Microsoft identity platform.",
-      "verified": true
-    },
-    {
-      "id": "F77",
-      "sourceId": "S9",
-      "topic": "pre_approval_limits",
-      "text": "Beginning November 2020, risk-based step-up consent can prevent users from consenting to most newly registered multitenant apps that are not publisher verified.",
-      "quote": "Beginning November 2020, if risk-based step-up consent is enabled, users can't consent to most newly registered multitenant apps that aren't publisher verified.",
-      "verified": true
-    },
-    {
-      "id": "F78",
-      "sourceId": "S9",
-      "topic": "pre_approval_limits",
-      "text": "The consent restriction applies to certain apps registered after November 8, 2020, requesting permissions beyond basic sign-in and profile reading from users outside the app's tenant.",
-      "quote": "The policy applies to apps that were registered after November 8, 2020, which use OAuth 2.0 to request permissions that extend beyond the basic sign-in and read user profile, and which request consent from users in tenants that aren't the tenant where the app is registered.",
       "verified": true
     }
   ],

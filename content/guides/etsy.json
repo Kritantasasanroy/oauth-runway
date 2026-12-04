@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "slug": "etsy",
+  "name": "Etsy",
+  "provider": "Etsy",
+  "website": "https://etsy.com",
+  "category": "Commerce",
+  "composioToolkit": null,
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "For an agent or SaaS product serving other sellers, first get an approved Personal App, then request Commercial Access. Etsy reviews requests manually, and the review time varies by use case.",
+  "assumes": "This guide assumes your app needs OAuth access to read and write data in Etsy accounts outside your own shop.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F3",
+      "F4",
+      "F6",
+      "F7"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F22",
+      "F32"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "Review time may vary by use case; no decision timeline is specified.",
+      "facts": [
+        "F5",
+        "F31"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Have an approved Personal App and a qualifying commercial application intended for broader use by other Etsy sellers before requesting Commercial Access.",
+        "facts": [
+          "F3",
+          "F27",
+          "F59"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "A Seller App is limited to the developer's own registered shop; it cannot access other sellers' private data or serve the broader seller community.",
+      "facts": [
+        "F2",
+        "F60"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Plan scopes and OAuth access",
+          "detail": "Decide which user data and operations the app needs. Scopes control what the app can access, and users grant access to the requested scopes.",
+          "link": "https://developer.etsy.com/documentation/essentials/authentication",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F19",
+            "F22"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Prepare an HTTPS callback",
+          "detail": "Set up a callback route that uses HTTPS and TLS. You will need to register its URL with Etsy and match it exactly.",
+          "link": "https://developer.etsy.com/documentation/essentials/authentication",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F16",
+            "F18"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Register a Personal App",
+          "detail": "Sign into an Etsy account in the Developer Portal and select Get started to register an app. New Personal Apps are no longer available, so this step requires an existing approved Personal App.",
+          "link": "https://help.etsy.com/hc/en-us/articles/360025870013-How-to-Use-Etsy-s-API",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F3",
+            "F25"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Retrieve app credentials",
+          "detail": "Open Your Apps to find the API key and shared secret.",
+          "link": "https://developer.etsy.com/documentation/essentials/authentication",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F15"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Register the callback URL",
+          "detail": "Edit the application on Your Apps and enter the HTTPS callback URL. Make sure it exactly matches the callback your app uses.",
+          "link": "https://developer.etsy.com/documentation/essentials/authentication",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F16",
+            "F17",
+            "F18"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Implement OAuth with PKCE",
+          "detail": "Request only the scopes your app needs and use PKCE on every authorization flow request. Exchange the authorization code for an OAuth token after the user grants access.",
+          "link": "https://developer.etsy.com/documentation/essentials/authentication",
+          "minutes": {
+            "min": 60,
+            "max": 240
+          },
+          "facts": [
+            "F19",
+            "F21",
+            "F22",
+            "F77"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Test the approved purpose",
+          "detail": "Make the application fully functional and test it before making it available to sellers. Keep its behavior consistent with the approved purpose and applicable terms.",
+          "link": "https://etsy.com/legal/api",
+          "minutes": {
+            "min": 60,
+            "max": 240
+          },
+          "facts": [
+            "F43"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Request Commercial Access",
+          "detail": "Go to Apps You've Made and click Request Commercial Access beside the existing Personal App. Provide the application information requested.",
+          "link": "https://developers.etsy.com/",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F7",
+            "F29"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Wait for manual review",
+          "detail": "Etsy reviews Commercial Access requests manually. Review time may vary by use case.",
+          "link": "https://developers.etsy.com/",
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F4",
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s10",
+          "title": "Launch after approval",
+          "detail": "Once Commercial Access is approved, the app can use OAuth-authenticated endpoints for sellers who grant consent, subject to token scopes.",
+          "link": "https://developers.etsy.com/documentation",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "The application and its home page must comply with Etsy's API Terms of Use and caching policies.",
+      "facts": [
+        "F8",
+        "F9"
+      ]
+    },
+    {
+      "text": "The app must distinguish itself from Etsy and prominently display Etsy's required trademark disclaimer. Its name and artwork must follow Etsy's Trademark Policy.",
+      "facts": [
+        "F10",
+        "F13"
+      ]
+    },
+    {
+      "text": "The app must not sidestep the API to retrieve or post Etsy data; screen-scraping is prohibited.",
+      "facts": [
+        "F11"
+      ]
+    },
+    {
+      "text": "If the app uses the transaction_r scope, request buyer_email field access separately.",
+      "facts": [
+        "F14"
+      ]
+    }
+  ],
+  "blockers": [],
+  "paths": [],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.etsy.com/",
+      "title": "Etsy Open API v3 | Etsy Open API v3",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.etsy.com/documentation/essentials/authentication",
+      "title": "Authentication | Etsy Open API v3",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://help.etsy.com/hc/en-us/articles/360025870013-How-to-Use-Etsy-s-API",
+      "title": "How to Use Etsy’s API",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://etsy.com/legal/api",
+      "title": "API Terms of Use - Our House Rules | Etsy",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://developers.etsy.com/documentation",
+      "title": "Etsy Open API v3 | Etsy Open API v3",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.etsy.com/documentation/tutorials/quickstart",
+      "title": "Quick Start Tutorial | Etsy Open API v3",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "pre_approval_limits",
+      "text": "Seller App access is limited to the developer's own registered shop and cannot be used for other sellers' private data or broader-community applications.",
+      "quote": "It cannot be used to access other sellers' private shop data or to build applications for the broader Etsy seller community.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Commercial Access is available only to developers who already have an approved Personal App; creating new Personal Apps is no longer available.",
+      "quote": "Commercial Access can only be requested by developers who already have an approved Personal App. Creating new Personal Apps is no longer available",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "Commercial Access requests are reviewed manually.",
+      "quote": "Commercial Access requests are reviewed manually. Review time may vary depending on your proposed use case.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "review_timeline",
+      "text": "Commercial Access review time may vary depending on the proposed use case.",
+      "quote": "Review time may vary depending on your proposed use case.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "Commercial Access covers OAuth-authenticated endpoints for sellers who grant OAuth consent, subject to token scopes.",
+      "quote": "Commercial Access includes access to all public and OAuth-authenticated endpoints for any seller who grants OAuth consent, governed by OAuth token scopes.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "To request Commercial Access, developers go to Apps You've Made and click Request Commercial Access next to their existing Personal App.",
+      "quote": "Click **Request Commercial Access** next to your existing Personal App.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "Applications and their home pages must comply with Etsy's API Terms of Use.",
+      "quote": "Applications and their home pages must comply with Etsy's API Terms of Use.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "Applications must follow the caching policies identified in Section 1 of the API Terms of Use.",
+      "quote": "Applications must follow the caching policies identified in Section 1 of the API Terms of Use.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "Applications must prominently display Etsy's required trademark disclaimer and distinguish themselves from Etsy.",
+      "quote": "The following phrase must appear in a prominent position: \"The term 'Etsy' is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy, Inc.\"",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S1",
+      "topic": "rejection_reasons",
+      "text": "Applications must not sidestep the API to retrieve or post Etsy data, and screen-scraping is prohibited.",
+      "quote": "Applications must not sidestep the API to retrieve or post Etsy data. Screen-scraping is not allowed.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "Application names and artwork must follow Etsy's Trademark Policy.",
+      "quote": "Application names and artwork must follow Etsy's Trademark Policy.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "Commercial Access applications using the transaction_r permission scope must request buyer_email field access separately.",
+      "quote": "Applications with Commercial Access that use the `transaction_r` permission scope must request access to the `buyer_email` field separately.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "The app’s API key and shared secret are available from the Your Apps page.",
+      "quote": "You can find both values on the Your Apps page.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "Redirect URIs must be registered with Etsy and match the registered callback URL exactly.",
+      "quote": "All redirect_uri parameter values must match a precise callback URL string registered with Etsy.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "Registered redirect URLs can be provided by editing the application on Etsy’s Your Apps page.",
+      "quote": "These values can be provided by editing your application at etsy.com/developers/your-apps.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "The callback URL must use HTTPS and implement TLS.",
+      "quote": "Typically, this is a page or script that starts the token request using the authorization code, and therefore must implement TLS and use an https:// prefix.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Apps request scopes from users, and scopes control which operations and data the app can access.",
+      "quote": "Scopes are the permissions you request from the user, and the access token proves you have permission to act from that user.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Etsy requires PKCE on every authorization flow request.",
+      "quote": "The Etsy Open API requires a PKCE on every authorization flow request.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Users are prompted to grant the app access to the requested scopes.",
+      "quote": "If the authorization code request is valid, Etsy.com responds by prompting an Etsy.com user (typically the app user) to grant the application access the requested scopes.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S3",
+      "topic": "create_app",
+      "text": "To register an app, sign into an Etsy account in the Developer Portal and select Get started.",
+      "quote": "To register an app, go to the Developer Portal and sign into your Etsy account. Select Get started and follow the instructions.",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "Commercial access requires an approved personal app and a qualifying commercial application intended for broader-scale use by other Etsy sellers.",
+      "quote": "Have an approved personal app\nHave a qualifying commercial application that will be used by other Etsy sellers at a broader scale",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "For an API key application, developers should fill in the required fields to the best of their ability.",
+      "quote": "Fill in the required fields to the best of your ability.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "The page gives no review timeline for commercial access; it says eligible seller apps are usually approved within minutes.",
+      "quote": "Eligible sellers who register their app are usually approved within minutes",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S3",
+      "topic": "admin_approval",
+      "text": "The page says users connect an app through the developer’s website and follow the steps to connect it to their Etsy shop.",
+      "quote": "Create an account from the developer’s website and follow the steps to connect the app to your Etsy shop.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "Before making the application available to sellers or using it in the developer’s own shop, it must be fully functional, tested, consistent with the approved purpose, and compliant with applicable terms and tools.",
+      "quote": "Prior to making your Application available to Etsy sellers or using it on your own Etsy shop, you must ensure that your Application is fully functional, tested for bugs and defects, consistent with the Application Purpose submitted to and approved by Etsy",
+      "verified": true
+    },
+    {
+      "id": "F59",
+      "sourceId": "S9",
+      "topic": "prerequisite",
+      "text": "Commercial Access is available only to developers with an existing approved Personal App and a qualifying commercial application.",
+      "quote": "Any registered developer with an existing, approved Personal App and a qualifying commercial application.",
+      "verified": true
+    },
+    {
+      "id": "F60",
+      "sourceId": "S9",
+      "topic": "pre_approval_limits",
+      "text": "A Seller App is limited to the developer’s own shop and cannot be used to access other sellers’ private shop data or build applications for the broader Etsy seller community.",
+      "quote": "Seller App Access is for your own shop use only. You will only be allowed to authenticate your app with your shop. It cannot be used to access other sellers' private shop data",
+      "verified": true
+    },
+    {
+      "id": "F77",
+      "sourceId": "S10",
+      "topic": "tokens",
+      "text": "After a user authorizes the app, the tutorial exchanges the authorization code for an OAuth token.",
+      "quote": "Add code for the \"oauth/redirect\" route to make a POST request to https://api.etsy.com/v3/public/oauth/token with the authentication code gathered from the request , as shown below:",
+      "verified": true
+    }
+  ],
+  "composio": null
+}

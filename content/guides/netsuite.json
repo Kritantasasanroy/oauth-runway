@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "slug": "netsuite",
+  "name": "NetSuite",
+  "provider": "Oracle",
+  "website": "https://netsuite.com",
+  "category": "Payments & finance",
+  "composioToolkit": "netsuite",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "The NetSuite AI Connector Service uses OAuth 2.0 Authorization Code Grant with PKCE. Users approve each external AI client, and administrators can grant MCP permissions to authorized roles; the facts give no review wait for this path.",
+  "assumes": "This guide assumes an external AI client connects to a user's NetSuite account through the AI Connector Service.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F17",
+      "F18"
+    ],
+    "admin": "usually",
+    "adminFacts": [
+      "F18"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review wait is given for this path.",
+      "facts": [
+        "F17",
+        "F18"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Configure OAuth with PKCE",
+          "detail": "Use OAuth 2.0 Authorization Code Grant with PKCE for the AI Connector Service. The facts do not specify setup screens or values.",
+          "link": "https://netsuite.com/portal/assets/public-pdf/wp-from-ai-ambition-to-ai-accountability-plative.pdf",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F17"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Grant role permissions",
+          "detail": "Have an administrator grant MCP permissions to authorized roles. Users approve each external AI client through OAuth.",
+          "link": "https://netsuite.com/portal/assets/public-pdf/wp-from-ai-ambition-to-ai-accountability-plative.pdf",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F18"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Built for NetSuite listing",
+      "when": "When an SDN partner wants a SuiteApp reviewed for the Built for NetSuite badge and public marketplace publication.",
+      "difference": "Join the SDN and set up a NetSuite account first. Submit a completed questionnaire, positive customer references, and a product demonstration; NetSuite reviews the submission. The facts give no review duration.",
+      "facts": [
+        "F1",
+        "F3",
+        "F7",
+        "F8",
+        "F9",
+        "F10"
+      ]
+    },
+    {
+      "label": "New integrations from 2027.1",
+      "when": "When building a newly built integration starting with NetSuite release 2027.1.",
+      "difference": "Use REST web services with OAuth 2.0.",
+      "facts": [
+        "F16"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "NetSuite SDN team",
+      "url": "https://netsuite.com/portal/developers/built-for-netsuite.shtml"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://netsuite.com/portal/developers/application.shtml",
+      "title": "How to build your application on NetSuite",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://netsuite.com/portal/developers/built-for-netsuite.shtml",
+      "title": "Built for NetSuite Overview",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://netsuite.com/help/helpcenter/en_US/srbrowser/Browser2026_1/schema/record/partner.html",
+      "title": "Partner",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://netsuite.com/portal/assets/public-pdf/wp-from-ai-ambition-to-ai-accountability-plative.pdf",
+      "title": "From AI Ambition to AI Accountability",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "SDN partners must complete the Built for NetSuite review for each SuiteApp before going to market.",
+      "quote": "All SDN partners are required to complete the Built for NetSuite review process for each of their SuiteApps prior to going to market with their products.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "The page says to join the SuiteCloud Developer Network and set up a NetSuite account as the first step.",
+      "quote": "The first step to build your application on NetSuite is to join the SuiteCloud Developer Network, a dedicated, end-to-end program geared toward developers who build specialized and complementary solutions to extend the NetSuite platform, and set up your NetSuite account.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "The page describes the Built for NetSuite program as serving SuiteCloud Developer Network partners.",
+      "quote": "Built for NetSuite (BFN) is a NetSuite initiative to educate and consult with SuiteCloud Developer Network (SDN) partners",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S2",
+      "topic": "review_steps",
+      "text": "The confirmation process requires a completed questionnaire, positive customer references, and a product demonstration.",
+      "quote": "Submit a completed questionnaire confirming that the SuiteApp meets the program requirements.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "review_steps",
+      "text": "NetSuite reviews the partner's questionnaire, references, and demo submission for completeness and appropriateness.",
+      "quote": "NetSuite reviews the SDN partner's BFN questionnaire, their references, and their demo submission for completeness and appropriateness.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "review_required",
+      "text": "When a submission is complete and approved, the partner is notified that the SuiteApp qualifies for the badge and public marketplace publication.",
+      "quote": "When the SDN partner's submission is complete and approved, the SDN partner is notified that the SuiteApp has qualified for the Built for NetSuite badge and publication on the public marketplace:",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "Starting with NetSuite release 2027.1, newly built integrations must use REST web services with OAuth 2.0.",
+      "quote": "Starting with the NetSuite release 2027.1, all newly built integrations must use REST web services with OAuth 2.0.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "The NetSuite AI Connector Service uses OAuth 2.0 Authorization Code Grant with PKCE.",
+      "quote": "The NetSuite AI Connector Service uses OAuth 2.0 Authorization Code Grant with PKCE, non-administrator roles and permissions, explicit user authorization for each external AI client, scoped MCP tools, and execution logs.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S9",
+      "topic": "admin_approval",
+      "text": "Administrators can grant MCP permissions to authorized roles, and users approve each external AI client through OAuth.",
+      "quote": "For external AI clients, administrators can explicitly grant MCP permissions to authorized roles, install only the tools needed for the business purpose, and use separate roles for different tools where appropriate. Administrators authorize eligible roles and tools, while users approve each external AI client through the OAuth process.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "netsuite",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "rest_webservices",
+      "restlets"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

@@ -1,0 +1,590 @@
+{
+  "schemaVersion": 1,
+  "slug": "asana",
+  "name": "Asana",
+  "provider": "Asana",
+  "website": "https://asana.com",
+  "category": "Project management",
+  "composioToolkit": "asana",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Asana offers OAuth for apps where each user authorizes with their own account. For users in workspaces outside your organization, submit the app for review; Asana aims to provide an initial response within one week, though timing can vary.",
+  "assumes": "This guide assumes a standard OAuth app that reads and writes data in workspaces outside the developer’s organization.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F19",
+      "F32"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F40",
+      "F6"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": 5,
+      "note": "Asana aims to provide an initial response within one week; timing may vary with app complexity.",
+      "facts": [
+        "F27",
+        "F37"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "You can create and use the app for internal tools or integration testing without review, and you can obtain a token without submitting for review. Review is required before making the app available in workspaces outside your organization or development environment.",
+      "facts": [
+        "F18",
+        "F31",
+        "F32"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Choose your OAuth scopes",
+          "detail": "Decide which permissions the app needs. Register the scopes in the developer console before requesting them during authorization.",
+          "link": "https://developers.asana.com/docs/oauth",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F4",
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create an OAuth app",
+          "detail": "Sign in to the Asana developer console and select Create new app. Registering an app is a prerequisite to using OAuth.",
+          "link": "https://developers.asana.com/docs/oauth",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F1",
+            "F2"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Set the redirect URL",
+          "detail": "Add the callback URL where your app receives the authorization response. Non-native apps must use an HTTPS redirect URL.",
+          "link": "https://developers.asana.com/docs/oauth",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F3",
+            "F17"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Register requested scopes",
+          "detail": "In the developer console’s OAuth tab, specify the scopes your app needs. Only pre-approved scopes are accepted during authorization.",
+          "link": "https://forum.asana.com/t/new-oauth-permission-scopes/1048556.md",
+          "minutes": {
+            "min": 5,
+            "max": 20
+          },
+          "facts": [
+            "F9",
+            "F10"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Test authorization and app behavior",
+          "detail": "Request the desired scopes with the scope query parameter. Test the app experience, authorization, marketing copy, and security practices before submitting.",
+          "link": "https://developers.asana.com/docs/publish-your-app",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F11",
+            "F12",
+            "F36"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Complete the review form",
+          "detail": "In the developer console, select Submit for review in the sidebar. Provide the app icon, redirect URL, images, descriptions, company information, support URL, and privacy policy URL; the form can also collect setup instructions and a screencast link.",
+          "link": "https://developers.asana.com/docs/publish-your-app",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F29",
+            "F34",
+            "F35"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Submit the app",
+          "detail": "Submit when the app and its materials are ready. After submission, the app is no longer open for further edits.",
+          "link": "https://developers.asana.com/docs/app-review-process",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F23",
+            "F29"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Track the review status",
+          "detail": "Check the Submit for review page for status. Passing submissions receive an email notification that the app is ready to publish.",
+          "link": "https://developers.asana.com/docs/app-review-process",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F24"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Handle the review outcome",
+          "detail": "If the app passes, follow the notification that it is ready to publish. If it does not meet requirements, use the email’s requested changes to prepare for re-review.",
+          "link": "https://developers.asana.com/docs/app-review-process",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F24",
+            "F25"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "The submission checklist asks for an app icon, OAuth redirect URL, images, descriptions, company information, support page URL, and privacy policy URL. The form can also include setup instructions and a screencast video link.",
+      "facts": [
+        "F21",
+        "F22"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Unregistered scope",
+      "symptom": "Authorization rejects a scope that was not pre-approved for the app.",
+      "fix": "Register the scope in the developer console before requesting it.",
+      "contact": null,
+      "facts": [
+        "F10"
+      ]
+    },
+    {
+      "title": "Changed permissions",
+      "symptom": "A user’s existing authorization does not include newly granted permissions.",
+      "fix": "Have the user re-authorize the app after changing its permissions.",
+      "contact": null,
+      "facts": [
+        "F12",
+        "F13"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Internal use or testing",
+      "when": "The app is for internal tools or integration testing within the developer’s organization or development environment.",
+      "difference": "The app can be created and used without review.",
+      "facts": [
+        "F18",
+        "F30"
+      ]
+    },
+    {
+      "label": "Public directory listing",
+      "when": "You want the app listed publicly in the Asana App Directory.",
+      "difference": "Review is required for the listing; Asana aims to provide an initial response within one week, though timing may vary.",
+      "facts": [
+        "F20",
+        "F33",
+        "F27"
+      ]
+    },
+    {
+      "label": "Technology partner",
+      "when": "You want to apply to become an Asana technology partner.",
+      "difference": "This is a separate partner path; partners can get developer support and early API access.",
+      "facts": [
+        "F46"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Technology partner program",
+      "url": "https://asana.com/partners/tech"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.asana.com/docs/oauth",
+      "title": "OAuth",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://forum.asana.com/t/new-oauth-permission-scopes/1048556.md",
+      "title": "forum.asana.com/t/new-oauth-permission-scopes/1048556.md",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.asana.com/docs/app-review-process",
+      "title": "Publish your app",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.asana.com/docs/publish-your-app",
+      "title": "Publish your app",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://developers.asana.com/reference/rate-limits",
+      "title": "Rate limits",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://asana.com/partners/tech",
+      "title": "Asana Partnerships - Discover Asana Technology Partners",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Create an Asana OAuth app in the developer console by selecting Create new app.",
+      "quote": "first visit the developer console and select Create new app",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Registering an application is a prerequisite to using the OAuth process.",
+      "quote": "As a prerequisite, ensure that you have registered an application with Asana.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "Non-native applications must provide an HTTPS redirect URL.",
+      "quote": "For security reasons, non-native applications must supply a \"https\" URL",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "The app must be registered for scopes before requesting them during authorization.",
+      "quote": "If you request a scope that is not in your app's approved (i.e., registered) list, the user will see a `forbidden_scopes` error on the authorization page.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "admin_approval",
+      "text": "A user must be able to access the OAuth app through their workspace to authorize it.",
+      "quote": "In order for a user to be able to authorize the OAuth application via this user authorization endpoint, the application must be available in the user's workspace.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "When registering a new application, developers can specify its OAuth scopes in the developer console’s OAuth tab.",
+      "quote": "As you register your new application in the OAuth tab of your developer console, you can specify which OAuth scopes your app can request:",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "pre_approval_limits",
+      "text": "Only pre-approved scopes are accepted during user authorization.",
+      "quote": "Keep in mind that only pre-approved scopes will be accepted during user authorization.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Developers must explicitly request the desired scopes using the scope query parameter during user authorization.",
+      "quote": "You must explicitly specify the desired scopes using the `scope` query parameter when requesting user authorization.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Tokens have only the scopes listed at authorization time.",
+      "quote": "Tokens issued will only have access to the scopes listed at authorization time.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Changing the permissions granted to an app requires the user to re-authorize it.",
+      "quote": "If you need to change the permissions granted, the user must re-authorize the app.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S3",
+      "topic": "redirect_uri",
+      "text": "The submission checklist includes setting up OAuth by adding a redirect URL.",
+      "quote": "Setting up [OAuth](https://developers.asana.com/docs/oauth) by adding a redirect URL.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "pre_approval_limits",
+      "text": "An app can be created and used without review for internal tools or integration testing.",
+      "quote": "If you're building an internal tool or testing your integration, you can create and use an OAuth app without submitting it for review.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Review is required if the app is intended for users in workspaces beyond the developer’s own organization or development environment.",
+      "quote": "Make your app available to users in any Asana workspace, beyond your own organization or development environment",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Review is also required to list the app publicly in the Asana App Directory.",
+      "quote": "List your app publicly on the Asana [app directory](https://asana.com/apps)",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The submission checklist covers app icon, OAuth redirect URL, images, descriptions, company information, support page URL, and privacy policy URL.",
+      "quote": "Adding an app icon that uniquely represents your app.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The submission form can include setup instructions, a screencast video link, and other listing details.",
+      "quote": "Along with building or providing the above features, you'll be able to submit additional app details through the submit form, such as setup instructions, a screencast video link, and other listing details.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "After submission, the app is no longer open for further edits.",
+      "quote": "At this point, the app will no longer be open for further edits.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Applicants can track submission status on the Submit for review page, and passing submissions receive an email notification that the app is ready to publish.",
+      "quote": "You can track the status of your app submission on the same **Submit for review** page.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "If an app does not meet requirements, the applicant receives an email explaining next steps and required changes for re-review.",
+      "quote": "If your app submission does not meet requirements, you will receive an email regarding the next steps (i.e., any changes required) to get your app ready for re-review.",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "Asana aims to provide an initial response within one week, though timing may vary with app complexity.",
+      "quote": "We aim to provide an **initial response** on app submissions within **one week**.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S4",
+      "topic": "create_app",
+      "text": "Manage the app in the developer console and select Submit for review in the sidebar to access the submission form.",
+      "quote": "When managing your app in the developer console, select **Submit for review** in the sidebar to access the app submission form:",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "An OAuth app can be created and used without submitting it for review.",
+      "quote": "If you're building an internal tool or testing your integration, you can create and use an OAuth app without submitting it for review.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S4",
+      "topic": "pre_approval_limits",
+      "text": "Submitting for review is not required to obtain a token.",
+      "quote": "Submitting your app for review is not required to obtain a token.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "Review is needed to make the app available in workspaces beyond the developer’s own organization or development environment.",
+      "quote": "Make your app available to users in any Asana workspace, beyond your own organization or development environment",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "Review is needed to list the app publicly in the Asana App Directory.",
+      "quote": "List your app publicly on the Asana [app directory](https://asana.com/apps)",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The submission form requests app listing details, including an icon, OAuth redirect URL, images, descriptions, company information, support URL, and privacy policy URL.",
+      "quote": "Adding a support page URL so that users can seek help.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The submission form can also collect setup instructions and a screencast video link.",
+      "quote": "Along with building or providing the above features, you'll be able to submit additional app details through the submit form, such as setup instructions, a screencast video link, and other listing details.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The page recommends testing app experiences, marketing copy, authorization, and security best practices before submitting.",
+      "quote": "Before submitting your app for review, we recommend that you perform a self-QA review by thoroughly testing your app experiences, marketing copy, authorization, and security best practices.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "The aim is to provide an initial response within one week, though timing can vary with app complexity.",
+      "quote": "We aim to provide an **initial response** on app submissions within **one week**. However, the review timeline may vary depending on the complexity of the app.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S5",
+      "topic": "other",
+      "text": "The page recommends OAuth for shared or multi-user apps, with each user authorizing using their own account.",
+      "quote": "With OAuth, each user authorizes with their own account and gets their own independent limit, spreading load across many buckets.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "The page invites developers to apply to become a technology partner and says partners can get developer support and early API access.",
+      "quote": "Help us build a better product for our customers. Get developer support, early access to APIs, and more.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "asana",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/asana",
+    "checkedOn": "2026-12-04"
+  }
+}

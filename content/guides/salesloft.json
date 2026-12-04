@@ -1,0 +1,650 @@
+{
+  "schemaVersion": 1,
+  "slug": "salesloft",
+  "name": "Salesloft",
+  "provider": "Salesloft",
+  "website": "https://salesloft.com",
+  "category": "CRM & sales",
+  "composioToolkit": null,
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Create a public OAuth app, test it, and submit it for allowlisting through the Partner Portal; outside Salesloft instances cannot use it until allowlisting is complete. Salesloft says the team sends an approval or denial email 7–10 days after receiving an allowlisting submission, and the Marketplace submission process can take up to two weeks.",
+  "assumes": "This guide assumes a public app that reads and writes data for users in other Salesloft instances.",
+  "approval": {
+    "gate": "partner_program",
+    "gateFacts": [
+      "F23",
+      "F24",
+      "F34",
+      "F37",
+      "F39"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F11",
+      "F57"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": 5,
+      "maxBusinessDays": 10,
+      "note": "The team sends an approval or denial notification by email 7–10 days after receiving the allowlisting submission; the Marketplace submission process can take up to two weeks.",
+      "facts": [
+        "F41",
+        "F42"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Complete the Join the Salesloft Partner Program application to create a listing.",
+        "facts": [
+          "F34"
+        ]
+      },
+      {
+        "text": "Test the app on your own Salesloft workspace and complete an end-to-end installation test before submission.",
+        "facts": [
+          "F27"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "Allowlisting is required before an integration can be used by other Salesloft instances.",
+      "facts": [
+        "F37",
+        "F51"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Start the partner application",
+          "detail": "Visit the Marketplace and click Become a Partner. Complete the partner application before creating a listing.",
+          "link": "https://developers.salesloft.com/docs/platform/marketplace/how-to-submit-your-app",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F34",
+            "F35"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create a public OAuth app",
+          "detail": "In your Salesloft account, open Your Applications → OAuth Applications → Create New. Choose the application type for a public app.",
+          "link": "https://developer.salesloft.com/docs/platform/api-basics/oauth-authentication",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F1",
+            "F2"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Set the redirect URI and scopes",
+          "detail": "Enter the non-Salesloft URL where users return after authorization. Select scopes for the data and actions your app needs, and check whether any are privileged.",
+          "link": "https://developer.salesloft.com/docs/platform/api-basics/oauth-authentication",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F3",
+            "F4",
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Use authorization code grant",
+          "detail": "Use the authorization code grant for an app whose end users authorize access. After approval, exchange the returned code with a POST request for access and refresh tokens.",
+          "link": "https://developer.salesloft.com/docs/platform/api-basics/oauth-authentication",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F6",
+            "F7"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Store refreshed tokens",
+          "detail": "Use the refresh token to obtain an access token without prompting the user. Store each newly issued refresh token because the previous one is revoked.",
+          "link": "https://developer.salesloft.com/docs/platform/api-basics/oauth-authentication",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F8",
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Test the full installation",
+          "detail": "Test the app on your own Salesloft workspace and complete an end-to-end installation test.",
+          "link": "https://developers.salesloft.com/docs/platform/marketplace/submission-checklist",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F27"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Complete both submission checklists",
+          "detail": "Create an account and OAuth app, complete both checklists, and submit through the portal used for allowlisting and the app directory process.",
+          "link": "https://developers.salesloft.com/docs/platform/marketplace/submission-checklist",
+          "minutes": {
+            "min": 60,
+            "max": 180
+          },
+          "facts": [
+            "F25",
+            "F26"
+          ]
+        },
+        {
+          "id": "s8",
+          "title": "Complete the technical review form",
+          "detail": "In the Partner Portal, submit the Application Technical Review Form. Include app details, setup information, OAuth flow, API usage, support contact, and screenshots.",
+          "link": "https://developers.salesloft.com/docs/platform/marketplace/how-to-submit-your-app",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F39",
+            "F40"
+          ]
+        },
+        {
+          "id": "s9",
+          "title": "Complete the Marketplace listing",
+          "detail": "Fill in all necessary listing fields and provide a detailed, truthful description. Include an installation landing page explaining the app and its use, an English privacy policy, and clear support contact instructions.",
+          "link": "https://developers.salesloft.com/docs/platform/marketplace/submission-checklist",
+          "minutes": {
+            "min": 45,
+            "max": 120
+          },
+          "facts": [
+            "F29",
+            "F30",
+            "F31"
+          ]
+        },
+        {
+          "id": "s10",
+          "title": "Provide test account details",
+          "detail": "Include details for paid test accounts and any test accounts needed for third-party services.",
+          "link": "https://developers.salesloft.com/docs/platform/marketplace/submission-checklist",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F32"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s11",
+          "title": "Wait for the review decision",
+          "detail": "Salesloft says the development team sends an approval or denial notification by email 7–10 days after receiving the allowlisting submission. The Marketplace submission process can take up to two weeks.",
+          "link": "https://developers.salesloft.com/docs/platform/marketplace/how-to-submit-your-app",
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F41",
+            "F42"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s12",
+          "title": "Release after both approvals",
+          "detail": "Both the directory listing and the app must be approved before the profile is published for customers. The app should be ready to support many users after it is listed.",
+          "link": "https://developers.salesloft.com/docs/platform/marketplace/how-to-submit-your-app",
+          "minutes": {
+            "min": 15,
+            "max": 60
+          },
+          "facts": [
+            "F28",
+            "F43"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "The technical review form asks for app details, setup information, OAuth flow, API usage, support contact, and screenshots.",
+      "facts": [
+        "F36",
+        "F40"
+      ]
+    },
+    {
+      "text": "The review considers user experience and compliance with Salesloft brand standards.",
+      "facts": [
+        "F53"
+      ]
+    }
+  ],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Internal-only app",
+      "when": "The app is for private use rather than users in other Salesloft instances.",
+      "difference": "Choose an internal-only app type. The Client Credentials flow is for private application use and cannot be allowlisted.",
+      "facts": [
+        "F61",
+        "F62",
+        "F64"
+      ]
+    },
+    {
+      "label": "Optional directory listing",
+      "when": "The integration is ready for release and you want a Marketplace listing.",
+      "difference": "A listing can be created when the integration is ready for release, but directory apps are reviewed and listing creation requires completing the partner application.",
+      "facts": [
+        "F34",
+        "F38",
+        "F54"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.salesloft.com/docs/platform/api-basics/oauth-authentication",
+      "title": "OAuth - Authorization Code | Salesloft API",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.salesloft.com/docs/platform/marketplace/submission-checklist",
+      "title": "Submission Checklist | Salesloft API",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.salesloft.com/docs/platform/marketplace/how-to-submit-your-app",
+      "title": "How to Submit Your App | Salesloft API",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://salesloft.com/technology-partners",
+      "title": "Salesloft Technology Partners | Salesloft",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://help.salesloft.com/s/article/Re-Authorize-Changes-in-Integration-Scopes",
+      "title": "Re-Authorize Changes in Integration Scopes",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://developers.salesloft.com/docs/platform/api-basics/client-creds",
+      "title": "OAuth - Client Credentials | Salesloft API",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Create an OAuth app through Salesloft Account → Your Applications → OAuth Applications → Create New.",
+      "quote": "You can create apps via [Salesloft Account](https://accounts.salesloft.com/) → **Your Applications** → **OAuth Applications** → **Create New**.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The application type determines whether the app is public or a private team application.",
+      "quote": "Yes - this will be a public application - No - this will be a private team application",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "The redirect URI is a non-Salesloft URL where the user returns after successful authorization.",
+      "quote": "The url a user is sent back to after completion of a successful authorization. This is a non-Salesloft url.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "Select scopes relevant to the application; scopes determine the data and actions it can access.",
+      "quote": "Scopes - relates to the data and actions an application can perform",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "Privileged scopes can access sensitive data.",
+      "quote": "Privileged Scopes - scopes that can access sensitive data",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "The authorization code grant type is recommended for applications that require end users to authorize.",
+      "quote": "Authorization Code- recommended for applications that require end users to authorize.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "After approval, the app exchanges the returned authorization code with a POST request to receive access and refresh tokens.",
+      "quote": "You must then do a **POST** request to our server to get an access and refresh token.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "A refresh token can obtain a new access token without prompting the user.",
+      "quote": "When you receive a notification that your access token has expired, you can use a refresh token to get a new one without prompting the user.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "When refreshing, old refresh tokens are revoked, so the new refresh token must be stored.",
+      "quote": "Upon receipt of a refresh token, all old refresh tokens are revoked.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The authorization endpoint is shown to an end user who has not already accepted the application, and they can approve or deny it.",
+      "quote": "This endpoint will be displayed to the end user (if they haven't already accepted your application) and they can either **approve** or **deny** your application on setup.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "The app must be listed in the Salesloft Marketplace to complete allowlisting.",
+      "quote": "Please note, your app needs to be listed in the Salesloft Marketplace to complete the allowlisting process.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Apps built using OAuth must be submitted for review to be allowlisted for use by other Salesloft instances.",
+      "quote": "Once you've built your app using OAuth Authenication, you must submit it to be reviewed for allowlisting (to be used by other Salesloft instances); in addition, a listing must be created in the Salesloft Marketplace.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Allowlisting and the app directory process are submitted through the same portal.",
+      "quote": "The allowlisting and app directory process are both submitted through the same portal at integrations.salesloft.com.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The submission process includes creating an account and OAuth app, completing both checklists, and submitting.",
+      "quote": "1. Create an account in the Salesloft Marketplace\n- 2. Create your “App” using OAuth Authentication\n- 3. Complete the allowlisting checklist\n- 4. Complete the Salesloft Marketplace listing checklist\n- 5. Submit",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The developer must test the app on their own Salesloft workspace and complete an end-to-end installation test.",
+      "quote": "I've tested my app on my own Salesloft workspace to confirm all its features are functional.\n- I've performed a final test before submitting my app, including installing it from scratch using my own instructions and completing the entire onboarding process.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The app should be ready to support many users after it is listed in the Marketplace.",
+      "quote": "My app is ready to support a large number of users after listing in the Salesloft Marketplace.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The Marketplace listing must have all necessary fields completed and include a detailed, truthful description.",
+      "quote": "My app has completed all necessary fields.\n- My app's name doesn't infringe on a trademark or copyright for any other products or services.\n- My app's name isn't the same as a name currently in the Salesloft Marketplace.\n- My app has a high quality, distinctive icon that doesn't resemble Salesloft or the Salesloft icon (see Salesloft Brand Guidelines).\n- My icon doesn't infringe on anyone else's copyright or trademark (including Salesloft).\n- My app has a well written, detailed, and truthful long description of what it does.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The installation landing page must explain the app, installation, and use, and provide an English privacy policy.",
+      "quote": "My landing page contains a detailed summary of what my app does and how it integrates with Salesloft.\n- My landing page contains clear instructions on how to install and use my app (e.g. how to enable and OAuth my app).\n- My app has posted a clear privacy policy in English that details how my app will be using any third-party data.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S3",
+      "topic": "support_contact",
+      "text": "The Marketplace listing must link to clear support contact instructions, and support must be active and responsive.",
+      "quote": "My Salesloft Marketplace listing links to a page with clear instructions on how to contact me if they encounter problems or need help.\n- My support channel is active, and I'm responsive to new requests.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The developer must provide details for any paid test accounts and test accounts needed for third-party services.",
+      "quote": "Details of any paid test accounts we need to use your service\n- Details of any test accounts that might be needed for third-party services",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "Creating a listing requires completing the Join the Salesloft Partner Program application.",
+      "quote": "In order to create your listing you must fill out the Join the Salesloft Partner Program application.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S4",
+      "topic": "create_app",
+      "text": "To begin the partner application process, visit the Marketplace and click Become a Partner.",
+      "quote": "To get started, visit the Salesloft Marketplace and in the top right hand corner click Become a Partner.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "The technical review form asks developers to describe their app's OAuth flow and setup.",
+      "quote": "OAuth Flow/Setup: Include details about your app's OAuth flow and setup.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S4",
+      "topic": "pre_approval_limits",
+      "text": "Allowlisting is required for an integration to be used by other Salesloft instances.",
+      "quote": "Once you have created your app/built your integration, you must submit it to our development team to be reviewed for allowlisting (to be used by other Salesloft instances).",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "The page says all apps listed in the directory are reviewed.",
+      "quote": "The Salesloft team reviews all apps listed in the directory to ensure they provide users with a great experience and comply with our API Terms of Service, Design Guidelines, and Brand Guidelines.",
+      "verified": true
+    },
+    {
+      "id": "F39",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "To request allowlisting, developers complete and submit the Application Technical Review Form in the Partner Portal.",
+      "quote": "Under the Forms Available to You section, look for the Application Technical Review Form; click the blue pencil icon on the right to begin editing the form for submission.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The allowlisting form requests app details, setup information, OAuth flow, API usage, support contact, and screenshots.",
+      "quote": "Fill out the forms, with the following information required:",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "The guide says the Marketplace submission process can take up to two weeks.",
+      "quote": "From the time you submit it takes up to 2 weeks for this process to complete.",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "The development team sends an approval or denial notification by email 7–10 days after receiving the allowlisting submission.",
+      "quote": "Our development team will review your allowlisting request and we will approve or deny (with noted reasons) your request accordingly, with a notification to you via email 7-10 days after we receive your submission.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "Both the directory listing and the app must be approved before the profile is published for customers.",
+      "quote": "Once both your Directory Listing & App have been approved, your profile will be published live on the Salesloft Marketplace, and will be ready for use by customers.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S6",
+      "topic": "pre_approval_limits",
+      "text": "Whitelisting allows the app to be used by other Salesloft instances.",
+      "quote": "This will allow your app to be used by other Salesloft instances.",
+      "verified": true
+    },
+    {
+      "id": "F53",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "Salesloft reviews apps for user experience and compliance with its brand standards.",
+      "quote": "We review apps to ensure they provide users with a great experience and comply with our brand standards.",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "A Marketplace listing can be created when the integration is ready for release.",
+      "quote": "Once your integration is ready for release, it’s time to create a Marketplace listing to showcase your app",
+      "verified": true
+    },
+    {
+      "id": "F57",
+      "sourceId": "S8",
+      "topic": "admin_approval",
+      "text": "Admins manage team-wide applications from the Integrations page, while users manage personal connections from their Profile page.",
+      "quote": "Admins manage team-wide applications from the Integrations page (Settings > Integrations).",
+      "verified": true
+    },
+    {
+      "id": "F61",
+      "sourceId": "S9",
+      "topic": "pre_approval_limits",
+      "text": "The Client Credentials flow is for private application use only.",
+      "quote": "The Client Credentials flow is enabled by an admin for private application use only",
+      "verified": true
+    },
+    {
+      "id": "F62",
+      "sourceId": "S9",
+      "topic": "pre_approval_limits",
+      "text": "Client Credentials cannot be allowlisted.",
+      "quote": "cannot be allowlisted and assumes the permissions of the admin who created the application.",
+      "verified": true
+    },
+    {
+      "id": "F64",
+      "sourceId": "S9",
+      "topic": "create_app",
+      "text": "The app setup asks whether the app will be published as a public Frontend Integration; choosing No makes it internal-only.",
+      "quote": "No - this application will be used be used for internal purposes only",
+      "verified": true
+    }
+  ],
+  "composio": null
+}

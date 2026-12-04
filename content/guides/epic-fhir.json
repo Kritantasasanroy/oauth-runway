@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "slug": "epic-fhir",
+  "name": "Epic (SMART on FHIR)",
+  "provider": "Epic",
+  "website": "https://fhir.epic.com",
+  "category": "Health",
+  "composioToolkit": null,
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "medium",
+  "summary": "Epic supports SMART on FHIR with OAuth 2.0, and open.epic offers self-service app registration and a sandbox. For direct access to a Community Member’s system, both that Community Member and Epic must approve; no review timeline is given.",
+  "assumes": "This guide assumes an app that reads and writes user data in Epic Community Members’ systems outside the developer’s organization.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F1"
+    ],
+    "admin": "always",
+    "adminFacts": [
+      "F1"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F6"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No decision timeline is stated.",
+      "facts": [
+        "F1"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "The open.epic sandbox is for testing only; use sample or synthetic data.",
+      "facts": [
+        "F2",
+        "F3"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Review developer terms",
+          "detail": "Check the developer terms and the listed ONC certification criteria. For each app, prepare public documentation of certification, equivalent functionality, or why criteria do not apply.",
+          "link": "https://open.epic.com/Home/DeveloperTerms",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F14",
+            "F15",
+            "F16",
+            "F17",
+            "F18"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Register the app",
+          "detail": "Use the open.epic self-service tools to register the app. Epic on FHIR provides client IDs for FHIR applications.",
+          "link": "https://showroom.epic.com/FAQ",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F5",
+            "F7"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Set up SMART authorization",
+          "detail": "Configure the app for SMART on FHIR OAuth 2.0. Epic supports patient and non-patient authorization, standalone and EHR launch, OpenID Connect, JSON Web Tokens, client secret authentication, and refresh tokens.",
+          "link": "https://showroom.epic.com/FAQ",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F8",
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Test in the sandbox",
+          "detail": "Test through the open.epic sandbox, using sample or synthetic data. The sandbox is for testing purposes only.",
+          "link": "https://showroom.epic.com/FAQ",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F2",
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Obtain required approvals",
+          "detail": "For direct access to a Community Member’s system, obtain approval from both that Community Member and Epic. The available facts do not specify a submission workflow.",
+          "link": "https://fhir.epic.com/Documentation?docId=chlistingrequest&section=EmbeddedchlistingrequestLaunch",
+          "minutes": {
+            "min": 15,
+            "max": 60
+          },
+          "facts": [
+            "F1"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Connect to customer systems",
+          "detail": "Use the open.epic self-service tools to connect the app to customer systems after obtaining the required approvals.",
+          "link": "https://showroom.epic.com/FAQ",
+          "minutes": {
+            "min": 15,
+            "max": 60
+          },
+          "facts": [
+            "F1",
+            "F5"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "For each submitted app, provide public documentation of certification, equivalent functionality, or why the listed ONC criteria do not apply. Epic or Community Members may review the documentation, and may take action if it is missing or inaccurate.",
+      "facts": [
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20"
+      ]
+    }
+  ],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Sandbox testing",
+      "when": "You are testing before connecting to a customer system.",
+      "difference": "The sandbox is for testing only and should use sample or synthetic data.",
+      "facts": [
+        "F2",
+        "F3"
+      ]
+    },
+    {
+      "label": "Connection Hub listing",
+      "when": "You want an optional marketplace listing.",
+      "difference": "The listing is not required for customers to download the app.",
+      "facts": [
+        "F12"
+      ]
+    },
+    {
+      "label": "Vendor Services",
+      "when": "You want optional individualized assistance with app data exchange.",
+      "difference": "Enrollment is available for direct Epic support; vendor pricing starts at $1,900 per year.",
+      "facts": [
+        "F4",
+        "F10",
+        "F11"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Vendor Services questions",
+      "url": "https://showroom.epic.com/FAQ"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://fhir.epic.com/Documentation?docId=chlistingrequest&section=EmbeddedchlistingrequestLaunch",
+      "title": "Documentation - Epic on FHIR",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://showroom.epic.com/FAQ",
+      "title": "FAQ - Vendor Services",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://open.epic.com/Home/DeveloperTerms",
+      "title": "Epic - open.epic",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "admin_approval",
+      "text": "Direct access to an Epic Community Member’s system requires approval from both that Community Member and Epic.",
+      "quote": "Direct access to Epic’s software can be granted only with approval from both an Epic Community Member and Epic.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Developers can test their product through the open.epic sandbox or by working with a particular Epic Community Member.",
+      "quote": "You can test your product or service through the open.epic sandbox or by working with a particular Epic Community Member.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The open.epic testing sandbox is for testing purposes only and should use sample or synthetic data.",
+      "quote": "The testing sandbox made available through open.epic is meant to simulate an electronic health record environment and is for testing purposes only.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "support_contact",
+      "text": "Vendor Services offers optional benefits, including the ability to request individualized assistance with an app’s data exchange.",
+      "quote": "Vendor Services offers an optional suite of benefits including the ability to request individualized assistance with your app's data exchange.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Developers can use open.epic self-service tools to register apps and connect to customer systems.",
+      "quote": "On open.epic, developers can use public documentation, a testing sandbox, and self-service tools to register apps, connect to customer systems, and go live – all without needing Epic's involvement.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "The page says no special relationship with Epic is required to develop or deploy an app.",
+      "quote": "Epic is vendor-neutral, and no special relationship is required to develop or deploy an app.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Epic on FHIR provides client IDs and a self-service sandbox for FHIR applications.",
+      "quote": "Through Epic on FHIR, you can find documentation on how Epic has implemented the HL7 FHIR standard, test your FHIR-based interfaces in our self-service sandbox, and obtain client IDs and health systems' FHIR endpoints.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Epic supports SMART on FHIR using OAuth 2.0, with patient and non-patient authorization and both standalone and EHR launch.",
+      "quote": "We support both patient and non-patient (e.g. provider) authorization and both standalone launch and EHR launch, where a web application is launched with context from one of our desktop, mobile, or web applications.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Epic supports OpenID Connect, JSON Web Tokens, client secret authentication, and refresh tokens.",
+      "quote": "We also support related functionality, such as OpenID Connect (OIDC), JSON Web Tokens (JWT), client secret authentication, and refresh tokens.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "Developers seeking direct Epic support can enroll in Vendor Services; the page directs them to its registration page.",
+      "quote": "To learn more about Vendor Services and to enroll, go to the registration page. Select the \"I'm Interested\" button at the bottom of the page and complete the registration form to get started.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "cost",
+      "text": "Vendor Services pricing starts at $1,900 per year for vendors.",
+      "quote": "Vendor Services pricing starts at $1,900 per year for vendors.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "pre_approval_limits",
+      "text": "A Connection Hub listing is optional and is not required for customers to download an app.",
+      "quote": "A listing is not required for customers to download your app.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "The developer and its Apps must meet the listed ONC certification criteria.",
+      "quote": "To ensure minimum standards for safe and effective healthcare software, you and your Apps must meet the below list of ONC certification criteria.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "For each submitted App, the developer must provide public documentation of certification, equivalent functionality, or why criteria do not apply.",
+      "quote": "For each App you submit, you must provide one of the following for Epic, Community Members, and users to review:",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "The developer may provide public documentation that the App has been certified to the specified ONC criteria.",
+      "quote": "Public documentation that your App has been certified to the below specified ONC criteria.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "The developer may provide public documentation of equivalent functionality instead of formal certification.",
+      "quote": "Public documentation of equivalent functionality in lieu of formal certification.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "The developer may provide public documentation explaining why specific criteria do not apply to the App.",
+      "quote": "Public documentation describing why specific criteria aren't applicable for your App.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S6",
+      "topic": "review_required",
+      "text": "Epic or Community Members may review the supplied documentation at any time to check whether the criteria are met.",
+      "quote": "Epic or Community Members may review documentation supplied by you at any time to ensure you meet these criteria.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "If supplied documentation is missing or inaccurate, Epic or Community Members may take action on the App.",
+      "quote": "If documentation you supply is missing or inaccurate, Epic or Community Members may take action on your App, including notifying users of your App's non-compliance, or suspending your App until the issue can be resolved.",
+      "verified": true
+    }
+  ],
+  "composio": null
+}

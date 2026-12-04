@@ -1,0 +1,579 @@
+{
+  "schemaVersion": 1,
+  "slug": "docusign",
+  "name": "Docusign",
+  "provider": "Docusign",
+  "website": "https://docusign.com",
+  "category": "Files & docs",
+  "composioToolkit": "docusign",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Use Confidential Authorization Code Grant so each user consents to actions on their own behalf. A public integration for multiple Docusign customers requires joining the Partner Program to launch; Go-Live review timing is not stated.",
+  "assumes": "This guide assumes a public integration that reads and writes data in Docusign accounts outside your organization.",
+  "approval": {
+    "gate": "partner_program",
+    "gateFacts": [
+      "F48"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F11",
+      "F16"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": true,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F47"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "The Go-Live page does not state a review duration.",
+      "facts": [
+        "F52"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Join the Docusign Partner Program before launching a public integration for multiple customers.",
+        "facts": [
+          "F48"
+        ]
+      },
+      {
+        "text": "Arrange a paid production management account, or apply as an ISV partner for a free IK management account.",
+        "facts": [
+          "F47"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "Some integrations may be promoted automatically. If review is required, the integration status becomes Pending approval.",
+      "facts": [
+        "F49",
+        "F50"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Create a developer account",
+          "detail": "Use a free Docusign developer account to develop and test the app. The developer environment is separate from production, and documents sent there are watermarked and not legally binding.",
+          "link": "https://developers.docusign.com/platform/build-integration",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F1",
+            "F9"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Choose Authorization Code Grant",
+          "detail": "For an integration where users sign in individually, use Public or Confidential Authorization Code Grant. Confidential Authorization Code Grant lets each user consent to actions on their behalf.",
+          "link": "https://developers.docusign.com/platform/auth/confidential-authcode-get-token.md",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F5",
+            "F11"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Register an integration key",
+          "detail": "Add an app manually through the Apps and Keys page or use Quickstart. The integration key identifies the integration and links to its configuration values.",
+          "link": "https://developers.docusign.com/platform/build-integration",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F2",
+            "F12"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Set the redirect URI",
+          "detail": "Define a redirect URI and secret key. Docusign redirects the browser to the URI after authentication.",
+          "link": "https://developers.docusign.com/platform/auth/confidential-authcode-get-token.md",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F13",
+            "F14"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Request the required scopes",
+          "detail": "Include a space-delimited list of the scopes your app needs in the authorization request.",
+          "link": "https://developers.docusign.com/platform/auth/confidential-authcode-get-token.md",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F15"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Obtain user consent",
+          "detail": "Before making API calls with this grant, obtain the user's consent.",
+          "link": "https://developers.docusign.com/platform/auth/confidential-authcode-get-token.md",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F16"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Start the Go-Live process",
+          "detail": "In eSignature Admin, select a production account for the integration key to start the Go-Live process.",
+          "link": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F51"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Add production redirect URIs",
+          "detail": "Promotion does not copy the integration key's redirect URIs. Add them in the production environment.",
+          "link": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F53"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "For APIs your app calls, consult the Go-Live pages for their specific requirements.",
+      "facts": [
+        "F8"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Go-Live review declined",
+      "symptom": "The Go-Live review is declined.",
+      "fix": "For a declined app requiring manual review, use the form link provided with the status and provide account information.",
+      "contact": "https://community.docusign.com/developer-tools-175/golive-review-declined-24543",
+      "facts": [
+        "F58",
+        "F59"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Sign-in only",
+      "when": "The integration does not use a single system account to log in.",
+      "difference": "The guidance recommends Public or Confidential Authorization Code Grant.",
+      "facts": [
+        "F5"
+      ]
+    },
+    {
+      "label": "General Connector partner",
+      "when": "A Docusign Partner is developing a General Connector.",
+      "difference": "Each integration requires its own application review. The review includes a technical questionnaire, a functional demo video, a partner solution listing, and a sales battlecard.",
+      "facts": [
+        "F20",
+        "F21",
+        "F23",
+        "F24",
+        "F25",
+        "F26"
+      ]
+    },
+    {
+      "label": "Extension app listing",
+      "when": "You want to publish an extension app in the App Center.",
+      "difference": "The app must pass review before publication; review may take a few days. Public extension apps require partner status to publish.",
+      "facts": [
+        "F30",
+        "F31",
+        "F36"
+      ]
+    },
+    {
+      "label": "Private extension app",
+      "when": "An extension app is private and installed by members of a customer account.",
+      "difference": "The customer account administrator must approve it in the App Center before account members can install it.",
+      "facts": [
+        "F38"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Docusign Sales or account representative",
+      "url": "https://developers.docusign.com/platform/build-integration"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.docusign.com/platform/build-integration",
+      "title": "Build a Docusign integration",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.docusign.com/platform/auth/confidential-authcode-get-token.md",
+      "title": "developers.docusign.com/platform/auth/confidential-authcode-get-token.md",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.docusign.com/partner/app-review-process",
+      "title": "Application review process",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.docusign.com/extension-apps/build-an-extension-app/publish",
+      "title": "Publish an extension app to the Docusign App Center",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+      "title": "Go-Live",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://community.docusign.com/developer-tools-175/golive-review-declined-24543",
+      "title": "golive review declined | Community",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "A free Docusign developer account is used to develop and test the app.",
+      "quote": "A Docusign *developer account* (sometimes referred to as a *demo account*) enables you to develop and test your app in the [developer environment](https://account-d.docusign.com/) (sometimes referred to as the *demo* *environment*), which is isolated from the production environment.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "You can add an app manually through the Apps and Keys page or use Quickstart.",
+      "quote": "You can [add an app](/platform/configure-app#how-to-get-an-integration-key) manually, setting configuration values and choosing your authentication type in the UI through the [Apps and Keys](https://admindemo.docusign.com/authenticate?goTo=appsAndKeys) page.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "For integrations that do not use a single system account to log in, the page recommends Public or Confidential Authorization Code Grant.",
+      "quote": "If your integration will not use a single system account to log in, it should use [Public Authorization Code Grant](/platform/auth/authcode#public-authorization-code-grant) or [Confidential Authorization Code Grant](/platform/auth/authcode#confidential-authorization-code-grant).",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "The page directs developers to Go-Live pages for the specific APIs their app calls.",
+      "quote": "After you've completed these steps and tested your integration, you're ready to Go-Live. See the Go-Live pages for the specific Docusign APIs that your app calls.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "The developer environment is separate from production, and documents sent there are watermarked and not legally binding.",
+      "quote": "Documents sent from this environment are not legally binding and are watermarked.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Confidential Authorization Code Grant is a user-application OAuth flow in which an individual consents to actions on their behalf.",
+      "quote": "In the *Confidential Authorization Code Grant* flow, your client integration obtains consent from an individual to perform actions on their behalf",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "An integration key identifies the integration and links to its configuration values.",
+      "quote": "An integration key identifies your integration and links to its configuration values.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "The prerequisites include defining an integration key and a redirect URI and providing a secret key.",
+      "quote": "To obtain an access token with Confidential Authorization Code Grant, you must meet the following prerequisites.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The redirect URI is where Docusign redirects the browser after authentication.",
+      "quote": "The redirect URI is the URI (URL) to which Docusign will redirect the browser after authentication.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The authorization request includes a space-delimited list of the scopes the app needs.",
+      "quote": "A space-delimited list of the [scopes](/platform/auth/reference/scopes) your app needs.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Before making API calls with this grant, the app must obtain the user's consent.",
+      "quote": "Before you can make any API calls using Confidential Authorization Code Grant, you must get your user’s consent for your app to act for them.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Docusign Partners developing General Connectors must undergo an application review for each integration.",
+      "quote": "all Docusign Partners developing General Connectors must undergo an application review for each integration they develop.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Each application integration must go through its own application review when a partner has multiple applications.",
+      "quote": "If a Partner has multiple applications they are integrating with Docusign, each application integration will go through its application review.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The review includes a technical questionnaire covering the OAuth method, envelope details, and Docusign features used.",
+      "quote": "Technical information around the integration, such as OAuth method, envelope details, and Docusign features that are used.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The review includes a demo video of the functional integration, showing configuration, authentication, and the use case.",
+      "quote": "A recording of the actual, functional integration, which should be structured as a typical walkthrough of configuring your integration, authentication, and use case",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The review includes a partner solution listing with company vision, joint value proposition, and solution details.",
+      "quote": "Provide details about your company vision, joint value proposition, and solution, which may be featured on our Docusign Partner Finder tool upon the Partner’s approval.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The review also includes a sales battlecard with partner company details for Docusign field sales and support teams.",
+      "quote": "Partner company details to assist Docusign field sales and support teams.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "Public extension apps require the developer to be a Docusign partner to publish.",
+      "quote": "Only Docusign partners may publish public extension apps.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "The extension app must pass Docusign review before it can be published.",
+      "quote": "Before your app can be published, you must submit it for review by Docusign.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "Review may take a few days.",
+      "quote": "It may take a few days for the Docusign app review team to finish reviewing your submission.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S4",
+      "topic": "admin_approval",
+      "text": "For private extension apps, the customer account administrator must approve the app in the App Center before it can be installed for account members.",
+      "quote": "At this point, the administrator of the production account that you added needs to log in to the Docusign App Center (in production) to approve the new extension app for their account.",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "A paid production account is required as the management account, though ISV partners can apply for a free IK management account through the partner program.",
+      "quote": "A paid production account that will serve as the management account for the app in the production environment.",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "A public integration for multiple Docusign customers requires joining the Docusign Partner Program to launch.",
+      "quote": "You’ll need to join the Docusign Partner Program to launch a public integration.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S6",
+      "topic": "review_required",
+      "text": "Some integrations may be promoted automatically without a Docusign review.",
+      "quote": "Your integration may be eligible for automatic promotion to production without a Docusign review.",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S6",
+      "topic": "review_required",
+      "text": "If an integration requires Docusign review, its status becomes Pending approval.",
+      "quote": "If you select a production account to promote to and your integration requires Docusign review, the status changes to Pending approval.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "The Go-Live process is started in eSignature Admin by selecting a production account for the integration key.",
+      "quote": "Next to the integration key you want to promote, select Actions > Select Go-Live account.",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S6",
+      "topic": "review_timeline",
+      "text": "The page does not state how long the Go-Live review takes.",
+      "quote": "After the app has passed review, you will receive an email notification and the key’s status changes to App is live.",
+      "verified": true
+    },
+    {
+      "id": "F53",
+      "sourceId": "S6",
+      "topic": "redirect_uri",
+      "text": "The integration key’s redirect URIs are not duplicated during promotion and must be added in the production environment.",
+      "quote": "The integration key's configuration parameters such as secrets and redirect URIs are not also duplicated; you must add them in the production environment to match the settings for your app in the developer environment.",
+      "verified": true
+    },
+    {
+      "id": "F58",
+      "sourceId": "S8",
+      "topic": "review_required",
+      "text": "A go-live review can be declined for several reasons, with reasons documented on the linked page.",
+      "quote": "You go live can be declined for a few reasons documented here:",
+      "verified": true
+    },
+    {
+      "id": "F59",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "For a declined app requiring manual review, the user should select the form link provided with the status and provide account information.",
+      "quote": "Select the form link provided with this status and provide additional information about your account.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "docusign",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      },
+      {
+        "name": "full",
+        "label": "Authorization URL"
+      }
+    ],
+    "defaultScopes": [
+      "signature",
+      "impersonation"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/docusign",
+    "checkedOn": "2026-12-04"
+  }
+}

@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "slug": "reddit",
+  "name": "Reddit",
+  "provider": "Reddit",
+  "website": "https://reddit.com",
+  "category": "Social & content",
+  "composioToolkit": "reddit",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Use a normal script app and OAuth to consume Reddit data. External Data API access requires a separate request and approval; the facts give no review timeline for this path.",
+  "assumes": "This guide assumes a product that uses OAuth to access Reddit data for users outside the developer's organization.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F28",
+      "F29",
+      "F30"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F7"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No timeline is stated for external Data API approval.",
+      "facts": [
+        "F28",
+        "F29",
+        "F30"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Choose a script app",
+          "detail": "For consuming Reddit data, use a normal script app rather than Devvit.",
+          "link": "https://reddit.com/r/redditdev/comments/1re2pxu/i_am_at_step_0_of_consuming_the_reddit_api",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F35"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create the script app",
+          "detail": "Create the app as a script, then use OAuth. Creating the app provides a client ID and client secret.",
+          "link": "https://reddit.com/r/redditdev/comments/1re2pxu/i_am_at_step_0_of_consuming_the_reddit_api",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F36",
+            "F38"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Set the redirect URI",
+          "detail": "Register a redirect URI for the app. For local testing, the page gives http://localhost:8080 as an example.",
+          "link": "https://reddit.com/r/redditdev/comments/1re2pxu/i_am_at_step_0_of_consuming_the_reddit_api",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F37"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Test OAuth access",
+          "detail": "Use the installed app flow to get an access token and call endpoints.",
+          "link": "https://reddit.com/r/redditdev/comments/1re2pxu/i_am_at_step_0_of_consuming_the_reddit_api",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F39"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Request Data API access",
+          "detail": "Follow Reddit's Data API guidance to request access. External Data API access has a separate approval process and terms from Devvit.",
+          "link": "https://developers.reddit.com/docs/guides/faq",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F28",
+            "F30"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "External Data API access requires approval under the Responsible Builder Policy.",
+      "facts": [
+        "F29"
+      ]
+    }
+  ],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Devvit account-linked service",
+      "when": "When building a Devvit service that links user accounts on external services.",
+      "difference": "Only read-only OAuth scopes to external user accounts are permitted. Public availability requires app review; Reddit says review typically takes approximately one week after receiving a complete submission, but it may take longer.",
+      "facts": [
+        "F13",
+        "F14",
+        "F15",
+        "F20"
+      ]
+    },
+    {
+      "label": "Official Data Partner",
+      "when": "When seeking Reddit's enterprise-level APIs and data as a B2B2B software company.",
+      "difference": "The program is currently limited to B2B2B software companies. The badge follows a proven partnership rather than starting one.",
+      "facts": [
+        "F32",
+        "F33",
+        "F34"
+      ]
+    },
+    {
+      "label": "Commercial data access",
+      "when": "When seeking commercial data access.",
+      "difference": "The page directs developers to a commercial access request form.",
+      "facts": [
+        "F31"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Data API access guidance",
+      "url": "https://developers.reddit.com/docs/guides/faq"
+    },
+    {
+      "label": "Commercial access request",
+      "url": "https://developers.reddit.com/docs/guides/faq"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S2",
+      "url": "https://ads-api.reddit.com/docs/v3/guides/quick-start/authenticate",
+      "title": "Authenticate Your Developer Application | Reddit Ads API",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.reddit.com/docs/devvit_rules",
+      "title": "Devvit Rules | Reddit for Developers",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://developers.reddit.com/docs/guides/faq",
+      "title": "FAQ | Reddit for Developers",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://business.reddit.com/solutions/data-partners-overview",
+      "title": "Unlock powerful Business solutions with Reddit Data partners",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://reddit.com/r/redditdev/comments/1re2pxu/i_am_at_step_0_of_consuming_the_reddit_api",
+      "title": "I am at Step 0 of consuming the Reddit API",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F7",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The authorization URL must use the redirect URI registered for the app.",
+      "quote": "The redirect URL you set for your dev app.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S3",
+      "topic": "other",
+      "text": "For Devvit account-linked services, the page permits only read-only OAuth scopes to external user accounts.",
+      "quote": "Account-linked services must be limited to read-only OAuth scopes to external user accounts.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Account-linked services cannot be published in public subreddits until app review is complete.",
+      "quote": "Such apps cannot be published in public subreddits until app review is complete.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Devvit apps require app review and approval for public availability to other moderators and admins.",
+      "quote": "to make your app visible in the Reddit App Directory and publicly available for other mods and admins to install, you’ll need prior app approval.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "Review typically takes approximately one week after Reddit receives a complete submission, but may take longer.",
+      "quote": "Our app review process typically takes approximately one week from receipt of a complete submission, but may take longer depending on app review volumes or complexity of a given app.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S5",
+      "topic": "prerequisite",
+      "text": "External Data API access requires following Reddit's Data API guidance to request access.",
+      "quote": "For an external script or integration, follow the Reddit Data API guidance to request access.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S5",
+      "topic": "review_required",
+      "text": "External Data API access requires approval under the Responsible Builder Policy.",
+      "quote": "Access requires approval under the Responsible Builder Policy",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S5",
+      "topic": "review_required",
+      "text": "External Data API access has an approval process and terms separate from Devvit.",
+      "quote": "External Data API access has its own approval process and terms.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S5",
+      "topic": "other",
+      "text": "The page directs developers seeking commercial data access to a commercial access request form.",
+      "quote": "For commercial data access, use the commercial access request form",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "The Official Data Partner Program is currently limited to B2B2B software companies.",
+      "quote": "today the Official Data Partner Program is exclusively for B2B2B software companies.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S6",
+      "topic": "review_required",
+      "text": "The Official Data Partner badge follows a proven partnership rather than starting one.",
+      "quote": "Gaining Reddit's Official Data Partner badge comes from a long-standing relationship, built on trust and proven results.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "The page describes partners integrating with Reddit's enterprise-level APIs and data.",
+      "quote": "Our partners today integrate with our enterprise-level APIs and Reddit data to create new functionality that businesses need, such as market research and social listening.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S9",
+      "topic": "create_app",
+      "text": "For consuming Reddit data, the page recommends a normal script app rather than Devvit.",
+      "quote": "For consuming Reddit data you do not need Devvit. You want a normal script app.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S9",
+      "topic": "create_app",
+      "text": "The page says to create the app as a script and then use OAuth.",
+      "quote": "Create the app as script, then use OAuth",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S9",
+      "topic": "redirect_uri",
+      "text": "For local testing, the page says the redirect URI can be http://localhost:8080.",
+      "quote": "Redirect URI can be http://localhost:8080 if you are testing locally",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S9",
+      "topic": "tokens",
+      "text": "The page says creating the app provides a client ID and client secret.",
+      "quote": "After you create the app you will get client id and client secret",
+      "verified": true
+    },
+    {
+      "id": "F39",
+      "sourceId": "S9",
+      "topic": "tokens",
+      "text": "The page says to use the installed app flow to get an access token and call endpoints.",
+      "quote": "Then use the installed app flow to get an access token and call endpoints like r subreddit hot and comments",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "reddit",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "identity",
+      "read",
+      "vote",
+      "submit",
+      "flair",
+      "edit"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

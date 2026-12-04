@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "slug": "airtable",
+  "name": "Airtable",
+  "provider": "Airtable",
+  "website": "https://airtable.com",
+  "category": "Productivity",
+  "composioToolkit": "airtable",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Airtable offers OAuth integrations that developers can register and configure with redirect URIs and scopes. Other users cannot authorize the integration until its Terms of Service URL, Privacy Policy URL, and Support Email are set; no review wait is specified for this path.",
+  "assumes": "This guide assumes an agent or SaaS product that reads and writes data in Airtable accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F1",
+      "F5",
+      "F6",
+      "F14",
+      "F21"
+    ],
+    "admin": "sometimes",
+    "adminFacts": [
+      "F19",
+      "F20"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review wait is specified for this path.",
+      "facts": []
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Prepare a redirect URL",
+          "detail": "Use a URL you control for the OAuth flow. It must use HTTPS, except localhost URLs may use HTTP.",
+          "link": "https://airtable.com/developers/web/api/oauth-reference.md",
+          "minutes": {
+            "min": 5,
+            "max": 20
+          },
+          "facts": [
+            "F3",
+            "F16"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Register an integration",
+          "detail": "Open Airtable’s OAuth integrations panel. Enter a unique name and valid redirect URL, then register the integration.",
+          "link": "https://airtable.com/developers/web/guides/oauth-integrations.md",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F1",
+            "F2"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Set scopes and terms",
+          "detail": "Choose the scopes the integration needs; authorization requests must include at least one valid selected scope. In the integration management page, set a valid Terms of Service URL, Privacy Policy URL, and Support Email before using the integration outside development.",
+          "link": "https://airtable.com/developers/web/api/oauth-reference.md",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F4",
+            "F14",
+            "F15"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Generate a server secret",
+          "detail": "If your server issues token requests, consider generating a client secret. It is optional.",
+          "link": "https://airtable.com/developers/web/guides/oauth-integrations.md",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F8"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Check token handling",
+          "detail": "Treat access and refresh tokens as opaque strings. Access tokens expire after 60 minutes; refresh tokens are valid for 60 days, after which an unused token requires the user to authorize again.",
+          "link": "https://airtable.com/developers/web/api/oauth-reference.md",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F10",
+            "F17",
+            "F18"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Share the integration",
+          "detail": "Once the required Terms of Service URL, Privacy Policy URL, and Support Email are set, other users can authorize the integration. Tokens can access only endpoints covered by granted scopes and bases the user has granted.",
+          "link": "https://airtable.com/developers/web/guides/oauth-integrations.md",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F5",
+            "F9",
+            "F11",
+            "F14"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [
+    {
+      "title": "Required integration details missing",
+      "symptom": "Other users cannot authorize the integration if the required policy and terms URLs are missing.",
+      "fix": "Set valid Terms of Service and Privacy Policy URLs and a Support Email in the integration management page.",
+      "contact": null,
+      "facts": [
+        "F5",
+        "F6",
+        "F14"
+      ]
+    },
+    {
+      "title": "Enterprise authorization restricted",
+      "symptom": "Users in an enterprise account may be prevented from authorizing third-party OAuth integrations.",
+      "fix": "Ask the enterprise admin to allow the integration using its Client ID.",
+      "contact": null,
+      "facts": [
+        "F19",
+        "F20"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "ChatGPT custom connector",
+      "when": "You are building a custom connector for ChatGPT that connects multiple Airtable accounts.",
+      "difference": "The connector can use Dynamic Client Registration to create an OAuth client automatically; a manual setup instead uses the callback URL supplied by ChatGPT.",
+      "facts": [
+        "F28",
+        "F29",
+        "F30",
+        "F34"
+      ]
+    },
+    {
+      "label": "Official ChatGPT connector",
+      "when": "You want to connect Airtable to ChatGPT using Airtable’s official connector.",
+      "difference": "Airtable recommends its official ChatGPT connector and OAuth authorization.",
+      "facts": [
+        "F33"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://airtable.com/developers/web/guides/oauth-integrations.md",
+      "title": "airtable.com/developers/web/guides/oauth-integrations.md",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://airtable.com/developers/web/api/oauth-reference.md",
+      "title": "airtable.com/developers/web/api/oauth-reference.md",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://airtable.com/developers/web/api/changelog.md",
+      "title": "airtable.com/developers/web/api/changelog.md",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://airtable.com/developers/agents/mcp/chatgpt",
+      "title": "ChatGPT - Airtable Developers",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Developers can register an OAuth integration from Airtable’s OAuth integrations panel.",
+      "quote": "You can access the OAuth integrations panel at [/create/oauth](https://airtable.com/create/oauth). From here you can register new integrations",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "To create an integration, give it a unique name and a valid redirect URL, then register it.",
+      "quote": "Give your integration a unique name and register a valid redirect URL and click ‘Register integration’.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "The redirect URI must be one the developer controls and is used in the OAuth authorization flow.",
+      "quote": "A URI you control for use in the OAuth authorization flow.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "Permission scopes define the actions the integration can take on a user’s behalf.",
+      "quote": "The actions that your integration can take on behalf of a user.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "A privacy policy URL and terms of service URL are required before sharing the integration with other users.",
+      "quote": "the Privacy policy URL and Terms of service URL must be provided before sharing your OAuth integration with other users",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Without those URLs, other users cannot authorize the integration.",
+      "quote": "if you have not provided them, other users will not be able to authorize your integration.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "A client secret is optional, but Airtable recommends generating one when token requests are issued from a server.",
+      "quote": "You should generate a client secret if you will be issuing token requests from a server.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "OAuth access tokens can access only endpoints covered by granted scopes and bases the user has granted.",
+      "quote": "The token will only be able to access endpoints corresponding to the scopes granted to it, and the bases that the user has granted to it.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "OAuth access and refresh tokens should be treated as opaque strings whose length and format may vary.",
+      "quote": "OAuth access and refresh tokens should be treated as opaque, variable-length strings.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "Adding a support email, privacy policy, and terms of service enables other users to authorize the integration.",
+      "quote": "This will enable other users to authorize your integration.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "To use an integration outside development, set a valid Terms of Service URL, Support Email, and Privacy Policy URL in the integration management page.",
+      "quote": "In order to use an integration outside of development your integration you will need to set a valid Terms of Service URL, Support Email, and Privacy Policy URL in the integration management page at [/create/oauth](/../../create/oauth).",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "OAuth authorization requests must request at least one valid scope selected for the integration.",
+      "quote": "All scopes must be valid, Airtable defined scopes that have been selected for your integration in the integration management page. You must request at least one scope.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "Redirect URIs must use HTTPS, except localhost URIs, which may use HTTP.",
+      "quote": "Redirect URIs must use the HTTPS scheme. Localhost URIs are an exception, and may use the HTTP scheme.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Access tokens expire after 60 minutes and can be renewed using the refresh token.",
+      "quote": "Access tokens expire after 60 minutes. You will need to use the `refresh_token` returned from your requests to `/oauth2/v1/token` (both from new authorizations and when refreshing a token, explained below) to request a new access token after it is expired.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Refresh tokens are valid for 60 days; if unused during that period, the user must re-authorize the integration.",
+      "quote": "Refresh tokens are valid for 60 days. If the refresh token is not used in this time, the authorization is effectively revoked - the user will need to re-authorize your integration.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "Enterprise admins can allow specific integrations using the integration's Client ID.",
+      "quote": "An admin can allow specific integrations using the integration's Client ID",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "Enterprise accounts may prevent users from authorizing all third-party OAuth integrations.",
+      "quote": "An enterprise account may prevent its users from authorizing all third-party (OAuth) integrations",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S7",
+      "topic": "other",
+      "text": "Airtable offers OAuth integrations for developers building integrations.",
+      "quote": "Developers looking to build integrations will be able to use OAuth for a secure and seamless integration setup.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "A custom connector can use Dynamic Client Registration to create an OAuth client automatically.",
+      "quote": "Select **Registration Method:** `Dynamic Client Registration`.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "After the OAuth flow, an automatically created OAuth client is available in Airtable Builder Hub.",
+      "quote": "After completing the OAuth flow, you will find your OAuth client in your [Airtable Builder Hub](https://airtable.com/create/oauth).",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "For manual client setup, the OAuth integration must use the callback URL supplied by ChatGPT.",
+      "quote": "Register an [OAuth integration](https://airtable.com/create/oauth) with the ChatGPT-supplied **Callback URL**,",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "The page recommends using Airtable’s official ChatGPT connector and authorizing it through OAuth.",
+      "quote": "Select **Connect → Sign in with Airtable** and authorize via OAuth.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "The page says custom connectors allow connecting multiple Airtable accounts to a ChatGPT account.",
+      "quote": "**Note:** creating custom connectors allows you to connect multiple Airtable accounts to your ChatGPT account.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "airtable",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "data.records:read",
+      "data.records:write",
+      "data.recordComments:read",
+      "data.recordComments:write",
+      "schema.bases:read",
+      "schema.bases:write",
+      "user.email:read"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/airtable",
+    "checkedOn": "2026-12-04"
+  }
+}

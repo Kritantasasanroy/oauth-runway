@@ -1,0 +1,467 @@
+{
+  "schemaVersion": 1,
+  "slug": "brex",
+  "name": "Brex",
+  "provider": "Brex",
+  "website": "https://brex.com",
+  "category": "Payments & finance",
+  "composioToolkit": "brex",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Brex offers OAuth for partner integrations using the Authorization Code Grant. Developers must become partners, sign an access agreement, and contact Brex developer support for credentials; no review decision time is stated.",
+  "assumes": "This guide assumes a developer partner is building an app that reads and writes data in customers’ Brex accounts.",
+  "approval": {
+    "gate": "partner_program",
+    "gateFacts": [
+      "F1",
+      "F16"
+    ],
+    "admin": "usually",
+    "adminFacts": [
+      "F4",
+      "F20"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": true,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F19"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review decision time is stated.",
+      "facts": []
+    },
+    "milestones": [
+      {
+        "text": "Sign the access agreement Brex sends by email.",
+        "facts": [
+          "F16"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Sign the access agreement",
+          "detail": "Sign the agreement Brex sends by email before proceeding as a partner.",
+          "link": "https://developer.brex.com/guides/checklist",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F16"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Review the rate limits",
+          "detail": "Check the documented limits against the integration’s expected usage.",
+          "link": "https://developer.brex.com/guides/rate_limits.md",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F11",
+            "F12",
+            "F21"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Request partner credentials",
+          "detail": "Contact Brex developer support to receive a client ID and client secret.",
+          "link": "https://developer.brex.com/guides/partner_authentication.md",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F2"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Set the redirect URI",
+          "detail": "Provide the redirect address to Brex during credential setup. Your app’s redirect URI must exactly match that address.",
+          "link": "https://developer.brex.com/guides/partner_authentication.md",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Configure requested scopes",
+          "detail": "Use the scopes Brex provides for the client. The client may authorize or deny access and may accept any number of requested scopes, from zero to all.",
+          "link": "https://developer.brex.com/guides/partner_authentication.md",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F6",
+            "F7"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Implement OAuth authorization",
+          "detail": "Use the Authorization Code Grant with a web-based redirect to request permission from the Brex client.",
+          "link": "https://developer.brex.com/guides/partner_authentication.md",
+          "minutes": {
+            "min": 60,
+            "max": 180
+          },
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Add account selection",
+          "detail": "Use the consent prompt so a user with access to multiple Brex accounts can choose which account to connect.",
+          "link": "https://developer.brex.com/guides/partner_authentication.md",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "id": "s8",
+          "title": "Handle token refresh",
+          "detail": "Refresh access tokens after they expire. Refresh tokens expire every 90 days; after that, the user must authenticate again.",
+          "link": "https://developer.brex.com/guides/partner_authentication.md",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F8",
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Share a demo video",
+          "detail": "After building the integration, share a demo video with Brex.",
+          "link": "https://developer.brex.com/guides/checklist",
+          "minutes": {
+            "min": 15,
+            "max": 60
+          },
+          "facts": [
+            "F19"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "After building the integration, share a demo video with Brex.",
+      "facts": [
+        "F19"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Redirect URI mismatch",
+      "symptom": "The redirect URI does not match the address provided to Brex when credentials were set up.",
+      "fix": "Use the exact redirect address provided to Brex.",
+      "contact": null,
+      "facts": [
+        "F5"
+      ]
+    },
+    {
+      "title": "Insufficient customer permissions",
+      "symptom": "The customer cannot grant permission because they do not have the proper role.",
+      "fix": "Have a Brex client with the proper role authorize the requested access.",
+      "contact": null,
+      "facts": [
+        "F4",
+        "F20"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "MCP server",
+      "when": "When using the Brex MCP server instead of building the partner API integration.",
+      "difference": "The MCP server supports OAuth and API key authentication.",
+      "facts": [
+        "F15"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Brex developer support",
+      "url": "https://developer.brex.com/guides/partner_authentication.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S2",
+      "url": "https://developer.brex.com/guides/partner_authentication.md",
+      "title": "developer.brex.com/guides/partner_authentication.md",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.brex.com/guides/rate_limits.md",
+      "title": "developer.brex.com/guides/rate_limits.md",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://developer.brex.com/changelog",
+      "title": "Changelog",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://developer.brex.com/guides/checklist",
+      "title": "Launch Checklist",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "This guide is intended only for Brex developer partners.",
+      "quote": "This section is only for Brex developer partners.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Contact Brex developer support to receive a client ID and client secret for partner authentication.",
+      "quote": "Please contact our developer support team to be issued a client ID and client secret for partner authentication.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "For APIs other than the onboarding API, the guide specifies the Authorization Code Grant, a web-based redirection flow requesting permission from a Brex client.",
+      "quote": "For all other APIs, you will implement the Authorization Code Grant, which implements a web-based redirection flow to request permission from the Brex client to access their account.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "Only Brex clients with the proper roles may grant permission.",
+      "quote": "Only Brex clients with the proper roles may grant permission.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The redirect URI must exactly match an address provided to Brex when credentials were set up.",
+      "quote": "Must match exactly one of the addresses that was provided to Brex when the credentials were set up.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The client’s requested scopes are provided to the developer.",
+      "quote": "The scopes for your client will be provided to you.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "A Brex client may authorize or deny access and may accept any number of requested scopes from zero to all.",
+      "quote": "They may accept 0 to all of the requested scopes which your application will then have access to.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "An access token expires after 3600 seconds, or one hour.",
+      "quote": "The access token returned expires in 3600 seconds (1 hour) and you will need to get a new one (see step 5) every time after it expires.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Refresh tokens expire every 90 days; otherwise, the user must re-authenticate.",
+      "quote": "Refresh tokens expire every 90 days so they should be exchanged for a new one before then. Failure to do so will require the user to re-authenticate.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The guide recommends using the consent prompt so a user who can access multiple Brex accounts can choose which account to connect.",
+      "quote": "The consent screen is where a user who can reach more than one Brex account chooses which account to connect;",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S4",
+      "topic": "rate_limits",
+      "text": "Brex allows up to 1,000 requests in 60 seconds per Client ID and Brex account.",
+      "quote": "Per Client ID and Brex account, we allow:\n\n- Up to 1,000 requests in 60 seconds.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S4",
+      "topic": "rate_limits",
+      "text": "Brex allows up to 1,000 transfers, 100 international wires, and 5,000 cards created in 24 hours.",
+      "quote": "- Up to 1,000 transfers in 24 hours.\n- Up to 100 international wires in 24 hours.\n- Up to 5,000 cards created in 24 hours.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "The Brex MCP server supports OAuth and API key authentication.",
+      "quote": "Supports OAuth and API key authentication.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S9",
+      "topic": "prerequisite",
+      "text": "Partners must sign an access agreement, which they receive by email.",
+      "quote": "Sign your access agreement. You will receive it in your email.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "After building the integration, partners should share a demo video with Brex.",
+      "quote": "Once you've built your integration, be sure to share a demo video with us.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S9",
+      "topic": "admin_approval",
+      "text": "During authorization, the customer can grant or deny access.",
+      "quote": "After your integration has initiated the authorization request, the customer has the option to grant or deny access.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S9",
+      "topic": "rate_limits",
+      "text": "Partners should review the rate limits and ensure they work for the intended integration.",
+      "quote": "Review the rate limits and make sure they work for your intended integration.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "brex",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      },
+      {
+        "name": "full",
+        "label": "API Server Base URL"
+      },
+      {
+        "name": "authorizationUrl",
+        "label": "Auth Server Base URL"
+      }
+    ],
+    "defaultScopes": [
+      "accounts.card.readonly",
+      "accounts.cash.readonly",
+      "budgets",
+      "budgets.readonly",
+      "cards",
+      "cards.pan",
+      "cards.readonly",
+      "cash.accounts.readonly",
+      "companies.readonly",
+      "departments",
+      "departments.readonly",
+      "expenses.card",
+      "expenses.card.readonly",
+      "incoming_transfers",
+      "linked_accounts.readonly",
+      "locations",
+      "locations.readonly",
+      "offline_access",
+      "openid",
+      "statements.card.readonly",
+      "statements.cash.readonly",
+      "titles",
+      "titles.readonly",
+      "transactions.card.readonly",
+      "transactions.cash.readonly",
+      "transfers",
+      "transfers.readonly",
+      "users",
+      "users.readonly",
+      "vendors",
+      "vendors.readonly"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

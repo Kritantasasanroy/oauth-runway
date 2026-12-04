@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "slug": "greenhouse",
+  "name": "Greenhouse",
+  "provider": "Greenhouse",
+  "website": "https://greenhouse.com",
+  "category": "HR & recruiting",
+  "composioToolkit": "greenhouse",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "medium",
+  "summary": "Greenhouse issues OAuth access tokens to partner apps, but the integration path requires acceptance into its Integration Partner Program. Applications are currently paused, and no review decision time is stated.",
+  "assumes": "This guide assumes an agent or SaaS product that reads and writes data in Greenhouse accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "partner_program",
+    "gateFacts": [
+      "F1",
+      "F4",
+      "F10"
+    ],
+    "admin": "never",
+    "adminFacts": [],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No decision time is stated. Applicants must wait for official confirmation before proceeding.",
+      "facts": [
+        "F5"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Have at least one mutual customer before submitting an integration request.",
+        "facts": [
+          "F2"
+        ]
+      },
+      {
+        "text": "Have an active website with a Privacy Policy.",
+        "facts": [
+          "F3"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "New applications are currently paused. Do not proceed with integration steps until Greenhouse gives official confirmation.",
+      "facts": [
+        "F5",
+        "F10"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Confirm the prerequisites",
+          "detail": "Confirm you have at least one mutual customer. Make sure your active website has a Privacy Policy.",
+          "link": "https://greenhouse.com/integration-partner",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F2",
+            "F3"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Check application availability",
+          "detail": "Review the Integration Partner page before preparing an application. New applications are currently paused.",
+          "link": "https://greenhouse.com/integration-partner",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F1",
+            "F10"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [
+    {
+      "title": "Applications paused",
+      "symptom": "The Integration Partner page says new applications are currently paused.",
+      "fix": "Wait until applications resume. For an urgent out-of-cycle review request, email partneronboarding@greenhouse.io with the reason; these requests are generally considered only when a mutual customer has an urgent request.",
+      "contact": "https://greenhouse.com/integration-partner",
+      "facts": [
+        "F8",
+        "F9",
+        "F10"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Sign-in with OIDC",
+      "when": "When the product needs Greenhouse sign-in rather than the assumed integration-partner path.",
+      "difference": "Greenhouse issues ID tokens alongside access tokens when the openid scope is requested. The page says partner registration is starting with inSided as a launch client.",
+      "facts": [
+        "F12",
+        "F13",
+        "F14"
+      ]
+    },
+    {
+      "label": "Partner Directory listing",
+      "when": "When an approved integration partner also wants to launch in the Partner Directory.",
+      "difference": "The partner path includes submitting the integration for review and launching it in the directory.",
+      "facts": [
+        "F6",
+        "F7"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Integration Partner page",
+      "url": "https://greenhouse.com/integration-partner"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://greenhouse.com/integration-partner",
+      "title": "Become a Greenhouse partner and build an integration.",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://greenhouse.com/product-features/greenhouse-as-an-oidc-identity-provider",
+      "title": "Greenhouse as an OIDC Identity Provider",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The page directs prospective partners to apply to the Integration Partner Program.",
+      "quote": "Tell us about your integration and goals. We’ll review your application* to ensure alignment with the program",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "At least one mutual customer is required to submit an integration request.",
+      "quote": "At least one mutual customer is required for your integration request to be submitted.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Applicants must have an active website with a Privacy Policy.",
+      "quote": "You must have an active website with a Privacy Policy in place in order to apply.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "Applications are reviewed, and submitting one does not guarantee acceptance.",
+      "quote": "Every submission will be reviewed but not all submissions are accepted.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "Applicants must wait for official confirmation before proceeding with integration steps.",
+      "quote": "you must wait to be officially confirmed to proceed with the integration steps.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "Approved partners get access to the Partner Portal and a sandbox environment for development.",
+      "quote": "Access the Partner Portal and sandbox environment for integration development.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The page says partners use Greenhouse APIs to build the integration, then submit it for review and launch in the Partner Directory.",
+      "quote": "Use our developer-friendly APIs to build your integration. Submit for review and launch in the Greenhouse Partner Directory.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "Urgent out-of-cycle review requests should be emailed to partneronboarding@greenhouse.io with a reason.",
+      "quote": "After you submit the integration request, send an email to partneronboarding@greenhouse.io with reasoning for why you are requesting an out-of-cycle review.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "Out-of-cycle reviews are generally considered only when a mutual customer has an urgent request.",
+      "quote": "Requests will generally only be considered if there is an urgent request from a mutual customer.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "New applications are currently paused.",
+      "quote": "Applications are currently paused and we are not accepting new applications at this time.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Greenhouse says it has been an OAuth provider issuing access tokens to partner apps.",
+      "quote": "For years, Greenhouse has been an OAuth provider – issuing access tokens that partner apps can use to call our APIs on a user’s behalf.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The page says partner registration is starting with inSided as a launch client.",
+      "quote": "Partner registration, starting with inSided as a launch client",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Greenhouse issues ID tokens alongside access tokens when the openid scope is requested.",
+      "quote": "ID tokens issued alongside access tokens whenever the openid scope is requested",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "greenhouse",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      },
+      {
+        "name": "full",
+        "label": "Base URL"
+      }
+    ],
+    "defaultScopes": [
+      "harvest:application_stages:list",
+      "harvest:applications:create",
+      "harvest:applications:list",
+      "harvest:applications:update",
+      "harvest:attachments:create",
+      "harvest:attachments:list",
+      "harvest:candidates:create",
+      "harvest:candidates:list",
+      "harvest:candidates:update",
+      "harvest:demographic_answers:list",
+      "harvest:departments:list",
+      "harvest:eeoc:list",
+      "harvest:interview_kits:list",
+      "harvest:interviews:create",
+      "harvest:interviews:list",
+      "harvest:interviews:update",
+      "harvest:job_posts:create",
+      "harvest:job_posts:list",
+      "harvest:job_posts:update",
+      "harvest:jobs:create",
+      "harvest:jobs:list",
+      "harvest:jobs:update",
+      "harvest:offers:create",
+      "harvest:offers:list",
+      "harvest:offers:update",
+      "harvest:offices:list",
+      "harvest:prospect_pools:list",
+      "harvest:scorecards:list",
+      "harvest:sources:list",
+      "harvest:users:list"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

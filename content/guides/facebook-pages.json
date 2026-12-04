@@ -1,0 +1,738 @@
+{
+  "schemaVersion": 1,
+  "slug": "facebook-pages",
+  "name": "Facebook Pages",
+  "provider": "Meta",
+  "website": "https://facebook.com",
+  "category": "Social & content",
+  "composioToolkit": "facebook",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "For the main path, connect the app to a business portfolio, configure the Pages API use case, and get App Review approval for access by people outside the app’s roles. Business Verification is required before accessing data owned by other businesses; review may take up to several weeks.",
+  "assumes": "This guide assumes an agent or SaaS product that reads and writes Facebook Page data owned by businesses outside the developer’s organization.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F6",
+      "F11",
+      "F50",
+      "F88"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F9"
+    ],
+    "flags": {
+      "businessVerification": true,
+      "feeOrPaidPlan": false,
+      "demoVideo": true,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F50",
+      "F92",
+      "F93",
+      "F94",
+      "F95",
+      "F96"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "The entire review process may take up to several weeks.",
+      "facts": [
+        "F64"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "Unapproved permissions and features are available only to people with a role on the app. Approved permissions can be requested from any app user.",
+      "facts": [
+        "F13",
+        "F72",
+        "F73"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Register as a developer",
+          "detail": "Register and sign in to your developer account before creating the app.",
+          "link": "https://developers.facebook.com/documentation/development/create-an-app.md",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F80"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create the app",
+          "detail": "Open the app creation page and enter an app name and contact email address.",
+          "link": "https://developers.facebook.com/documentation/development/create-an-app.md",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F81",
+            "F82"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Connect a business portfolio",
+          "detail": "Connect the app to a business portfolio. You can do this during development. An app accessing data the developer does not own or manage must be connected to one.",
+          "link": "https://developers.facebook.com/documentation/development/create-an-app.md",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F85",
+            "F86"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Add the Pages use case",
+          "detail": "Add the Pages API use case during app creation, then customize it from the app Dashboard. The Manage everything on your Page use case includes business_management, pages_show_list, and public_profile; pages_manage_engagement is added by default and can be removed.",
+          "link": "https://developers.facebook.com/documentation/pages-api/create-an-app",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F1",
+            "F2",
+            "F83",
+            "F84"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Configure login and redirect",
+          "detail": "For Facebook Login for Business, add a Redirect URI in its Settings and validate it with Check URI. Choose a User access token or System-user access token configuration and specify its expiration. For continuous access to business assets with a System-user access token configuration, users must log in using a business portfolio.",
+          "link": "https://developers.facebook.com/documentation/pages-api/create-an-app",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F3",
+            "F4",
+            "F5"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Complete app settings",
+          "detail": "Add an app icon, privacy policy URL, and data deletion URL before publishing. If doing business in the European Union, provide an EU data protection officer’s contact information.",
+          "link": "https://developers.facebook.com/documentation/pages-api/create-an-app",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Complete Business Verification",
+          "detail": "Business Verification is required before the app can access data owned by other businesses. The process includes entering business details, uploading verification documents, and verifying a contact phone number or email.",
+          "link": "https://developers.facebook.com/documentation/development/create-an-app.md",
+          "minutes": {
+            "min": 30,
+            "max": 60
+          },
+          "facts": [
+            "F50",
+            "F26"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Record each permission flow",
+          "detail": "Record how to test every requested permission and feature. Show the complete login flow from logged out to logged in, the user granting each permission, and the related app functionality using data that requires it.",
+          "link": "https://developers.facebook.com/docs/app-review/submission-guide/screen-recordings",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F92",
+            "F94",
+            "F95",
+            "F96"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Complete the review submission",
+          "detail": "Complete the submission components, including business collection, allowed usage, data handling, data protection, and reviewer instructions. Submit the permissions and features the app needs together, and click Submit for Review.",
+          "link": "https://developers.facebook.com/docs/apps/review",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F7",
+            "F8",
+            "F62",
+            "F63",
+            "F78"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s10",
+          "title": "Monitor the review",
+          "detail": "Reviewers need to log into the app and check all Facebook integrations. Keep the app URL publicly accessible and do not configure it as localhost.",
+          "link": "https://developers.facebook.com/documentation/resp-plat-initiatives/appreview/FAQs",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F66",
+            "F67"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s11",
+          "title": "Request Page permissions",
+          "detail": "The app can request permissions from its users and specify business assets to request from clients.",
+          "link": "https://developers.facebook.com/documentation/pages-api/create-an-app",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F9"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Provide reviewer instructions and recordings that demonstrate every requested permission and feature. Recordings should show the full login flow, users granting permissions, and the app using the related data and functionality.",
+      "facts": [
+        "F7",
+        "F92",
+        "F94",
+        "F95",
+        "F96"
+      ]
+    },
+    {
+      "text": "Make the app accessible to reviewers so they can log in and test all Facebook integrations. If reviewers cannot access the app, the entire submission will be rejected; if they cannot test functionality requiring a permission or feature, that permission or feature will not be approved.",
+      "facts": [
+        "F15",
+        "F16",
+        "F66",
+        "F67",
+        "F74",
+        "F75"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Business Verification needed",
+      "symptom": "The app cannot access data owned by other businesses before Business Verification.",
+      "fix": "Complete Business Verification by entering business details, uploading verification documents, and verifying a contact phone number or email.",
+      "contact": "https://developers.facebook.com/documentation/development/create-an-app.md",
+      "facts": [
+        "F50",
+        "F26"
+      ]
+    },
+    {
+      "title": "Reviewer cannot test",
+      "symptom": "If reviewers cannot access the app, the entire submission will be rejected. If they cannot test functionality that needs a requested permission or feature, that permission or feature will not be approved.",
+      "fix": "Make the app URL publicly accessible and not localhost, and provide recordings showing how to test every requested permission and feature.",
+      "contact": "https://developers.facebook.com/documentation/resp-plat-initiatives/appreview/FAQs",
+      "facts": [
+        "F74",
+        "F75",
+        "F67",
+        "F92"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Internal app users",
+      "when": "Only people with a role on the app will use it.",
+      "difference": "App Review is not required for this path. Unapproved permissions and features are limited to people with a role on the app.",
+      "facts": [
+        "F12",
+        "F71",
+        "F72",
+        "F73"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Meta for Developers app creation",
+      "url": "https://developers.facebook.com/documentation/development/create-an-app.md"
+    },
+    {
+      "label": "App Review",
+      "url": "https://developers.facebook.com/docs/apps/review"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.facebook.com/documentation/pages-api/create-an-app",
+      "title": "Create an app for the Pages API",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.facebook.com/docs/app-review",
+      "title": "App Review process - Responsible Platform Initiatives",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.facebook.com/docs/marketplace/realestate/business-verification",
+      "title": "Business Verification",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://developers.facebook.com/blog/post/2026/10/09/retiring-access-verification-for-tech-provider-apps",
+      "title": "Retiring Access Verification for Tech Provider Apps",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.facebook.com/documentation/resp-plat-initiatives/appreview/FAQs",
+      "title": "Appreview FAQ - Responsible Platform Initiatives",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://developers.facebook.com/docs/apps/review",
+      "title": "App Review process - Responsible Platform Initiatives",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://developers.facebook.com/documentation/development/create-an-app.md",
+      "title": "Create an App with Meta",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.facebook.com/docs/app-review/submission-guide/screen-recordings",
+      "title": "App Review | Screen Recordings",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The Pages API use case is customized from the app’s Dashboard after it has been added during app creation.",
+      "quote": "Each use case that you have added to your app is listed here.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "The Manage everything on your Page use case includes business_management, pages_show_list, and public_profile by default.",
+      "quote": "The following permissions are required for this use case and added by default:",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "For Facebook Login for Business, add a Redirect URI in its Settings and validate it with Check URI.",
+      "quote": "Add your **Redirect URI** and click **Check URI** to validate it.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "Login configurations can request either a User access token or a System-user access token, and specify token expiration.",
+      "quote": "The type of access token you want to request from your business clients, a User access token or System-user access token and token expiration",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "pre_approval_limits",
+      "text": "A System-user access token configuration requires users to log in using a business portfolio when continuous access to business assets is needed.",
+      "quote": "This is only required if this configuration needs continuous access to business assets, such as Facebook Pages, ad accounts or Instagram accounts.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "An app accessing business data owned by other business portfolios to provide services must become a Tech Provider and get App Review approval before publishing.",
+      "quote": "This option will require additional data questions and approval through App Review before publishing.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "Before submitting for review, the app settings must be complete, reviewer instructions provided, and requested permissions and features reviewed.",
+      "quote": "**This step must be complete before continuing.**",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "The review submission process ends by clicking Submit for Review.",
+      "quote": "Click the **Submit for Review** button in the lower right.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "admin_approval",
+      "text": "The app can request permissions from its users and specify business assets to request from clients.",
+      "quote": "The business assets you want to request from your clients.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "Publishing requires an app icon, a privacy policy URL, and a data deletion URL; an EU data protection officer’s contact information is required if doing business in the European Union.",
+      "quote": "Contact information for a Data Protection Officer, if you are doing business in the European Union.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "review_required",
+      "text": "An app used by people without a role on the app or on the business that claimed it must undergo App Review.",
+      "quote": "If your app will be used by anyone without a Role on the app or a role in a Business that has claimed the app, it must first undergo App Review.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "review_required",
+      "text": "App Review is not required if only users with a role on the app will use it.",
+      "quote": "If your app will only be used by app users who have a role on the app itself, App Review is not required.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Approved permissions can be requested from any app user, while unapproved permissions can only be requested from users with a role on the app.",
+      "quote": "Permissions that have been approved through App Review can be requested from any app user, but unapproved permissions can only be requested from app users who have a role on the requesting app.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "rejection_reasons",
+      "text": "The entire submission is rejected if Meta cannot access the app to test it.",
+      "quote": "If we are unable to access your app to test it, your entire submission will be rejected.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "rejection_reasons",
+      "text": "A permission or feature will not be approved if Meta cannot test functionality that requires it.",
+      "quote": "If we are able to test your app but cannot test functionality that requires a specific permission or feature that you are requesting, you will not be approved for that permission or feature.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "Business verification requires entering business details, uploading verification documents, and verifying a contact phone number or email.",
+      "quote": "Enter your business details, upload your verification documents, and verify your contact phone number or email.",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "Business Verification remains required before an app can access data owned by other businesses.",
+      "quote": "Business Verification is still required before your app can access data owned by other businesses.",
+      "verified": true
+    },
+    {
+      "id": "F62",
+      "sourceId": "S7",
+      "topic": "review_steps",
+      "text": "The new app review submission requires completing all components, although progress can be saved and completed later.",
+      "quote": "No, you will need to complete all components of the new experience in order to submit your app review application. However, you will be able to save your progress, so you do not need to complete all of it in one sitting.",
+      "verified": true
+    },
+    {
+      "id": "F63",
+      "sourceId": "S7",
+      "topic": "review_steps",
+      "text": "The new review experience includes business collection, allowed usage, data handling, data protection, and reviewer instructions.",
+      "quote": "The new app review experience incorporates additional components of the data access renewal assessment, including business collection, allowed usage, data handling, data protection, and reviewer instructions.",
+      "verified": true
+    },
+    {
+      "id": "F64",
+      "sourceId": "S7",
+      "topic": "review_timeline",
+      "text": "The entire review process may take up to several weeks.",
+      "quote": "At the moment we are dealing with increased volume. The entire process may take up to several weeks.",
+      "verified": true
+    },
+    {
+      "id": "F66",
+      "sourceId": "S7",
+      "topic": "review_steps",
+      "text": "Reviewers need to log into the app and check all Facebook integrations.",
+      "quote": "To approve your app submission, our review team will need to log into your app and check all Facebook integrations.",
+      "verified": true
+    },
+    {
+      "id": "F67",
+      "sourceId": "S7",
+      "topic": "review_steps",
+      "text": "The app URL must be publicly accessible and not configured as localhost for reviewers to load or use the app.",
+      "quote": "The App URL is publicly accessible and not configured as a localhost",
+      "verified": true
+    },
+    {
+      "id": "F71",
+      "sourceId": "S8",
+      "topic": "review_required",
+      "text": "App Review is not required if the app will only be used by people with a role on the app itself.",
+      "quote": "If your app will only be used by app users who have a role on the app itself, App Review is not required.",
+      "verified": true
+    },
+    {
+      "id": "F72",
+      "sourceId": "S8",
+      "topic": "pre_approval_limits",
+      "text": "Unapproved permissions can only be requested from users who have a role on the requesting app.",
+      "quote": "unapproved permissions can only be requested from app users who have a role on the requesting app.",
+      "verified": true
+    },
+    {
+      "id": "F73",
+      "sourceId": "S8",
+      "topic": "pre_approval_limits",
+      "text": "Unapproved features are only active for users with a role on the app.",
+      "quote": "unapproved features are only active for users with a role on the app.",
+      "verified": true
+    },
+    {
+      "id": "F74",
+      "sourceId": "S8",
+      "topic": "rejection_reasons",
+      "text": "If reviewers cannot access the app to test it, the entire submission will be rejected.",
+      "quote": "If we are unable to access your app to test it, your entire submission will be rejected.",
+      "verified": true
+    },
+    {
+      "id": "F75",
+      "sourceId": "S8",
+      "topic": "review_required",
+      "text": "If reviewers can test the app but not functionality requiring a requested permission or feature, that permission or feature will not be approved.",
+      "quote": "If we are able to test your app but cannot test functionality that requires a specific permission or feature that you are requesting, you will not be approved for that permission or feature.",
+      "verified": true
+    },
+    {
+      "id": "F78",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "Combining the permissions a use case needs into one submission is faster than submitting them separately.",
+      "quote": "Combining the permissions a use case needs into a single submission is faster than submitting them separately.",
+      "verified": true
+    },
+    {
+      "id": "F80",
+      "sourceId": "S9",
+      "topic": "prerequisite",
+      "text": "You must register as a developer and be logged into your developer account before creating an app.",
+      "quote": "To create an app with Meta, you must first [**register as a developer**](https://developers.facebook.com/documentation/development/register) and be [logged into your developer account](https://facebook.com/).",
+      "verified": true
+    },
+    {
+      "id": "F81",
+      "sourceId": "S9",
+      "topic": "create_app",
+      "text": "Begin app creation at the Meta for Developers app creation page.",
+      "quote": "Navigate to **[https://developers.facebook.com/apps/creation/](https://developers.facebook.com/apps/creation/)** to begin the app creation process.",
+      "verified": true
+    },
+    {
+      "id": "F82",
+      "sourceId": "S9",
+      "topic": "create_app",
+      "text": "App setup asks for an app name and contact email address.",
+      "quote": "Enter your **app&#039;s name** and a **contact email address**.",
+      "verified": true
+    },
+    {
+      "id": "F83",
+      "sourceId": "S9",
+      "topic": "scopes",
+      "text": "The Manage everything on your Page use case adds business_management, pages_show_list, and public_profile permissions.",
+      "quote": "For example, if you select the **Manage everything on your Page** use case, the `business_management`, `pages_show_list`, and `public_profile` are added.",
+      "verified": true
+    },
+    {
+      "id": "F84",
+      "sourceId": "S9",
+      "topic": "scopes",
+      "text": "The pages_manage_engagement permission is added by default for the Manage everything on your Page use case, but can be removed.",
+      "quote": "Additionally, the `pages_manage_engagement` permission is added by default but it can be removed if your app doesn&#039;t need it to function as you want it to.",
+      "verified": true
+    },
+    {
+      "id": "F85",
+      "sourceId": "S9",
+      "topic": "prerequisite",
+      "text": "An app accessing data the developer does not own or manage must be connected to a business portfolio.",
+      "quote": "If your app will access data that you don&#039;t own or manage, you must connect your app to a business portfolio.",
+      "verified": true
+    },
+    {
+      "id": "F86",
+      "sourceId": "S9",
+      "topic": "prerequisite",
+      "text": "The business portfolio can be connected at any time during development.",
+      "quote": "You can connect a business portfolio at any time during development.",
+      "verified": true
+    },
+    {
+      "id": "F88",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "App Review is required when people using the app have no role on the app or its connected business.",
+      "quote": "It is required if your app will be used by people without a role on your app or a role on the business that is connected to your app.",
+      "verified": true
+    },
+    {
+      "id": "F92",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "The submission must include recordings showing how to test every requested permission and feature.",
+      "quote": "Your submission must include screen recordings that demonstrate how to use your app to test every permission and feature in your submission",
+      "verified": true
+    },
+    {
+      "id": "F93",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "Reviewers use the recordings to verify that the app needs the requested permissions and features.",
+      "quote": "We will use your recordings as a guide when testing your app to verify that it needs the permissions and features that you are requesting.",
+      "verified": true
+    },
+    {
+      "id": "F94",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "Recordings should show the complete login flow, starting logged out and ending logged in.",
+      "quote": "Capture the entire login flow, from logged-out to logged-in .",
+      "verified": true
+    },
+    {
+      "id": "F95",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "For each recording, show the user granting the demonstrated permission and then using the related app functionality.",
+      "quote": "For each recording, show how your app user will use a business login button (if you have implemented Facebook Login for Business or Business Login for Instagram) and the app user granting your app the permission you are demonstrating.",
+      "verified": true
+    },
+    {
+      "id": "F96",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "Recordings should show users accessing data that requires each requested permission or feature and how the app uses that data.",
+      "quote": "For each permission and feature in your submission, show an app user accessing data that requires the permission or feature and show what your app does with that data.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "facebook",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "public_profile",
+      "email",
+      "business_management",
+      "pages_show_list",
+      "pages_read_engagement",
+      "pages_manage_posts",
+      "pages_manage_engagement",
+      "pages_read_user_content",
+      "pages_manage_metadata",
+      "pages_messaging",
+      "read_insights"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/facebook",
+    "checkedOn": "2026-12-04"
+  }
+}

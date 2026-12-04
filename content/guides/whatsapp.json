@@ -1,0 +1,859 @@
+{
+  "schemaVersion": 1,
+  "slug": "whatsapp",
+  "name": "WhatsApp Business",
+  "provider": "Meta",
+  "website": "https://business.whatsapp.com",
+  "category": "Chat & meetings",
+  "composioToolkit": "whatsapp",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "For clients’ WhatsApp accounts, become a Tech Provider, complete business verification, and get App Review approval for the permissions you need. App Review takes about 24 hours on average.",
+  "assumes": "This guide assumes a Tech Provider onboarding clients’ WhatsApp Business accounts to read and write their data.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F3",
+      "F4",
+      "F18",
+      "F38"
+    ],
+    "admin": "sometimes",
+    "adminFacts": [
+      "F13"
+    ],
+    "flags": {
+      "businessVerification": true,
+      "feeOrPaidPlan": false,
+      "demoVideo": true,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F2",
+      "F19",
+      "F20",
+      "F29",
+      "F30",
+      "F32",
+      "F59"
+    ],
+    "wait": {
+      "minBusinessDays": 1,
+      "maxBusinessDays": 1,
+      "note": "About 24 hours on average.",
+      "facts": [
+        "F23",
+        "F50"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Complete business verification before starting App Review.",
+        "facts": [
+          "F29",
+          "F30"
+        ]
+      },
+      {
+        "text": "Become a Tech Provider to serve other business portfolios.",
+        "facts": [
+          "F3",
+          "F4"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "Standard Access allows testing at that access level. Test users need a developer or admin role in the Meta app used for Embedded Signup.",
+      "facts": [
+        "F15",
+        "F16"
+      ]
+    },
+    {
+      "text": "Without Advanced access to WhatsApp business management, calls using it on accounts outside your business return error code 200.",
+      "facts": [
+        "F35"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Verify your business",
+          "detail": "Provide business details and a way to confirm the business connection. Have supporting documents available if requested.",
+          "link": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/get-started-for-tech-providers",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F29",
+            "F30"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Plan the permissions",
+          "detail": "Request Advanced access for each permission your client-facing app needs. Select only the assets and permissions you actually need from business customers.",
+          "link": "https://developers.secure.facebook.com/docs/whatsapp/embedded-signup/app-review",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F18",
+            "F38",
+            "F75"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Create a WhatsApp app",
+          "detail": "In the Meta App Dashboard, create an app with the WhatsApp use case and connect a business portfolio.",
+          "link": "https://developers.facebook.com/documentation/development/create-an-app/whatsapp-use-case.md",
+          "minutes": {
+            "min": 10,
+            "max": 25
+          },
+          "facts": [
+            "F27",
+            "F64"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Start Tech Provider onboarding",
+          "detail": "Open the WhatsApp use case in the App Dashboard and follow the Tech Provider onboarding flow.",
+          "link": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/get-started-for-tech-providers",
+          "minutes": {
+            "min": 15,
+            "max": 40
+          },
+          "facts": [
+            "F28"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Configure Facebook Login",
+          "detail": "Create a Facebook Login for Business configuration and choose the assets and permissions business customers can grant. Add and validate a Redirect URI in Settings.",
+          "link": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/implementation",
+          "minutes": {
+            "min": 20,
+            "max": 45
+          },
+          "facts": [
+            "F6",
+            "F58",
+            "F60",
+            "F74",
+            "F75"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Allowlist your domain",
+          "detail": "Allowlist the domain used for Embedded Signup. Use HTTPS for domains hosting or testing the flow, and a valid SSL certificate on the server.",
+          "link": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/implementation",
+          "minutes": {
+            "min": 10,
+            "max": 25
+          },
+          "facts": [
+            "F59",
+            "F72",
+            "F73"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Set app details",
+          "detail": "Add the app icon, privacy policy URL, and category. Publishing also requires a data deletion URL; EU businesses need Data Protection Officer contact information.",
+          "link": "https://developers.facebook.com/documentation/development/create-an-app/whatsapp-use-case.md",
+          "minutes": {
+            "min": 15,
+            "max": 40
+          },
+          "facts": [
+            "F31",
+            "F55",
+            "F63"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Test with app-role users",
+          "detail": "Use test users who have a developer or admin role in the Meta app. The API Setup dashboard can generate short-lived tokens for testing API calls.",
+          "link": "https://developers.facebook.com/documentation/development/create-an-app/whatsapp-use-case.md",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F16",
+            "F62"
+          ]
+        },
+        {
+          "id": "s9",
+          "title": "Exchange the login code",
+          "detail": "After login, exchange the returned authorization code for an access token with a server-to-server call.",
+          "link": "https://developers.facebook.com/documentation/development/create-an-app/whatsapp-use-case.md",
+          "minutes": {
+            "min": 15,
+            "max": 40
+          },
+          "facts": [
+            "F61"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s10",
+          "title": "Prepare permission evidence",
+          "detail": "For each permission, write a separate explanation and make a screen recording specific to that permission. Show template creation for business management, and sending and receiving a message for business messaging.",
+          "link": "https://developers.secure.facebook.com/docs/whatsapp/embedded-signup/app-review",
+          "minutes": {
+            "min": 60,
+            "max": 180
+          },
+          "facts": [
+            "F43",
+            "F44",
+            "F45"
+          ]
+        },
+        {
+          "id": "s11",
+          "title": "Submit the review",
+          "detail": "In the App Dashboard, submit the requested permissions and features using Submit for Review. Include reviewer instructions and answer questions for each platform where the app is available; draft submissions are not reviewed.",
+          "link": "https://developers.facebook.com/docs/whatsapp/create-an-app",
+          "minutes": {
+            "min": 20,
+            "max": 45
+          },
+          "facts": [
+            "F11",
+            "F12",
+            "F49"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s12",
+          "title": "Wait for App Review",
+          "detail": "App Review takes about 24 hours on average.",
+          "link": "https://developers.secure.facebook.com/docs/whatsapp/embedded-signup/app-review",
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F50"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s13",
+          "title": "Onboard client businesses",
+          "detail": "Use Embedded Signup to generate assets for business customers and grant your app access to those assets. Onboarded clients must add a credit card to their WhatsApp Business Platform Account.",
+          "link": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/implementation",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F37",
+            "F76"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "A written explanation and a video showing message template creation for WhatsApp business management access.",
+      "facts": [
+        "F19",
+        "F20"
+      ]
+    },
+    {
+      "text": "A written explanation of the messaging functionality offered to onboarded clients and how they use it.",
+      "facts": [
+        "F21"
+      ]
+    },
+    {
+      "text": "A separate explanation and screen recording for each requested permission. Keep different permissions in separate recordings and describe how each permission is used.",
+      "facts": [
+        "F22",
+        "F43",
+        "F47",
+        "F48"
+      ]
+    },
+    {
+      "text": "Reviewer instructions and answers to questions for each platform where the app is available.",
+      "facts": [
+        "F11"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Missing business verification",
+      "symptom": "App Review cannot be started before business verification is complete.",
+      "fix": "Provide business details, confirm the business connection, and supply supporting documents if requested.",
+      "contact": null,
+      "facts": [
+        "F29",
+        "F30"
+      ]
+    },
+    {
+      "title": "Missing permission access",
+      "symptom": "Calls using WhatsApp business management on accounts outside your business return error code 200 without Advanced access.",
+      "fix": "Request Advanced access for each permission the app needs and submit the app for review.",
+      "contact": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review",
+      "facts": [
+        "F18",
+        "F35",
+        "F38"
+      ]
+    },
+    {
+      "title": "Incomplete review evidence",
+      "symptom": "A permission recording without a usage description can be rejected; a video that combines multiple permissions can also be rejected.",
+      "fix": "Provide a description and a separate screen recording for each permission.",
+      "contact": "https://developers.secure.facebook.com/docs/whatsapp/embedded-signup/app-review",
+      "facts": [
+        "F25",
+        "F26",
+        "F43",
+        "F47",
+        "F48"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Direct use",
+      "when": "The developer uses the API only for itself, not for other businesses.",
+      "difference": "Direct Developers do not need Advanced access or App Review.",
+      "facts": [
+        "F17",
+        "F41"
+      ]
+    },
+    {
+      "label": "Existing WhatsApp Business app",
+      "when": "A business already uses the WhatsApp Business app and wants to connect its account and phone number to Cloud API.",
+      "difference": "The facts identify an Embedded Signup onboarding path for this case but do not give a different review requirement or wait.",
+      "facts": [
+        "F70"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Meta App Dashboard support",
+      "url": "https://developers.facebook.com/docs/whatsapp/create-an-app"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.facebook.com/docs/whatsapp/create-an-app",
+      "title": "Create an app - WhatsApp Business Platform - Documentation",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review",
+      "title": "WhatsApp app review",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/get-started-for-tech-providers",
+      "title": "Become a Tech Provider",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.secure.facebook.com/docs/whatsapp/embedded-signup/app-review",
+      "title": "developers.secure.facebook.com/docs/whatsapp/embedded-signup/app-review",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://developers.facebook.com/documentation/development/create-an-app/whatsapp-use-case.md",
+      "title": "Customize the Connect with customers through WhatsApp Use Case",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started",
+      "title": "WhatsApp Cloud API Get Started",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/implementation",
+      "title": "Implementation | Meta for Developers",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "The app must be connected to a business that has completed Access and Business Verification before publication.",
+      "quote": "This use case requires that you connect your app to a business that has completed both Access and Business Verification before you can publish your app.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "A developer accessing data owned by other business portfolios to serve them must become a Tech Provider.",
+      "quote": "If your app needs to access business data owned by other business portfolios to provide services or functionality to those businesses, you must become a Tech Provider.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "Becoming a Tech Provider requires additional data questions and App Review approval before publication.",
+      "quote": "This option will require additional data questions and approval through App Review before publishing.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "For Facebook Login for Business, the developer adds and validates a Redirect URI in Settings.",
+      "quote": "Add your **Redirect URI** and click **Check URI** to validate it.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "The developer must provide reviewer instructions and answer questions for each platform where the app is available.",
+      "quote": "Select each platform and answer the questions with questions for our reviewers to test your use case implementations.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "The developer submits the requested permissions and features for review using the Submit for Review button.",
+      "quote": "Click the **Submit for Review** button in the lower right.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S1",
+      "topic": "admin_approval",
+      "text": "The page says configurations can request business assets and permissions from clients, but does not state whether each customer's admin must install or approve the app.",
+      "quote": "The business assets you want to request from your clients.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S3",
+      "topic": "pre_approval_limits",
+      "text": "Business apps automatically receive Standard Access for available permissions and features, allowing testing at that access level.",
+      "quote": "Business apps are automatically approved for Standard Access for all Permissions and Features available to the Business app type, so you can test your app while you are in this access level.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S3",
+      "topic": "pre_approval_limits",
+      "text": "Test users must have a developer or admin role in the Meta app used to implement Embedded Signup.",
+      "quote": "Make sure your test users have a `developer` or `admin` role in the Meta app being used to implement Embedded Signup.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Direct Developers using the API for themselves do not need Advanced access or App Review.",
+      "quote": "This means that if you are using the API for yourself as a Direct Developer, you do not need Advanced access or app review.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Apps intended for other businesses must request Advanced access for every permission they need.",
+      "quote": "If you are building an app that other businesses will be using, you must request Advanced access for any permissions your app needs.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "For WhatsApp business management access to clients’ assets, the submission needs a written explanation and a video showing template creation.",
+      "quote": "Written: Explain how you will use this permission to access the business assets of clients who you have onboarded onto the platform.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The WhatsApp business management permission submission video should show a message template being created.",
+      "quote": "Video: Record a video of your app, or WhatsApp Manager, being used to create a message template.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "For WhatsApp business messaging access, the written submission should explain the messaging functionality offered to onboarded clients and how they use it.",
+      "quote": "Written: Explain what messaging functionality your app offers to clients who you have onboarded onto the platform, and how they perform those functions.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Each permission needs its own explanation and screen recording, and recordings for different use cases must not combine multiple permissions.",
+      "quote": "For each permission, an explanation and screen recording specific to the permission being requested is required.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "App Review takes about 24 hours on average, and the page recommends starting as soon as possible.",
+      "quote": "The average turnaround time for App Review is about 24 hours. Start the App Review process as soon as possible.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S3",
+      "topic": "rejection_reasons",
+      "text": "A submission may be rejected if one video shows multiple permissions being used as part of the same video.",
+      "quote": "Your submission may be rejected if you highlight multiple permissions being used as part of the same video.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S3",
+      "topic": "rejection_reasons",
+      "text": "A submission will be rejected if a permission’s screen recording is included but its usage description is missing.",
+      "quote": "If you include a screen recording that shows how your app uses a permission, but fail to include a description of how it uses it, your submission will be rejected.",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S5",
+      "topic": "create_app",
+      "text": "You need a Meta app with the WhatsApp use case and a connected business portfolio.",
+      "quote": "A Meta app with the WhatsApp use case and a connected business portfolio",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S5",
+      "topic": "create_app",
+      "text": "The Tech Provider onboarding flow is accessed from the WhatsApp use case in the Meta App Dashboard.",
+      "quote": "In the Meta App Dashboard go to Use cases &gt; Customize (pencil icon) and click the Customize button for the WhatsApp use case, then select Tech Provider onboarding from the left-side menu.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S5",
+      "topic": "prerequisite",
+      "text": "Business verification is required before starting app review.",
+      "quote": "Your business must be verified before you can start the app review process.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S5",
+      "topic": "prerequisite",
+      "text": "Business verification requires business details, a way to confirm the business connection, and possibly supporting documents.",
+      "quote": "Verify business details – Provide your business name, address, phone number, email, and website for verification.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S5",
+      "topic": "review_steps",
+      "text": "App settings need basic information such as an app icon, privacy policy, and category.",
+      "quote": "Your app will need basic settings such as an app icon, privacy policy, and app category.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S5",
+      "topic": "review_steps",
+      "text": "Review video evidence must demonstrate sending messages and managing templates.",
+      "quote": "To pass App Review, you need to submit video evidence of your capabilities to send messages and manage templates.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S5",
+      "topic": "pre_approval_limits",
+      "text": "Without advanced management permission, calls using it on accounts not owned by the business return error code 200.",
+      "quote": "Without it, API calls that use this permission on accounts not owned by your business return error code `200`.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S5",
+      "topic": "other",
+      "text": "Onboarded clients must add a credit card to their WhatsApp Business Platform Account.",
+      "quote": "Your onboarded clients must add a credit card to your WhatsApp Business Platform Account.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S7",
+      "topic": "review_required",
+      "text": "Apps intended for use by other businesses must request Advanced access for each permission they need.",
+      "quote": "If you are building an app that other businesses will be using, you must request Advanced access for any permissions your app needs.",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S7",
+      "topic": "pre_approval_limits",
+      "text": "Direct Developers using the API for themselves do not need Advanced access or app review.",
+      "quote": "This means that if you are using the API for yourself as a Direct Developer, you do not need Advanced access or app review.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S7",
+      "topic": "review_steps",
+      "text": "For each requested permission, the submission needs an explanation and a screen recording specific to that permission.",
+      "quote": "For each permission, an explanation and screen recording specific to the permission being requested is required.",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S7",
+      "topic": "review_steps",
+      "text": "The whatsapp_business_management submission should explain client asset access and include a video showing creation of a message template.",
+      "quote": "Written: Explain how you will use this permission to access the business assets of clients who you have onboarded onto the platform.",
+      "verified": true
+    },
+    {
+      "id": "F45",
+      "sourceId": "S7",
+      "topic": "review_steps",
+      "text": "The whatsapp_business_messaging submission should explain the client messaging functionality and include a video showing a message sent and received.",
+      "quote": "Video: Record a video showing your app being used to send a message to a WhatsApp number, and the WhatsApp client (either web or mobile app) receiving and displaying the sent message.",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S7",
+      "topic": "rejection_reasons",
+      "text": "A submission can be rejected if one video shows multiple permissions being used as part of the same video.",
+      "quote": "Your submission may be rejected if you highlight multiple permissions being used as part of the same video.",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S7",
+      "topic": "rejection_reasons",
+      "text": "A submission will be rejected if it includes a permission-use recording but no description of how the permission is used.",
+      "quote": "If you include a screen recording that shows how your app uses a permission, but fail to include a description of how it uses it, your submission will be rejected.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S7",
+      "topic": "review_steps",
+      "text": "Draft submissions are not reviewed; the App Review submission must be submitted.",
+      "quote": "Submissions in draft mode will not be reviewed, so don&#039;t forget to submit your App Review submission!",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S7",
+      "topic": "review_timeline",
+      "text": "The average App Review turnaround time is about 24 hours.",
+      "quote": "The average turnaround time for App Review is about 24 hours.",
+      "verified": true
+    },
+    {
+      "id": "F55",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "App Review requires basic app settings, including an icon, privacy policy, and app category.",
+      "quote": "Your app will need basic settings such as an app icon, privacy policy, and app category.",
+      "verified": true
+    },
+    {
+      "id": "F58",
+      "sourceId": "S8",
+      "topic": "other",
+      "text": "Embedded Signup requires creating a Facebook Login for Business configuration.",
+      "quote": "You need to create a login configuration for Embedded Signup.",
+      "verified": true
+    },
+    {
+      "id": "F59",
+      "sourceId": "S8",
+      "topic": "redirect_uri",
+      "text": "The developer must allowlist their domain to add Embedded Signup to their website.",
+      "quote": "Add your domain to allowlist and enable Login with the JavaScript SDK for your app so that you can start adding Embedded Signup on your website.",
+      "verified": true
+    },
+    {
+      "id": "F60",
+      "sourceId": "S8",
+      "topic": "other",
+      "text": "Facebook Login for Business lets developers configure the assets and permissions users can grant to the app.",
+      "quote": "During login, your app users are presented with a configuration that allows them to grant your app access to their business assets.",
+      "verified": true
+    },
+    {
+      "id": "F61",
+      "sourceId": "S8",
+      "topic": "tokens",
+      "text": "After login, the developer must exchange the returned authorization code for an access token through a server-to-server call.",
+      "quote": "You must then exchange this code for an access token by performing a server-to-server call to our servers.",
+      "verified": true
+    },
+    {
+      "id": "F62",
+      "sourceId": "S8",
+      "topic": "tokens",
+      "text": "The API Setup dashboard can generate short-lived access tokens for testing API calls.",
+      "quote": "Access Token – Generate short-lived access tokens to test your API calls.",
+      "verified": true
+    },
+    {
+      "id": "F63",
+      "sourceId": "S8",
+      "topic": "other",
+      "text": "Publishing requires an app icon, a privacy policy URL, and a data deletion URL; EU businesses also need Data Protection Officer contact information.",
+      "quote": "A data deletion URL with instructions or a callback that allows your app user to delete their data from your app.",
+      "verified": true
+    },
+    {
+      "id": "F64",
+      "sourceId": "S9",
+      "topic": "create_app",
+      "text": "The page directs developers to create a Meta app with the WhatsApp use case in the Meta App Dashboard.",
+      "quote": "Open the Meta App Dashboard to create a new Meta app with the WhatsApp use case.",
+      "verified": true
+    },
+    {
+      "id": "F70",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "The page links to onboarding for businesses already using the WhatsApp Business app to connect their existing account and phone number to Cloud API via Embedded Signup.",
+      "quote": "allow businesses already using the WhatsApp Business app to connect their existing account and phone number to Cloud API via Embedded Signup",
+      "verified": true
+    },
+    {
+      "id": "F72",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "The server hosting Embedded Signup must have a valid SSL certificate.",
+      "quote": "The server where you will be hosting Embedded Signup must have a valid SSL certificate.",
+      "verified": true
+    },
+    {
+      "id": "F73",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "Domains used to host or test Embedded Signup must use HTTPS.",
+      "quote": "Add any domains where you plan to host Embedded Signup, including any development domains where you will be testing the flow, to these fields. Only domains that have enabled **HTTPS** are supported.",
+      "verified": true
+    },
+    {
+      "id": "F74",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "A Facebook Login for Business configuration defines the permissions requested and additional information collected from business customers.",
+      "quote": "A Facebook Login for Business configuration defines which permissions to request, and what additional information to collect, from business customers who access Embedded Signup.",
+      "verified": true
+    },
+    {
+      "id": "F75",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "The page recommends selecting only the assets and permissions actually needed from business customers.",
+      "quote": "When choosing assets and permissions, select only those assets and permissions that you will actually need from your business customers.",
+      "verified": true
+    },
+    {
+      "id": "F76",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "Embedded Signup generates assets for business customers and grants the app access to those assets.",
+      "quote": "Embedded Signup generates assets for your business customers, and grants your app access to those assets.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "whatsapp",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "whatsapp_business_management",
+      "whatsapp_business_messaging",
+      "business_management"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

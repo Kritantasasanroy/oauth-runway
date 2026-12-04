@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 1,
+  "slug": "mailchimp",
+  "name": "Mailchimp",
+  "provider": "Mailchimp",
+  "website": "https://mailchimp.com",
+  "category": "Marketing & ads",
+  "composioToolkit": "mailchimp",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Mailchimp offers OAuth 2 for accessing Marketing API data in other users’ accounts. Register an app, implement the authorization-code flow, and store an access token per user; no app review or review wait is stated for this main path.",
+  "assumes": "This guide assumes an agent or SaaS product uses OAuth to read or write data in accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F1",
+      "F20",
+      "F43"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F19",
+      "F23"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review wait is stated for the main path.",
+      "facts": [
+        "F20"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Prepare a redirect URI",
+          "detail": "Choose a URI reachable by the user’s browser. HTTPS is strongly recommended but not enforced; localhost is acceptable for local development.",
+          "link": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F3",
+            "F16",
+            "F55"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Register the OAuth app",
+          "detail": "In your Mailchimp account, open the Registered Apps page, complete the registration form, and create the application. Save the client ID and client secret; the secret is shown only once at registration.",
+          "link": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F4",
+            "F5",
+            "F13",
+            "F14",
+            "F54"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Implement authorization code flow",
+          "detail": "Redirect the user to Mailchimp’s OAuth page. After consent, Mailchimp returns the user to your redirect URI with a code parameter; exchange that code server-to-server for an access token, including the client secret.",
+          "link": "https://mailchimp.com/developer/marketing/api-concepts/authentication/oauth-2.md",
+          "minutes": {
+            "min": 60,
+            "max": 180
+          },
+          "facts": [
+            "F6",
+            "F8",
+            "F46",
+            "F47",
+            "F48"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Store each user’s token",
+          "detail": "Persist one access-token value against each product user’s record. Tokens do not expire, but remain valid only until the user revokes access or is removed from the account.",
+          "link": "https://mailchimp.com/developer/marketing/api-concepts/authentication/oauth-2.md",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F7",
+            "F17",
+            "F18",
+            "F49",
+            "F51"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Test against your account",
+          "detail": "Use an API key to test against your own Mailchimp account before testing the OAuth flow with another user.",
+          "link": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F2"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Handle disconnects securely",
+          "detail": "When a user disconnects or uninstalls the application, delete the stored token and related syncing configuration. Keep the client secret server-side; rotate it if exposed.",
+          "link": "https://mailchimp.com/developer/marketing/api-concepts/authentication/oauth-2.md",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F9",
+            "F10",
+            "F52",
+            "F54"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Marketplace listing",
+      "when": "If you want the integration listed in the Mailchimp Marketplace.",
+      "difference": "OAuth is required for listing, and Mailchimp curates and reviews directory integrations. The review time is not stated.",
+      "facts": [
+        "F20",
+        "F44"
+      ]
+    },
+    {
+      "label": "Integration Partner Program",
+      "when": "If you apply to the Integration Partner Program.",
+      "difference": "The integration must use the current Marketing API version and have had at least 25 active users in the past 90 days. Applying is free.",
+      "facts": [
+        "F29",
+        "F30",
+        "F31"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+      "title": "Set up an OAuth app",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://mailchimp.com/developer/guides/how-to-use-oauth2",
+      "title": "Access Data on Behalf of Other Users with OAuth 2 Guide | Mailchimp Developer",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://mailchimp.com/help/about-authorized-applications",
+      "title": "About Authorized Applications | Mailchimp",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://mailchimp.com/developer/integration-partner-program",
+      "title": "Mailchimp Integration Partner Program",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://mailchimp.com/developer/marketing/api-concepts/authentication/oauth-2.md",
+      "title": "mailchimp.com/developer/marketing/api-concepts/authentication/oauth-2.md",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The page describes OAuth 2 access to the Marketing API on behalf of other Mailchimp users.",
+      "quote": "This page walks through implementing OAuth 2 so your application can access the Marketing API on behalf of other Mailchimp users.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "A Mailchimp account is required, and an API key can be used to test against your own account first.",
+      "quote": "* A Mailchimp account\n* [An API key](/developer/marketing/build/get-started/generate-your-api-key),\n if you want to test against your own account first",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "The application needs a redirect URI reachable by the user's browser; a localhost URL is acceptable for local development.",
+      "quote": "A **redirect URI** for your application, the URL Mailchimp sends users back to after they authorize your application. It must be reachable by the user's browser, but for local development `http://127.0.0.1:3000/...` is fine.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The developer registers the application from the Registered Apps page in their Mailchimp account.",
+      "quote": "1. Navigate to the [**Registered Apps page**](https://us1.admin.mailchimp.com/account/oauth2/) in your Mailchimp account",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Registering the application provides the server's client ID and client secret.",
+      "quote": "Registering gives you the `client_id` and `client_secret` your server needs.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "The OAuth flow exchanges an authorization code for an access token.",
+      "quote": "The sample below handles the whole flow: authenticating the user, exchanging the code for an access token, then making a first authenticated request on their behalf.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "The access token should be stored against the product's user record in a real application.",
+      "quote": "It doesn't persist anything; in a real application you'd store the access token against your own user record.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "The authorization code is exchanged by POSTing to Mailchimp's OAuth token endpoint.",
+      "quote": "Exchange the returned `code` with a POST to `https://login.mailchimp.com/oauth2/token`",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "If the client secret is exposed, the developer should rotate it.",
+      "quote": "If your `client_secret` is exposed, rotate it:",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "Requests signed with the old client secret fail with a 401 after rotation completes.",
+      "quote": "once rotation completes, requests signed with the old one fail with a `401`.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Register the application from the Registered Apps page in a Mailchimp account, then complete the registration form and create it.",
+      "quote": "Navigate to the [**Registered Apps page**](https://us1.admin.mailchimp.com/account/oauth2/) in your Mailchimp account\n2. Click [**Register An App**]",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "After registration, the page provides the client ID and client secret needed to implement the OAuth workflow.",
+      "quote": "After successfully registering your application, you’ll see the `client_id` and `client_secret` at the bottom of the page",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The guide recommends using HTTPS for the redirect URI but says it does not enforce HTTPS.",
+      "quote": "For security, we strongly recommend—but do not enforce—using HTTPS for your `redirect_uri`.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Mailchimp Marketing access tokens do not expire, and a refresh token is not needed.",
+      "quote": "Mailchimp Marketing access tokens do not expire, so you don’t need to use a `refresh_token`.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "An access token remains valid unless the user revokes the application’s permission to access their account.",
+      "quote": "The access token will remain valid unless the user revokes your application’s permission to access their account.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S2",
+      "topic": "review_required",
+      "text": "The guide describes users authorizing the application through Mailchimp’s OAuth page.",
+      "quote": "your application will direct them to Mailchimp’s OAuth page, where they will login to Mailchimp and authorize your application.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Mailchimp curates and reviews integrations listed in its directory, but does not review every app registered as an integration.",
+      "quote": "Mailchimp curates and reviews integrations in our directory, however, we do not review all apps that register with us as an integration.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S3",
+      "topic": "other",
+      "text": "An app’s access level depends on the permission level of the user who authenticated it.",
+      "quote": "Please note that the level of access will depend on the permission level of the user that authenticated it.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "A partner integration must use the current version of the Mailchimp Marketing API.",
+      "quote": "Be built on the current version of the Mailchimp Marketing API",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "A partner integration must have had at least 25 active users within the past 90 days.",
+      "quote": "Have had 25+ active users within the past 90 days",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S4",
+      "topic": "cost",
+      "text": "Applying to the Integration Partner Program is free.",
+      "quote": "And it’s free. Two things everyone loves.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "OAuth 2 lets an application access Marketing API data on behalf of another Mailchimp user without handling that user's credentials.",
+      "quote": "OAuth 2 lets your application access Marketing API data *on behalf of* another Mailchimp user, without ever handling their credentials.",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S10",
+      "topic": "review_required",
+      "text": "OAuth 2 is required for listing an integration in the Mailchimp Marketplace.",
+      "quote": "It's also a requirement for listing an integration in the Mailchimp Marketplace.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "Mailchimp uses the authorization code flow.",
+      "quote": "Mailchimp implements the standard [authorization code flow](https://auth0.com/docs/flows/concepts/auth-code).",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "The application redirects the user to Mailchimp's OAuth page, then Mailchimp redirects the user back to the application's redirect URI with a code parameter.",
+      "quote": "Mailchimp redirects the user back to your `redirect_uri` with a query string parameter named `code`.",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S10",
+      "topic": "tokens",
+      "text": "The server exchanges the code for an access token in a server-to-server request that includes the client secret.",
+      "quote": "Your server exchanges that `code` for an access token, in a request that also carries your `client_secret`.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S10",
+      "topic": "tokens",
+      "text": "The application persists one access-token value per user.",
+      "quote": "You persist one value per user: the access token.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S10",
+      "topic": "tokens",
+      "text": "A token remains valid until the user revokes the application's access or is removed from the account.",
+      "quote": "A token stays valid until the user revokes your application's access to their account, or until that user is removed from the account.",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S10",
+      "topic": "tokens",
+      "text": "When a user disconnects or uninstalls the application, the developer should delete the stored access token and related syncing configuration.",
+      "quote": "when a user disconnects or uninstalls your application, delete the access token you stored for them, along with any syncing configuration tied to that connection.",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "The client secret is shown only once at registration and can be rotated if exposed.",
+      "quote": "It is secret, it's shown only once at registration, and it can be rotated if exposed.",
+      "verified": true
+    },
+    {
+      "id": "F55",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "Mailchimp strongly recommends using HTTPS for the redirect URI but does not enforce it.",
+      "quote": "For security, we strongly recommend—but do not enforce—using HTTPS for your `redirect_uri`.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "mailchimp",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

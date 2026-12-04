@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 1,
+  "slug": "shopify",
+  "name": "Shopify",
+  "provider": "Shopify",
+  "website": "https://shopify.com",
+  "category": "Commerce",
+  "composioToolkit": "shopify",
+  "status": "reviewed",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "A public Shopify app is reviewed before merchants can install it from the App Store. Reviews usually take 5-10 business days but have run to about 30 days, and using customer data needs its own request.",
+  "assumes": "This guide assumes a public app for an agent or SaaS product that reads and writes data in merchants’ stores outside your organization.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F32"
+    ],
+    "admin": "sometimes",
+    "adminFacts": [
+      "F16"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": 5,
+      "maxBusinessDays": 21,
+      "note": "Shopify says submissions usually take 5-10 business days; staff have said around 30 days when volume is high.",
+      "facts": [
+        "F5",
+        "F36"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Choose a public app",
+          "detail": "Use a public app if you plan to offer it to store owners generally. A private app is limited to one store.",
+          "link": null,
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F17"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Set requested scopes",
+          "detail": "Enter the permissions your app needs in the Scopes field. The OAuth authorization URL requests those permissions for the store owner to accept.",
+          "link": "https://community.shopify.com/t/how-to-get-shopify-access-token-sent-to-dev-dashboard/573988",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F11",
+            "F20"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Configure callback URLs",
+          "detail": "Set the Application Callback URL to a URL on your domain. Include the redirect domain used by your token-generation logic in the Whitelisted Redirect URLs.",
+          "link": "https://shopify.com/partners/blog/17056443-how-to-generate-a-shopify-api-token",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F18",
+            "F19",
+            "F25"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Complete the OAuth exchange",
+          "detail": "Handle the initial request parameters, including shop, timestamp, and hmac. After the store owner approves the requested permissions, exchange the temporary authorization code for an API token.",
+          "link": "https://community.shopify.com/t/shopify-app-oauth/167159",
+          "minutes": {
+            "min": 20,
+            "max": 45
+          },
+          "facts": [
+            "F1",
+            "F20",
+            "F22",
+            "F26"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Prepare the review submission",
+          "detail": "Have the app listing, functionality, API utilization, and screencast in place for review. Check submission status and potential problems in the Partner Dashboard.",
+          "link": "https://community.shopify.com/t/app-review-time/711767",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F28",
+            "F31"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Monitor review status",
+          "detail": "Check the submission status in the Partner Dashboard. Review duration can vary with the season and queue, and Shopify does not publish a guaranteed duration.",
+          "link": "https://community.shopify.com/t/how-long-does-it-take-for-an-app-review-to-be-completed/264027",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F5",
+            "F6",
+            "F27",
+            "F28"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Have the app listing, functionality, API utilization, and screencast ready for review.",
+      "facts": [
+        "F31"
+      ]
+    },
+    {
+      "text": "Authorize with OAuth immediately on install and reinstall.",
+      "facts": [
+        "F34"
+      ]
+    },
+    {
+      "text": "Meet every requirement on the App Store review page before submitting.",
+      "facts": [
+        "F33"
+      ]
+    },
+    {
+      "text": "Request access to protected customer data if you use customer data.",
+      "facts": [
+        "F35"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Core requirements failed",
+      "symptom": "The app is shown as Paused, and Shopify emails the required changes.",
+      "fix": "Complete the requested changes and resubmit using Submit fixes in the status banner.",
+      "contact": "https://community.shopify.com/t/app-review-time/711767",
+      "facts": [
+        "F29",
+        "F30"
+      ]
+    },
+    {
+      "title": "Customer data is not returned",
+      "symptom": "Your app can't use protected customer fields.",
+      "fix": "Request protected customer data access in the Dev Dashboard and meet its requirements.",
+      "contact": null,
+      "facts": [
+        "F35"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Single-store app",
+      "when": "The app is for one store rather than general distribution.",
+      "difference": "Shopify distinguishes private apps limited to one store from public apps offered to store owners generally.",
+      "facts": [
+        "F17"
+      ]
+    },
+    {
+      "label": "Custom distribution",
+      "when": "You serve one store or one Plus organization.",
+      "difference": "You send an install link to the store owner instead of going through App Store review.",
+      "facts": [
+        "F37",
+        "F17"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Partner Support",
+      "url": "https://community.shopify.com/t/app-review-time/711767"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S2",
+      "url": "https://community.shopify.com/t/shopify-app-oauth/167159",
+      "title": "Shopify App",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://community.shopify.com/t/how-long-does-it-take-for-an-app-review-to-be-completed/264027",
+      "title": "How long does it take for an app review to be completed?",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://community.shopify.com/t/how-to-get-shopify-access-token-sent-to-dev-dashboard/573988",
+      "title": "How to get Shopify Access token",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://shopify.com/partners/blog/17056443-how-to-generate-a-shopify-api-token",
+      "title": "How to Generate a Shopify Access Token - Shopify",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://community.shopify.com/t/not-receiving-redirect-url-from-shopify-oauth/293064",
+      "title": "Not receiving redirect URL from Shopify OAuth",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://community.shopify.com/t/app-review-time/711767",
+      "title": "App review time",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://shopify.dev/docs/apps/launch/app-store-review/review-process",
+      "title": "shopify.dev/docs/apps/launch/app-store-review/review-process",
+      "official": false
+    },
+    {
+      "id": "S11",
+      "url": "https://shopify.dev/docs/apps/launch/app-requirements-checklist",
+      "title": "shopify.dev/docs/apps/launch/app-requirements-checklist",
+      "official": false
+    },
+    {
+      "id": "S12",
+      "url": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+      "title": "shopify.dev/docs/apps/launch/protected-customer-data",
+      "official": false
+    },
+    {
+      "id": "S13",
+      "url": "https://community.shopify.dev/t/review-timeline-for-unlisted-shopify-app/29152",
+      "title": "community.shopify.dev/t/review-timeline-for-unlisted-shopify-app/29152",
+      "official": false
+    },
+    {
+      "id": "S14",
+      "url": "https://shopify-dev.shopifycloud.com/docs/apps/launch/distribution/select-distribution-method",
+      "title": "shopify-dev.shopifycloud.com/docs/apps/launch/distribution/select-distribution-method",
+      "official": false
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The initial GET request to the app requires the shop, timestamp, and hmac parameters.",
+      "quote": "The initial GET request to your app that’s triggered when a merchant installs the app before the OAuth processing begins on your end does only require the shop, timestamp and hmac params.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S5",
+      "topic": "review_timeline",
+      "text": "The official response says app submissions usually take 5–10 business days to be reviewed.",
+      "quote": "It usually takes anywhere from 5-10 business days for the submission to be reviewed by our team",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S5",
+      "topic": "review_timeline",
+      "text": "Review can take longer depending on the time of year and the number of submissions in the queue.",
+      "quote": "but this can sometimes be longer due to the time of year and how many submissions are in the queue at that time.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S6",
+      "topic": "scopes",
+      "text": "The setup guide says to enter the app’s scopes in the Scopes field.",
+      "quote": "Scopes — paste into the Scopes field (adjust to your needs)",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S6",
+      "topic": "admin_approval",
+      "text": "The example setup says to install the app from the Partners Dashboard and approve the permissions on the install screen.",
+      "quote": "You’ll see a permissions screen — click Install.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S7",
+      "topic": "create_app",
+      "text": "The page distinguishes public apps, which can be offered to all store owners, from private apps that are limited to one store.",
+      "quote": "Public apps, as you may have guessed, are for apps that are to be offered to all store owners and not locked to one shop.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S7",
+      "topic": "redirect_uri",
+      "text": "The Application Callback URL should use the developer's domain, and Shopify will only send tokens to that domain.",
+      "quote": "when you get to Application Callback URL field you’ll need to enter the domain name that you’re working on. Shopify will only send tokens to this domain.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S7",
+      "topic": "redirect_uri",
+      "text": "The app's Whitelisted Redirect URL(s) should include the redirect domain used by the token-generation script.",
+      "quote": "Under Whistlisted Redirect URL(s) , you’ll want to add the same domain as in step 3, this time affixed by /generate_token.php .",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S7",
+      "topic": "scopes",
+      "text": "The OAuth authorization URL requests a list of permissions for the store owner to accept.",
+      "quote": "{scopes}\nThis is a list of permissions that you’re asking the store owner to accept.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S7",
+      "topic": "tokens",
+      "text": "After approval, the authorization code is exchanged for the shop's permanent API token.",
+      "quote": "Shopify has a special API call endpoint that you can use to “exchange” your access code with the shop’s permanent API token:",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S8",
+      "topic": "redirect_uri",
+      "text": "The redirect URI should be the developer’s URL where the access-token request logic resides.",
+      "quote": "where redirectUri is your url, where your logic for requesting access token resides.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S8",
+      "topic": "tokens",
+      "text": "Shopify redirects to the redirect URI with a temporary code that is used to request an access token.",
+      "quote": "Then, Shopify will include a temporary code as part of redirectUri during the OAuth process and redirect it, which you will use to request for access token.",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S9",
+      "topic": "review_timeline",
+      "text": "Shopify does not publish a guaranteed app review duration.",
+      "quote": "Shopify doesn’t publish a guaranteed review duration, so the 10 days you’re at isn’t something anyone can measure against",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "The Partner Dashboard shows the app submission status and potential submission problems.",
+      "quote": "In the meantime, visit your Partner Dashboard to view submission status and potential submission problems.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "An app that fails the core requirements check is shown as Paused, and Shopify emails the required changes.",
+      "quote": "If the check had failed, the app would show as Paused and you’d get an email listing the changes.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "After completing requested changes, the developer resubmits using Submit fixes in the status banner.",
+      "quote": "You resubmit with Submit fixes in the status banner once those are done, and a cooldown shows up the same way with a resubmit date.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "The app listing, functionality, API utilization, and screencast should be in place for review.",
+      "quote": "ensure your app listing, functionality, API utilization, and screencast are all in place.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S10",
+      "topic": "review_required",
+      "text": "Submitted public apps are reviewed against Shopify's requirements.",
+      "quote": "When you submit an app, it goes through an app review process to make sure that it meets Shopify's",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "Every requirement on the review page must be met before review starts.",
+      "quote": "Your app must meet all requirements on the App Store review page before your app is reviewed.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S11",
+      "topic": "review_steps",
+      "text": "The app must authorize with OAuth before anything else, even after a reinstall.",
+      "quote": "Your app should immediately authorize using",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S12",
+      "topic": "review_required",
+      "text": "Apps using customer data need a separate protected customer data request.",
+      "quote": "the review process for your public, published app might require action as described in the following table",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S13",
+      "topic": "review_timeline",
+      "text": "Shopify staff said review takes around 30 days at busy times.",
+      "quote": "You can expect to see time to review being ~30 days, but we’re actively working on strategies to reduce this.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S14",
+      "topic": "other",
+      "text": "Custom distribution installs through a link sent to the store owner.",
+      "quote": "If you selected Custom distribution, then generate an install link and send it to the store owner.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "shopify",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "read_products",
+      "write_products",
+      "read_orders",
+      "write_orders",
+      "read_customers",
+      "write_customers",
+      "read_inventory",
+      "write_inventory",
+      "read_fulfillments",
+      "write_fulfillments",
+      "read_assigned_fulfillment_orders",
+      "write_assigned_fulfillment_orders",
+      "read_content",
+      "write_content",
+      "read_themes",
+      "write_themes",
+      "read_locations",
+      "read_shipping",
+      "write_shipping",
+      "read_gift_cards",
+      "write_gift_cards",
+      "read_script_tags",
+      "write_script_tags",
+      "read_marketing_events",
+      "write_marketing_events",
+      "read_price_rules",
+      "write_price_rules",
+      "read_discounts",
+      "write_discounts",
+      "read_draft_orders",
+      "write_draft_orders",
+      "read_metaobjects",
+      "write_metaobjects",
+      "read_webhooks",
+      "write_webhooks",
+      "read_publications"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/shopify",
+    "checkedOn": "2026-12-04"
+  }
+}

@@ -1,0 +1,871 @@
+{
+  "schemaVersion": 1,
+  "slug": "instagram",
+  "name": "Instagram",
+  "provider": "Meta",
+  "website": "https://instagram.com",
+  "category": "Social & content",
+  "composioToolkit": "instagram",
+  "status": "reviewed",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Meta offers Instagram OAuth through Instagram Login. For the assumed multi-business path, Business Verification and App Review for Advanced Access are required; no review decision time is given.",
+  "assumes": "This guide assumes a SaaS product or agent serving multiple businesses that need users to connect their Instagram professional accounts.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F46",
+      "F69"
+    ],
+    "admin": "never",
+    "adminFacts": [],
+    "flags": {
+      "businessVerification": true,
+      "feeOrPaidPlan": false,
+      "demoVideo": true,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F37",
+      "F46",
+      "F48"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": 5,
+      "note": "Meta says a decision should arrive within a week after the submission is queued.",
+      "facts": [
+        "F72"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Business Verification completed for Advanced Access",
+        "facts": [
+          "F46",
+          "F48"
+        ]
+      },
+      {
+        "text": "A successful test call for each permission you request",
+        "facts": [
+          "F38"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "Standard Access supports development and testing, but permission requests are limited to app users with a role on the app.",
+      "facts": [
+        "F45",
+        "F66",
+        "F67"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Register as a Meta developer",
+          "detail": "Register as a Meta developer before creating the app.",
+          "link": "https://developers.facebook.com/documentation/instagram-platform/overview",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F44"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Plan the review access",
+          "detail": "Make the app loadable and testable externally. Prepare a use case, step-by-step user instructions, and a screencast for each requested permission or feature.",
+          "link": "https://developers.facebook.com/documentation/instagram-platform/app-review",
+          "minutes": {
+            "min": 60,
+            "max": 180
+          },
+          "facts": [
+            "F16",
+            "F17",
+            "F18",
+            "F33",
+            "F34",
+            "F37"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Create a business app",
+          "detail": "In the Meta App Dashboard, choose Create App and make the app a business type so you can add the Instagram product.",
+          "link": "https://developers.facebook.com/documentation/development/create-an-app/other-app-types/instagram-apis",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F8",
+            "F10"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Add Instagram and configure login",
+          "detail": "Add the Instagram product in the App Dashboard, then configure Business Login settings. Enter your Redirect URL and any additional OAuth Redirect URIs.",
+          "link": "https://developers.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F19",
+            "F12",
+            "F62"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Match the redirect URI",
+          "detail": "Make the redirect URI exactly match a base URI in the app's valid OAuth URI list.",
+          "link": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/business-login",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F22"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Complete Business Verification",
+          "detail": "Complete Business Verification for the business connected to the app before seeking Advanced Access.",
+          "link": "https://developers.facebook.com/documentation/instagram-platform/overview",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F9",
+            "F46",
+            "F48"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Add test accounts",
+          "detail": "Assign a public Instagram account for testing API calls and webhook subscriptions. Add more Instagram accounts if you need multiple testers.",
+          "link": "https://developers.facebook.com/documentation/development/create-an-app/other-app-types/instagram-apis",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F13",
+            "F14"
+          ]
+        },
+        {
+          "id": "s8",
+          "title": "Test each requested permission",
+          "detail": "Use the requested permissions in the app and make sure reviewers can access the functions that depend on them. Some permission requests require at least one successful API call.",
+          "link": "https://developers.facebook.com/documentation/instagram-platform/app-review",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F3",
+            "F4",
+            "F38"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Complete app review details",
+          "detail": "In the App Dashboard, open Complete app review and select Continue to app review. Provide the use case, step-by-step user instructions, reviewer login instructions for each available platform, and a usage description and end-to-end screencast for each requested permission or feature.",
+          "link": "https://developers.facebook.com/documentation/instagram-platform/app-review",
+          "minutes": {
+            "min": 45,
+            "max": 120
+          },
+          "facts": [
+            "F31",
+            "F32",
+            "F34",
+            "F36",
+            "F37"
+          ]
+        },
+        {
+          "id": "s10",
+          "title": "Check app settings",
+          "detail": "Provide an app icon, privacy policy URL, category, and business email in the app settings required for review.",
+          "link": "https://developers.facebook.com/documentation/instagram-platform/app-review",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F35"
+          ]
+        },
+        {
+          "id": "s11",
+          "title": "Request Advanced Access",
+          "detail": "Submit the permissions and features for Advanced Access through App Review.",
+          "link": "https://developers.facebook.com/documentation/development/graph-api/overview/access-levels",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F46",
+            "F47",
+            "F69"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s12",
+          "title": "Wait for the review decision",
+          "detail": "The facts do not state a decision time for App Review.",
+          "link": "https://developers.facebook.com/documentation/instagram-platform/app-review",
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F28",
+            "F46",
+            "F69"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s13",
+          "title": "Enable production access",
+          "detail": "After App Review, approved Advanced Access permissions can be requested from any app user. Consumer apps must be in Live mode to request Advanced Access permissions from non-role users.",
+          "link": "https://developers.facebook.com/documentation/development/graph-api/overview/access-levels",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F15",
+            "F47",
+            "F70",
+            "F71"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "The app must be loadable and testable externally, with a clear use case and step-by-step instructions for reviewers to log in and test it on each available platform.",
+      "facts": [
+        "F16",
+        "F33",
+        "F34",
+        "F36"
+      ]
+    },
+    {
+      "text": "For each requested permission or feature, provide a usage description and an end-to-end screencast. The use must follow the guidelines and the requested permissions or features must be used by the app.",
+      "facts": [
+        "F18",
+        "F37",
+        "F39"
+      ]
+    },
+    {
+      "text": "Some permission requests require at least one successful API call.",
+      "facts": [
+        "F38"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Business app required",
+      "symptom": "The app cannot add the Instagram product unless it is a business type app.",
+      "fix": "Create a business type app in the Meta App Dashboard.",
+      "contact": "https://developers.facebook.com/documentation/development/create-an-app/other-app-types/instagram-apis",
+      "facts": [
+        "F10"
+      ]
+    },
+    {
+      "title": "Business Verification required",
+      "symptom": "The app cannot get Advanced Access without Business Verification.",
+      "fix": "Complete Business Verification for the connected business.",
+      "contact": "https://developers.facebook.com/documentation/instagram-platform/overview",
+      "facts": [
+        "F9",
+        "F46",
+        "F68"
+      ]
+    },
+    {
+      "title": "Redirect URI mismatch",
+      "symptom": "The redirect URI does not match a base URI in the app's valid OAuth URI list.",
+      "fix": "Make the redirect URI match a listed base URI exactly.",
+      "contact": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/business-login",
+      "facts": [
+        "F22"
+      ]
+    },
+    {
+      "title": "Reviewer cannot test",
+      "symptom": "The review can be rejected if reviewers cannot access the app or test requested functionality.",
+      "fix": "Make the app externally testable and provide reviewer login and step-by-step test instructions.",
+      "contact": "https://developers.facebook.com/documentation/instagram-platform/app-review",
+      "facts": [
+        "F3",
+        "F4",
+        "F16",
+        "F36"
+      ]
+    },
+    {
+      "title": "Access lapses after a year",
+      "symptom": "Meta asks for a Data Use Checkup or data access renewal.",
+      "fix": "Complete it within 60 days of the first notice.",
+      "contact": null,
+      "facts": [
+        "F73",
+        "F74"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Internal use",
+      "when": "The app is used only by people who have a role on the app, or only for a business the developer owns or manages.",
+      "difference": "App Review is not required for this use. Standard Access is intended for development, testing, and accounts the developer owns or manages.",
+      "facts": [
+        "F2",
+        "F30",
+        "F45"
+      ]
+    },
+    {
+      "label": "Facebook Login",
+      "when": "The app manages Instagram professional accounts linked to a Facebook Page.",
+      "difference": "This login path supports accounts linked to a Facebook Page; a Tech Provider serving multiple businesses still needs Advanced Access through App Review.",
+      "facts": [
+        "F29",
+        "F43"
+      ]
+    },
+    {
+      "label": "Instagram Login",
+      "when": "The app manages Instagram Business or Creator accounts without requiring a Facebook Page.",
+      "difference": "This login path does not require a Facebook Page.",
+      "facts": [
+        "F42",
+        "F56"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Meta App Dashboard",
+      "url": "https://developers.facebook.com/documentation/instagram-platform/create-an-instagram-app"
+    },
+    {
+      "label": "Instagram App Review",
+      "url": "https://developers.facebook.com/documentation/instagram-platform/app-review"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.facebook.com/docs/resp-plat-initiatives/individual-processes/app-review",
+      "title": "developers.facebook.com",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.facebook.com/documentation/development/create-an-app/other-app-types/instagram-apis",
+      "title": "Create a Meta App for Instagram Platform",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/business-login",
+      "title": "Business Login for Instagram",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.facebook.com/documentation/instagram-platform/app-review",
+      "title": "App Review for Instagram API",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://instagram.com/developer/limits",
+      "title": "Rate Limits • Instagram Developer Documentation",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.facebook.com/documentation/instagram-platform/overview",
+      "title": "Instagram Platform overview",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://developers.facebook.com/documentation/instagram-platform/changelog.md",
+      "title": "Changelog for Instagram Platform",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://developers.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+      "title": "Create a Meta app for the Instagram API",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.facebook.com/documentation/development/graph-api/overview/access-levels",
+      "title": "developers.facebook.com",
+      "official": true
+    },
+    {
+      "id": "S11",
+      "url": "https://developers.facebook.com/docs/resp-plat-initiatives/individual-processes/app-review/submission-guide",
+      "title": "developers.facebook.com/docs/resp-plat-initiatives/individual-processes/app-review/submission-guide",
+      "official": true
+    },
+    {
+      "id": "S12",
+      "url": "https://developers.facebook.com/documentation/resp-plat-initiatives/data-access-renewal/faqs",
+      "title": "developers.facebook.com/documentation/resp-plat-initiatives/data-access-renewal/faqs",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "App Review is not required if the app is used only by users who have a role on the app.",
+      "quote": "If your app will only be used by app users who have a role on the app itself, App Review is not required.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "Meta tests whether the app actually uses the requested permissions and features; inability to access it results in rejection of the entire submission.",
+      "quote": "As part of the review process we will test your app to verify that it actually uses the permissions and features you are requesting. If we are unable to access your app to test it, your entire submission will be rejected.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "A requested permission or feature will not be approved if Meta cannot test the functionality that requires it.",
+      "quote": "If we are able to test your app but cannot test functionality that requires a specific permission or feature that you are requesting, you will not be approved for that permission or feature.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Create the app from the Meta App Dashboard using the Create App option.",
+      "quote": "If you are on the App Dashboard, click **Create App** in the upper-right",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "The app must be connected to a business that has completed Business Verification before it can be published.",
+      "quote": "You&#039;re required to connect your app to a business that has completed Business Verification before you can publish your app.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "An app must be a business type app to add the Instagram product.",
+      "quote": "Your app must be a business type app to be able to add the Instagram product.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "Set a Redirect URL and, if applicable, additional OAuth Redirect URIs in business login settings.",
+      "quote": "Add additional **OAuth Redirect URIs**, if applicable",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "A public Instagram account can be assigned to generate access tokens for testing API calls and webhook subscriptions.",
+      "quote": "Assign an Instagram account to get access tokens for testing Instagram API calls and webhooks subscriptions.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Multiple Instagram accounts can be added for multiple testers.",
+      "quote": "Multiple accounts can be added for multiple testers.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "review_required",
+      "text": "App Review must be successfully completed before the app can access live data.",
+      "quote": "Instagram requires successful completion of the App Review process before your app can access live data.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "review_steps",
+      "text": "The app must be loadable and testable externally for App Review.",
+      "quote": "Confirm that your app can be loaded and tested externally.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "review_steps",
+      "text": "The review request must explain the use case and describe step by step how a person uses the app.",
+      "quote": "Provide clear use case details and describe step-by-step how a person uses your app.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S2",
+      "topic": "review_steps",
+      "text": "The review request must explain how permissions follow usage guidelines and include screen recordings demonstrating each permission.",
+      "quote": "Tell us how your case of Instagram permissions follows established usage guidelines. You will need to upload screen recordings that demonstrate how your app will use each permission.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "create_app",
+      "text": "Add the Instagram product to the app and configure Business login settings in the Meta App Dashboard.",
+      "quote": "add the Instagram product to your app and configure your Business login settings in the Meta App Dashboard.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S3",
+      "topic": "redirect_uri",
+      "text": "The redirect URI must exactly match a base URI in the app's valid OAuth URI list.",
+      "quote": "Make sure this exactly matches one of the base URIs in your list of valid OAuth URIs you set during API setup in the App Dashboard.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "A Tech Provider serving multiple businesses with Instagram Login must obtain Advanced Access through App Review.",
+      "quote": "I am a Tech Provider and my app serves multiple businesses. | Instagram Login | Advanced Access | **Required**",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "A Tech Provider serving multiple businesses with Facebook Login must obtain Advanced Access through App Review.",
+      "quote": "I am a Tech Provider and my app serves multiple businesses. | Facebook Login | Advanced Access | **Required**",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "App Review is not required for Standard Access when the app is only for a business the developer owns or manages.",
+      "quote": "My app is only for a business I own or manage. | No login or Instagram Login | Standard Access | Not required",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S4",
+      "topic": "create_app",
+      "text": "The page directs developers to the App Dashboard to submit for App Review.",
+      "quote": "To submit for App Review, go to the App Dashboard.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "Developers continue the process by opening the Complete app review section and selecting Continue to app review.",
+      "quote": "Review the permissions and features you are requesting Advanced Access for and click **Continue to app review**.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The review requests confirmation that the app can be loaded and tested externally.",
+      "quote": "Confirm that your app can be loaded and tested externally",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The review asks for a clear use case and step-by-step explanation of how a person uses the app.",
+      "quote": "Provide clear use case details and describe step-by-step how a person uses your app",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The app settings required for review include an app icon, privacy policy URL, category, and business email.",
+      "quote": "App icon (1024x1024) – The icon for your app\n1. Privacy Policy URL – The privacy policy URL that your app users can visit to view your privacy policy\n1. App Category – The app category that best represents your app&#039;s functionality\n1. Business Email – The email, set in your Developer Settings, where App Review results and developer alert emails are sent",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "Developers must provide step-by-step instructions so reviewers can log in and test the app on each available platform.",
+      "quote": "Provide **detailed step-by-step instructions for Meta reviewers to log in and test your app** on each platform, Android, iOS, Web, and so on, on which your app is available.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "For each requested permission or feature, the submission requires a usage description and an end-to-end screencast.",
+      "quote": "Upload a screencast showing the end-to-end user experience for that specific permission or feature.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "Some permission requests require at least one successful API call.",
+      "quote": "To request Advanced Access to certain permissions, you need to make at least 1 successful API call",
+      "verified": true
+    },
+    {
+      "id": "F39",
+      "sourceId": "S4",
+      "topic": "rejection_reasons",
+      "text": "A submission will not be approved if requested permissions or features are unused or their use does not align with allowed usage.",
+      "quote": "If you request permissions or features that your app does not use or does not align with the allowed usage for that permission or feature, your submission will not be approved.",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "The Instagram API with Instagram Login lets app users manage Instagram Business or Creator accounts without requiring a Facebook Page.",
+      "quote": "The Instagram API with Instagram Login allows app users to use your app to manage their Instagram Business or Creator accounts. It supports messaging, media publishing, comment management, mentions, and insights without requiring a Facebook Page.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "The Instagram API with Facebook Login lets app users manage Instagram Business or Creator accounts linked to a Facebook Page.",
+      "quote": "The Instagram API with Facebook Login allows app users to use your app to manage Instagram Business or Creator accounts that are linked to a Facebook Page.",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S7",
+      "topic": "create_app",
+      "text": "A developer must register as a Meta developer and create an app in the Meta App Dashboard.",
+      "quote": "Before you can integrate a Meta Technologies API into your app, you must register as a Meta developer and then create an app in the Meta App Dashboard that represents your app.",
+      "verified": true
+    },
+    {
+      "id": "F45",
+      "sourceId": "S7",
+      "topic": "pre_approval_limits",
+      "text": "Standard Access is intended for development, testing, and apps serving only accounts the developer owns or manages.",
+      "quote": "It is intended for apps that will only be used by people who have roles on them, during app development, or for testing your app.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S7",
+      "topic": "review_required",
+      "text": "Advanced Access requires App Review and Business Verification.",
+      "quote": "This access level requires App Review and Business Verification.",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S7",
+      "topic": "review_steps",
+      "text": "The app must complete Meta App Review to receive Advanced Access.",
+      "quote": "Your app must complete Meta App Review to be granted Advanced Access.",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S7",
+      "topic": "prerequisite",
+      "text": "Business Verification is required when the app requires Advanced Access or will be used by people without a role on the app or claiming business.",
+      "quote": "You must complete Business Verification if your app requires Advanced Access; if your app will be used by app users who do not have a Role on the app itself, or a Role in a Business that has claimed the app.",
+      "verified": true
+    },
+    {
+      "id": "F56",
+      "sourceId": "S8",
+      "topic": "prerequisite",
+      "text": "The Instagram API with Instagram Login does not require a Facebook Page.",
+      "quote": "A Facebook Page will no longer be required",
+      "verified": true
+    },
+    {
+      "id": "F62",
+      "sourceId": "S9",
+      "topic": "redirect_uri",
+      "text": "Business login setup requires adding a Redirect URL and allows additional OAuth Redirect URIs.",
+      "quote": "Add your **Redirect URL** in the popup and click **Save**",
+      "verified": true
+    },
+    {
+      "id": "F66",
+      "sourceId": "S10",
+      "topic": "pre_approval_limits",
+      "text": "Standard Access permits permission requests only from app users who have a role on the app.",
+      "quote": "Permissions with Standard Access, however, can only be requested from app users who have a role on the requesting app",
+      "verified": true
+    },
+    {
+      "id": "F67",
+      "sourceId": "S10",
+      "topic": "pre_approval_limits",
+      "text": "Standard Access is automatically approved for all permissions and features available to the app type.",
+      "quote": "Business, Consumer, and Gaming apps are automatically approved for Standard Access for all permissions and features available to their app type.",
+      "verified": true
+    },
+    {
+      "id": "F68",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "Business Verification is required to get Advanced Access.",
+      "quote": "However, Business Verification is required to get Advanced Access.",
+      "verified": true
+    },
+    {
+      "id": "F69",
+      "sourceId": "S10",
+      "topic": "review_required",
+      "text": "Advanced Access must be approved individually for permissions and features through App Review.",
+      "quote": "Advanced Access, however, must be approved on an individual permission and feature basis through the App Review process.",
+      "verified": true
+    },
+    {
+      "id": "F70",
+      "sourceId": "S10",
+      "topic": "pre_approval_limits",
+      "text": "Advanced Access permissions can be requested from any app user, and Advanced Access features are active for all app users.",
+      "quote": "Permissions with Advanced Access can be requested from any app user, and features with Advanced Access are active for all app users.",
+      "verified": true
+    },
+    {
+      "id": "F71",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "Consumer apps must be in Live mode to request Advanced Access permissions from non-role users and activate Advanced Access features for them.",
+      "quote": "consumer apps must be in Live mode before they can request permissions with Advanced Access from non-role app users, and before features with Advanced Access will be active for non-role users.",
+      "verified": true
+    },
+    {
+      "id": "F72",
+      "sourceId": "S11",
+      "topic": "review_timeline",
+      "text": "Meta says a decision should arrive within a week after a submission is queued.",
+      "quote": "Once you accept the terms and submit, your submission will be queued and you should receive a decision within a week.",
+      "verified": true
+    },
+    {
+      "id": "F73",
+      "sourceId": "S10",
+      "topic": "renewal",
+      "text": "Apps with Advanced Access must complete the annual Data Use Checkup.",
+      "quote": "Apps that have Advanced Access for a permission or feature must complete Data Use Checkup, which is an annual process to certify that the app accesses Facebook APIs, products, and data in compliance with our Platform Terms and Developer Policies.",
+      "verified": true
+    },
+    {
+      "id": "F74",
+      "sourceId": "S12",
+      "topic": "renewal",
+      "text": "Data access renewal must be completed within 60 days of the first notice.",
+      "quote": "You have 60 calendar days from first notification to complete the assessment.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "instagram",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "instagram_business_basic",
+      "instagram_business_manage_messages",
+      "instagram_business_manage_comments",
+      "instagram_business_content_publish",
+      "instagram_business_manage_insights"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

@@ -1,0 +1,610 @@
+{
+  "schemaVersion": 1,
+  "slug": "dropbox-sign",
+  "name": "Dropbox Sign",
+  "provider": "Dropbox",
+  "website": "https://sign.dropbox.com",
+  "category": "Files & docs",
+  "composioToolkit": "dropbox_sign",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Dropbox Sign OAuth lets users authorize your app to access their data, but the app needs approval before production use. There is no stated review timeline; production API calls also require an active paid plan.",
+  "assumes": "This guide assumes a SaaS product or agent that uses OAuth to access data in individual users’ Dropbox Sign accounts.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F10",
+      "F11",
+      "F18"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F4",
+      "F5"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": true,
+      "demoVideo": true,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F22",
+      "F48",
+      "F53"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review duration is stated.",
+      "facts": [
+        "F10",
+        "F11"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "The app can be used in test mode while approval is pending; test mode is limited to 10 requests per minute.",
+      "facts": [
+        "F21",
+        "F28"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Complete the user workflow",
+          "detail": "Build and test the full workflow before applying. Mockups are not approved.",
+          "link": "https://developers.hellosign.com/docs/guides/app-approval/overview",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F47",
+            "F52"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Prepare review materials",
+          "detail": "Have your client ID, callback URLs, and a demonstration of the user workflow ready. Reviewers may ask for more information or a live demo.",
+          "link": "https://learn.dropbox.com/self-guided-learning/dropbox-sign-api-course/production-deployment",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F13",
+            "F56"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Create an API app",
+          "detail": "Sign in to Dropbox Sign, open Settings and the API tab, and create an API app. Configure its name, domain, and callback URL.",
+          "link": "https://help.dropbox.com/integrations/create-or-find-client-id-dropbox-sign",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F1",
+            "F65"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Select a billing model",
+          "detail": "Choose either “Charge users” or “Charge me.” Available scopes depend on this choice.",
+          "link": "https://app.sign.dropbox.com/api/oauthWalkthrough",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F6",
+            "F7"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Set the required scopes",
+          "detail": "Choose scopes in the API app settings. Those scopes are applied to tokens and shown on the OAuth consent page. Changing scopes makes users authorize again.",
+          "link": "https://app.sign.dropbox.com/api/oauthWalkthrough",
+          "minutes": {
+            "min": 5,
+            "max": 20
+          },
+          "facts": [
+            "F8",
+            "F9"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Configure HTTPS callbacks",
+          "detail": "Configure callback URLs and use HTTPS. Verify the callbacks, domains, and app settings before submitting.",
+          "link": "https://learn.dropbox.com/self-guided-learning/dropbox-sign-api-course/production-deployment",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F14",
+            "F15"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Test the complete workflow",
+          "detail": "Verify that the integration works as expected, including its callbacks and user workflow. Thorough testing before submission is likely to make approval smoother.",
+          "link": "https://learn.dropbox.com/self-guided-learning/dropbox-sign-api-course/production-deployment",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F14",
+            "F16"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Submit for OAuth approval",
+          "detail": "Use the support-assisted approval process and the OAuth Workflow App Approval Form. Follow the approval guidelines when preparing the submission.",
+          "link": "https://help.dropbox.com/integrations/how-to-get-app-approval-for-dropbox-sign-api",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F11",
+            "F19",
+            "F20"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Respond to review requests",
+          "detail": "A support expert evaluates the app and may ask for more information or a live demo. If the app does not pass, the team provides feedback and guidance.",
+          "link": "https://developers.hellosign.com/docs/guides/app-approval/overview",
+          "minutes": {
+            "min": 5,
+            "max": 30
+          },
+          "facts": [
+            "F55",
+            "F56",
+            "F57"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s10",
+          "title": "Activate a paid API plan",
+          "detail": "Approval can be completed before purchasing a paid plan, but production calls require an activated paid plan that includes the app’s features.",
+          "link": "https://developers.hellosign.com/docs/guides/app-approval/overview",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F22",
+            "F48",
+            "F49"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Provide the client ID, callback URLs, and a demonstration of the user workflow.",
+      "facts": [
+        "F13"
+      ]
+    },
+    {
+      "text": "Demonstrate a complete, working workflow; mockups are not approved.",
+      "facts": [
+        "F47",
+        "F52",
+        "F53"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Production calls are unavailable",
+      "symptom": "The app is unapproved or has no activated paid API plan.",
+      "fix": "Complete OAuth approval and activate a paid API plan before making production calls.",
+      "contact": null,
+      "facts": [
+        "F10",
+        "F22"
+      ]
+    },
+    {
+      "title": "Review does not pass",
+      "symptom": "The workflow is missing parts or cannot be demonstrated.",
+      "fix": "Complete the workflow and respond to support engineering’s feedback.",
+      "contact": "https://help.dropbox.com/integrations/how-to-get-app-approval-for-dropbox-sign-api",
+      "facts": [
+        "F24",
+        "F52",
+        "F54",
+        "F57"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Non-embedded signing",
+      "when": "The integration uses non-embedded signing rather than the OAuth workflow assumed here.",
+      "difference": "The cited page says non-embedded signing does not require an app approval request.",
+      "facts": [
+        "F3"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "API Support Team",
+      "url": "https://help.dropbox.com/integrations/how-to-get-app-approval-for-dropbox-sign-api"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://help.dropbox.com/integrations/create-or-find-client-id-dropbox-sign",
+      "title": "How to create or find your client ID with the Dropbox Sign API",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://app.sign.dropbox.com/api/oauthWalkthrough",
+      "title": "OAuth Overview",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://learn.dropbox.com/self-guided-learning/dropbox-sign-api-course/production-deployment",
+      "title": "Production deployment for Dropbox Sign API | Dropbox Learn",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://help.dropbox.com/integrations/how-to-get-app-approval-for-dropbox-sign-api",
+      "title": "How to get Dropbox Sign API app approval",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://help.dropbox.com/integrations/api-requests-that-count-against-limit",
+      "title": "Which API requests count against the Dropbox Sign API Request Limit?",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://developers.hellosign.com/docs/guides/app-approval/overview",
+      "title": "App Approval Overview",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://learn.dropbox.com/self-guided-learning/dropbox-sign-api-course/manage-api-apps",
+      "title": "Create and manage Dropbox Sign API apps | Dropbox Learn",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Create the client ID by signing in to the Dropbox Sign app, opening Settings and the API tab, and creating an API app.",
+      "quote": "Log in to app.sign.dropbox.com . Click your avatar (profile picture or initials) in the upper right. Click Settings . Click the API tab. Click Create app next to API apps .",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The page describes non-embedded signing as not requiring an app approval request.",
+      "quote": "Non-embedded signing can also use a client_id, but this doesn’t need to be approved in an app approval process.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Dropbox Sign API apps can use OAuth so users can grant the app permission to interact with their Dropbox Sign data.",
+      "quote": "Each user must complete an OAuth flow, where they grant permission for your app to interact with their Dropbox Sign data.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "After a user completes OAuth and grants permission, the app receives an access token authorized to call the API on that user's behalf.",
+      "quote": "Once a user completes an OAuth flow and grants permission to connect your app, an access token is returned to your app.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Dropbox Sign apps using OAuth must select either the “Charge users” or “Charge me” billing model.",
+      "quote": "Dropbox Sign apps using OAuth must select one of the following billing models:",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The available scopes depend on the billing model selected.",
+      "quote": "Different scopes are available depending on the billing model you choose.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The scopes selected in the API app settings are applied to access tokens and shown to users on the OAuth consent page.",
+      "quote": "The scopes selected in your API app's settings are applied to the access tokens generated by your app.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Changing an app's scopes removes existing user authorization, requiring users to complete OAuth again for a new access token.",
+      "quote": "Once your users have authorized access to your app, any changes to the scopes of the app will remove their authorization and they'll need to complete another OAuth flow",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "OAuth applications require approval before moving to production.",
+      "quote": "Approval is also required when your application authenticates users through Dropbox Sign OAuth.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "OAuth approval is support-assisted; self-publishing is unavailable for OAuth applications.",
+      "quote": "Integrations that use OAuth must go through support-assisted approval. The self-publish option isn't available for OAuth applications.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Be prepared to provide the client ID, callback URLs, and a demonstration of the user workflow.",
+      "quote": "Be prepared to provide details such as your client ID, callback URLs, and a demonstration of the user workflow.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Before submitting, verify the integration works as expected, including callbacks, domains, and app settings.",
+      "quote": "Before submitting an application for approval, verify that the integration is functioning as expected.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S3",
+      "topic": "redirect_uri",
+      "text": "Callback URLs should be configured and use HTTPS.",
+      "quote": "Callback URLs configured and using HTTPS.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The page says thorough testing before submission is likely to make approval smoother.",
+      "quote": "The more thoroughly an application is tested before submission, the smoother the approval process is likely to be.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "OAuth workflow apps must be submitted for approval.",
+      "quote": "If you’re using OAuth workflows, you’ll need to submit your app for approval by filling out the relevant OAuth Workflow App Approval Form for your workflow.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The app approval submission uses the OAuth Workflow App Approval Form for the workflow.",
+      "quote": "If you’re using OAuth workflows, you’ll need to submit your app for approval by filling out the relevant OAuth Workflow App Approval Form for your workflow.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "Developers should follow the linked guidelines to prepare approval materials.",
+      "quote": "Follow these guidelines for preparing your materials for approval.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S4",
+      "topic": "pre_approval_limits",
+      "text": "An app can be used in test mode while approval is pending.",
+      "quote": "You can still use your app in test mode until it gets approved.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "The approval process can be completed before purchasing a paid plan, but a paid plan must be active to make production calls.",
+      "quote": "You can complete the app approval process prior to signing up for a paid plan, but you won’t be able to make production calls until a paid plan is activated.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S4",
+      "topic": "rejection_reasons",
+      "text": "If an app is not initially approved, support engineering will contact the developer to help with issues or workflow best practices.",
+      "quote": "If your app is not initially approved, our support engineering team will reach out to you directly to assist with any issues, or provide support on workflow best practices if needed.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S5",
+      "topic": "rate_limits",
+      "text": "Test mode is limited to 10 requests per minute.",
+      "quote": "Test mode: 10 requests per minute",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S8",
+      "topic": "prerequisite",
+      "text": "The app should be complete and all features should work as expected.",
+      "quote": "Make sure your app is complete and all features work as expected",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S8",
+      "topic": "prerequisite",
+      "text": "The paid API plan must include the features used by the app.",
+      "quote": "Verify your paid API plan [includes the features](https://sign.dropbox.com/products/api/features) used in your app",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S8",
+      "topic": "prerequisite",
+      "text": "Approval can be completed before signing up for a paid plan, but production calls require an activated paid plan.",
+      "quote": "You can complete the app approval process prior to signing up for a paid plan, but you will not be able to make production calls until a paid plan is activated",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "The implemented workflow must be complete; mockups are not approved.",
+      "quote": "The implemented Dropbox Sign workflow is complete (mockups will not be approved)",
+      "verified": true
+    },
+    {
+      "id": "F53",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "The review expects a demo showing the full user workflow.",
+      "quote": "Pass — Demo shows full workflow experienced by users",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S8",
+      "topic": "rejection_reasons",
+      "text": "A workflow with missing or undemonstrated parts fails the stated review criterion.",
+      "quote": "Fail — Parts of workflow are missing or not shown in demo",
+      "verified": true
+    },
+    {
+      "id": "F55",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "A dedicated API support expert evaluates the app against the review criteria.",
+      "quote": "A dedicated API support expert will evaluate the app against the [criteria above](/docs/guides/app-approval/overview#app-review-criteria).",
+      "verified": true
+    },
+    {
+      "id": "F56",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "Reviewers may request more information or a live demo and will contact the developer directly.",
+      "quote": "If we need more informations or a live demo, we'll contact you directly.",
+      "verified": true
+    },
+    {
+      "id": "F57",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "Apps that do not pass review receive specific feedback, and the team offers direct support and guidance.",
+      "quote": "If the app doesn't pass app review, we'll reach out with specific feedback. Our team is available to offer [direct support](https://www.dropbox.com/get_help/dropbox-sign-issue) and guidance so your app can meet review requirements.",
+      "verified": true
+    },
+    {
+      "id": "F65",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "When creating an API app, configure its name, domain, and callback URL.",
+      "quote": "When creating an API app, you'll configure several key settings.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "dropbox_sign",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "basic_account_info",
+      "request_signature"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

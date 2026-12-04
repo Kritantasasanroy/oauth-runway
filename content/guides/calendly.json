@@ -1,0 +1,487 @@
+{
+  "schemaVersion": 1,
+  "slug": "calendly",
+  "name": "Calendly",
+  "provider": "Calendly",
+  "website": "https://calendly.com",
+  "category": "Email & calendar",
+  "composioToolkit": "calendly",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Calendly OAuth apps can access data on behalf of other Calendly users. Create an app, configure a redirect URI and scopes, and use PKCE with S256; no review wait is specified in the facts.",
+  "assumes": "This guide assumes an agent or SaaS product that reads and writes each connecting user's Calendly data.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F1",
+      "F29"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F33"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review decision time is specified.",
+      "facts": []
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Log in to Calendly",
+          "detail": "Log in or sign up for a Calendly account before creating the OAuth app.",
+          "link": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F2"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create an OAuth app",
+          "detail": "Open Developer tools and select the OAuth apps tab to create the app.",
+          "link": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Set the redirect URI",
+          "detail": "Enter exactly one redirect URI for the app.",
+          "link": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Choose the required scopes",
+          "detail": "Select at least one scope. Request only the scopes needed for your use cases; scopes determine what the app can access or modify.",
+          "link": "https://developer.calendly.com/docs/authentication/scopes",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F5",
+            "F9",
+            "F11"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Select the app environment",
+          "detail": "Use Sandbox for development and testing, or Production for real users.",
+          "link": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Implement PKCE with S256",
+          "detail": "Use the PKCE S256 method in the OAuth flow. The flow obtains an access token for each user.",
+          "link": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F7",
+            "F8"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Test requested permissions",
+          "detail": "Check each API endpoint's required scopes. Users can decline requested scopes, and requests missing required scopes return an insufficient-permissions error.",
+          "link": "https://developer.calendly.com/docs/authentication/scopes",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F13",
+            "F14",
+            "F15"
+          ]
+        },
+        {
+          "id": "s8",
+          "title": "Rotate refresh tokens",
+          "detail": "After every successful token response, replace the stored refresh token with the new one. Do not reuse an older refresh token.",
+          "link": "https://developer.calendly.com/docs/authentication/refresh-token-rotation-guide",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F37",
+            "F38"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Use Production for real users",
+          "detail": "Set the app environment to Production when it is used by real users.",
+          "link": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [
+    {
+      "title": "Insufficient permissions",
+      "symptom": "An API request returns an insufficient-permissions error when the token lacks a required scope.",
+      "fix": "Request the scope required by the endpoint. Existing installations may need reauthorization for additional scopes.",
+      "contact": null,
+      "facts": [
+        "F13",
+        "F14",
+        "F16"
+      ]
+    },
+    {
+      "title": "Refresh token reuse",
+      "symptom": "A previously used refresh token is revoked after a successful token response.",
+      "fix": "Store and use the new refresh token returned with each successful response.",
+      "contact": null,
+      "facts": [
+        "F37",
+        "F38"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Organization-wide access",
+      "when": "The app needs to manage data across an organization or within groups.",
+      "difference": "Admin or owner tokens allow those API calls; a user-generated token only accesses data linked to that user.",
+      "facts": [
+        "F33",
+        "F34"
+      ]
+    },
+    {
+      "label": "Enterprise-only endpoints",
+      "when": "The product needs activity entry logs or deletion of invitee or scheduled event data.",
+      "difference": "Those three endpoints are available only on the Enterprise plan.",
+      "facts": [
+        "F32"
+      ]
+    },
+    {
+      "label": "Plan rate limits",
+      "when": "The product makes API requests on users' behalf.",
+      "difference": "Free plans have a limit of 50 API requests per user per minute; paid plans have a limit of 500 per user per minute. A user can request no more than 8 OAuth tokens in one minute.",
+      "facts": [
+        "F25",
+        "F26",
+        "F27"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Calendly developer support",
+      "url": "https://developer.calendly.com/docs/authentication/refresh-token-rotation-guide"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+      "title": "Creating an OAuth app",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.calendly.com/docs/authentication/scopes",
+      "title": "Authorization Scopes",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://developer.calendly.com/api-docs/overview/rate-limits.md",
+      "title": "developer.calendly.com/api-docs/overview/rate-limits.md",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://calendly.com/help/calendly-api-overview",
+      "title": "Calendly API overview | Calendly Help",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://developer.calendly.com/docs/authentication/refresh-token-rotation-guide",
+      "title": "How to handle single-use refresh tokens",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "An OAuth app can access Calendly data on behalf of other Calendly users.",
+      "quote": "Create an OAuth app to access Calendly data on behalf of other Calendly users.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "You need to log in to Calendly or sign up for a Calendly account.",
+      "quote": "Log in to Calendly, or sign up for a Calendly account.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Create the app from the OAuth apps tab in Developer tools.",
+      "quote": "On the **OAuth apps** tab, select **Create OAuth app**.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "The app requires exactly one redirect URI.",
+      "quote": "**Redirect URI**: the URL where Calendly sends users after they authorize your app. Enter exactly one URI.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "You must select at least one scope for the app.",
+      "quote": "Select the scopes that your app needs. Select at least one scope.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The app environment can be Sandbox for development and testing or Production for real users.",
+      "quote": "**Environment type**: select **Sandbox** for development and testing, or **Production** when your app is ready for real users.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "OAuth apps must use PKCE with the S256 method.",
+      "quote": "Every OAuth app must use Proof Key for Code Exchange (PKCE) with the `S256` method.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "The OAuth flow gets an access token for each user.",
+      "quote": "Then use the OAuth authorization code flow with PKCE to get an access token for each user.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Scopes determine which Calendly resources an app can access or modify on a user's behalf.",
+      "quote": "Authorization scopes define the permissions that an application requests when accessing Calendly APIs on behalf of a user.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The documentation recommends requesting only the scopes needed for the app's use cases.",
+      "quote": "When your app initiates an OAuth flow, it should request the minimum set of scopes needed for your use cases.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Each API endpoint's reference specifies the authorization scopes required for a request.",
+      "quote": "Each API endpoint in the reference includes a \"Required scopes\" section that tells you which Auth scopes must be granted for the request to succeed.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "An API request missing required scopes returns an insufficient-permissions error.",
+      "quote": "When a request is missing required scopes, the API returns an error indicating insufficient permissions.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Users can decline requested scopes during installation.",
+      "quote": "Confirm that the user granted all requested scopes (users can decline scopes during install).",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Existing app installations may need reauthorization to request additional scopes.",
+      "quote": "For existing installs, you may need to reauthorize the app to request additional scopes.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S5",
+      "topic": "rate_limits",
+      "text": "Paid plans are limited to 500 API requests per user per minute.",
+      "quote": "Paid Plans | 500 requests per user per minute",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S5",
+      "topic": "rate_limits",
+      "text": "Free plans are limited to 50 API requests per user per minute.",
+      "quote": "Free Plan | 50 requests per user per minute",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S5",
+      "topic": "rate_limits",
+      "text": "A user can request no more than 8 OAuth tokens in one minute.",
+      "quote": "Only 8 OAuth tokens per user can be requested within a span of 1 minute.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "Calendly supports integrating an app using OAuth 2.0.",
+      "quote": "You can also integrate your app using OAuth 2.0 for secure authorization.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S6",
+      "topic": "pre_approval_limits",
+      "text": "Three API endpoints are available only on the Enterprise plan: listing activity entry logs, deleting invitee data, and deleting scheduled event data.",
+      "quote": "The following API endpoints are available only on the Enterprise plan: List activity entry logs Delete invitee data Delete scheduled event data",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S6",
+      "topic": "scopes",
+      "text": "A user-generated token only accesses data linked to that specific user.",
+      "quote": "User role: A token generated by a user only allows access to data linked to that specific user.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S6",
+      "topic": "scopes",
+      "text": "Admin or owner tokens allow API calls to manage data across an organization or within groups.",
+      "quote": "These tokens allow API calls to manage data across the entire organization or within groups.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S7",
+      "topic": "tokens",
+      "text": "After a successful POST /oauth/token call, the refresh token is revoked immediately and the response returns a new access token and refresh token.",
+      "quote": "A refresh token is revoked immediately after a successful `POST /oauth/token` call.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S7",
+      "topic": "tokens",
+      "text": "The OAuth client should replace its stored refresh token with the new one after every successful token response and never reuse an older refresh token.",
+      "quote": "Immediately overwrites the stored refresh token with the new `refresh_token` from every successful `POST /oauth/token` response.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "calendly",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/calendly",
+    "checkedOn": "2026-12-04"
+  }
+}

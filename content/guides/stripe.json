@@ -1,0 +1,534 @@
+{
+  "schemaVersion": 1,
+  "slug": "stripe",
+  "name": "Stripe",
+  "provider": "Stripe",
+  "website": "https://stripe.com",
+  "category": "Payments & finance",
+  "composioToolkit": "stripe",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Create a public Stripe App with OAuth access, configure its redirect URI and permissions, then submit it for review before publication. Stripe says it will email an approval or feedback four business days after submission.",
+  "assumes": "This guide assumes a public Stripe App that uses OAuth to read and write data in users’ Stripe accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F2",
+      "F6",
+      "F24"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F10"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": 4,
+      "maxBusinessDays": 4,
+      "note": "Stripe says it will email an approval or feedback four business days after submission.",
+      "facts": [
+        "F27"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Use an activated Stripe account to publish. An account with Connect enabled cannot publish an app, and an account can publish only one app.",
+        "facts": [
+          "F42",
+          "F43",
+          "F21"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "External testing is available through the External test tab. Public OAuth install links do not work until the app is published, but the review team can use the link to install and test the app.",
+      "facts": [
+        "F5",
+        "F9"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Check publishing eligibility",
+          "detail": "Use an activated Stripe account. An account with Connect enabled cannot publish an app, and each account can publish only one app.",
+          "link": "https://docs.stripe.com/stripe-apps/plugins/oauth",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F42",
+            "F43",
+            "F21"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create the Stripe App",
+          "detail": "Run the Stripe Apps CLI command to create the app. Set its API access type to OAuth and its distribution type to public.",
+          "link": "https://docs.stripe.com/stripe-apps/api-authentication/oauth",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F1",
+            "F2"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Set redirect URIs",
+          "detail": "Add allowed redirect URIs to the app manifest. The first URI listed is the default.",
+          "link": "https://docs.stripe.com/stripe-apps/api-authentication/oauth",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Choose required permissions",
+          "detail": "Add all permissions the app requires.",
+          "link": "https://docs.stripe.com/stripe-apps/api-authentication/oauth",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Set up external testing",
+          "detail": "Open the app’s External test tab to set up testing and get OAuth test links for different accounts.",
+          "link": "https://docs.stripe.com/stripe-apps/api-authentication/oauth",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Prepare the install URL",
+          "detail": "Provide a Marketplace install URL that starts onboarding and installation with clear instructions and OAuth install links. Use the public OAuth link from the Settings tab, not an External test link.",
+          "link": "https://docs.stripe.com/stripe-apps/api-authentication/oauth",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F7",
+            "F8"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Submit the app for review",
+          "detail": "Submit the app for review when it is ready to be published to the Stripe App Marketplace.",
+          "link": "https://docs.stripe.com/stripe-apps/publish-app",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Wait for Stripe’s decision",
+          "detail": "Stripe says it will email an approval or feedback four business days after submission.",
+          "link": "https://docs.stripe.com/stripe-apps/publish-app",
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F27"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Publish the approved app",
+          "detail": "After publication, any Stripe account user can install and use the app.",
+          "link": "https://docs.stripe.com/stripe-apps/publish-app",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F30"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "The submission must include a Marketplace install URL that initiates onboarding and installation, with clear instructions and OAuth install links. Use the public OAuth link from Settings, not the External test tab.",
+      "facts": [
+        "F7",
+        "F8"
+      ]
+    },
+    {
+      "text": "Review credentials must be for test accounts. Real accounts are not permitted.",
+      "facts": [
+        "F25"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Broken redirect URL",
+      "symptom": "A broken or localhost redirect URL can cause a review problem.",
+      "fix": "Check the redirect URLs configured in the app manifest.",
+      "contact": null,
+      "facts": [
+        "F28",
+        "F3"
+      ]
+    },
+    {
+      "title": "Invalid review credentials",
+      "symptom": "Incorrect test credentials or credentials that require two-factor authentication can cause a review problem.",
+      "fix": "Use test-account credentials that do not require two-factor authentication.",
+      "contact": null,
+      "facts": [
+        "F29",
+        "F25"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Connect platform",
+      "when": "Use this path for a platform connecting user accounts with OAuth rather than a Stripe App.",
+      "difference": "Platforms must request read_write. They cannot connect Standard accounts controlled by another platform; an Extension integration can connect to those accounts.",
+      "facts": [
+        "F16",
+        "F32",
+        "F36"
+      ]
+    },
+    {
+      "label": "External testing",
+      "when": "Use this path to test the app before publication.",
+      "difference": "Users installing an externally tested app need Apps administrator rights. After installation, all account members can use it.",
+      "facts": [
+        "F50",
+        "F51"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Stripe Apps OAuth guide",
+      "url": "https://docs.stripe.com/stripe-apps/api-authentication/oauth"
+    },
+    {
+      "label": "Publish a Stripe App",
+      "url": "https://docs.stripe.com/stripe-apps/publish-app"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://docs.stripe.com/stripe-apps/api-authentication/oauth",
+      "title": "OAuth 2.0",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://stripe.com/docs/connect/sample-oauth-apps",
+      "title": "Connect OAuth reference",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://docs.stripe.com/stripe-apps/publish-app",
+      "title": "How to publish an app to the Stripe App Marketplace",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://docs.stripe.com/connect/oauth-changes-for-standard-platforms",
+      "title": "OAuth changes for platform-controlled Standard accounts",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://docs.stripe.com/stripe-apps/plugins/oauth",
+      "title": "Migrate a plugin to an OAuth 2.0 app",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Create the Stripe App by running the Stripe CLI command.",
+      "quote": "Create your Stripe App by running `stripe apps create ` in the CLI.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Set the app’s API access type to OAuth and its distribution type to public.",
+      "quote": "Set `stripe_api_access_type` to `oauth`. - Set `distribution_type` to `public`.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "Add allowed redirect URIs to the app manifest; the first listed URI is the default.",
+      "quote": "Set your `allowed_redirect_uris`. These are the URLs that users are redirected to after installing your app using OAuth. The first one in the list is used as the default redirect.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "Add all permissions that the app requires.",
+      "quote": "Add all the permissions that your app requires.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "External testing can be set up from the app’s External test tab, which provides OAuth test links for different accounts.",
+      "quote": "Open the **External test** tab and click **Get started** to set up an external test.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "Submit the app for review when it is ready to be published to the Stripe App Marketplace.",
+      "quote": "Submit your app for review when you’re ready to publish it to the Stripe App Marketplace",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "An OAuth app review submission must include a Marketplace install URL that initiates onboarding and installation with clear instructions and OAuth install links.",
+      "quote": "This URL must link to a page that can initiate the onboarding and installation process with clear instructions using OAuth install links from the previous step.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "The install URL submitted for review must use the public OAuth links from the Settings tab, not the External test tab.",
+      "quote": "Make sure the install URL you provide to App Review uses the public OAuth links from the **Settings** tab. This link isn’t the same as the link from the **External test** tab.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "pre_approval_limits",
+      "text": "Public OAuth install links do not work until the app is published, but the review team can use the link to install and test the app.",
+      "quote": "The public OAuth install links don’t work until the app is published. However, our app review team can install and test your app through this link.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "admin_approval",
+      "text": "During OAuth installation, the user selects an account and accepts the app’s requested permissions.",
+      "quote": "On Stripe, the user selects the appropriate account and accepts permissions for installing the app.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Platforms must explicitly request `read_write`; only applications registered as extensions can use `read_only`.",
+      "quote": "The default is **read\\_only**, but platforms must explicitly set `scope` to **read\\_write**. Only applications registered as [extensions](https://docs.stripe.com/connect/oauth-changes-for-standard-platforms.md) can use **read\\_only**.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "An account can publish only one app.",
+      "quote": "You can only publish one app per account.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "The publishing process includes submitting the app for review, and app or listing changes require resubmission and another successful review.",
+      "quote": "You also need to resubmit and pass review again if you make changes to your app or listing.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Review credentials must be for test accounts; real accounts are not permitted.",
+      "quote": "Stripe *doesn’t* permit you to use real (non-test) accounts for the app review process.",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "Stripe says it will email an approval or feedback four business days after submission.",
+      "quote": "After you click **Submit** on the listing form, you’ll receive an email in 4 business days with an approval or feedback.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S3",
+      "topic": "rejection_reasons",
+      "text": "Common review problems include broken or localhost redirect URLs.",
+      "quote": "Verify that links, such as the `allowed_redirect_uris` in `stripe-app.json` aren’t broken or localhost URLs.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S3",
+      "topic": "rejection_reasons",
+      "text": "Common review problems include incorrect test credentials or credentials requiring two-factor authentication.",
+      "quote": "Verify test credentials are correct and don’t require 2FA.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S3",
+      "topic": "other",
+      "text": "After publication, any Stripe account user can install and use the app.",
+      "quote": "Any Stripe account user can install and use your app.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S6",
+      "topic": "scopes",
+      "text": "Platforms using OAuth with read_write scope cannot connect to Standard accounts controlled by another platform.",
+      "quote": "Platforms using OAuth with `read_write` scope can’t connect to Standard accounts that are controlled by another platform.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S6",
+      "topic": "scopes",
+      "text": "An application registered as an Extension integration can connect to accounts connected to another platform.",
+      "quote": "If you registered your Connect application as an [Extension integration](https://docs.stripe.com/building-extensions.md), it can still connect to accounts that are connected to another platform.",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S9",
+      "topic": "prerequisite",
+      "text": "An activated Stripe account is required to publish an app to the App Marketplace.",
+      "quote": "Your must have an activated account.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S9",
+      "topic": "prerequisite",
+      "text": "A Stripe account with Connect enabled cannot publish an app.",
+      "quote": "You can’t publish an app on a Connect enabled Stripe account.",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S9",
+      "topic": "admin_approval",
+      "text": "Users installing an externally tested app must have Apps administrator rights; after installation, all account members can use it.",
+      "quote": "These users must have Apps administrator rights to install the app. After a user installs the test version of your app, all members of the account can use it.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "Developers can test the OAuth app on their own account or with other accounts using external testing.",
+      "quote": "You can test your OAuth App on your own account or with other accounts:",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "stripe",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "read_write"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/stripe",
+    "checkedOn": "2026-12-04"
+  }
+}

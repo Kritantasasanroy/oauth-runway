@@ -1,0 +1,572 @@
+{
+  "schemaVersion": 1,
+  "slug": "dropbox",
+  "name": "Dropbox",
+  "provider": "Dropbox",
+  "website": "https://dropbox.com",
+  "category": "Files & docs",
+  "composioToolkit": "dropbox",
+  "status": "reviewed",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Create one Dropbox app, choose its scopes, and have users connect through OAuth. Development apps can connect up to 500 users, but production review requires 50 linked users unless early review applies; Dropbox says nearly all production requests receive a response within a few business days.",
+  "assumes": "This guide assumes an app that reads and writes data in Dropbox accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "limited_until_approved",
+    "gateFacts": [
+      "F5",
+      "F7",
+      "F10"
+    ],
+    "admin": "never",
+    "adminFacts": [],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "Dropbox says it responds to nearly all production requests within a few business days.",
+      "facts": [
+        "F42"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "50 linked users before a standard production review (early review is possible with evidence)",
+        "facts": [
+          "F7",
+          "F11"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "The development app can connect only to the developer’s account at first. Additional users can be enabled, up to 500 total Dropbox users.",
+      "facts": [
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "text": "After the app links 50 users, the developer has two weeks to apply for and receive approval before linking more users is frozen.",
+      "facts": [
+        "F10"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Choose minimum required permissions",
+          "detail": "Decide whether the app needs App folder or Full Dropbox access, then identify the scopes needed for its functionality. Dropbox recommends requesting only the permissions the app needs.",
+          "link": "https://dropbox.com/developers/support",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F37",
+            "F38"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create the Dropbox app",
+          "detail": "Register the app in the Dropbox Developer Console. End users connect to this app through OAuth rather than registering their own apps.",
+          "link": "https://developers.dropbox.com/oauth-guide",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F15",
+            "F16"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Select app permissions",
+          "detail": "Open the Permissions tab and select the scopes the app needs. Users authorize the selected access during OAuth.",
+          "link": "https://dropbox.com/developers/reference/developer-guide",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F2",
+            "F3"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Register redirect URIs",
+          "detail": "Add each exact redirect URI the app may use in the Developer Console.",
+          "link": "https://developers.dropbox.com/oauth-guide",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F16",
+            "F19"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Enable development users",
+          "detail": "Use the app’s Settings tab to enable additional development users. Development status permits up to 500 total Dropbox users.",
+          "link": "https://dropbox.com/developers/reference/developer-guide",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F5",
+            "F27"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Test OAuth with users",
+          "detail": "Have users sign in to Dropbox and authorize the app’s selected access. Standard OAuth is needed for accounts other than the developer’s own.",
+          "link": "https://developers.dropbox.com/oauth-guide",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F17",
+            "F20"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Add branding and API details",
+          "detail": "Add an app icon on the Branding tab and provide information about how the app uses the API. Follow Dropbox’s branding guidelines and terms.",
+          "link": "https://dropbox.com/developers/reference/developer-guide",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F8",
+            "F9"
+          ]
+        },
+        {
+          "id": "s8",
+          "title": "Apply for production status",
+          "detail": "After meeting the requirements, submit the production application from the app’s Settings tab. The application asks how the app uses the API.",
+          "link": "https://dropbox.com/developers/reference/developer-guide",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F6",
+            "F8",
+            "F31"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Wait for production review",
+          "detail": "Dropbox says a production request will not be reviewed until the app has linked at least 50 users, unless an early-review exception applies. Nearly all requests receive a response within a few business days.",
+          "link": "https://dropbox.com/developers/reference/developer-guide",
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F7",
+            "F11",
+            "F42"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s10",
+          "title": "Open linking after approval",
+          "detail": "After production approval, users can link to the app without the development-status user cap.",
+          "link": "https://dropbox.com/developers/reference/developer-guide",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F34"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "The application asks how the app uses the API. Production review checks whether the app follows the stated guidelines, including least-privilege permissions.",
+      "facts": [
+        "F9",
+        "F12"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Fewer than 50 users linked",
+      "symptom": "Production review will not begin.",
+      "fix": "Link at least 50 Dropbox users, or request early review with evidence and a detailed explanation.",
+      "contact": null,
+      "facts": [
+        "F7",
+        "F11"
+      ]
+    },
+    {
+      "title": "Branding or terms issue",
+      "symptom": "An app that violates Dropbox’s branding guidelines or terms will not be approved.",
+      "fix": "Follow the branding guidelines and terms before applying.",
+      "contact": null,
+      "facts": [
+        "F8",
+        "F13"
+      ]
+    },
+    {
+      "title": "Linking is frozen",
+      "symptom": "New users can no longer link your app.",
+      "fix": "Apply for production status. You have two weeks after the 50th linked user before linking freezes.",
+      "contact": null,
+      "facts": [
+        "F10"
+      ]
+    },
+    {
+      "title": "Permissions look too broad",
+      "symptom": "The reviewer questions the scopes you asked for.",
+      "fix": "Keep only the permissions your features use, then apply again.",
+      "contact": null,
+      "facts": [
+        "F12",
+        "F38"
+      ]
+    },
+    {
+      "title": "Use case Dropbox does not allow",
+      "symptom": "The app cannot be approved at all.",
+      "fix": "Don't build public file-sharing networks on Dropbox.",
+      "contact": null,
+      "facts": [
+        "F43"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Early review",
+      "when": "The app may qualify for review before reaching 50 linked users.",
+      "difference": "Include evidence and a detailed explanation in the application form.",
+      "facts": [
+        "F11"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Dropbox developer support",
+      "url": "https://dropbox.com/developers/support"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://www.dropbox.com/developers/reference/developer-guide",
+      "title": "www.dropbox.com",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.dropbox.com/oauth-guide",
+      "title": "OAuth",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://dropbox.com/developers/reference/developer-guide",
+      "title": "DBX Platform developer guide",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://dropbox.com/developers/support",
+      "title": "DBX Platform Developer Community & Support",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "Select scopes on the app’s Permissions tab; users authorize the selected access during OAuth.",
+      "quote": "Scopes are selected on your app's Permissions tab in the Developer Console. Click **Save changes** in the page header when you are done.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "During OAuth, a user authorizes the app’s selected level of access.",
+      "quote": "During the OAuth flow, a user authorizes the app to have that specific level of access.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "pre_approval_limits",
+      "text": "A new app is in development status and can initially connect only to the developer’s own account.",
+      "quote": "When you first create a Dropbox API app, it's given development status and can only be connected to your own account.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "pre_approval_limits",
+      "text": "Development apps can enable additional users, up to 500 total Dropbox users.",
+      "quote": "Your app then functions the same as any production status app except that it can only be linked with up to **500 total Dropbox users**.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "To open an app to more users, the developer must apply for production status.",
+      "quote": "However, if you'd like to open your app to more users, you'll need to apply for production status.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "Production review will not begin until the app has linked at least 50 Dropbox users.",
+      "quote": "While you may submit your request for production status anytime, it **will not be reviewed** until your app has linked with **at least 50 Dropbox users**, indicating that it will likely require production status.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "Apply through the app’s Settings tab in the Developer Console, after meeting branding and terms requirements.",
+      "quote": "If you want to share your app with the world, click **Apply for production** in the App configuration section of your app's Settings tab in the [Developer Console](https://www.dropbox.com/developers/console/apps).",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "Add an app icon on the Branding tab and provide information about how the app uses the API.",
+      "quote": "Before you apply, add an app icon on your app's Branding tab. When you apply for production status, you'll be prompted to supply additional information such as how your app uses the API.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "review_timeline",
+      "text": "After reaching 50 linked users, the developer has two weeks to apply for and receive approval before linking more users is frozen.",
+      "quote": "Once your app has linked 50 Dropbox users, you will have **two weeks** to apply for and receive production status approval, if you haven't already done so.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S1",
+      "topic": "review_timeline",
+      "text": "An app may request early review by providing evidence and a detailed explanation in the application form.",
+      "quote": "If you feel there's a compelling reason for why your app should be reviewed ahead of time, please provide evidence and a detailed explanation under the **Request early review** field in the production status application form.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "Production review checks whether the app follows the stated guidelines, including least-privilege permissions.",
+      "quote": "When applying for production, we'll review that your app doesn't request an unnecessarily broad permission based on the functionality provided by the app.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S1",
+      "topic": "rejection_reasons",
+      "text": "An app that violates Dropbox’s branding guidelines or terms and conditions will not be approved.",
+      "quote": "This list isn't exhaustive; any apps that violate either of our developer [Branding Guidelines](/dropbox-api/docs/developer-resources/branding-guide) or [Terms and Conditions](https://www.dropbox.com/developers/reference/tos) won't be approved.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Register the app once in the Dropbox Developer Console; end users connect to it through OAuth rather than registering their own apps.",
+      "quote": "Do not instruct your users to register their own Dropbox application to use your app - you just need to register your app once.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "The Developer Console guides app registration, permission selection, and setup of app credentials and redirect URIs.",
+      "quote": "That page will guide you through the process of registering your app, selecting permissions, and obtaining an app key and secret (a.k.a. `client_id` and `client_secret`) and inputting redirect URIs.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Users sign in to Dropbox to grant the app permission to access their data.",
+      "quote": "You'll need to have each user of your app sign into dropbox.com to grant your app permission to access their data on Dropbox.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "Register the exact redirect URIs the app may use in the Developer Console.",
+      "quote": "You'll need to register the exact redirect URI(s) your app may use in the [Developer Console](https://www.dropbox.com/developers/console/apps) for your application.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Generated access tokens are only for the developer’s own account; standard OAuth is needed for other users.",
+      "quote": "Keep in mind that this is only for your own account - you'll need to use the standard OAuth flow to obtain access tokens for other users.",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S4",
+      "topic": "pre_approval_limits",
+      "text": "Development users can be enabled in the app’s Settings tab, and development status permits up to 500 total Dropbox users.",
+      "quote": "You can enable a limited number of other accounts to also be connected to your app while it's still in development mode.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The production application asks for additional information, including how the app uses the API, and is submitted for review.",
+      "quote": "When you apply for production status, you'll be prompted to supply additional information such as how your app uses the API.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "After production approval, any number of Dropbox users can link to the app.",
+      "quote": "Once your app is approved for production status, any number of Dropbox users can link to your app.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S5",
+      "topic": "scopes",
+      "text": "When creating an app, developers choose App folder or Full Dropbox access and select permissions called scopes.",
+      "quote": "When you create your app, you choose one of two access types: App folder or Full Dropbox.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S5",
+      "topic": "scopes",
+      "text": "Dropbox recommends requesting the minimum permissions required for the app.",
+      "quote": "In general, you should use the minimum permissions required for your app.",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S5",
+      "topic": "review_timeline",
+      "text": "Dropbox responds to nearly all production requests within a few business days.",
+      "quote": "We respond to nearly all production requests within a few business days.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S4",
+      "topic": "rejection_reasons",
+      "text": "Dropbox does not allow publicly searchable file sharing networks.",
+      "quote": "Dropbox doesn’t support building publicly searchable file sharing networks on top of Dropbox.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "dropbox",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "email",
+      "profile",
+      "account_info.write",
+      "account_info.read",
+      "files.metadata.write",
+      "files.metadata.read",
+      "files.content.write",
+      "files.content.read",
+      "openid",
+      "file_requests.write",
+      "file_requests.read",
+      "sharing.write",
+      "sharing.read",
+      "contacts.write",
+      "contacts.read"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/dropbox",
+    "checkedOn": "2026-12-04"
+  }
+}

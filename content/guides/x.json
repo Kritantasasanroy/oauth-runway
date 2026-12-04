@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 1,
+  "slug": "x",
+  "name": "X (Twitter)",
+  "provider": "X (Twitter)",
+  "website": "https://x.com",
+  "category": "Social & content",
+  "composioToolkit": "twitter",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "X offers OAuth 2.0 authorization code flow with PKCE so users can authorize an app to access their accounts. For a policy-compliant self-serve app, no written approval is needed; Elevated access applications may take up to two weeks.",
+  "assumes": "This guide assumes a self-serve app that requests read and write access to accounts outside the developer's organization.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F18",
+      "F19"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F71"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F19",
+      "F70"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No written approval is needed for a policy-compliant self-serve app.",
+      "facts": [
+        "F18",
+        "F19"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Sign in to X and verify the account email before creating a developer account.",
+        "facts": [
+          "F61"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Create a developer account",
+          "detail": "Sign in to X, verify your email, provide account details and your use case, and submit the developer agreement.",
+          "link": "https://developer.x.com/en/support/twitter-api/developer-account",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F41",
+            "F61"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Describe the use case",
+          "detail": "Provide specific, detailed information about how the app will use X. The developer account application asks for the account name, location, and use case details.",
+          "link": "https://developer.x.com/en/support/twitter-api/developer-account",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F44",
+            "F66"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Create an app",
+          "detail": "In the Developer Console, select Create App and enter the app name, description, and use case.",
+          "link": "https://console.x.com",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F1",
+            "F2"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Enable OAuth 2.0",
+          "detail": "In the app's authentication settings, enable OAuth 2.0. Newly created apps use OAuth 2.0 rather than OAuth 1.0a.",
+          "link": "https://docs.x.com/fundamentals/developer-apps",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F3",
+            "F10"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Add callback URLs",
+          "detail": "Add each callback URL to the app's allowlist. Each URL must match exactly, and the app can have at most 10 callback URLs.",
+          "link": "https://docs.x.com/fundamentals/developer-apps",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F5",
+            "F6"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Choose OAuth scopes",
+          "detail": "Request the specific OAuth 2.0 scopes your product needs. Include offline.access if the app needs a refresh token.",
+          "link": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F11",
+            "F13"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Save OAuth credentials",
+          "detail": "Use the Client ID and Secret for authorization code flow with PKCE. Keep the app's description accurate because it is displayed publicly when third-party authentication is implemented.",
+          "link": "https://docs.x.com/fundamentals/developer-apps",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F4",
+            "F50"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Test user authorization",
+          "detail": "Use the authorization code flow with PKCE and verify the callback URL matches the app setting exactly. An access token is valid for two hours by default unless the app uses offline.access.",
+          "link": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F12",
+            "F14"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Create a production app",
+          "detail": "Do not use a development or staging app in production. Use a separate production app.",
+          "link": "https://devcommunity.x.com/t/where-can-pay-per-use-developers-submit-a-production-use-case-review/282599/3",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F24"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [
+    {
+      "title": "Client ID is missing",
+      "symptom": "The Client ID is not visible in the Developer Console.",
+      "fix": "Contact the team directly.",
+      "contact": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+      "facts": [
+        "F17"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Elevated access",
+      "when": "You apply for Elevated access.",
+      "difference": "X reviews the application for compliance; review may take up to two weeks.",
+      "facts": [
+        "F65",
+        "F67",
+        "F68"
+      ]
+    },
+    {
+      "label": "Developer Exhibit listing",
+      "when": "You want a public app listing.",
+      "difference": "This is separate from OAuth app approval. The listing is reviewed before publication; after it passes, provide a launch-post URL from the same account.",
+      "facts": [
+        "F26",
+        "F29",
+        "F33"
+      ]
+    },
+    {
+      "label": "Posting incentives",
+      "when": "The product rewards users for posting on X.",
+      "difference": "X disallows apps that reward users for posting, including discounts unlocked because a visitor posted.",
+      "facts": [
+        "F22",
+        "F23"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Developer Account support",
+      "url": "https://developer.x.com/en/support/twitter-api/developer-account"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://docs.x.com/fundamentals/developer-apps",
+      "title": "Apps",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+      "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://devcommunity.x.com/t/where-can-pay-per-use-developers-submit-a-production-use-case-review/282599/3",
+      "title": "Where can Pay-Per-Use developers submit a production use-case review? - Rules and Policies - X Developers",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://docs.x.com/exhibit",
+      "title": "List your app on the Exhibit",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://developer.x.com/en/support/x-api/developer-account1",
+      "title": "X Developer Platform",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://developer.x.com/en/support/twitter-api/developer-account",
+      "title": "X Developer Platform",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Create an app in the Developer Console by signing in at console.x.com and selecting Create App.",
+      "quote": "Go to [console.x.com](https://console.x.com) and sign in.\n\n**2. Click Create App**",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "When creating an app, enter its name, description, and use case.",
+      "quote": "Enter a name, description, and use case for your app.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "Newly created apps must use OAuth 2.0; OAuth 1.0a is disabled for them.",
+      "quote": "Newly created apps must use [OAuth 2.0](https://docs.x.com/fundamentals/authentication/oauth-2-0/overview.md) (Client ID & Secret for user-context Authorization Code Flow with PKCE, or Bearer Token for app-only requests).",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "OAuth 2.0 credentials include a Client ID and Secret for authorization code flow with PKCE.",
+      "quote": "Authenticate with OAuth 2.0. Used for authorization code flow with PKCE.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "Callback URLs must be added to the app’s allowlist in the Developer Console and match exactly.",
+      "quote": "Add callback URLs to your app's allowlist in the Developer Console\n* URLs must match exactly (including trailing slashes)",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "An app can have a maximum of 10 callback URLs.",
+      "quote": "Maximum of **10 callback URLs** per app",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Enable OAuth 2.0 in the app’s authentication settings in the Developer Console.",
+      "quote": "To enable OAuth 2.0 in your App, you must enable it in your App’s authentication settings found in the App settings section of the Developer Console.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "OAuth 2.0 lets an app request specific, fine-grained user permissions through scopes.",
+      "quote": "OAuth 2.0 allows you to pick specific fine-grained scopes which give you specific permissions on behalf of a user.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "An access token created through the authorization code flow with PKCE is valid for two hours by default unless the app uses the offline.access scope.",
+      "quote": "By default, the access token you create through the Authorization Code Flow with PKCE will only stay valid for two hours unless you’ve used the `offline.access` scope.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "The offline.access scope causes an OAuth 2.0 refresh token to be issued; without it, no refresh token is generated.",
+      "quote": "If the scope `offline.access` is applied an OAuth 2.0 refresh token will be issued. With this refresh token, you obtain an access token.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The callback URL must match a Callback URL defined in the app’s settings exactly.",
+      "quote": "This value must correspond to one of the Callback URLs defined in your App’s settings. For OAuth 2.0, you will need to have exact match validation for your callback URL.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "support_contact",
+      "text": "If the Client ID is not visible in the Developer Console, the page says to contact the team directly.",
+      "quote": "If you don't see this, please get in touch with our team directly.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Pay-Per-Use accounts have no private intake or use-case review, and self-serve apps do not receive written approvals.",
+      "quote": "There isn’t a private intake or use-case review for Pay-Per-Use accounts, and X doesn’t issue written approvals for self-serve apps.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "No written approval is needed if the app follows the Developer Policy, Developer Guidelines, and X Automation Rules.",
+      "quote": "None is needed as long as your app follows the Developer Policy, the Developer Guidelines and the X Automation Rules.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S3",
+      "topic": "other",
+      "text": "In January 2026, X revised its developer API policy to disallow apps that reward users for posting on X.",
+      "quote": "in January 2026 X revised its developer API policy so that apps that reward users for posting on X are no longer allowed.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S3",
+      "topic": "other",
+      "text": "A discount unlocked because a visitor posted on X is considered rewarding that user for posting.",
+      "quote": "A flow that finds a visitor’s post with Recent Search and then unlocks a discount because they posted is rewarding that user for posting",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S3",
+      "topic": "create_app",
+      "text": "Development or staging apps should not be used in production; use a separate production app.",
+      "quote": "Development or staging apps shouldn’t be used for production. Use a separate production app for the production version of your service.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "This page describes submitting an X API app listing to the Developer Exhibit, not creating or approving an OAuth app.",
+      "quote": "Submit an X API app or agent use case to the Developer Exhibit.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "The listing is reviewed before it can be public.",
+      "quote": "Review runs before anything is public.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "After review passes, the submitter must provide a launch-post URL from the same account before publishing.",
+      "quote": "A post from any other account is rejected. Publish after the link is accepted.",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S6",
+      "topic": "create_app",
+      "text": "To sign up, log in to X, verify your email, provide account details and use case, and submit the developer agreement.",
+      "quote": "Log-in to X and verify your email address. (Note that the email and phone number verification from your X account may be needed to apply for a developer account, review on the X help center: email address confirmation.)",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "The developer account application asks for the developer account name, location, and use case details.",
+      "quote": "Click sign up at developer.x.com to enter your developer account name, location and use case details",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "The app description is displayed publicly when third-party authentication is implemented.",
+      "quote": "It is important to note that if you implement third-party authentication (sometimes referenced as “sign in with X”), your App’s description will be displayed publicly.",
+      "verified": true
+    },
+    {
+      "id": "F61",
+      "sourceId": "S9",
+      "topic": "prerequisite",
+      "text": "A developer account requires logging in to X and verifying the account’s email address.",
+      "quote": "Log-in to Twitter and verify your email address.",
+      "verified": true
+    },
+    {
+      "id": "F65",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "Elevated access requires an approved developer account application.",
+      "quote": "Elevated: Free access up to 2M Tweets/month, and 3 App environments. 3 Apps, 1 Project. Requires an approved developer account application.",
+      "verified": true
+    },
+    {
+      "id": "F66",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "Applicants can apply for Elevated access and should provide specific, detailed use-case information.",
+      "quote": "Developers can apply for Elevated access with specific use case details. To ensure quick approval, please be as detailed as possible with your use case.",
+      "verified": true
+    },
+    {
+      "id": "F67",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "X reviews applications for compliance with its Developer Agreement and Policy, Automation Rules, Display Requirements, and Twitter Rules.",
+      "quote": "Twitter reviews applications to ensure compliance with the Developer Agreement and Policy, Automation Rules, Display Requirements, and Twitter Rules.",
+      "verified": true
+    },
+    {
+      "id": "F68",
+      "sourceId": "S9",
+      "topic": "review_timeline",
+      "text": "Reviewing Elevated access applications may take up to two weeks.",
+      "quote": "It is possible that reviewing Elevated access applications may take up to two weeks.",
+      "verified": true
+    },
+    {
+      "id": "F70",
+      "sourceId": "S9",
+      "topic": "cost",
+      "text": "Essential access and Elevated access are described as free.",
+      "quote": "Essential: Free, instant access to the Twitter API.",
+      "verified": true
+    },
+    {
+      "id": "F71",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "An App can use a three-legged OAuth flow to let another user authorize it and receive user access tokens.",
+      "quote": "To make a request on behalf of another user, you need to generate a new set of user access tokens that are specifically meant to be used by your Twitter App.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "twitter",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      },
+      {
+        "name": "generic_id",
+        "label": "Application Bearer Token"
+      }
+    ],
+    "defaultScopes": [
+      "dm.write",
+      "dm.read",
+      "mute.read",
+      "mute.write",
+      "space.read",
+      "tweet.write",
+      "tweet.read",
+      "tweet.moderate.write",
+      "users.read",
+      "follows.read",
+      "follows.write",
+      "like.read",
+      "like.write",
+      "list.read",
+      "list.write",
+      "block.read",
+      "block.write",
+      "bookmark.read",
+      "bookmark.write",
+      "media.write",
+      "offline.access"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/twitter",
+    "checkedOn": "2026-12-04"
+  }
+}

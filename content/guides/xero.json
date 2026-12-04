@@ -1,0 +1,828 @@
+{
+  "schemaVersion": 1,
+  "slug": "xero",
+  "name": "Xero",
+  "provider": "Xero",
+  "website": "https://xero.com",
+  "category": "Payments & finance",
+  "composioToolkit": "xero",
+  "status": "reviewed",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "You can build and connect a few organisations for free, but a product with many customers needs paid plans: Starter allows 5 connections, Core 50, and going further means passing Xero's certification for Plus.",
+  "assumes": "A product that many customers connect their own Xero organisations to.",
+  "approval": {
+    "gate": "limited_until_approved",
+    "gateFacts": [
+      "F46",
+      "F47",
+      "F81"
+    ],
+    "admin": "sometimes",
+    "adminFacts": [
+      "F52"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": true,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F80"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "Xero gives no decision time for certification.",
+      "facts": [
+        "F2"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "On the Core plan before applying for Plus with certification",
+        "facts": [
+          "F81",
+          "F46"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "A multi-organisation Starter plan allows up to 5 connections; Core allows up to 50. Certification is needed to apply for Plus.",
+      "facts": [
+        "F46",
+        "F47"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Create a Xero account",
+          "detail": "Sign up for a free Xero account. Use a demo company or a trial or paid organisation subscription to develop and test.",
+          "link": "https://developer.xero.com/faq",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F44",
+            "F45"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Choose the application type",
+          "detail": "Choose the API application type that fits the connection. If you are unsure which type to use for a listed connected app, contact the API team before coding.",
+          "link": "https://developer.xero.com/documentation/api-guides/certification-pre-flight-checklist",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F23",
+            "F28"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Register the application",
+          "detail": "Register an app in the Xero Developer Portal to get API credentials. Enter an app name and company URL; the privacy policy URL is optional, and you must agree to the Developer Platform Terms & Conditions.",
+          "link": null,
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F42",
+            "F75",
+            "F77"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Name the application",
+          "detail": "Use the name of your website or application. Do not include “Xero.”",
+          "link": null,
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F12",
+            "F24"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Set the callback URI",
+          "detail": "Enter the callback URI in the app settings and use the same URI in your OAuth flow. Localhost and 127.0.0.1 count as different URIs.",
+          "link": null,
+          "minutes": {
+            "min": 10,
+            "max": 25
+          },
+          "facts": [
+            "F20",
+            "F76"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Request necessary scopes",
+          "detail": "Request only the scopes the integration needs and explain any ambiguous use. Certification requires offline_access for refresh tokens.",
+          "link": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/certification-checkpoints",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F5",
+            "F7"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Add the launcher login link",
+          "detail": "In the developer portal, provide a direct link to the app’s login or dashboard page in the Login URL for launcher field.",
+          "link": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/certification-checkpoints",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F11"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Test the OAuth connection",
+          "detail": "Test connecting to a Xero organisation the user can access. Use a demo company for testing.",
+          "link": "https://devblog.xero.com/exploring-xeros-accounting-api-with-python-19e64c8f97b1",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F78",
+            "F79"
+          ]
+        },
+        {
+          "id": "s9",
+          "title": "Test token renewal",
+          "detail": "Test that the app can renew access after the access token expires. For a Partner API application, make an API call after waiting more than 30 minutes.",
+          "link": "https://developer.xero.com/documentation/api-guides/certification-pre-flight-checklist",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F19",
+            "F25",
+            "F26"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s10",
+          "title": "Review certification checkpoints",
+          "detail": "Check the certification requirements and make sure the integration meets the minimum requirements. Additional requirements may depend on app functionality.",
+          "link": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/certification-checkpoints",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F2",
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s11",
+          "title": "Build a self-service setup page",
+          "detail": "Let users connect to Xero and manage integration settings without needing help from your support or onboarding team.",
+          "link": null,
+          "minutes": {
+            "min": 60,
+            "max": 240
+          },
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "id": "s12",
+          "title": "Report major changes",
+          "detail": "After certification, report major changes to app use cases or scopes to the API Support Team.",
+          "link": null,
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F14"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Certification checks integrations against checkpoints. Apps must meet minimum requirements, and additional requirements may depend on functionality.",
+      "facts": [
+        "F2",
+        "F3"
+      ]
+    },
+    {
+      "text": "Explain any differences in the scopes used by different users.",
+      "facts": [
+        "F6"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Insufficient scope",
+      "symptom": "An API call requiring an unrequested granular scope returns a 401 forbidden error with an insufficient-scope response header.",
+      "fix": "Request the required scope and send the user through OAuth again so they can consent to it.",
+      "contact": null,
+      "facts": [
+        "F67",
+        "F68"
+      ]
+    },
+    {
+      "title": "The sixth organisation can't connect",
+      "symptom": "New connections fail on the Starter plan.",
+      "fix": "Move to Core, and certify for Plus before you need more than 50.",
+      "contact": null,
+      "facts": [
+        "F46",
+        "F81"
+      ]
+    },
+    {
+      "title": "Users can't authorise",
+      "symptom": "A user lacks permission to connect apps.",
+      "fix": "They need Standard, Adviser or Administrator access with the Connected Apps permission.",
+      "contact": null,
+      "facts": [
+        "F52"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "App Store listing",
+      "when": "You want the app listed in the Xero App Store.",
+      "difference": "The app must be on Plus or higher, and Xero reviews each App Store app. The listing review time is not stated.",
+      "facts": [
+        "F10",
+        "F71"
+      ]
+    },
+    {
+      "label": "Sign-in only",
+      "when": "You only need to authenticate users with OpenID Connect.",
+      "difference": "Xero supports the openid, profile, and email scopes; check which OIDC scopes the provider has implemented.",
+      "facts": [
+        "F16",
+        "F17",
+        "F21"
+      ]
+    },
+    {
+      "label": "Journals or other premium features",
+      "when": "A multi-organisation app uses Journals, Xero Practice Manager API, or Bulk Connections.",
+      "difference": "These features require Advanced and a security assessment and use case approval. The assessment typically takes about five working days, followed by five to ten working days for Xero to assess the answers.",
+      "facts": [
+        "F35",
+        "F49",
+        "F50"
+      ]
+    },
+    {
+      "label": "Developer partner",
+      "when": "You want to register as a Xero developer partner.",
+      "difference": "The partner route requires at least two completed client integration projects with references and a partner landing page with specified content.",
+      "facts": [
+        "F58",
+        "F59",
+        "F61"
+      ]
+    },
+    {
+      "label": "Single-organisation Builder app using Journals",
+      "when": "The app is for one organisation and uses Journals on the Builder plan.",
+      "difference": "A security review must be completed within 30 days. The Journals API is available as soon as the plan is purchased.",
+      "facts": [
+        "F32",
+        "F33",
+        "F51"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/certification-checkpoints",
+      "title": "developer.xero.com",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://devblog.xero.com/how-to-build-single-sign-on-using-oauth2-0-and-openid-connect-50d12afa4117",
+      "title": "How to build Single Sign On using OAuth2.0 and OpenID Connect",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developer.xero.com/documentation/api-guides/certification-pre-flight-checklist",
+      "title": "Add-on partner certification checklist - Xero accounting software",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.xero.com/faq/xero-ecosystem-security-requirements-update",
+      "title": "Xero Ecosystem Security Requirements Update FAQs — Xero Developer",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://developer.xero.com/faq",
+      "title": "Xero Developer Frequently asked questions — Xero Developer",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://developer.xero.com/partner/developer-partner",
+      "title": "Become a Custom Integrator — Xero Developer",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://developer.xero.com/faq/granular-scopes",
+      "title": "Granular Scopes FAQs — Xero Developer",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://apps.xero.com/us/app/biller-genie/reviews",
+      "title": "Biller Genie Reviews and Ratings — Xero App Store US",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://devblog.xero.com/exploring-xeros-accounting-api-with-python-19e64c8f97b1",
+      "title": "Exploring Xero’s Accounting API with Python",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "Xero reviews integrations against checkpoints during certification.",
+      "quote": "Outlined below are the checkpoints we will review your integration against during the certification process.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "An integration must meet minimum requirements to become certified, with possible additional requirements based on app functionality.",
+      "quote": "To become certified, your integration with Xero needs to meet our minimum requirements. Additional requirements may apply depending on the functionality of your app.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The setup page should let users connect to Xero and manage integration settings, ideally without help from the developer’s support or onboarding team.",
+      "quote": "Ensure you implement a setup page that allows users to connect to Xero and manage their settings for the integration. Ideally this should be made possible without assistance from your support or onboarding team.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "Apps should request only the minimum scopes needed, and unexplained or ambiguous scope use is not allowed.",
+      "quote": "Only request the minimal scopes that you require to fulfil the intended use cases of your integration. Unexplained or ambiguous use of scopes will not be allowed.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "During review, apps must explain if users do not all use the same set of scopes.",
+      "quote": "If not all users are using the same set of scopes, you'll need to explain this during the review.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "Certification requires the offline_access scope, which enables refresh tokens and an offline connection.",
+      "quote": "Using the offline_access scope is a requirement for certification. Using this scope means you will be able to get a refresh token and so can maintain an offline connection.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Apps must be in the Plus tier or higher to be listed on the Xero App Store.",
+      "quote": "To be listed on the Xero App Store, you will need to be in the Plus tier or higher.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "The app must provide a direct link to its login or dashboard page in the developer portal’s Login URL for launcher field.",
+      "quote": "To meet this requirement, you must add a direct link to your application's login or dashboard page in your Xero Developer Portal under the Configuration settings in the ‘Login URL for launcher’ field.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The app name must reflect its go-to-market name, cannot include “Xero,” and must not be confusingly similar to or misrepresent an existing company.",
+      "quote": "The application name must reflect the go-to-market name of your app or product and cannot include the word Xero. The name must not be confusingly similar to, or misrepresent, an existing company.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "After certification, major changes to app use cases and scopes should be reported to the API Support Team at api@xero.com.",
+      "quote": "Post-certification, any major changes to use cases and scopes should be relayed to the API Support Team api@xero.com, so we can assist you with ensuring the integration continues to meet requirements.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Xero supports the OIDC scopes openid, profile, and email.",
+      "quote": "Xero only supports the `openid profile email` OIDC scopes, but the spec does support others.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The page advises checking which OIDC scopes the API provider has implemented.",
+      "quote": "Make sure you validate with the API provider to see what OIDC scopes they have implemented in the spec.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Xero access tokens are valid for 30 minutes.",
+      "quote": "Xero’s **access_tokens** are valid for 30 minutes though durations and **refresh_tokens** may slightly vary in other OA2 implementations.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The callback URI must match the URI configured for the app in the provider’s system.",
+      "quote": "The **callbackURI** must also match with what the app was configured with in the provider’s system.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The tutorial describes using Xero OAuth and OpenID Connect to authenticate users and access their Xero API data.",
+      "quote": "The Node.js app in the tutorial implements Single Sign up and Sign On with Xero and extends Xero’s small business accounting platform by pulling invoice data for easy search ability in a table view.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S3",
+      "topic": "other",
+      "text": "The page recommends choosing the appropriate API application type for the connection.",
+      "quote": "It is important that you select the correct type of API application to connect your software app to Xero",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S3",
+      "topic": "other",
+      "text": "The application name cannot contain “Xero” and must reflect the website or application name.",
+      "quote": "the application name cannot contain the word Xero, and must reflect the name of the website or application.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S3",
+      "topic": "tokens",
+      "text": "Official connected apps should provide long-term access, usually through a Partner API application.",
+      "quote": "In the vast majority of cases, this should be a Partner API application.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S3",
+      "topic": "tokens",
+      "text": "Partner API token renewal should be tested by waiting more than 30 minutes before making an API call.",
+      "quote": "ensure tokens are being refreshed correctly by authenticating a connection and then waiting for more than 30 minutes",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S3",
+      "topic": "support_contact",
+      "text": "Developers unsure which application type to use for a listed connected app should contact the API team before coding.",
+      "quote": "If you wish to be listed as a Xero connected app, and have any doubts as to which application type to use, contact the API team before you start coding!",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "A single-organisation app on the Builder plan is subject to an approval process that includes a short security assessment.",
+      "quote": "The Builder plan includes Journals API access, so your app will be subject to an approval process which includes a short security assessment.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S4",
+      "topic": "pre_approval_limits",
+      "text": "A Builder-plan app can use the Journals API as soon as the plan is purchased.",
+      "quote": "You can use the Journals API as soon as you buy the Builder plan.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "The assessment typically takes around five working days, followed by five to ten working days for Xero to assess the answers.",
+      "quote": "Typically the assessment takes around 5 working days to complete, followed by 5-10 working days for us to assess your answers.",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S5",
+      "topic": "create_app",
+      "text": "Register an app in the Xero Developer Portal to get credentials for API access.",
+      "quote": "Our API uses OAuth 2.0 which means you need to register your app to get a client id and client secret",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S5",
+      "topic": "prerequisite",
+      "text": "To develop or test against Xero, first sign up for a free Xero account.",
+      "quote": "The first step is to sign up for a free Xero account.",
+      "verified": true
+    },
+    {
+      "id": "F45",
+      "sourceId": "S5",
+      "topic": "prerequisite",
+      "text": "Developers can develop without cost using a demo company or a trial or paid Xero organisation subscription.",
+      "quote": "you have two options as to how you can begin development without incurring any cost:",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S5",
+      "topic": "pre_approval_limits",
+      "text": "A multi-organisation Starter plan allows up to 5 connections; Core allows up to 50.",
+      "quote": "Connections (maximum) 5 50 1000 10,000 No limit",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S5",
+      "topic": "review_required",
+      "text": "A multi-organisation app needs to pass certification to apply for the Plus plan.",
+      "quote": "Choose buy for Core, apply for Plus (your app will need to pass certification), or request Advanced features once you're on Core.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S5",
+      "topic": "review_required",
+      "text": "Multi-organisation apps using the Journals endpoint, Xero Practice Manager API, or Bulk Connections require a security assessment and use case approval.",
+      "quote": "For Multi Organisation apps, the Journals endpoint, Xero Practice Manager API, and Bulk Connections require a security assessment (initial and annual) and use case approval",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S5",
+      "topic": "review_required",
+      "text": "Those multi-organisation premium features are available only from the Advanced plan.",
+      "quote": "and they are only available starting at the Advanced plan.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S5",
+      "topic": "review_required",
+      "text": "Single-organisation apps on the Builder plan can use the Journals endpoint but must complete a security review within 30 days.",
+      "quote": "Single Organisation apps on the Builder plan can use the Journals endpoint but will need to complete a security review within 30 days.",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S5",
+      "topic": "admin_approval",
+      "text": "The user connecting the integration must have Standard, Adviser, or Administrator access with the Connected Apps permission.",
+      "quote": "The user that connects the integration has to have either Standard, Adviser, or Administrator level user with the Connected Apps permission.",
+      "verified": true
+    },
+    {
+      "id": "F58",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "At least two completed Xero API integration projects with clients willing to provide references are required for an approved developer.",
+      "quote": "We require an approved developer to have at least 2 integration projects completed with clients that are happy to act as a reference.",
+      "verified": true
+    },
+    {
+      "id": "F59",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "The page says a partner landing page must include services, a Xero integration case study, and the official Xero Developer logo.",
+      "quote": "You’ll need to produce a landing page for your website which contains details of: Services you provide Link to at least one case study based on a Xero integration project The official Xero Developer logo",
+      "verified": true
+    },
+    {
+      "id": "F61",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "The registration form asks for familiarity with Xero and its API, two or more completed integration projects with references, and agreement to specified terms.",
+      "quote": "I am familiar with Xero and the Xero API I have completed two or more Xero API integration projects and can provide reference I have read & agree to the Partner Terms of Agreement and the Developer Platform Terms and Conditions",
+      "verified": true
+    },
+    {
+      "id": "F67",
+      "sourceId": "S7",
+      "topic": "scopes",
+      "text": "Users must explicitly consent to granular scopes, so the app should send them through the OAuth 2.0 flow again.",
+      "quote": "Because you are requesting a different set of permissions, the user must provide explicit consent for the granular scopes.",
+      "verified": true
+    },
+    {
+      "id": "F68",
+      "sourceId": "S7",
+      "topic": "other",
+      "text": "An API call requiring an unrequested granular scope returns a 401 forbidden error with an insufficient-scope response header.",
+      "quote": "The API will return a 401 forbidden error with a response header WWW-Authenticate:insufficent_scope.",
+      "verified": true
+    },
+    {
+      "id": "F71",
+      "sourceId": "S8",
+      "topic": "review_required",
+      "text": "Xero says it reviews each app in the Xero App Store, but does not guarantee an app’s performance, quality, or suitability.",
+      "quote": "Although Xero reviews each app in the Xero App Store, we can’t give any guarantees.",
+      "verified": true
+    },
+    {
+      "id": "F75",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "The app form asks for an app name and company URL; the privacy policy URL is optional.",
+      "quote": "Enter your App name, company url, privacy policy url (optional).",
+      "verified": true
+    },
+    {
+      "id": "F76",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "The app setup requires a redirect URI, and localhost and 127.0.0.1 URLs are treated as different URIs.",
+      "quote": "Enter the redirect URI (your callback URI — i.e. http://localhost:5000/callback). Be aware http://localhost/ and http:/127.0.0.1/ are different URIs",
+      "verified": true
+    },
+    {
+      "id": "F77",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "The developer must agree to the Xero Developer Platform Terms & Conditions to create the app.",
+      "quote": "Agree to the Xero Developer Platform Terms & Conditions and click “Create App”.",
+      "verified": true
+    },
+    {
+      "id": "F78",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "The companion app can connect to a Xero organisation the user has access to.",
+      "quote": "After entering your Xero credentials you’ll be able to connect to a Xero organisation you have access to.",
+      "verified": true
+    },
+    {
+      "id": "F79",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "The page recommends using a Xero demo company for testing because the companion app makes real API calls.",
+      "quote": "The companion app allows you to make real API calls. Because of this, we recommend you connect it to your Xero demo company for testing purposes.",
+      "verified": true
+    },
+    {
+      "id": "F80",
+      "sourceId": "S5",
+      "topic": "cost",
+      "text": "Multi-organisation apps on paid plans are billed monthly.",
+      "quote": "For multi organisation apps, the credit card you entered in the developer portal will be charged on the 1st of the month and will be based on your plan pricing plus any API volume egress overages.",
+      "verified": true
+    },
+    {
+      "id": "F81",
+      "sourceId": "S5",
+      "topic": "review_required",
+      "text": "Moving to Plus requires passing certification.",
+      "quote": "apply for Plus (your app will need to pass certification)",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "xero",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "offline_access",
+      "email",
+      "profile",
+      "openid",
+      "files",
+      "files.read",
+      "projects",
+      "projects.read",
+      "accounting.manualjournals.read",
+      "accounting.manualjournals",
+      "accounting.banktransactions.read",
+      "accounting.banktransactions",
+      "accounting.payments.read",
+      "accounting.payments",
+      "accounting.invoices.read",
+      "accounting.invoices",
+      "accounting.reports.tenninetynine.read",
+      "accounting.budgets.read",
+      "accounting.attachments.read",
+      "accounting.attachments",
+      "accounting.contacts.read",
+      "accounting.contacts",
+      "accounting.settings.read",
+      "accounting.settings",
+      "accounting.reports.taxreports.read",
+      "accounting.reports.trialbalance.read",
+      "accounting.reports.profitandloss.read",
+      "accounting.reports.executivesummary.read",
+      "accounting.reports.budgetsummary.read",
+      "accounting.reports.banksummary.read",
+      "accounting.reports.aged.read"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/xero",
+    "checkedOn": "2026-12-04"
+  }
+}

@@ -1,0 +1,698 @@
+{
+  "schemaVersion": 1,
+  "slug": "deel",
+  "name": "Deel",
+  "provider": "Deel",
+  "website": "https://deel.com",
+  "category": "HR & recruiting",
+  "composioToolkit": "deel",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Create an OAuth app for each person to connect their own Deel account, then submit it for review before it can be available to all Deel customers. Review typically takes 5–10 business days.",
+  "assumes": "This guide assumes a product where users connect their own Deel accounts and the app needs to read and write their data.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F13",
+      "F25",
+      "F49"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F13",
+      "F76"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": true,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F26",
+      "F52"
+    ],
+    "wait": {
+      "minBusinessDays": 5,
+      "maxBusinessDays": 10,
+      "note": "Overall review typically takes one to two weeks.",
+      "facts": [
+        "F29",
+        "F57"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Complete the organization’s Customer Due Diligence check before creating an OAuth app.",
+        "facts": [
+          "F12",
+          "F70"
+        ]
+      },
+      {
+        "text": "Prepare the required submission materials before submitting the app for review.",
+        "facts": [
+          "F26",
+          "F27",
+          "F28",
+          "F50",
+          "F51"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "While the app is under review, it is accessible only to the developer’s organization for internal testing.",
+      "facts": [
+        "F24"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Complete organization due diligence",
+          "detail": "Complete the organization’s Customer Due Diligence check. Deel requires this before you can create an OAuth app.",
+          "link": "https://developer.deel.com/api/oauth.mdx",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F70"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create an integration app",
+          "detail": "In the Deel dashboard, go to Organization settings → Services → Developer → Apps. Choose “Integration, acting as each person” so each user connects their own Deel account.",
+          "link": "https://developer.deel.com/api/oauth.mdx",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F69",
+            "F71"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Enter app details",
+          "detail": "Add the app name, description, optional logo, and redirect URLs. Deel asks for the developer name and website when you create your first app.",
+          "link": "https://developer.deel.com/api/oauth.mdx",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F72",
+            "F73"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Register redirect URLs",
+          "detail": "Register each URL users return to after authorization. Use HTTPS, except localhost during development; the URI in an authorization request must match a registered URI.",
+          "link": "https://developer.deel.com/api/oauth.mdx",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F16",
+            "F17",
+            "F18",
+            "F74"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Choose required scopes",
+          "detail": "Request only the permissions your product needs. Use the resource:read or resource:write scope pattern.",
+          "link": "https://developer.deel.com/api/oauth.md",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F19",
+            "F75"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Save OAuth credentials",
+          "detail": "After app creation, store the client ID and client secret securely. Use the authorization code flow to exchange a code for access and refresh tokens.",
+          "link": "https://developer.deel.com/api/partners/getting-started",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F4",
+            "F5"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Implement token refresh",
+          "detail": "Refresh tokens when access tokens expire. Refresh tokens are single-use, and a successful refresh returns a new refresh token.",
+          "link": "https://developer.deel.com/api/oauth.md",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F6",
+            "F20",
+            "F21"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Test the OAuth connection",
+          "detail": "Use sandbox credentials to test authorization and the integration. Each person’s app access is limited to resources that person can access.",
+          "link": "https://developer.deel.com/api/partners/getting-started",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F10",
+            "F14"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Prepare review materials",
+          "detail": "Prepare an end-to-end demo video showing the product, use case, OAuth connection flow, and integration result in that order. Provide a test account and testing credentials, plus a privacy policy URL, terms of service URL, data usage disclosure, and compliance statements.",
+          "link": "https://developer.deel.com/api/partners/publishing-to-app-store.mdx",
+          "minutes": {
+            "min": 60,
+            "max": 180
+          },
+          "facts": [
+            "F26",
+            "F27",
+            "F28"
+          ]
+        },
+        {
+          "id": "s10",
+          "title": "Submit the app for review",
+          "detail": "In app.deel.com, go to Organization settings → Developer → Apps and submit the app for review.",
+          "link": "https://developer.deel.com/api/partners/publishing-to-app-store.mdx",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F48"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s11",
+          "title": "Wait for the review decision",
+          "detail": "The overall decision typically takes one to two weeks, though timing can vary.",
+          "link": "https://developer.deel.com/api/partners/publishing-to-app-store.mdx",
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F57"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s12",
+          "title": "Make the approved app available",
+          "detail": "After approval, all Deel customers can discover and install the app.",
+          "link": "https://developer.deel.com/api/partners/publishing-to-app-store.mdx",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F59"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "The reviewer needs an end-to-end OAuth demo video, test account details, privacy policy and terms URLs, data usage disclosure, and compliance statements.",
+      "facts": [
+        "F26",
+        "F27",
+        "F28"
+      ]
+    },
+    {
+      "text": "The technical review assesses OAuth implementation, security, API usage, and performance.",
+      "facts": [
+        "F53"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Organization check incomplete",
+      "symptom": "You cannot create an OAuth app.",
+      "fix": "Complete the organization’s Customer Due Diligence check.",
+      "contact": null,
+      "facts": [
+        "F70"
+      ]
+    },
+    {
+      "title": "App creation returns 403",
+      "symptom": "App creation fails with a 403 error.",
+      "fix": "Contact a Deel representative.",
+      "contact": "https://developer.deel.com/api/partners/getting-started",
+      "facts": [
+        "F9"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Internal testing",
+      "when": "The app is under review.",
+      "difference": "Access is limited to the developer’s organization.",
+      "facts": [
+        "F24"
+      ]
+    },
+    {
+      "label": "Marketplace listing",
+      "when": "You want the app listed in the Deel App Store.",
+      "difference": "Submit the app for review; the decision typically takes one to two weeks.",
+      "facts": [
+        "F23",
+        "F25",
+        "F29"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Partnership team",
+      "url": "https://developer.deel.com/api/partners/getting-started"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.deel.com/api/partners/getting-started",
+      "title": "Getting Started",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.deel.com/api/oauth.md",
+      "title": "developer.deel.com/api/oauth.md",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developer.deel.com/api/partners/publishing-to-app-store",
+      "title": "Publishing to App Store",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://developer.deel.com/api/partners/publishing-to-app-store.mdx",
+      "title": "developer.deel.com/api/partners/publishing-to-app-store.mdx",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developer.deel.com/api/oauth.mdx",
+      "title": "developer.deel.com/api/oauth.mdx",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "After creating an app, Deel provides a client ID and client secret.",
+      "quote": "**Client ID**: Public identifier for your app\n* **Client Secret**: Keep this secure, never expose it",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "The OAuth2 authorization code flow exchanges an authorization code for access and refresh tokens.",
+      "quote": "Exchange authorization code for access and refresh tokens",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "The guide says to refresh tokens automatically when they expire.",
+      "quote": "Refresh tokens automatically when they expire",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "support_contact",
+      "text": "If app creation fails with a 403 error, the page says to contact a Deel representative.",
+      "quote": "If creation fails with `403`, contact your Deel representative.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The guide describes testing the OAuth flow with sandbox credentials.",
+      "quote": "Complete the full OAuth flow with sandbox credentials",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "A completed Customer Due Diligence check for the organization is required to create OAuth apps.",
+      "quote": "Creating API tokens, authorizing OAuth apps, and connecting Model Context Protocol (MCP) clients require a completed Customer Due Diligence (CDD) check for your organization.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The app type for each-person connections lets each person connect their own Deel account to the developer’s product.",
+      "quote": "Each person connects their own Deel account to your product (OAuth 2.0). Your app can only do what they can do.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "An app acting as each person is limited to resources that the authorizing user can access.",
+      "quote": "Limited to resources the authorizing user can access.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "Redirect URLs are where users return after authorization, and more than one can be registered.",
+      "quote": "**Redirect URLs**: Where users return after authorization (e.g., `https://yourapp.com/callback`). Click **Add another** to register more than one",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The redirect URI used in an authorization request must match a registered URI.",
+      "quote": "`redirect_uri` | URL where user returns after authorization (must match registered URI)",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "Redirect URIs must use HTTPS, except localhost for development.",
+      "quote": "Redirect URIs must use HTTPS (except localhost for development)",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The app should request only the scopes it needs, using the resource:read or resource:write pattern.",
+      "quote": "**Scope patterns**: Scopes follow the pattern `{resource}:read` or `{resource}:write` (e.g., `contracts:read`, `timesheets:write`).",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Access tokens are valid for 30 days and refresh tokens for 90 days.",
+      "quote": "* **Access tokens** are valid for **30 days** (2,592,000 seconds)\n> * **Refresh tokens** are valid for **90 days**",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Refresh tokens are single-use, and a successful refresh returns a new refresh token.",
+      "quote": "Refresh tokens are **single-use**. Each successful token refresh invalidates the previous refresh token and returns a new one.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S3",
+      "topic": "other",
+      "text": "The page describes publishing an OAuth2 app to the Deel App Store.",
+      "quote": "Once you've built and tested your OAuth2 app, you're ready to submit it to the Deel App Store.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S3",
+      "topic": "pre_approval_limits",
+      "text": "While the app is under review, it is accessible only to the developer’s organization for internal testing.",
+      "quote": "Once submitted, your app will be accessible only to your organization for internal testing while it's under review.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "The app must be submitted for review to become available to all Deel customers on the marketplace.",
+      "quote": "Once approved, your app is available to all Deel customers on the marketplace.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The submission requires an end-to-end OAuth authorization demo video showing the product, use case, connection flow, and integration result in order.",
+      "quote": "Your demo must be an end-to-end recording that covers all of the following steps in order:",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Required submission materials include a test account with a URL and testing credentials.",
+      "quote": "Test account details (URL and testing credentials)",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Required submission materials include a privacy policy URL, terms of service URL, data usage disclosure, and compliance statements.",
+      "quote": "Privacy policy URL\n* [ ] Terms of service URL\n* [ ] Data usage disclosure\n* [ ] Compliance statements (GDPR, SOC 2, etc.)",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "The review typically takes one to two weeks total, though timing may vary with complexity and the current queue.",
+      "quote": "You'll receive approval or feedback for revisions (typically 1-2 weeks total)",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S8",
+      "topic": "create_app",
+      "text": "Submit the app for review from Organization settings → Developer → Apps.",
+      "quote": "Submit your app for review from **Organization settings** → **Developer** → **Apps**.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S8",
+      "topic": "review_required",
+      "text": "The page describes review and approval as the path to marketplace listing and access by all Deel customers.",
+      "quote": "Once approved, your app is available to all Deel customers on the marketplace.",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "The submission requires OAuth implementation, app listing details, help information, materials for Deel, legal documents, and technical requirements.",
+      "quote": "Use this comprehensive checklist to ensure your app is ready for submission:",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "Required submission materials include a demo video, escalation email, and test account details.",
+      "quote": "Integration demo video (follow the requirements below) Escalation email (for Deel support team) Test account details (URL and testing credentials)",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "The demo must introduce the product, explain the integration use case, show the OAuth flow, and demonstrate the integration result in order.",
+      "quote": "Your demo must be an end-to-end recording that covers all of the following steps in order:",
+      "verified": true
+    },
+    {
+      "id": "F53",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "The technical review assesses OAuth implementation, security, API usage, and performance.",
+      "quote": "Deel performs a comprehensive review of your app:",
+      "verified": true
+    },
+    {
+      "id": "F57",
+      "sourceId": "S8",
+      "topic": "review_timeline",
+      "text": "The overall decision typically takes 1–2 weeks, though timing may vary.",
+      "quote": "You'll receive approval or feedback for revisions (typically 1-2 weeks total)",
+      "verified": true
+    },
+    {
+      "id": "F59",
+      "sourceId": "S8",
+      "topic": "other",
+      "text": "After approval, all Deel customers can discover and install the app.",
+      "quote": "All Deel customers can discover and install your app",
+      "verified": true
+    },
+    {
+      "id": "F69",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "Create an app from the Deel dashboard under Organization settings, Services, Developer, and Apps.",
+      "quote": "In your Deel dashboard, click the cog icon (**Organization settings**) in the top bar, select **Developer** under **Services**, then select **Apps**",
+      "verified": true
+    },
+    {
+      "id": "F70",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "Creating OAuth apps requires a completed Customer Due Diligence check for the organization.",
+      "quote": "Creating API tokens, authorizing OAuth apps, and connecting Model Context Protocol (MCP) clients require a completed Customer Due Diligence (CDD) check for your organization.",
+      "verified": true
+    },
+    {
+      "id": "F71",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "The app type for people connecting their own Deel accounts is “Integration, acting as each person.”",
+      "quote": "Each person connects their own Deel account to your product (OAuth 2.0). Your app can only do what they can do.",
+      "verified": true
+    },
+    {
+      "id": "F72",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "App details include a name, description, optional logo, and redirect URLs.",
+      "quote": "Provide the following information:\n\n* **App name**: Displayed to users during authorization (up to 50 characters)\n* **Description**: Explain what your app does (up to 200 characters)",
+      "verified": true
+    },
+    {
+      "id": "F73",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "The first time an app is created, Deel asks for the developer name and website.",
+      "quote": "The first time you create an app, Deel asks who is building it. You only do this once.",
+      "verified": true
+    },
+    {
+      "id": "F74",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "The redirect URI must match a registered URI, and redirect URIs must use HTTPS except for localhost during development.",
+      "quote": "URL where user returns after authorization (must match registered URI)",
+      "verified": true
+    },
+    {
+      "id": "F75",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "Request only the scopes the application needs.",
+      "quote": "Request only the scopes your application needs. Each API endpoint specifies which scopes are required.",
+      "verified": true
+    },
+    {
+      "id": "F76",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "OAuth authorization includes explicit user consent for requested permissions.",
+      "quote": "OAuth 2.0 is the industry-standard protocol for authorization. It allows your app to access specific data in user accounts with explicit user consent, without requiring users to share their passwords.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "deel",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "accounting:read",
+      "adjustments:read",
+      "contracts:read",
+      "organizations:read",
+      "people:read",
+      "time-off:read",
+      "timesheets:read"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

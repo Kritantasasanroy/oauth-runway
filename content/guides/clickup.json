@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 1,
+  "slug": "clickup",
+  "name": "ClickUp",
+  "provider": "ClickUp",
+  "website": "https://clickup.com",
+  "category": "Project management",
+  "composioToolkit": "clickup",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "ClickUp recommends OAuth for apps used by other people. A Workspace owner or admin creates the app, then each user authorizes access to their Workspace; no standard review wait is specified.",
+  "assumes": "This guide assumes an agent or SaaS product that reads and writes data in users’ ClickUp accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F2",
+      "F8",
+      "F9"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F8"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F24",
+      "F28"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No standard review wait is specified.",
+      "facts": [
+        "F15",
+        "F17"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "OAuth tokens are subject to API rate limits that vary by the Workspace Plan hosting the token. Exceeding a rate limit returns HTTP 429.",
+      "facts": [
+        "F11",
+        "F12"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Get Workspace owner access",
+          "detail": "Have a Workspace owner or admin manage integration settings and create the OAuth app.",
+          "link": "https://help.clickup.com/hc/en-us/articles/6303426241687-Use-the-ClickUp-API",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F27"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Prepare your redirect URL",
+          "detail": "Choose the redirect URL for your OAuth app. Use an SSL URL because non-SSL redirect URIs may not be supported in the future.",
+          "link": "https://developer.clickup.com/docs/authentication.md",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F5",
+            "F7"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Create the OAuth app",
+          "detail": "In ClickUp, open Settings and Apps, then select Create new app. Name the app and add your redirect URL; ClickUp provides a client ID and secret.",
+          "link": "https://developer.clickup.com/docs/authentication.md",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F4",
+            "F5",
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Configure OAuth authorization",
+          "detail": "Use the authorization code grant type. Send users through the OAuth authorization flow so they can authorize one or more Workspaces.",
+          "link": "https://developer.clickup.com/docs/authentication.md",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F8",
+            "F9"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Store user tokens safely",
+          "detail": "Use the individualized token issued to each app user. It is limited to content available to that user’s ClickUp account.",
+          "link": "https://help.clickup.com/hc/en-us/articles/6303426241687-Use-the-ClickUp-API",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F31"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Test Workspace authorization",
+          "detail": "Test the authorization flow with a user account and verify that the app accesses only content available to that account.",
+          "link": "https://developer.clickup.com/docs/authentication.md",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F8",
+            "F31"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Provide user terms and privacy details",
+          "detail": "Give end users an adequate privacy policy explaining data access, collection, processing, and sharing. Ensure users agree to your End User Terms.",
+          "link": "https://clickup.com/terms/developer-terms",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F22",
+            "F23"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Personal-token use",
+      "when": "The integration is for the developer’s own use rather than for other people.",
+      "difference": "ClickUp’s authentication guide covers personal tokens as an alternative; apps used by other people should use OAuth.",
+      "facts": [
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "label": "Possible compliance review",
+      "when": "ClickUp requests a review of compliance with its guidelines and criteria.",
+      "difference": "The developer must participate and provide reasonably requested information, including test accounts if applicable. The terms do not specify a review duration.",
+      "facts": [
+        "F15",
+        "F16",
+        "F17"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.clickup.com/docs",
+      "title": "Authentication",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.clickup.com/docs/authentication.md",
+      "title": "developer.clickup.com/docs/authentication.md",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.clickup.com/docs/rate-limits",
+      "title": "Rate Limits",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://clickup.com/terms/developer-terms",
+      "title": "ClickUp™ | Developer Terms of Use",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://help.clickup.com/hc/en-us/articles/6303426241687-Use-the-ClickUp-API",
+      "title": "Create your own app with the ClickUp API",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "ClickUp documentation includes an Authentication guide covering authentication with a personal token or OAuth.",
+      "quote": "Authenticate to the ClickUp API using a personal token or OAuth.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "ClickUp recommends OAuth for apps or integrations used by other people, allowing users to authorize Workspaces.",
+      "quote": "For apps or integrations that other people use, use the OAuth flow, allowing users to authorize Workspaces for your app.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Create an OAuth app by logging in, opening Settings and Apps, and selecting Create new app.",
+      "quote": "In the sidebar, click **Apps**. 5. Click **Create new app**.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "When creating the app, name it and add a redirect URL.",
+      "quote": "Name the app and add a [redirect URL](https://www.oauth.com/oauth2-servers/redirect-uris/).",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Creating the app provides a client ID and secret.",
+      "quote": "You'll receive a `client_id` and `secret`.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "Non-SSL redirect URIs may not be supported in the future.",
+      "quote": "Non-SSL redirect URIs may not be supported in the future.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Users can authorize one or more Workspaces for an app.",
+      "quote": "Users can authorize one or more Workspaces.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "The OAuth flow uses the authorization code grant type.",
+      "quote": "ClickUp uses the [authorization code](https://oauth.net/2/grant-types/authorization-code/) `grant type`.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S4",
+      "topic": "rate_limits",
+      "text": "ClickUp API rate limits apply per token, including OAuth tokens, and vary by the Workspace Plan hosting the token.",
+      "quote": "The ClickUp API applies rate limits per token. These limits apply to both personal and OAuth tokens and vary by Workspace Plan of the Workspace hosting the token.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S4",
+      "topic": "rate_limits",
+      "text": "Exceeding the rate limit returns an HTTP 429 status code.",
+      "quote": "If you exceed the rate limit, the API returns a `HTTP 429` status code.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S5",
+      "topic": "review_required",
+      "text": "ClickUp reserves the right to review compliance with its guidelines and criteria.",
+      "quote": "ClickUp reserves the right to review your compliance with the Developer Guidelines and our security, performance and other criteria.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S5",
+      "topic": "review_steps",
+      "text": "If ClickUp requests a review, the developer must participate and provide reasonably requested information, including test accounts if applicable.",
+      "quote": "At ClickUp’s request, you will comply with our review process and provide us with reasonably requested information, including (if applicable) test accounts for your Apps",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S5",
+      "topic": "review_steps",
+      "text": "ClickUp may change its review processes at any time.",
+      "quote": "ClickUp may change its review processes at any time.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S5",
+      "topic": "other",
+      "text": "The developer must provide end users with an adequate privacy policy that explains data access, collection, processing, and sharing.",
+      "quote": "Your End User Privacy Policy must provide clear and complete information to end users regarding your access, collection, and processing of End User Data, with whom you share End User Data",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S5",
+      "topic": "other",
+      "text": "The developer must ensure end users agree to the developer’s End User Terms.",
+      "quote": "You must ensure end users agree to your End User Terms, which must (i) be at least as protective of ClickUp’s proprietary rights in the Developer Platform as these Terms",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S5",
+      "topic": "cost",
+      "text": "The API license granted under these terms is royalty-free.",
+      "quote": "ClickUp grants you a limited, non-transferable, nonexclusive, revocable royalty-free license, without a right to sublicense, to use the API",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "A Workspace owner or admin must manage integration settings and create OAuth apps.",
+      "quote": "Workspace owners or admins can manage integration settings and create OAuth apps in the Workspace.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "The ClickUp API is available on all ClickUp plans.",
+      "quote": "The ClickUp API is available on all [ClickUp plans](https://clickup.com/pricing).",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S6",
+      "topic": "tokens",
+      "text": "Each person using the OAuth app receives an individualized token limited to the content available to that person's ClickUp account.",
+      "quote": "With OAuth 2, everyone who uses your app gets assigned an individualized token. Each user can only access the content available to their individual ClickUp user account.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "clickup",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

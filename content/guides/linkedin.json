@@ -1,0 +1,708 @@
+{
+  "schemaVersion": 1,
+  "slug": "linkedin",
+  "name": "LinkedIn",
+  "provider": "LinkedIn",
+  "website": "https://linkedin.com",
+  "category": "Social & content",
+  "composioToolkit": "linkedin",
+  "status": "reviewed",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Posting and reading for company Pages goes through LinkedIn's vetted Community Management API: a development tier first, then a standard tier with a screen recording. LinkedIn publishes no review time. Posting only as the signed-in member is self-serve and much easier.",
+  "assumes": "A product that posts and reads for customers' LinkedIn company Pages.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F48",
+      "F50",
+      "F5"
+    ],
+    "admin": "never",
+    "adminFacts": [],
+    "flags": {
+      "businessVerification": true,
+      "feeOrPaidPlan": false,
+      "demoVideo": true,
+      "verifiedDomain": true
+    },
+    "flagFacts": [
+      "F2",
+      "F4",
+      "F5"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "LinkedIn publishes no review time for Community Management access.",
+      "facts": [
+        "F48"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "A registered legal organization with a LinkedIn Page whose super admin approves the app",
+        "facts": [
+          "F1",
+          "F32",
+          "F33"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "Development tier is limited to 500 calls per app and 100 per member each day.",
+      "facts": [
+        "F61"
+      ]
+    },
+    {
+      "text": "For LinkedIn Marketing APIs, Development tier supports building and testing with limited capabilities; Standard tier provides full production functionality and broader usage.",
+      "facts": [
+        "F49"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Prepare organization details",
+          "detail": "For Community Management API commercial use, prepare a verified business email, legal name, registered address, website, and privacy policy. Personal email addresses will not pass vetting.",
+          "link": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F1",
+            "F2"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Choose the intended API product",
+          "detail": "Access requirements vary by business line and API product. Confirm the use case and product requirements before requesting access.",
+          "link": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F48",
+            "F50",
+            "F51"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Create a developer application",
+          "detail": "Create an application in the LinkedIn Developer Portal. Then request API product access from the app's Products tab.",
+          "link": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F47"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Associate a LinkedIn Page",
+          "detail": "If the product requires a Page association, select the Page and request association. Its super admin approves or denies the request; apps remain permanently associated with the selected Page and cannot be transferred.",
+          "link": "https://linkedin.com/help/billing/answer/a548360",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F32",
+            "F33",
+            "F36"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Request required OAuth scopes",
+          "detail": "Request all required scopes in one authorization request. Available scopes depend on the product and tier.",
+          "link": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/verified-on-linkedin/guides/implementation-guide",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F17",
+            "F18",
+            "F19"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Secure OAuth state and tokens",
+          "detail": "Generate a unique, cryptographically secure state value for each authorization request. Store access and refresh tokens securely with encryption.",
+          "link": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/verified-on-linkedin/guides/implementation-guide",
+          "minutes": {
+            "min": 20,
+            "max": 45
+          },
+          "facts": [
+            "F20",
+            "F21"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Test the OAuth flow",
+          "detail": "For Standard tier Page Management use cases, include the complete OAuth flow in the recording submitted for review.",
+          "link": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F7"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Submit the access request",
+          "detail": "Complete the access request form for Standard tier and submit a screen recording. For products that generate a vetting survey, complete it within 21 days after it is triggered.",
+          "link": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F5",
+            "F52",
+            "F53"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Monitor the review status",
+          "detail": "LinkedIn may review the form, verify the organization, and review the application and screencast. Reviewers may contact the registered business email for more documentation.",
+          "link": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F24",
+            "F25",
+            "F26",
+            "F54"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s10",
+          "title": "Monitor API usage",
+          "detail": "Check endpoint usage and limits in the Developer Portal Analytics tab. Rate limits vary by endpoint and reset daily at midnight UTC.",
+          "link": "https://developer.linkedin.com/docs/v1/throttle-limits",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F37",
+            "F40"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Community Management Development tier review checks the use case, verified business email, verified organization and website/domain, and verification by an associated Page.",
+      "facts": [
+        "F4"
+      ]
+    },
+    {
+      "text": "Standard tier review checks the use case, privacy policy, compliance, and a recording demonstrating core functionality.",
+      "facts": [
+        "F6"
+      ]
+    },
+    {
+      "text": "Developer Product management review includes the application and screencast.",
+      "facts": [
+        "F23",
+        "F26"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Incomplete survey",
+      "symptom": "A vetting survey not submitted within 21 days is marked incomplete, and the application may be closed.",
+      "fix": "Submit the survey within 21 days after it is triggered.",
+      "contact": null,
+      "facts": [
+        "F53",
+        "F55"
+      ]
+    },
+    {
+      "title": "Rejected request",
+      "symptom": "A Community Management access request may be rejected when required preparatory tasks are incomplete.",
+      "fix": "Complete required preparatory tasks before submitting. After rejection, create a new app and submit a new Development tier request.",
+      "contact": null,
+      "facts": [
+        "F8",
+        "F9"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Lite tier review",
+      "when": "When requesting Lite tier access.",
+      "difference": "Lite tier reviews typically complete within a week.",
+      "facts": [
+        "F15"
+      ]
+    },
+    {
+      "label": "Ads API Standard tier",
+      "when": "When requesting an Ads API Development-to-Standard upgrade.",
+      "difference": "The review can take up to 30 business days. The upgrade is only needed to create Ads for more than five Ad Accounts using POST.",
+      "facts": [
+        "F57",
+        "F58"
+      ]
+    },
+    {
+      "label": "Community Management Standard tier",
+      "when": "When requesting Standard tier access for Community Management APIs.",
+      "difference": "Submit the access request form and a screen recording; Page Management recordings must demonstrate the complete OAuth flow.",
+      "facts": [
+        "F5",
+        "F7"
+      ]
+    },
+    {
+      "label": "Post as the member",
+      "when": "You only publish posts for the signed-in person.",
+      "difference": "Add the self-serve Share on LinkedIn product and request w_member_social. No vetting: Easy.",
+      "facts": [
+        "F60",
+        "F59"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+      "title": "learn.microsoft.com",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/verified-on-linkedin/guides/quickstart",
+      "title": "Quickstart on Development Tier - LinkedIn",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/verified-on-linkedin/guides/implementation-guide",
+      "title": "Implementation Guide - LinkedIn",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://linkedin.com/help/linkedin/answer/a1449586",
+      "title": "Developer application review status definitions",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://linkedin.com/help/billing/answer/a548360",
+      "title": "Associate an app with a LinkedIn Page",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://developer.linkedin.com/docs/v1/throttle-limits",
+      "title": "LinkedIn API Rate Limiting - LinkedIn",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+      "title": "learn.microsoft.com",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin",
+      "title": "learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-api-migration-guide?view=li-lms-2026-09",
+      "title": "learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-api-migration-guide",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Community Management APIs are available only to registered legal organizations for commercial use cases.",
+      "quote": "At this time, our Community Management APIs are only available to registered legal organizations for commercial use cases only.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "The applicant must provide a verified business email and the organization's legal name, registered address, website, and privacy policy; personal email addresses will not pass vetting.",
+      "quote": "Be prepared to share your business email address and your organization’s legal name, registered address, website, and privacy policy. Your business email address will have to be verified.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "LinkedIn reviews Development tier requests for an approved use case, verified business email, verified organization and website/domain, and application verification by the associated Page.",
+      "quote": "Verified organization website and domain address",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "A Standard tier request requires completing the access request form and submitting a screen recording of the app.",
+      "quote": "To get access to Standard tier, you'll be required to complete this access request form and submit a screen recording of your app.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "The Standard tier review checks for an approved use case, valid privacy policy, compliance, and a recording that demonstrates core functionality.",
+      "quote": "Screen recording that accurately demonstrates all core functionality as outlined above",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "For Standard tier, demonstrate the complete OAuth flow in the recording for Page Management use cases.",
+      "quote": "Demonstrate an application user approving access to their LinkedIn page data via the complete OAuth flow.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "rejection_reasons",
+      "text": "Access requests may be rejected if required preparatory tasks are not completed.",
+      "quote": "Any failure to complete the above tasks may result in your access request being rejected.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "rejection_reasons",
+      "text": "After rejection, the applicant must create a new app and submit a new Development tier request; the existing app cannot reapply.",
+      "quote": "You won't be able to re-apply for Development tier access with your existing app.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "review_timeline",
+      "text": "Lite tier reviews typically complete within a week.",
+      "quote": "Lite tier uses the same APIs and implementation as Development tier, and reviews typically complete within a week.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S3",
+      "topic": "scopes",
+      "text": "The guide recommends requesting all required OAuth scopes in one authorization request.",
+      "quote": "To provide the best user experience and avoid multiple authorization prompts, request all required OAuth scopes in a single authorization request.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "scopes",
+      "text": "The basic profile information scope is available in all tiers.",
+      "quote": "Basic profile information (name, email, profile URL, picture)",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "scopes",
+      "text": "The `r_verify_details` scope is available only in the Plus tier.",
+      "quote": "`r_verify_details` | Detailed verification status and metadata | `/verificationReport` | Plus only",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S3",
+      "topic": "other",
+      "text": "The guide recommends generating a unique, cryptographically secure state value for each authorization request.",
+      "quote": "Generate a unique, cryptographically secure `state` value for each authorization request",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "tokens",
+      "text": "The guide requires securely storing OAuth access tokens and refresh tokens with encryption.",
+      "quote": "you must securely store OAuth access tokens and refresh tokens with encryption.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "Requests related to Developer Product management undergo an approval review process.",
+      "quote": "Requests related to Developer Product management undergo an approval review process.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The review status may indicate that LinkedIn is reviewing access request form responses.",
+      "quote": "We are reviewing your access request form responses.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The review status may indicate that LinkedIn is verifying whether the organization meets access requirements.",
+      "quote": "We are verifying whether your organization meets our access requirements.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "App review includes review of the developer application and screencast.",
+      "quote": "We are reviewing your developer application and screencast.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S5",
+      "topic": "prerequisite",
+      "text": "Certain functionality and products require an app to be associated with a LinkedIn Page.",
+      "quote": "For certain functionality and products, you’re required to associate your app with a LinkedIn Page.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S5",
+      "topic": "admin_approval",
+      "text": "The selected Page’s super admin approves or denies the request to associate the app with that Page.",
+      "quote": "Your page super admin is responsible for approving or denying the request to associate an app with a LinkedIn Page.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S5",
+      "topic": "other",
+      "text": "Apps remain permanently associated with the selected LinkedIn Page and cannot be transferred.",
+      "quote": "Apps are permanently associated with a specific LinkedIn Page and cannot be transferred to another page.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S6",
+      "topic": "rate_limits",
+      "text": "API requests are limited by the maximum number of calls allowed in a 24-hour period, and limits reset daily at midnight UTC.",
+      "quote": "Rate limits specify the maximum number of API calls that can be made in a 24 hour period. These limits reset at midnight [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) every day.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S6",
+      "topic": "rate_limits",
+      "text": "Rate limits vary by API endpoint, are not published in documentation, and can be viewed in the app's Developer Portal Analytics tab.",
+      "quote": "Your application's daily rate limit varies based on which API endpoint you are using. Standard rate limits are not published in documentation. You can look up the rate limit of any endpoint your app has access to through the [Developer Portal](https://www.linkedin.com/developers/apps).",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S7",
+      "topic": "create_app",
+      "text": "Create an application in the LinkedIn Developer Portal, then request access to API products from its Products tab.",
+      "quote": "To access LinkedIn APIs, log in to the LinkedIn Developer Portal with your LinkedIn credentials and create an application.",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S7",
+      "topic": "review_required",
+      "text": "Approval requirements vary by business line; some API products allow immediate access, while others require vetting and use-case review.",
+      "quote": "Some allow immediate access without approval; others require a vetting process and use-case review before access can be granted.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S7",
+      "topic": "pre_approval_limits",
+      "text": "For LinkedIn Marketing APIs, Development tier access supports building and testing with limited capabilities; Standard tier provides full production functionality and broader usage.",
+      "quote": "Development tier access lets you build and test your integration with limited capabilities. Once your integration meets the business line requirements, you can request standard tier access for full production functionality and broader API usage.",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S7",
+      "topic": "review_required",
+      "text": "Access depends on the intended use case and compliance with business-line requirements, and LinkedIn can review applications and decide whether to approve access.",
+      "quote": "Access to LinkedIn APIs is granted based on the intended use case and compliance with LinkedIn business line requirements. LinkedIn reserves the right to review applications and approve API access at its discretion.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S7",
+      "topic": "scopes",
+      "text": "The page directs developers to a separate resource for OAuth permissions and partner programs available by business line.",
+      "quote": "For the full list of OAuth permissions and partner programs available per business line, refer to [Getting access to LinkedIn APIs](authentication/getting-access).",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S7",
+      "topic": "review_steps",
+      "text": "For API products requiring company and use-case vetting, a survey is generated and made available in the Developer Portal.",
+      "quote": "When you apply for API products that require vetting of your company and use case, a survey is automatically generated and made available in the [Developer Portal](https://developer.linkedin.com/).",
+      "verified": true
+    },
+    {
+      "id": "F53",
+      "sourceId": "S7",
+      "topic": "review_steps",
+      "text": "The vetting survey must be completed within 21 days after it is triggered.",
+      "quote": "You must complete this survey within 21 days from the date it is triggered.",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S7",
+      "topic": "review_steps",
+      "text": "Reviewers may contact the registered business email to request additional documentation, which may delay the final decision.",
+      "quote": "If additional information is required, the review team reaches out on your registered business email to request further documentation. Such follow-ups may result in a slight delay in the final decision.",
+      "verified": true
+    },
+    {
+      "id": "F55",
+      "sourceId": "S7",
+      "topic": "review_steps",
+      "text": "If the survey is not submitted within 21 days, the request is marked incomplete and the application may be closed.",
+      "quote": "If the survey is not submitted within the 21-day timeframe, your request is marked as incomplete and the application may be closed.",
+      "verified": true
+    },
+    {
+      "id": "F57",
+      "sourceId": "S7",
+      "topic": "review_timeline",
+      "text": "The Ads API Development-to-Standard tier review can take up to 30 business days.",
+      "quote": "The review process can take up to 30 business days due to the high volume of requests.",
+      "verified": true
+    },
+    {
+      "id": "F58",
+      "sourceId": "S7",
+      "topic": "pre_approval_limits",
+      "text": "For the Ads API, a Development-to-Standard upgrade is only needed to create Ads for more than five Ad Accounts using POST.",
+      "quote": "The tier upgrade from Development to Standard is only needed to create Ads for more than 5 Ad Accounts using the POST method.",
+      "verified": true
+    },
+    {
+      "id": "F59",
+      "sourceId": "S8",
+      "topic": "scopes",
+      "text": "Posting as the member needs the w_member_social scope.",
+      "quote": "make sure to request the `w_member_social` scope!",
+      "verified": true
+    },
+    {
+      "id": "F60",
+      "sourceId": "S8",
+      "topic": "create_app",
+      "text": "Adding the Share on LinkedIn product in the Developer Portal grants the posting permission.",
+      "quote": "add the Share on LinkedIn product which will grant you",
+      "verified": true
+    },
+    {
+      "id": "F61",
+      "sourceId": "S9",
+      "topic": "pre_approval_limits",
+      "text": "Development tier is limited to 500 calls per app and 100 per member a day.",
+      "quote": "500 API calls for an app for 24 hrs. 100 API calls per member of an App for 24 hrs",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "linkedin",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "openid",
+      "profile",
+      "w_member_social",
+      "email"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/linkedin",
+    "checkedOn": "2026-12-04"
+  }
+}

@@ -1,0 +1,883 @@
+{
+  "schemaVersion": 1,
+  "slug": "webflow",
+  "name": "Webflow",
+  "provider": "Webflow",
+  "website": "https://webflow.com",
+  "category": "Commerce",
+  "composioToolkit": "webflow",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Create a Data Client app, configure its redirect URI and scopes, and use OAuth 2.0 to let users authorize access. External users need the app to be approved and published in the Marketplace to install it; Webflow aims to decide within 10 business days, though its review guidance says the process may take 3–4 weeks.",
+  "assumes": "This guide assumes an agent or SaaS product that reads and writes data in Webflow accounts outside the developer's Workspace.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F10",
+      "F27",
+      "F30",
+      "F38"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F15"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": true,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F28",
+      "F36",
+      "F57"
+    ],
+    "wait": {
+      "minBusinessDays": 10,
+      "maxBusinessDays": 20,
+      "note": "Webflow aims to send a decision within 10 business days; its review guidance also says the process may take 3–4 weeks.",
+      "facts": [
+        "F30",
+        "F38"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Have a Webflow account and a Workspace where you are an admin. App Development is available on Team and Enterprise plans; the account must be email-verified and have two-factor authentication enabled.",
+        "facts": [
+          "F2",
+          "F3",
+          "F4",
+          "F5"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "New apps are available to users in the app's Workspace. External users can test the app before submission, and testing access can be used with users outside that Workspace before publication.",
+      "facts": [
+        "F6",
+        "F7",
+        "F55",
+        "F56"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Prepare a working demo",
+          "detail": "Make sure reviewers can access every submitted feature, including paid or gated features. Prepare a private video showing the working OAuth approval and denial flows and the Webflow integration.",
+          "link": "https://developers.webflow.com/apps/docs/marketplace-guidelines",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F28",
+            "F29",
+            "F36",
+            "F57",
+            "F60"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Prepare reviewer instructions",
+          "detail": "Write detailed testing instructions. Provide free trials, test accounts, and credentials if needed so reviewers can test the features.",
+          "link": "https://developers.webflow.com/docs/app-review-guidelines",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F37",
+            "F60"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Open App Development",
+          "detail": "Log in, choose a Workspace, and open App Development from that Workspace's Integrations settings. Only Workspace admins can create apps and change app settings.",
+          "link": "https://developers.webflow.com/data/docs/register-an-app",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F1",
+            "F3",
+            "F64"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Create a Data Client app",
+          "detail": "Create an app with the Data Client building block. The OAuth tutorial requires the app's client ID and client secret; find the client ID in the dashboard and have a Workspace admin retrieve the secret.",
+          "link": "https://developers.webflow.com/data/reference/oauth-app",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F12",
+            "F13",
+            "F14"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Set the redirect URI",
+          "detail": "Enter a valid HTTPS URI that returns users to your app after authorization. It must exactly match the URI used in the app settings.",
+          "link": "https://developers.webflow.com/data/docs/register-an-app",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F8",
+            "F17",
+            "F24",
+            "F66"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Select necessary scopes",
+          "detail": "Select the API scopes your app needs. Request every scope the functionality relies on, remove configured scopes you do not use, and ensure each requested scope is necessary for declared functionality and used by a documented API endpoint.",
+          "link": "https://developers.webflow.com/apps/docs/marketplace-guidelines",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F9",
+            "F19",
+            "F25",
+            "F67"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Secure tokens server-side",
+          "detail": "Keep OAuth tokens in secure server-side storage and do not expose them in client-side code. Make API calls from your app's backend to protect sensitive information.",
+          "link": "https://developers.webflow.com/apps/docs/marketplace-guidelines",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F21",
+            "F26",
+            "F41"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Test OAuth end to end",
+          "detail": "Test both approval and denial flows. Check that the redirect URI matches the app settings and that the authorization URL requests only configured scopes.",
+          "link": "https://developers.webflow.com/data/reference/oauth-app",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F17",
+            "F18",
+            "F36",
+            "F57",
+            "F59"
+          ]
+        },
+        {
+          "id": "s9",
+          "title": "Check the installation link",
+          "detail": "Confirm the install URL starts a valid install and requests only scopes selected in the submission form. Users can review permissions and authorize access to specific Sites or a Workspace.",
+          "link": "https://developers.webflow.com/v2.0.0/data/docs/submitting-your-app",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F15",
+            "F58",
+            "F59"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s10",
+          "title": "Submit the app for review",
+          "detail": "Submit through Webflow's App submission form. Include the private demo video and testing information so reviewers can access and test all features.",
+          "link": "https://developers.webflow.com/apps/docs/marketplace-guidelines",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F22",
+            "F28",
+            "F29",
+            "F35",
+            "F37",
+            "F53",
+            "F60"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s11",
+          "title": "Wait for the review decision",
+          "detail": "Webflow aims to send a decision within 10 business days. Its review guidance also says the process may take 3–4 weeks.",
+          "link": "https://developers.webflow.com/docs/app-review-guidelines",
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F30",
+            "F38"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s12",
+          "title": "Fix requested changes",
+          "detail": "If Webflow requests changes, fix every item, retest the app end to end, and resubmit.",
+          "link": "https://developers.webflow.com/v2.0.0/data/docs/submitting-your-app",
+          "minutes": {
+            "min": 30,
+            "max": 180
+          },
+          "facts": [
+            "F62"
+          ]
+        },
+        {
+          "id": "s13",
+          "title": "Publish for external users",
+          "detail": "After approval and publication in the Marketplace, external users can install the app. After approval, the app is listed publicly on the Marketplace Apps home page.",
+          "link": "https://developers.webflow.com/data/docs/register-an-app",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F10",
+            "F43"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Submit a private demo video. For a Data Client app, show OAuth approval and denial flows and demonstrate the Webflow integration.",
+      "facts": [
+        "F28",
+        "F36",
+        "F57"
+      ]
+    },
+    {
+      "text": "Give reviewers access to all features, including paid or gated features, and provide detailed testing instructions and any needed trials, test accounts, or credentials.",
+      "facts": [
+        "F29",
+        "F37",
+        "F60"
+      ]
+    },
+    {
+      "text": "The submission form checks that the install URL requests only selected scopes and starts a valid install.",
+      "facts": [
+        "F58"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Missing app permissions",
+      "symptom": "Authorization fails when the install or OAuth URL requests scopes beyond those configured in app settings.",
+      "fix": "Align the URL's requested scopes with the app settings and select only scopes needed by the app.",
+      "contact": null,
+      "facts": [
+        "F18",
+        "F19"
+      ]
+    },
+    {
+      "title": "Redirect URI mismatch",
+      "symptom": "The OAuth redirect URI does not match the URI registered in app settings.",
+      "fix": "Make the URI used by the OAuth flow exactly match the registered URI.",
+      "contact": null,
+      "facts": [
+        "F17",
+        "F24"
+      ]
+    },
+    {
+      "title": "Review changes requested",
+      "symptom": "Webflow requests changes before approving the submission.",
+      "fix": "Fix every requested item, retest end to end, and resubmit.",
+      "contact": "https://developers.webflow.com/v2.0.0/data/docs/submitting-your-app",
+      "facts": [
+        "F62"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Workspace-only use",
+      "when": "The app is used only by users in its own Workspace.",
+      "difference": "New apps are available to users in the app's Workspace; external users need approval and publication to install.",
+      "facts": [
+        "F6",
+        "F10"
+      ]
+    },
+    {
+      "label": "External user testing",
+      "when": "You want users outside the registering Workspace to test before publication.",
+      "difference": "Testing access can be used before publication; it is separate from creating a private app.",
+      "facts": [
+        "F55",
+        "F56"
+      ]
+    },
+    {
+      "label": "Add scopes after publication",
+      "when": "A published app needs additional scopes.",
+      "difference": "Submit an App Update and include the new scopes in the form.",
+      "facts": [
+        "F11"
+      ]
+    },
+    {
+      "label": "EU Workspace",
+      "when": "The app is for an EU Workspace.",
+      "difference": "Register from a Workspace on eu.webflow.com; the app receives a separate client ID and client secret and uses EU hosts.",
+      "facts": [
+        "F50",
+        "F51"
+      ]
+    },
+    {
+      "label": "Higher API rate needs",
+      "when": "The integration needs a higher rate limit.",
+      "difference": "Rate limits vary by site subscription plan; Webflow suggests exploring enterprise options to request increased access.",
+      "facts": [
+        "F44",
+        "F49"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Review questions",
+      "url": "https://developers.webflow.com/apps/docs/marketplace-guidelines"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.webflow.com/data/docs/register-an-app",
+      "title": "Register an App",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.webflow.com/data/reference/oauth-app",
+      "title": "OAuth",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.webflow.com/apps/docs/marketplace-guidelines",
+      "title": "Marketplace Guidelines",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.webflow.com/docs/app-review-guidelines",
+      "title": "Introducing Your App to the Marketplace",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://developers.webflow.com/reference/rate-limits",
+      "title": "Rate Limits",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.webflow.com/home/changelog/2026/11/17",
+      "title": "New: EU Hosting docs for developers",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://developers.webflow.com/v2.0.0/data/docs/submitting-your-app",
+      "title": "Submitting Your App to the Webflow Marketplace | Webflow Developer Documentation",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://docs.developers.webflow.com/docs/app-registration-and-installation",
+      "title": "App registration and installation",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Create an app from the Workspace settings under Apps & Integrations, in the App Development section.",
+      "quote": "From the **Settings** menu on the left sidebar, select the **Apps & Integrations** tab. Go to the **App Development** section and click **Create an App**.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Creating apps requires a Webflow account and a Workspace where the user has Admin permissions.",
+      "quote": "A Webflow account. A Webflow Workspace with Admin permissions.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "admin_approval",
+      "text": "Only Workspace admins can create apps, view client secrets, upload bundles, and modify app settings.",
+      "quote": "Only Workspace admins can create Apps, view client secrets, upload bundles, and modify App settings.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "The page says app development is available on Team and Enterprise plans.",
+      "quote": "Your Webflow plan supports app development (available on Team and Enterprise plans)",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "The page says the account must be verified via email and have 2-factor authentication enabled to access App Development.",
+      "quote": "Your account has been verified via email and has 2-factor authentication enabled",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "pre_approval_limits",
+      "text": "New apps are available only to users in the app's Workspace until the app is approved and published in the Webflow Marketplace.",
+      "quote": "New Apps are available only to users in your App's Workspace. By default, external users can't install your App until it's approved and published in the Webflow Marketplace.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "pre_approval_limits",
+      "text": "External users can test the app before it is submitted for review.",
+      "quote": "You can test your App with external users before submitting for review.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "A Data Client app must be configured with a valid HTTPS redirect URI, and the URI can be modified later.",
+      "quote": "Enter a valid HTTPS URL to direct users to after they authorize your App for their site.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "A Data Client app must select the API permission scopes it needs.",
+      "quote": "Choose the specific API permissions that your App needs. Each scope grants access to different Webflow resources such as sites, collections, and assets.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "An app must be approved and published in the Webflow Marketplace before external users can install it.",
+      "quote": "External users can't install your app until it's approved and published in the Webflow Marketplace.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "To add new scopes to a published app, submit an App Update and include the new scopes in the form.",
+      "quote": "go to the App submission form as described in [Submitting Your App to the Webflow Marketplace](/apps/docs/marketplace/submitting-your-app), set the submission type to **App Update**, and include the new scopes in the form.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "The OAuth tutorial requires a Webflow App created with the Data Client building block and the app’s client ID and client secret.",
+      "quote": "A Webflow App created with the \"Data Client\" building block. [Learn more here](https://developers.webflow.com/data/docs/getting-started-apps)",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "Only workspace administrators can view a client secret; a non-administrator should contact one to obtain it.",
+      "quote": "Only workspace administrators are authorized to view a client secret. If you're not a site administrator, please contact one to get the secret for you.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "The app’s client ID can be found in the dashboard.",
+      "quote": "Unique ID for your application. Can be found in the dashboard.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Users can review requested permissions and authorize access to specific Webflow Sites or a Workspace.",
+      "quote": "Here, they can review the permissions your App is requesting and authorize access to specific Webflow Sites or a Workspace.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The redirect URI must match the one used in the app settings.",
+      "quote": "The URI to redirect the user once they've granted authorization. This must match what's used in your App settings.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Authorization fails if the installation or OAuth URL requests scopes beyond those configured in the app settings.",
+      "quote": "At authorization time, Webflow only validates that the Install/OAuth URL doesn't request scopes beyond those configured in your app settings — if it does, authorization fails with an error.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The authorization URL should request every scope the app functionality relies on, and configured unused scopes should be removed.",
+      "quote": "Verify that your authorization URL requests every scope your app's functionality relies on, and remove configured scopes your app doesn't use.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "The page advises storing access tokens securely in a database or environment variables for production.",
+      "quote": "You should store the access token securely in a database or environment variables.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S3",
+      "topic": "create_app",
+      "text": "Prospective Apps must be submitted through Webflow’s App submission form.",
+      "quote": "All prospective Apps must be submitted through our Webflow[ App submission form](https://developers.webflow.com/submit).",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S3",
+      "topic": "redirect_uri",
+      "text": "The OAuth redirect URI must exactly match the URI registered in the App settings.",
+      "quote": "The redirect URI used in your OAuth flow must exactly match the redirect URI registered in your App's settings.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S3",
+      "topic": "scopes",
+      "text": "Every requested OAuth scope must be necessary for declared functionality and used by a documented API endpoint.",
+      "quote": "Every scope you request must be required for your App's declared functionality and invoked by a documented API endpoint your App calls.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S3",
+      "topic": "tokens",
+      "text": "OAuth tokens must be kept in secure server-side storage and not exposed in client-side code.",
+      "quote": "Store OAuth tokens in secure, server-side storage — an encrypted database or secrets manager.",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "An App must undergo review before it can be listed in the Webflow Marketplace.",
+      "quote": "Before an App can be listed in the [Webflow Marketplace](https://webflow.com/apps), it must go through our thorough review process.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Every submission must include a private demo video, and Data Client videos must show OAuth approval and denial flows.",
+      "quote": "If your App uses a Data Client, the video must also demonstrate a working OAuth flow for users approving and denying the request, and describe in detail your deep integration with Webflow.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Reviewers need access to all submitted features, including paid or gated features.",
+      "quote": "If your App has accounts, paid tiers, or gated features, give reviewers access to everything you submit: a review account, a full-featured demo mode, or the credentials and sample data we need.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "Webflow aims to send a review decision within 10 business days.",
+      "quote": "We'll email you to confirm we received your submission, and we aim to send a decision within 10 business days.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "App submissions are made using Webflow’s submission form.",
+      "quote": "Please submit your app using this form.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The demo video should show a working OAuth flow for approving and denying requests and demonstrate the Webflow integration.",
+      "quote": "Include a demo video demonstrating a working OAuth flow for users approving and denying the request, as well as detailing and displaying your deep integration with Webflow.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "Reviewers ask for detailed testing instructions and, if needed, free trials, test accounts, and credentials.",
+      "quote": "Help us review your app by providing detailed testing instructions, as well as free trials, test accounts, and credentials if needed.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "The review process may take 3–4 weeks.",
+      "quote": "The review process may take 3-4 weeks, allowing our team to thoroughly evaluate your app, provide feedback, and offer time for you to make necessary changes before final publication.",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "The page recommends making API calls to Webflow from the app’s backend to protect sensitive information and support a secure, stable experience.",
+      "quote": "As you develop your app, remember to make API calls to Webflow from your backend. This approach helps protect sensitive information and ensures a more secure and stable experience for users.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "After approval, the app will be listed publicly on the Marketplace Apps home page.",
+      "quote": "After approval, your app will be listed publicly on our Marketplace Apps home page.",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S5",
+      "topic": "rate_limits",
+      "text": "Webflow's Data API rate limits vary based on the site subscription plan.",
+      "quote": "These limits vary based on your site subscription plan and are essential for maintaining the stability of the services.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S5",
+      "topic": "rate_limits",
+      "text": "The page suggests exploring enterprise options to request increased access for an app or integration requiring a higher limit.",
+      "quote": "If your App or integration requires a higher limit, consider exploring the enterprise options to request increased access.",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S7",
+      "topic": "create_app",
+      "text": "An OAuth app for an EU workspace must be registered from a workspace on eu.webflow.com and receives a separate client ID and client secret.",
+      "quote": "Register your app from a workspace on `eu.webflow.com` to get a separate client ID and client secret.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S7",
+      "topic": "other",
+      "text": "The OAuth flow for an EU app uses the EU hosts.",
+      "quote": "Then run the [OAuth flow](/data/reference/oauth-app) with the EU hosts.",
+      "verified": true
+    },
+    {
+      "id": "F53",
+      "sourceId": "S8",
+      "topic": "create_app",
+      "text": "Submit the app for review using the Webflow App submission form.",
+      "quote": "Submit for review, using the Webflow App submission form",
+      "verified": true
+    },
+    {
+      "id": "F55",
+      "sourceId": "S8",
+      "topic": "pre_approval_limits",
+      "text": "Testing access can let approved users test the app before broader distribution and is separate from creating a private app.",
+      "quote": "Testing access lets you validate your app with approved users before broader distribution, and it's separate from creating a private app.",
+      "verified": true
+    },
+    {
+      "id": "F56",
+      "sourceId": "S8",
+      "topic": "pre_approval_limits",
+      "text": "The user testing process is available to test the app with users outside the workspace where it is registered before publication.",
+      "quote": "To test your app with users outside of the workspace where it's registered before publication, use the user testing process",
+      "verified": true
+    },
+    {
+      "id": "F57",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "Data Client apps must demonstrate a working OAuth flow for users approving and denying the request in the demo video.",
+      "quote": "If your app uses a Data Client, the video must also demonstrate a working OAuth flow for users approving and denying the request, and describe your integration with Webflow in detail.",
+      "verified": true
+    },
+    {
+      "id": "F58",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "The app submission form checks that an install URL requests only scopes selected in the form and starts a valid install.",
+      "quote": "At submit, the form also checks that the URL is reachable and starts a valid install.",
+      "verified": true
+    },
+    {
+      "id": "F59",
+      "sourceId": "S8",
+      "topic": "scopes",
+      "text": "At install time, Webflow rejects an Install URL that requests scopes beyond those configured in app settings.",
+      "quote": "At install time, Webflow only validates that the Install URL doesn't request scopes beyond those configured in your app settings — if it does, installation fails with an error.",
+      "verified": true
+    },
+    {
+      "id": "F60",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "The app must provide Webflow with complete access to test all features during review.",
+      "quote": "To enable a thorough review of your app, you must provide Webflow with complete access to test all features.",
+      "verified": true
+    },
+    {
+      "id": "F62",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "If changes are requested, fix every item, retest the app end to end, and resubmit.",
+      "quote": "If we request changes, fix every item, retest your App end to end, and resubmit.",
+      "verified": true
+    },
+    {
+      "id": "F64",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "To create an app, log in to Webflow, choose a Workspace, and open App Development in that Workspace’s Integrations settings.",
+      "quote": "Within your Workspace's Settings page, select the Integrations Tab and scroll to the \"App Development\" section.",
+      "verified": true
+    },
+    {
+      "id": "F66",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "For Data Client capabilities, provide a URI that takes users back to your app after authorization and installation.",
+      "quote": "Include a **URI** that will guide users back to your App after they've authorized the App with Webflow and installed it to their Workspace and/or Site.",
+      "verified": true
+    },
+    {
+      "id": "F67",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "For Data Client capabilities, select the scopes the app needs to function.",
+      "quote": "Select the **required scopes** your app needs to function.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "webflow",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "assets:read",
+      "assets:write",
+      "authorized_user:read",
+      "cms:read",
+      "cms:write",
+      "custom_code:read",
+      "custom_code:write",
+      "forms:read",
+      "forms:write",
+      "pages:read",
+      "pages:write",
+      "sites:read",
+      "sites:write"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

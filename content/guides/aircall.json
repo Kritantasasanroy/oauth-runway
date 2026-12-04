@@ -1,0 +1,846 @@
+{
+  "schemaVersion": 1,
+  "slug": "aircall",
+  "name": "Aircall",
+  "provider": "Aircall",
+  "website": "https://aircall.io",
+  "category": "Chat & meetings",
+  "composioToolkit": "aircall",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "For a multi-customer public app, first join Aircall’s Technology Partner Program and submit an integration plan; Aircall then provides separate development and production OAuth apps. Partner applications are reviewed within about five business days, with demo and asset review taking one to five business days and publication following in three to five business days.",
+  "assumes": "This guide assumes a public app that uses OAuth so customers can connect their own Aircall accounts.",
+  "approval": {
+    "gate": "partner_program",
+    "gateFacts": [
+      "F1",
+      "F27",
+      "F39",
+      "F69",
+      "F70"
+    ],
+    "admin": "always",
+    "adminFacts": [
+      "F19",
+      "F51",
+      "F52"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": true,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F35"
+    ],
+    "wait": {
+      "minBusinessDays": 5,
+      "maxBusinessDays": 5,
+      "note": "Aircall says it will review the technology partner application and respond within five business days.",
+      "facts": [
+        "F34",
+        "F44"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Have a finished, live product, a company website, and an active customer base before applying to publish a public app.",
+        "facts": [
+          "F28",
+          "F40",
+          "F41",
+          "F57"
+        ]
+      },
+      {
+        "text": "Be approved as an Aircall Technology Partner before building a public app.",
+        "facts": [
+          "F1",
+          "F39",
+          "F69"
+        ]
+      },
+      {
+        "text": "After partner approval, submit an integration plan.",
+        "facts": [
+          "F2",
+          "F3",
+          "F58"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "After publication, the app can be visible in the Aircall Dashboard, but it is not listed in the public Marketplace until it has 10 customers.",
+      "facts": [
+        "F14",
+        "F37"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Prepare the partner application",
+          "detail": "Confirm that your product is live and established, that you have a company website, and that you have active customers. Meeting these requirements does not guarantee approval.",
+          "link": "https://developer.aircall.io/docs/how-to-publish-an-app",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F40",
+            "F41",
+            "F42"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Prepare public HTTPS endpoints",
+          "detail": "Prepare an install URI and a redirect URI that use HTTPS. Localhost redirect URIs are unsupported; use a tunneling service during development.",
+          "link": "https://developer.aircall.io/docs/oauth",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F18",
+            "F20",
+            "F30"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Apply as a technology partner",
+          "detail": "Start in the Developer Portal and submit the technology partner application. If approved, Aircall provides instructions for the Build & Launch phase.",
+          "link": "https://developer.aircall.io/docs/how-to-publish-an-app",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F26",
+            "F43",
+            "F45"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Submit an integration plan",
+          "detail": "After partner approval, respond to Aircall’s request with a brief description of the product, business goals, and main features.",
+          "link": "https://developer.aircall.io/docs/launch-process",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F2",
+            "F3",
+            "F58"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Obtain OAuth applications",
+          "detail": "Use the Start building flow to request OAuth credentials. After the integration plan is reviewed, Aircall sets up separate development and production OAuth applications.",
+          "link": "https://developers.aircall.io/build",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F4",
+            "F6",
+            "F48"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Register redirect URLs",
+          "detail": "Provide the install and redirect URLs for the OAuth applications. Each development and production app supports up to five redirect URLs, which can support a multi-tenant app.",
+          "link": "https://developer.aircall.io/docs/oauth",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F7",
+            "F8",
+            "F29",
+            "F49",
+            "F59"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Test the OAuth installation",
+          "detail": "Test with a public HTTPS install URI and registered redirect URI. An Aircall Admin must approve and install the app; the OAuth flow grants an account-level token for that Aircall company.",
+          "link": "https://developer.aircall.io/docs/oauth",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F19",
+            "F20",
+            "F24",
+            "F31",
+            "F52"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Prepare review materials",
+          "detail": "Prepare a 5–10 minute demo explaining installation, what the integration does, and its value to mutual customers. Provide at least two help center articles, an SVG logo using Aircall’s template, and three to five screenshots.",
+          "link": "https://developer.aircall.io/docs/launch-process",
+          "minutes": {
+            "min": 120,
+            "max": 360
+          },
+          "facts": [
+            "F12",
+            "F13",
+            "F35"
+          ]
+        },
+        {
+          "id": "s9",
+          "title": "Submit the public app",
+          "detail": "Submit the application through the technology partner form to apply to publish the public app.",
+          "link": "https://aircall.io/blog/tech/ai-ecosystem-developer-guide",
+          "minutes": {
+            "min": 20,
+            "max": 45
+          },
+          "facts": [
+            "F33"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s10",
+          "title": "Wait for partner decision",
+          "detail": "Aircall says it will review the technology partner application and respond within five business days.",
+          "link": "https://developer.aircall.io/docs/how-to-publish-an-app",
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F44"
+          ]
+        },
+        {
+          "id": "s11",
+          "title": "Wait for demo and asset review",
+          "detail": "Aircall expects demo and asset review to take one to five business days.",
+          "link": "https://developer.aircall.io/docs/launch-process",
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F10",
+            "F36"
+          ]
+        },
+        {
+          "id": "s12",
+          "title": "Wait for publication",
+          "detail": "Publication follows review and is expected to take three to five business days.",
+          "link": "https://developer.aircall.io/docs/launch-process",
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F11",
+            "F36"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s13",
+          "title": "Publish customer help materials",
+          "detail": "Publish a help-center article and an integration landing page on your website.",
+          "link": "https://developers.aircall.io/build",
+          "minutes": {
+            "min": 60,
+            "max": 180
+          },
+          "facts": [
+            "F83"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "The demo should explain installation, show what the integration does, and explain its value to mutual customers.",
+      "facts": [
+        "F12"
+      ]
+    },
+    {
+      "text": "Provide at least two help center articles: one about installation and one about features and use.",
+      "facts": [
+        "F13"
+      ]
+    },
+    {
+      "text": "Provide a 5–10 minute demo, an SVG logo using Aircall’s template, and three to five screenshots.",
+      "facts": [
+        "F35"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Partner approval required",
+      "symptom": "You cannot move forward with a public app before Aircall approves you as a Technology Partner.",
+      "fix": "Apply through the Developer Portal and wait for Aircall’s decision.",
+      "contact": "https://developer.aircall.io/docs/how-to-publish-an-app",
+      "facts": [
+        "F1",
+        "F26",
+        "F39"
+      ]
+    },
+    {
+      "title": "Localhost redirect rejected",
+      "symptom": "A localhost redirect URI is not supported.",
+      "fix": "Use a fixed public URL or a tunneling service during development.",
+      "contact": "https://developer.aircall.io/docs/oauth",
+      "facts": [
+        "F9",
+        "F30"
+      ]
+    },
+    {
+      "title": "Admin installation required",
+      "symptom": "A non-admin user cannot approve or install the app.",
+      "fix": "Have an Aircall Admin approve and install the app.",
+      "contact": "https://developer.aircall.io/docs/oauth",
+      "facts": [
+        "F19",
+        "F52"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Private single-account app",
+      "when": "The app is only for the developer’s own Aircall account.",
+      "difference": "Basic Auth can be used instead of OAuth, and private single-account apps need no review.",
+      "facts": [
+        "F46",
+        "F61"
+      ]
+    },
+    {
+      "label": "Marketplace listing",
+      "when": "The app is published and has reached 10 customers.",
+      "difference": "The app can be listed in the public Marketplace after the developer requests listing. The stated publication time is three to five business days.",
+      "facts": [
+        "F11",
+        "F14",
+        "F37"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Technology partner and publishing guidance",
+      "url": "https://developer.aircall.io/docs/how-to-publish-an-app"
+    },
+    {
+      "label": "OAuth setup",
+      "url": "https://developer.aircall.io/docs/oauth"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.aircall.io/docs/launch-process",
+      "title": "Build & Launch Integrations with Aircall",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.aircall.io/docs/oauth",
+      "title": "OAuth implementation guide",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://aircall.io/blog/tech/ai-ecosystem-developer-guide",
+      "title": "aircall.io/blog/tech/ai-ecosystem-developer-guide",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.aircall.io/docs/how-to-publish-an-app",
+      "title": "How to publish apps at Aircall",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://developer.aircall.io/api-references",
+      "title": "Aircall for Developers ﹣ API References",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://aircall.io/en-au/blog/tech/ai-ecosystem-developer-guide",
+      "title": "How to build on Aircall's AI ecosystem | Aircall",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://developer.aircall.io/docs/public-vs-private-app",
+      "title": "Public vs Private Apps | Aircall Developer Platform",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.aircall.io/build",
+      "title": "Aircall for Developers ﹣ Build an app with Aircall",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "The developer must be approved as an Aircall Technology Partner before moving forward.",
+      "quote": "Make sure you've been approved as an Aircall Technology Partner before moving forward.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "After approval, Aircall emails the developer to request an integration plan and signal the next step.",
+      "quote": "Once you're approved, we'll email you asking for your integration plan — that email is your signal to move on to the next step.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "The integration plan should briefly describe the product, business goals, and main features.",
+      "quote": "Once you know what you're going to build, send us a short document covering:",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Aircall sets up accounts after reviewing the integration plan.",
+      "quote": "Once we review your plan, we'll move on to setting up your accounts.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Aircall creates two OAuth applications, one for production and one for development.",
+      "quote": "We'll create two OAuth applications for you — one for production and one for development.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "The developer must provide URLs for setting up the OAuth applications.",
+      "quote": "To set them up, we'll need the following URLs from you:",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "Each development and production app can have up to five redirect URLs; multiple URLs are intended for multi-tenant apps.",
+      "quote": "**Redirect URI** Multiple redirect URLs are intended for multi-tenant apps e.g.: [www.apac.myapp.com](http://www.apac.myapp.com), [www.us.myapp.com](http://www.us.myapp.com)... | Up to 5 | Up to 5 |",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "Localhost redirect URIs are unsupported; development requires a fixed public URL.",
+      "quote": "Localhost URIs are not supported. If you don't have a live server yet, use a tunneling service like ngrok or serveo.net to get a fixed public URL during development.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "review_timeline",
+      "text": "Aircall expects demo and assets review to take one to five business days.",
+      "quote": "| Demo & Assets reviewed by Aircall | 1 to 5 Business Days |",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S1",
+      "topic": "review_timeline",
+      "text": "Publication is expected to take three to five business days.",
+      "quote": "| Publication | 3 to 5 Business Days |",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "The submitted demo must explain installation, show what the integration does, and explain its value to mutual customers.",
+      "quote": "Must explain how to install the integration",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "The submission requires at least two help center articles: one on installation and one on features and use.",
+      "quote": "**Help center articles** At least two articles on your help center: one explaining how to install the integration, and one covering the main features and how to use them.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S1",
+      "topic": "pre_approval_limits",
+      "text": "After publication, the app is visible in the Dashboard but is not listed in the public Marketplace until it has ten customers.",
+      "quote": "Until you reach 10 customers using the integration, your app will be live in the Dashboard but not yet listed in the public Aircall Marketplace.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "The developer needs a web server with public HTTPS endpoints for the install and redirect URIs.",
+      "quote": "A web server with two public HTTPS endpoints ready: one for your install_uri and one for your redirect_uri.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "Only Aircall Admin users can approve and install the app.",
+      "quote": "Only Admin users can approve — if a non-admin clicks the install link, they'll be redirected away.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "Both the install URI and redirect URI must use HTTPS.",
+      "quote": "Both URIs must use HTTPS — update your server and re-register the URIs with Aircall",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "The access token is scoped to a single Aircall company.",
+      "quote": "The access_token is permanent and scoped to a single Aircall company.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S3",
+      "topic": "create_app",
+      "text": "Start in the Developer Portal and apply as a technology partner.",
+      "quote": "Everything begins in the Developer Portal, and the fastest path is to plan while your partner application is under review",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S3",
+      "topic": "other",
+      "text": "Public apps are designed for multiple Aircall customers, use OAuth, and go through review.",
+      "quote": "A public app is designed for many Aircall customers, uses OAuth, and goes through review.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "To publish a public app, you need a finished live product, a company website, and existing customers using it.",
+      "quote": "To be eligible to publish a public app, you need a finished, live product with a company website, and an existing customer base using it.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S3",
+      "topic": "create_app",
+      "text": "After credentials are issued, the developer receives separate development and production OAuth applications, each supporting up to five redirect URIs.",
+      "quote": "You also receive two OAuth applications, one for development and one for production, with support for up to five redirect URIs each.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S3",
+      "topic": "redirect_uri",
+      "text": "Localhost redirect URIs are not supported; use a tunneling service during development.",
+      "quote": "One practical note that saves time: localhost URIs aren’t supported, so use a tunneling service such as ngrok while you develop.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S3",
+      "topic": "tokens",
+      "text": "An admin install grants one account-level access token for the entire account.",
+      "quote": "An admin install grants a single account-level access token for the whole account.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "To apply to publish a public app, submit the application through the technology partner form.",
+      "quote": "You apply through the technology partner form, and applications are reviewed within about five business days.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "Technology partner applications are reviewed within about five business days.",
+      "quote": "You apply through the technology partner form, and applications are reviewed within about five business days.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Prepare a 5–10 minute demo, at least two help center articles, an SVG logo using Aircall’s template, and three to five screenshots.",
+      "quote": "When you’re ready to list, prepare four assets: a 5-10 minute demo that walks through the integration; at least two help center articles covering installation and your main features; a logo in SVG format using Aircall's template; and 3-5 screenshots that show the value of the integration.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "Demo and asset review takes one to five business days, and publication follows in three to five business days.",
+      "quote": "You submit these through the official form, then demo and asset review takes one to five business days, and publication follows in three to five.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S3",
+      "topic": "pre_approval_limits",
+      "text": "New apps remain in the Aircall Dashboard until they reach 10 customers; after that, developers can request public marketplace listing by email.",
+      "quote": "There’s one more milestone worth planning for: new apps live in the Aircall Dashboard until they reach 10 customers. Once you cross that mark, you email Aircall to get listed in the public marketplace, and your developer account becomes permanent.",
+      "verified": true
+    },
+    {
+      "id": "F39",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "You must be approved as an Aircall Technology Partner before building a public app.",
+      "quote": "Before you start building a public app, you need to be approved as an Aircall Technology Partner.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "Eligible products must be live and established and have a company website.",
+      "quote": "Finished product — you must have a live, established product with a company website we can visit",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "Eligible products must have an active customer base.",
+      "quote": "Existing customers — you must have an active customer base using your product",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "Meeting the eligibility requirements does not guarantee approval; Aircall may decline applications at its discretion.",
+      "quote": "Meeting these requirements doesn't guarantee approval. We aim to keep an open and diverse ecosystem but reserve the right to decline applications at our discretion.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "Applicants who meet the requirements should fill in the partner application form.",
+      "quote": "If you meet the requirements above, fill in the partner application form.",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "Aircall says it will review the application and respond within five business days.",
+      "quote": "We'll review your application and get back to you within 5 business days.",
+      "verified": true
+    },
+    {
+      "id": "F45",
+      "sourceId": "S4",
+      "topic": "create_app",
+      "text": "If approved, applicants receive instructions for the Build & Launch phase, including setup of a developer account and OAuth credentials.",
+      "quote": "If you are approved, you'll receive instructions to move on to the Build & Launch phase, where we'll set up your developer account, OAuth credentials, and everything else you need to start building.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S5",
+      "topic": "prerequisite",
+      "text": "Apps for companies using Aircall should use OAuth; Basic Auth is for building only for the developer’s own Aircall account.",
+      "quote": "If you want to build an App for companies using Aircall - this is mainly the case for Technology Partners - please use the OAuth flow.",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S5",
+      "topic": "create_app",
+      "text": "To obtain OAuth client credentials, developers should use the Start building button and complete the form.",
+      "quote": "Click the start building button on top of the page and fill in the form. We will get back to you shortly.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S5",
+      "topic": "redirect_uri",
+      "text": "The signup asks for an install URI and a redirect URI, which should be prepared beforehand.",
+      "quote": "When signing up, an install_uri and a redirect_uri will be asked, make sure you have them ready.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S5",
+      "topic": "admin_approval",
+      "text": "Only Aircall Admin users can view the authorization window and consent to the requested permissions.",
+      "quote": "Only users who are Admins will be able to see this window, others will be redirected to the Download page.",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S5",
+      "topic": "admin_approval",
+      "text": "Integrations can only be installed by Aircall Admin users.",
+      "quote": "Integrations can only be installed by users who are Admins on Aircall!",
+      "verified": true
+    },
+    {
+      "id": "F57",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "A public app must be a finished, live product with a company website and an existing customer base.",
+      "quote": "To be eligible to publish a public app, you need a finished, live product with a company website, and an existing customer base using it.",
+      "verified": true
+    },
+    {
+      "id": "F58",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "An approved partner application is followed by submission of an integration plan as a shared document.",
+      "quote": "Once your partner application is approved, submit the plan as a shared document such as a Google Doc, Notion page, or PDF.",
+      "verified": true
+    },
+    {
+      "id": "F59",
+      "sourceId": "S6",
+      "topic": "redirect_uri",
+      "text": "Developers receive development and production OAuth applications, each supporting up to five redirect URIs.",
+      "quote": "You also receive two OAuth applications, one for development and one for production, with support for up to five redirect URIs each.",
+      "verified": true
+    },
+    {
+      "id": "F61",
+      "sourceId": "S6",
+      "topic": "review_required",
+      "text": "Public apps use OAuth and go through review, while private single-account apps can use API keys and need no review.",
+      "quote": "A public app is designed for many Aircall customers, uses OAuth, and goes through review.",
+      "verified": true
+    },
+    {
+      "id": "F69",
+      "sourceId": "S9",
+      "topic": "create_app",
+      "text": "To create a Public App, the developer must first join the Aircall Technology Partner Program.",
+      "quote": "To build one, you must first join the Aircall Technology Partner Program",
+      "verified": true
+    },
+    {
+      "id": "F70",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "Public Apps use OAuth 2.0 so each customer can connect their own Aircall account to the integration.",
+      "quote": "Public Apps use OAuth 2.0 so each customer can securely connect their own Aircall account to your integration.",
+      "verified": true
+    },
+    {
+      "id": "F83",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "Aircall expects partners to publish a help-center article and an integration landing page on their website.",
+      "quote": "We expect our partners to publish a help center article and landing page about the integration on their website.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "aircall",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "public_api"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

@@ -6,21 +6,22 @@
   "website": "https://outlook.office.com",
   "category": "Email & calendar",
   "composioToolkit": "outlook",
-  "status": "generated",
+  "status": "reviewed",
   "checkedOn": "2026-12-04",
   "oauth": "offered",
   "confidence": "high",
-  "summary": "Microsoft Entra OAuth is described for EWS in Exchange Online, and Microsoft Graph OAuth flows are also described. The facts do not specify an approval process or wait for allowing external users to connect; Marketplace certification is a separate, optional path that typically takes four to six weeks.",
-  "assumes": "This guide assumes a multitenant agent or SaaS product using delegated OAuth to read and write data in users’ Outlook accounts outside the developer’s organization.",
+  "summary": "Register a multitenant app in Microsoft Entra and verify yourself as a publisher. There is no app review for connecting, but many customer tenants need their admin to consent before users can connect mail or calendar.",
+  "assumes": "A product whose customers connect their work Outlook mail and calendar.",
   "approval": {
     "gate": "identity_verification",
     "gateFacts": [
-      "F55",
-      "F60"
+      "F51",
+      "F48"
     ],
-    "admin": "sometimes",
+    "admin": "usually",
     "adminFacts": [
-      "F8"
+      "F50",
+      "F51"
     ],
     "flags": {
       "businessVerification": true,
@@ -29,44 +30,56 @@
       "verifiedDomain": true
     },
     "flagFacts": [
-      "F57",
-      "F58",
-      "F62"
+      "F48",
+      "F49"
     ],
     "wait": {
       "minBusinessDays": null,
       "maxBusinessDays": null,
-      "note": "No review wait is specified for the assumed OAuth connection path.",
+      "note": "Publisher verification can finish in minutes once your Partner Program account is verified.",
       "facts": [
-        "F25"
+        "F46"
       ]
     },
-    "milestones": []
+    "milestones": [
+      {
+        "text": "A verified Microsoft AI Cloud Partner Program account",
+        "facts": [
+          "F48"
+        ]
+      }
+    ]
   },
-  "beforeApproval": [
-    {
-      "text": "With risk-based step-up consent enabled, users in other tenants cannot consent to most newly registered multitenant apps that are not publisher verified when they request permissions beyond basic sign-in and profile reading.",
-      "facts": [
-        "F60"
-      ]
-    }
-  ],
+  "beforeApproval": [],
   "phases": [
     {
       "phase": "prepare",
       "steps": [
         {
           "id": "s1",
-          "title": "Get an Exchange Online mailbox",
-          "detail": "Use a Microsoft 365 account with an Exchange Online mailbox. Developers without an Entra ID directory can get one through the M365 Developer Program.",
+          "title": "Get an Entra directory",
+          "detail": "Use a work or school account in a Microsoft Entra tenant.",
           "link": "https://docs.microsoft.com/en-us/exchange/client-developer/exchange-web-services/how-to-authenticate-an-ews-application-by-using-oauth",
           "minutes": {
             "min": 5,
-            "max": 15
+            "max": 30
           },
           "facts": [
-            "F6",
-            "F7"
+            "F7",
+            "F8"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Verify your Partner Program account",
+          "detail": "Join the Microsoft AI Cloud Partner Program and complete its verification.",
+          "link": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+          "minutes": {
+            "min": 60,
+            "max": 180
+          },
+          "facts": [
+            "F48"
           ]
         }
       ]
@@ -75,19 +88,16 @@
       "phase": "create",
       "steps": [
         {
-          "id": "s2",
-          "title": "Register an Entra application",
-          "detail": "Register the application in the Microsoft Entra admin center or by using Microsoft Graph. Select the supported account types for the scenario and set a public-client redirect URI.",
-          "link": "https://docs.microsoft.com/en-us/exchange/client-developer/exchange-web-services/how-to-authenticate-an-ews-application-by-using-oauth",
+          "id": "s3",
+          "title": "Register a multitenant app",
+          "detail": "In the Entra admin center choose accounts in multiple Entra tenants.",
+          "link": "https://learn.microsoft.com/entra/identity-platform/quickstart-register-app",
           "minutes": {
             "min": 10,
-            "max": 30
+            "max": 20
           },
           "facts": [
-            "F2",
-            "F3",
-            "F4",
-            "F5"
+            "F1"
           ]
         }
       ]
@@ -96,339 +106,336 @@
       "phase": "configure",
       "steps": [
         {
-          "id": "s3",
-          "title": "Request appropriate permissions",
-          "detail": "Request scopes specific to the Outlook integration. For email reading, the cited guidance describes requesting Mail.Read instead of Mail.ReadWrite and Mail.Send.",
-          "link": "https://learn.microsoft.com/en-us/answers/questions/2287394/issues-with-microsoft-graph-api-oauth-scope-handli",
+          "id": "s4",
+          "title": "Add delegated Graph permissions",
+          "detail": "Request only the mail and calendar permissions your features need; delegated permissions act as the signed-in user.",
+          "link": "https://learn.microsoft.com/entra/identity-platform/quickstart-register-app",
           "minutes": {
-            "min": 10,
+            "min": 15,
             "max": 30
           },
           "facts": [
-            "F11",
-            "F13"
+            "F3",
+            "F11"
           ]
         },
         {
-          "id": "s4",
-          "title": "Handle authorization tokens",
-          "detail": "Exchange the authorization code for an access token and store the access, ID, and refresh tokens. The cited guidance also describes attempting to downscope tokens with the On-Behalf-Of flow.",
-          "link": "https://learn.microsoft.com/en-us/answers/questions/2287394/issues-with-microsoft-graph-api-oauth-scope-handli",
+          "id": "s5",
+          "title": "Set the publisher domain and verify",
+          "detail": "Set a publisher domain on the app and link your Partner One ID to mark it verified.",
+          "link": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
           "minutes": {
-            "min": 30,
-            "max": 90
+            "min": 20,
+            "max": 60
           },
           "facts": [
-            "F12",
-            "F14"
+            "F49",
+            "F48",
+            "F46"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Test from another tenant",
+          "detail": "Sign in with a user in a different tenant and note whether admin consent is asked.",
+          "link": "https://learn.microsoft.com/en-us/entra/identity-platform/howto-convert-app-to-be-multi-tenant",
+          "minutes": {
+            "min": 30,
+            "max": 60
+          },
+          "facts": [
+            "F50"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Give admins a consent step",
+          "detail": "Build an admin-consent step into onboarding so a customer's admin can approve once for everyone.",
+          "link": "https://learn.microsoft.com/en-us/entra/identity-platform/howto-convert-app-to-be-multi-tenant",
+          "minutes": {
+            "min": 60,
+            "max": 120
+          },
+          "facts": [
+            "F50"
           ]
         }
       ]
     }
   ],
   "reviewNeeds": [],
-  "blockers": [],
+  "blockers": [
+    {
+      "title": "“Need admin approval” screen",
+      "symptom": "A user can't grant access themselves.",
+      "fix": "Ask their tenant admin to consent for the organization.",
+      "contact": null,
+      "facts": [
+        "F50",
+        "F2"
+      ]
+    },
+    {
+      "title": "Unverified publisher",
+      "symptom": "Users in other tenants can't consent to your new app.",
+      "fix": "Complete publisher verification.",
+      "contact": null,
+      "facts": [
+        "F51",
+        "F48"
+      ]
+    }
+  ],
   "paths": [
     {
-      "label": "Marketplace listing",
-      "when": "If you also want to submit the solution to Microsoft Marketplace or AppSource.",
-      "difference": "Create a company account in Partner Center, meet the applicable Microsoft 365 and Copilot program requirements, and submit the offer for certification. The submission and approval typically takes four to six weeks and may require multiple submissions.",
+      "label": "Application permissions",
+      "when": "The app needs to run without a signed-in user or access multiple mailboxes.",
+      "difference": "Admin consent is required. The app must explicitly impersonate the mailbox it accesses and set X-AnchorMailbox to that mailbox’s SMTP address.",
       "facts": [
-        "F26",
-        "F28",
-        "F42",
-        "F43",
-        "F48",
-        "F49"
+        "F12",
+        "F13",
+        "F14",
+        "F15"
+      ]
+    },
+    {
+      "label": "Marketplace publication",
+      "when": "You also want to publish the app in the Microsoft 365 marketplace.",
+      "difference": "This is a separate publication review path. It requires Microsoft 365 and Copilot program membership; submission and approval typically take four to six weeks.",
+      "facts": [
+        "F35",
+        "F41"
       ]
     },
     {
       "label": "Publisher verification",
-      "when": "For a multitenant app using OAuth 2.0 and OpenID Connect with the Microsoft identity platform, especially when risk-based step-up consent affects users in other tenants.",
-      "difference": "Verification requires a verified Microsoft AI Cloud Partner Program account, a Partner One ID, a publisher domain that is not an onmicrosoft.com domain, and an appropriately authorized user. Developers who already meet the requirements can be verified in minutes; Microsoft does not charge for verification.",
+      "when": "You want publisher verification.",
+      "difference": "This is separate from app review. Eligible developers can be verified in minutes, and Microsoft does not charge for verification.",
       "facts": [
-        "F55",
-        "F57",
-        "F58",
-        "F59",
-        "F60",
-        "F61",
-        "F62"
-      ]
-    },
-    {
-      "label": "EWS OAuth",
-      "when": "If the integration uses EWS Managed API rather than Microsoft Graph.",
-      "difference": "The cited OAuth instructions cover EWS in Exchange Online. For app-only authentication, the instructions require admin consent for the organization.",
-      "facts": [
-        "F1",
-        "F9",
-        "F10"
+        "F44",
+        "F45",
+        "F46",
+        "F47"
       ]
     }
   ],
-  "contacts": [],
+  "contacts": [
+    {
+      "label": "EWS OAuth tutorial",
+      "url": "https://docs.microsoft.com/en-us/exchange/client-developer/exchange-web-services/how-to-authenticate-an-ews-application-by-using-oauth"
+    },
+    {
+      "label": "Register an Entra application",
+      "url": "https://learn.microsoft.com/entra/identity-platform/quickstart-register-app"
+    }
+  ],
   "sources": [
     {
       "id": "S1",
+      "url": "https://learn.microsoft.com/entra/identity-platform/quickstart-register-app",
+      "title": "learn.microsoft.com",
+      "official": true
+    },
+    {
+      "id": "S2",
       "url": "https://docs.microsoft.com/en-us/exchange/client-developer/exchange-web-services/how-to-authenticate-an-ews-application-by-using-oauth",
       "title": "Authenticate an EWS application by using OAuth",
       "official": true
     },
     {
-      "id": "S2",
-      "url": "https://learn.microsoft.com/en-us/answers/questions/2287394/issues-with-microsoft-graph-api-oauth-scope-handli",
-      "title": "Issues with Microsoft Graph API OAuth Scope Handling - Microsoft Q&A",
-      "official": true
-    },
-    {
-      "id": "S3",
-      "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/checklist",
-      "title": "Microsoft 365 app publishing checklist - Marketplace publisher",
-      "official": true
-    },
-    {
-      "id": "S4",
-      "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/submit-to-appsource-via-partner-center",
-      "title": "Make your solutions available in Microsoft Marketplace and within Office - Marketplace publisher",
-      "official": true
-    },
-    {
-      "id": "S8",
+      "id": "S9",
       "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/add-in-submission-guide",
       "title": "Microsoft Marketplace step-by-step submission guide - Marketplace publisher",
       "official": true
     },
     {
-      "id": "S9",
+      "id": "S10",
       "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
-      "title": "Publisher verification overview - Microsoft identity platform",
+      "title": "learn.microsoft.com",
       "official": true
+    },
+    {
+      "id": "S11",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/howto-convert-app-to-be-multi-tenant",
+      "title": "learn.microsoft.com/en-us/entra/identity-platform/howto-convert-app-to-be-multi-tenant",
+      "official": true
+    },
+    {
+      "id": "S12",
+      "url": "https://nhimg.org/microsoft-365-app-compliance-and-publisher-verification-guide",
+      "title": "nhimg.org/microsoft-365-app-compliance-and-publisher-verification-guide",
+      "official": false
     }
   ],
   "facts": [
     {
       "id": "F1",
       "sourceId": "S1",
-      "topic": "other",
-      "text": "The page describes using Microsoft Entra OAuth to let EWS Managed API applications access Exchange Online in Microsoft 365.",
-      "quote": "You can use the OAuth authentication service provided by Microsoft Entra to enable your EWS Managed API applications to access Exchange Online in Office 365.",
+      "topic": "create_app",
+      "text": "The supported account type “Multiple Entra ID tenants” allows users in any Microsoft Entra tenant to use the app.",
+      "quote": "For multitenant apps when you want users in any Microsoft Entra tenant to be able to use your application.",
       "verified": true
     },
     {
       "id": "F2",
       "sourceId": "S1",
-      "topic": "create_app",
-      "text": "An OAuth application must be registered with Microsoft Entra and have an application ID.",
-      "quote": "To use OAuth, an application must have an application ID issued by Microsoft Entra.",
+      "topic": "admin_approval",
+      "text": "For external tenants, customer users can't consent to permissions themselves; an administrator must consent on their behalf.",
+      "quote": "However, for external tenants, the customer users can't consent to permissions themselves. You as the admin must consent to this permission on behalf of all the users in the tenant:",
       "verified": true
     },
     {
       "id": "F3",
       "sourceId": "S1",
-      "topic": "create_app",
-      "text": "The page says an app can be registered in the Microsoft Entra admin center or by using Microsoft Graph.",
-      "quote": "You can register an application in the Microsoft Entra admin center or by using Microsoft Graph.",
-      "verified": true
-    },
-    {
-      "id": "F4",
-      "sourceId": "S1",
-      "topic": "create_app",
-      "text": "During registration, developers select the supported account types appropriate to their scenario.",
-      "quote": "Set Supported account types to the choice that makes sense for your scenario.",
-      "verified": true
-    },
-    {
-      "id": "F5",
-      "sourceId": "S1",
-      "topic": "redirect_uri",
-      "text": "The registration instructions specify a public-client redirect URI.",
-      "quote": "For Redirect URI, change the dropdown to Public client (mobile & desktop) and set the value to `https://login.microsoftonline.com/common/oauth2/nativeclient`.",
-      "verified": true
-    },
-    {
-      "id": "F6",
-      "sourceId": "S1",
-      "topic": "prerequisite",
-      "text": "The tutorial requires access to a Microsoft 365 account with an Exchange Online mailbox.",
-      "quote": "A Microsoft 365 account with an Exchange Online mailbox.",
+      "topic": "scopes",
+      "text": "A newly registered application is assigned the User.Read permission.",
+      "quote": "Once you register your application, it gets assigned the User.Read permission.",
       "verified": true
     },
     {
       "id": "F7",
-      "sourceId": "S1",
-      "topic": "prerequisite",
-      "text": "The page says developers without an Entra ID directory can get one for free from the M365 Developer Program.",
-      "quote": "If developers do not have an Entra ID directory, they can get one for free from the M365 Developer Program.",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "App registration is available to developers signing in with a work or school account, or a personal account that is a guest in an Entra ID directory.",
+      "quote": "Developers can log in with a work or school account to register an app in an Entra ID directory, or log in with a personal account (MSA) that is a guest in an Entra ID directory.",
       "verified": true
     },
     {
       "id": "F8",
-      "sourceId": "S1",
-      "topic": "admin_approval",
-      "text": "For delegated permissions, either the signed-in user or an administrator consents to the requested permissions.",
-      "quote": "For these apps, either the user or an administrator consents to the permissions that the app requests and the app can act as the signed-in user when making API calls.",
-      "verified": true
-    },
-    {
-      "id": "F9",
-      "sourceId": "S1",
-      "topic": "admin_approval",
-      "text": "The app-only authentication setup instructs the developer to grant admin consent for the organization.",
-      "quote": "Select Grant admin consent for org and accept the consent dialog.",
-      "verified": true
-    },
-    {
-      "id": "F10",
-      "sourceId": "S1",
-      "topic": "other",
-      "text": "The page says OAuth authentication for EWS is available only in Exchange Online as part of Microsoft 365.",
-      "quote": "OAuth authentication for EWS is only available in Exchange Online as part of Microsoft 365.",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "A developer without an Entra ID directory can get one for free from the Microsoft 365 Developer Program.",
+      "quote": "If developers do not have an Entra ID directory, they can get one for free from the M365 Developer Program.",
       "verified": true
     },
     {
       "id": "F11",
       "sourceId": "S2",
       "topic": "scopes",
-      "text": "The application generates an authorization URL with scopes specific to the Outlook integration type.",
-      "quote": "When a user connects an Outlook integration, we generate an authorization URL with specific scopes based on the integration type:",
+      "text": "Delegated permissions are for apps with a signed-in user and allow the app to act as that user.",
+      "quote": "For these apps, either the user or an administrator consents to the permissions that the app requests and the app can act as the signed-in user when making API calls.",
       "verified": true
     },
     {
       "id": "F12",
       "sourceId": "S2",
-      "topic": "tokens",
-      "text": "After receiving an authorization code, the application exchanges it for an access token and stores access, ID, and refresh tokens.",
-      "quote": "The response includes access tokens, ID tokens, and refresh tokens which we store in our database.",
+      "topic": "admin_approval",
+      "text": "Application permissions require granting admin consent for the organization in the described setup.",
+      "quote": "Select Grant admin consent for org and accept the consent dialog.",
       "verified": true
     },
     {
       "id": "F13",
       "sourceId": "S2",
       "topic": "scopes",
-      "text": "The page describes requesting Mail.Read for email reading instead of Mail.ReadWrite and Mail.Send.",
-      "quote": "For example, when we only need to read emails, we request just the `Mail.Read` scope instead of the full `Mail.ReadWrite Mail.Send` scopes.",
+      "text": "Application permissions are for apps running without a signed-in user and can allow access to multiple mailboxes.",
+      "quote": "Application permissions are used by apps that run without a signed-in user present; for example, apps that run as background services or daemons and can access multiple mailboxes.",
       "verified": true
     },
     {
       "id": "F14",
       "sourceId": "S2",
-      "topic": "tokens",
-      "text": "The application attempts to downscope tokens using the On-Behalf-Of flow.",
-      "quote": "For specific operations, we attempt to downscope the token using the On-Behalf-Of flow:",
-      "verified": true
-    },
-    {
-      "id": "F25",
-      "sourceId": "S3",
       "topic": "other",
-      "text": "The page does not specify where to register an OAuth app or how to obtain OAuth approval for external users.",
-      "quote": "To learn how to submit your app for validation.",
+      "text": "For application permissions, the app must explicitly impersonate the mailbox it wants to access.",
+      "quote": "To use application permissions, you will also need to explicitly impersonate a mailbox that you would like to access.",
       "verified": true
     },
     {
-      "id": "F26",
-      "sourceId": "S4",
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "When using impersonation, the X-AnchorMailbox header must contain the SMTP address of the impersonated mailbox.",
+      "quote": "When using impersonation you must always use the X-AnchorMailbox request header, which should be set to the SMTP address of the impersonated mailbox.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S9",
       "topic": "prerequisite",
-      "text": "Submitting a solution to Microsoft Marketplace requires creating a company account and, if applicable, adding payout information.",
-      "quote": "You need to create a company account and, if applicable, add payout information.",
-      "verified": true
-    },
-    {
-      "id": "F28",
-      "sourceId": "S4",
-      "topic": "review_required",
-      "text": "After the account is approved, the solution can be submitted to Partner Center.",
-      "quote": "After your account is approved, you can submit your solution to Partner Center.",
-      "verified": true
-    },
-    {
-      "id": "F42",
-      "sourceId": "S8",
-      "topic": "prerequisite",
-      "text": "Membership in the Microsoft 365 and Copilot program is needed to make Microsoft 365 apps available.",
+      "text": "Publishing Microsoft 365 apps requires membership in the Microsoft 365 and Copilot program.",
       "quote": "Membership in that program is needed to make your Microsoft 365 apps available.",
       "verified": true
     },
     {
-      "id": "F43",
-      "sourceId": "S8",
-      "topic": "prerequisite",
-      "text": "The publisher selected for the offer must be enrolled in the Microsoft 365 and Copilot program.",
-      "quote": "The selected publisher must be enrolled in the Microsoft 365 and Copilot program and can't be modified after the offer is created.",
-      "verified": true
-    },
-    {
-      "id": "F48",
-      "sourceId": "S8",
-      "topic": "review_required",
-      "text": "The developer submits the app for review and approval after checking the submission checklist.",
-      "quote": "Once you've answered those questions for yourself, select the submit button on your app for review and approval.",
-      "verified": true
-    },
-    {
-      "id": "F49",
-      "sourceId": "S8",
+      "id": "F41",
+      "sourceId": "S9",
       "topic": "review_timeline",
-      "text": "The article says an app submission and approval typically takes four to six weeks and may require multiple submissions.",
+      "text": "The page says app submission and approval typically takes four to six weeks and often requires multiple submissions.",
       "quote": "It typically takes four to six weeks to complete an app submission and get it approved, and often require multiple submissions.",
       "verified": true
     },
     {
-      "id": "F55",
-      "sourceId": "S9",
-      "topic": "other",
-      "text": "Publisher verification is primarily for developers building multitenant apps that use OAuth 2.0 and OpenID Connect with the Microsoft identity platform.",
-      "quote": "Publisher verification primarily is for developers who build multitenant apps that use OAuth 2.0 and OpenID Connect with the Microsoft identity platform.",
-      "verified": true
-    },
-    {
-      "id": "F57",
-      "sourceId": "S9",
+      "id": "F44",
+      "sourceId": "S10",
       "topic": "prerequisite",
-      "text": "The developer needs a verified Microsoft AI Cloud Partner Program account and Partner One ID for the organization’s partner global account.",
-      "quote": "The developer must have a Partner One ID for a valid Microsoft AI Cloud Partner Program account that has completed the verification process.",
+      "text": "The app must be registered using a Microsoft Entra work or school account; Microsoft accounts are not eligible for publisher verification.",
+      "quote": "The app that's to be publisher verified must be registered by using a Microsoft Entra work or school account. Apps that are registered by using a Microsoft account can't be publisher verified.",
       "verified": true
     },
     {
-      "id": "F58",
-      "sourceId": "S9",
+      "id": "F45",
+      "sourceId": "S10",
       "topic": "prerequisite",
-      "text": "The app must have a publisher domain set, and its publisher domain cannot be an onmicrosoft.com domain.",
-      "quote": "The app must be registered in a Microsoft Entra tenant and have a publisher domain set.",
+      "text": "The app's registration tenant must be associated with the partner global account.",
+      "quote": "The Microsoft Entra tenant where the app is registered must be associated with the PGA.",
       "verified": true
     },
     {
-      "id": "F59",
-      "sourceId": "S9",
-      "topic": "prerequisite",
-      "text": "The user initiating verification needs specified roles in both Microsoft Entra ID and Partner Center and must sign in using multifactor authentication.",
-      "quote": "The user who initiates verification must be authorized to make changes both to the app registration in Microsoft Entra ID and to the CPP account in Partner Center.",
-      "verified": true
-    },
-    {
-      "id": "F60",
-      "sourceId": "S9",
-      "topic": "pre_approval_limits",
-      "text": "With risk-based step-up consent enabled, users cannot consent to most newly registered multitenant apps that are not publisher verified if they request permissions beyond basic sign-in and profile reading in other tenants.",
-      "quote": "Beginning November 2020, if risk-based step-up consent is enabled, users can't consent to most newly registered multitenant apps that aren't publisher verified.",
-      "verified": true
-    },
-    {
-      "id": "F61",
-      "sourceId": "S9",
+      "id": "F46",
+      "sourceId": "S10",
       "topic": "review_timeline",
-      "text": "Developers who already meet the requirements can be verified in minutes.",
+      "text": "Developers who have met the requirements can be verified in minutes.",
       "quote": "Developers who have already met these requirements can be verified in minutes.",
       "verified": true
     },
     {
-      "id": "F62",
-      "sourceId": "S9",
+      "id": "F47",
+      "sourceId": "S10",
       "topic": "cost",
       "text": "Microsoft does not charge developers for publisher verification, and no license is required.",
       "quote": "Microsoft doesn't charge developers for publisher verification. No license is required to become a verified publisher.",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "Publisher verification needs a verified Microsoft AI Cloud Partner Program account.",
+      "quote": "The developer must have a Partner One ID for a valid",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "The app needs a publisher domain.",
+      "quote": "The app must be registered in a Microsoft Entra tenant and have a publisher domain set",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S11",
+      "topic": "admin_approval",
+      "text": "Tenant admins can require admin consent for every app.",
+      "quote": "A tenant administrator can disable the ability for regular users to consent to applications. If this capability is disabled, admin consent is always required for the application to be used in the tenant.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S12",
+      "topic": "pre_approval_limits",
+      "text": "Newer multitenant apps from unverified publishers asking for more than sign-in can need admin consent in other tenants.",
+      "quote": "This applies when the app was registered after 8 November 2020, uses OAuth 2.0 to request permissions beyond basic sign-in and profile reading, and requests consent from users in tenants other than its home tenant.",
       "verified": true
     }
   ],

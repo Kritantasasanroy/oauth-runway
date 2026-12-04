@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 1,
+  "slug": "bamboohr",
+  "name": "BambooHR",
+  "provider": "BambooHR",
+  "website": "https://bamboohr.com",
+  "category": "HR & recruiting",
+  "composioToolkit": "bamboohr",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "BambooHR supports OAuth for third-party integrations, and developers can create an account in its Developer Portal. BambooHR may require review before production access, but the facts give no decision time.",
+  "assumes": "This guide assumes a product that uses OAuth to read and write data in BambooHR accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F27",
+      "F29"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F26"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review decision time is stated.",
+      "facts": [
+        "F29",
+        "F31"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "Unless BambooHR approves otherwise in writing, you may maintain at most two Test Accounts, using only fake or dummy data. These accounts are for development and evaluation only.",
+      "facts": [
+        "F32",
+        "F33"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Check API support",
+          "detail": "Review the API documentation and confirm the API and endpoints support your integration needs before you begin building.",
+          "link": null,
+          "minutes": {
+            "min": 15,
+            "max": 60
+          },
+          "facts": [
+            "F8"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Create a developer account",
+          "detail": "Sign up for an account in the BambooHR Developer Portal.",
+          "link": null,
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F16",
+            "F25"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Build with OAuth",
+          "detail": "Build the integration using the BambooHR API and OAuth. Third-party integrations must authenticate using BambooHR’s OAuth framework or another method it expressly designates.",
+          "link": null,
+          "minutes": {
+            "min": 120,
+            "max": 480
+          },
+          "facts": [
+            "F13",
+            "F27"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Manage redirect URIs",
+          "detail": "Manage your redirect URIs in the Developer Portal.",
+          "link": null,
+          "minutes": {
+            "min": 5,
+            "max": 20
+          },
+          "facts": [
+            "F17"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Maintain support contacts",
+          "detail": "Keep support contact information accurate, including an escalation contact for security incidents.",
+          "link": null,
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F36"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Test with permitted accounts",
+          "detail": "Use Test Accounts for development and evaluation only. Unless BambooHR approves otherwise in writing, keep to at most two accounts and use only fake or dummy data.",
+          "link": null,
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F32",
+            "F33"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Submit for review if required",
+          "detail": "BambooHR may require review and approval before production access or marketplace availability. It may evaluate compliance with the Developer Terms, security posture, compatibility, and developer experience.",
+          "link": "https://bamboohr.com/legal/developer-terms-of-service",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F29",
+            "F30"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Wait for a decision",
+          "detail": "BambooHR may approve or reject an Integration in its sole discretion. No decision timeline is stated.",
+          "link": "https://bamboohr.com/legal/developer-terms-of-service",
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F31"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Confirm production access",
+          "detail": "Use production access only after obtaining any approval BambooHR requires.",
+          "link": "https://bamboohr.com/legal/developer-terms-of-service",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F29"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Review may cover compliance with the Developer Terms, security posture, compatibility with BambooHR Services, and developer experience guidelines.",
+      "facts": [
+        "F30"
+      ]
+    },
+    {
+      "text": "BambooHR may request security documentation, such as penetration test summaries, security certifications, or audit reports.",
+      "facts": [
+        "F35"
+      ]
+    }
+  ],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Marketplace listing",
+      "when": "You want to apply to the BambooHR Marketplace Partner Program and submit a listing.",
+      "difference": "Marketplace partners need at least 100 total customers, Crossbeam shared visibility, a security questionnaire, and a Marketplace Partner Agreement. They also submit listing materials, and BambooHR reviews the application. The facts give no review time.",
+      "facts": [
+        "F7",
+        "F9",
+        "F11",
+        "F12",
+        "F15",
+        "F19",
+        "F23"
+      ]
+    },
+    {
+      "label": "Partner security requirements",
+      "when": "You join the Marketplace Partner Program.",
+      "difference": "Partner requirements include a third-party security audit and accepted security certifications. A sandbox account is provided after the company joins the program.",
+      "facts": [
+        "F20",
+        "F21",
+        "F22"
+      ]
+    },
+    {
+      "label": "OpenID Connect SSO",
+      "when": "You are setting up partner sign-in rather than an OAuth integration for customer data.",
+      "difference": "This is an SSO setup, not an OAuth app approval process. BambooHR provides partners a client ID and client secret; partners provide redirect URIs and a login URL, and an account admin can add the login URL as a company link.",
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S2",
+      "url": "https://documentation.bamboohr.com/page/single-sign-on-sso-with-openid-connect",
+      "title": "Single Sign-On (SSO) with OpenID Connect",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://bamboohr.com/partner-programs/apps-marketplace-application",
+      "title": "BambooHR Marketplace Application",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://bamboohr.com/partner-programs/marketplace-requirements",
+      "title": "Marketplace Program Requirements | BambooHR",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://bamboohr.com/legal/developer-terms-of-service",
+      "title": "Developer Terms of Service | BambooHR",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The page describes OpenID Connect SSO for partners, not a process for registering or approving an OAuth app.",
+      "quote": "We support OpenID Connect as the SSO method for partners who desire to allow users to authenticate with BambooHR and then be logged into the partner application.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "BambooHR provides each partner with a unique client ID and client secret.",
+      "quote": "Client ID: This is unique for each partner, and is provided by BambooHR",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "BambooHR requires partners to provide authorized redirect URIs and a login URL.",
+      "quote": "We require our partners to provide the following details:",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "Partners must provide all redirect URIs to BambooHR for whitelisting.",
+      "quote": "Please note that all redirect URIs must be provided to BambooHR for whitelisting.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "A BambooHR account admin can add the partner's login URL as a company link; this is described as configuring SSO access, not approving an app.",
+      "quote": "An Admin user of the BambooHR account should login to their BambooHR account and navigate to their \"Home\" screen.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "Marketplace partners must have at least 100 total customers.",
+      "quote": "Have at least 100 total customers",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "Applicants must review the API documentation and confirm the API and endpoints support their integration needs before beginning the build.",
+      "quote": "Review our [API Documentation](https://documentation.bamboohr.com/docs/getting-started) and confirm that our API and endpoints support your integration needs prior to beginning your build.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "Maintaining shared visibility through Crossbeam is required to participate in the partner program.",
+      "quote": "Maintaining this visibility is required to participate in our partner program.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "All applicants must complete a security questionnaire as part of onboarding.",
+      "quote": "but all applicants will be required to complete a security questionnaire as part of the onboarding process.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "Applicants must execute the BambooHR Marketplace Partner Agreement.",
+      "quote": "Execute the BambooHR Marketplace Partner Agreement",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S4",
+      "topic": "create_app",
+      "text": "The page says to build the integration using the BambooHR API and OAuth.",
+      "quote": "Build the integration using the BambooHR [API](https://documentation.bamboohr.com/docs/getting-started) and [OAuth](https://documentation.bamboohr.com/docs/getting-started)",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "The Partner Team will review the application submission and follow up with next steps.",
+      "quote": "Our Partner Team will review your submission and follow up with next steps.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S6",
+      "topic": "create_app",
+      "text": "Developers are instructed to create a Developer Portal account by signing up.",
+      "quote": "Create a Developer Portal account here by clicking the “Sign Up” link at the bottom.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S6",
+      "topic": "redirect_uri",
+      "text": "Redirect URIs can be managed in the Developer Portal.",
+      "quote": "Redirect URIs can be managed directly in the Developer Portal.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "Marketplace partners are required to connect with BambooHR on Crossbeam and maintain shared visibility.",
+      "quote": "To participate in our partner program, it is a requirement to connect with us on Crossbeam and maintain that visibility with us.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "A third-party security audit demonstrating compliance with internal policies and data-server security is required.",
+      "quote": "Provide a third-party security audit demonstrating compliance with internal policies and data-server security.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "Accepted security certifications are SOC 2 Type 1 or 2, ISO 27001, FedRAMP, or HITRUST.",
+      "quote": "Accepted certifications: SOC 2 (Type 1 or 2), ISO 27001, FedRAMP, or HITRUST.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "BambooHR provides a sandbox account after the company joins the Marketplace Partner Program.",
+      "quote": "We’ll provide a sandbox account once you join the Marketplace Partner Program.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "The page instructs partners to submit a Marketplace listing with integration documentation, a logo, product images, a help guide, and a demo link.",
+      "quote": "Include clear documentation on how your integration works, how to enable it, and what data fields sync.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S8",
+      "topic": "create_app",
+      "text": "A Developer account can be created in the Developer Portal at developers.bamboohr.com.",
+      "quote": "creating a Developer account in the Developer Portal",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S8",
+      "topic": "prerequisite",
+      "text": "Integrations must support BambooHR Customers or authorized users who have authorized the Integration and related data sharing in writing.",
+      "quote": "have authorized the Integration and any associated data sharing between BambooHR and the Developer Application in writing and in accordance with applicable law",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S8",
+      "topic": "other",
+      "text": "Third-party integrations must authenticate using BambooHR’s OAuth framework or another expressly designated BambooHR-provided method.",
+      "quote": "Access under this section requires authentication exclusively through BambooHR's OAuth framework or other BambooHR-provided authentication methods expressly designated for third-party access in the Developer Portal.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S8",
+      "topic": "review_required",
+      "text": "BambooHR may require review and approval of new Integrations or material changes before production access or marketplace availability.",
+      "quote": "BambooHR may require that any new Integrations, or material changes to existing Integrations, be submitted to BambooHR for review and approval before:",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "Review may evaluate compliance with the Developer Terms, security posture, and compatibility with BambooHR Services and developer experience guidelines.",
+      "quote": "compliance with these Developer Terms; security posture; and compatibility with the BambooHR Services and developer experience guidelines.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S8",
+      "topic": "review_required",
+      "text": "BambooHR may approve or reject an Integration in its sole discretion.",
+      "quote": "BambooHR may approve or reject any Integration in its sole discretion",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S8",
+      "topic": "pre_approval_limits",
+      "text": "Unless BambooHR approves otherwise in writing, a Developer may maintain at most two Test Accounts, using only fake or dummy data.",
+      "quote": "Unless BambooHR approves otherwise in writing, Developer may maintain no more than two (2) BambooHR Test Accounts at any time and may not use BambooHR Customer Integration Data in test accounts.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S8",
+      "topic": "pre_approval_limits",
+      "text": "Test Accounts are for development and evaluation purposes only.",
+      "quote": "BambooHR may provide Test Accounts and test data for development and evaluation purposes only.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "BambooHR may request security documentation such as penetration test summaries, security certifications, or audit reports.",
+      "quote": "BambooHR may request security-related documentation such as penetration test summaries, security certifications, or audit reports",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S8",
+      "topic": "support_contact",
+      "text": "The Developer must maintain accurate support contact information, including an escalation contact for security incidents.",
+      "quote": "The developer will maintain accurate support contact information (including an escalation contact for security incidents)",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "bamboohr",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "application",
+      "application.write",
+      "job_opening",
+      "job_opening.write",
+      "benefit",
+      "benefit.write",
+      "email",
+      "openid",
+      "company:administration",
+      "company:administration.write",
+      "company:info",
+      "company_file",
+      "company_file.write",
+      "data_cleaner",
+      "error_management",
+      "employee",
+      "employee.write",
+      "employee:assets",
+      "employee:assets.write",
+      "employee:compensation",
+      "employee:compensation.write",
+      "employee:contact",
+      "employee:contact.write",
+      "employee:custom_fields",
+      "employee:custom_fields.write",
+      "employee:custom_fields_encrypted",
+      "employee:custom_fields_encrypted.write",
+      "employee:demographic",
+      "employee:demographic.write",
+      "employee:dependent",
+      "employee:dependent.write",
+      "employee:dependent:ssn",
+      "employee:dependent:ssn.write",
+      "employee:education",
+      "employee:education.write",
+      "employee:emergency_contacts",
+      "employee:emergency_contacts.write",
+      "employee:file",
+      "employee:file.write",
+      "employee:identification",
+      "employee:identification.write",
+      "employee:job",
+      "employee:job.write",
+      "employee:management",
+      "employee:management.write",
+      "employee:name",
+      "employee:name.write",
+      "employee:payroll",
+      "employee:payroll.write",
+      "employee:photo",
+      "employee:photo.write",
+      "employee:providers",
+      "employee:providers.write",
+      "employee:providers:payroll",
+      "employee:providers:payroll.write",
+      "employee:vaccination",
+      "employee:vaccination.write",
+      "goal",
+      "goal.write",
+      "sensitive_employee:address",
+      "sensitive_employee:address.write",
+      "sensitive_employee:creditcards",
+      "sensitive_employee:creditcards.write",
+      "sensitive_employee:protected_info",
+      "sensitive_employee:protected_info.write",
+      "tasks",
+      "tasks.write",
+      "access_level",
+      "benchmarking:compensation",
+      "field",
+      "field.write",
+      "gridlets",
+      "offline_access",
+      "public.user",
+      "training",
+      "training.write",
+      "user",
+      "user:management",
+      "user:management.write",
+      "webhooks",
+      "webhooks.write",
+      "payroll",
+      "payroll.write",
+      "report",
+      "time_off",
+      "time_off.write",
+      "time_tracking",
+      "time_tracking.write"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

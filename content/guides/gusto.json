@@ -1,0 +1,664 @@
+{
+  "schemaVersion": 1,
+  "slug": "gusto",
+  "name": "Gusto",
+  "provider": "Gusto",
+  "website": "https://gusto.com",
+  "category": "HR & recruiting",
+  "composioToolkit": "gusto",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Gusto offers OAuth2, but its API is restricted to Gusto App Integration and Embedded Payroll partners. Production requires approved Production Pre-Approval and a Security Review; Partnerships reviews Pre-Approval within 1–2 weeks, and the Security Review has no stated timeline.",
+  "assumes": "This guide assumes an agent or SaaS product will read and write data in customer accounts outside your organization.",
+  "approval": {
+    "gate": "partner_program",
+    "gateFacts": [
+      "F17",
+      "F23",
+      "F29"
+    ],
+    "admin": "usually",
+    "adminFacts": [
+      "F11"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": 5,
+      "maxBusinessDays": 10,
+      "note": "Partnerships reviews Production Pre-Approval in 1–2 weeks. Security Review follows approval, and no timeline is stated for it.",
+      "facts": [
+        "F29",
+        "F34"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Be an App Integration or Embedded Payroll partner to use the API.",
+        "facts": [
+          "F17"
+        ]
+      },
+      {
+        "text": "Complete Developer Portal organization setup before creating an application.",
+        "facts": [
+          "F18"
+        ]
+      },
+      {
+        "text": "Obtain Production Pre-Approval and pass the Security Review before production access.",
+        "facts": [
+          "F29"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "Developer Portal keys are for the sandbox. You can build before production approval, at your own risk.",
+      "facts": [
+        "F22",
+        "F27"
+      ]
+    },
+    {
+      "text": "Demo scopes are not enforced by default, so test against the scopes assigned for your use case before production.",
+      "facts": [
+        "F25",
+        "F38"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Set up your Developer Portal account",
+          "detail": "Create a Developer Portal account. Select Yes when asked whether you are building embedded payroll, then complete Organization setup.",
+          "link": "https://docs.gusto.com/embedded-payroll/docs/quickstart",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F1",
+            "F2",
+            "F18"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create an application",
+          "detail": "Create an application in the Developer Portal. Enter at least one OAuth2 redirect URI; Gusto generates the application ID and secret.",
+          "link": "https://docs.gusto.com/app-integrations/docs/oauth2",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F3",
+            "F8",
+            "F19"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Set valid redirect URIs",
+          "detail": "Use exact redirect URIs. Do not include wildcards or fragments.",
+          "link": "https://docs.gusto.com/app-integrations/docs/oauth2",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F9"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Store credentials and handle tokens",
+          "detail": "Store the client ID and secret securely. Access tokens expire after two hours; refresh tokens become invalid after one use.",
+          "link": "https://docs.gusto.com/app-integrations/docs/oauth2",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F4",
+            "F14",
+            "F15",
+            "F55"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Connect a demo company",
+          "detail": "Create a demo company and connect the application through OAuth2. During authorization, the user selects the company to grant access to.",
+          "link": "https://docs.gusto.com/app-integrations/docs/introduction",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F21",
+            "F12"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Test assigned scopes",
+          "detail": "Test the scopes assigned for your integration use case in demo. Demo scopes are not enforced by default, but production enforces assigned scopes.",
+          "link": "https://docs.gusto.com/embedded-payroll/docs/api-fundamentals",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F25",
+            "F36",
+            "F38"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Submit Production Pre-Approval",
+          "detail": "File the Production Pre-Approval application. It usually supplies the information needed for the Security Review.",
+          "link": "https://docs.gusto.com/app-integrations/docs/introduction",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F29",
+            "F30"
+          ]
+        },
+        {
+          "id": "s8",
+          "title": "Prepare security materials",
+          "detail": "Prepare security audits and supporting documents, penetration test reports, and relevant security and privacy materials. Provide security and incident-response contact names, titles, and email addresses.",
+          "link": "https://docs.gusto.com/app-integrations/v2025-06-15/docs/security-review",
+          "minutes": {
+            "min": 60,
+            "max": 240
+          },
+          "facts": [
+            "F31",
+            "F32"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Wait for the review response",
+          "detail": "Partnerships reviews Production Pre-Approval within 1–2 weeks. If approved, Developer Relations starts the Security Review; Gusto may request more information and pause the review until you respond.",
+          "link": null,
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F30",
+            "F34"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s10",
+          "title": "Use issued production keys",
+          "detail": "After approval, Developer Relations issues production keys. Production enforces the scopes assigned to your use case.",
+          "link": "https://docs.gusto.com/app-integrations/docs/introduction",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F25",
+            "F26",
+            "F36"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Prepare security audits and supporting documentation, penetration test reports, and other relevant security and privacy materials.",
+      "facts": [
+        "F31"
+      ]
+    },
+    {
+      "text": "Provide security and incident-response contact names, titles, and email addresses.",
+      "facts": [
+        "F32"
+      ]
+    },
+    {
+      "text": "If you lack a formal security audit, provide information about your security and privacy practices.",
+      "facts": [
+        "F33"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Insufficient account access",
+      "symptom": "A user cannot enable or authenticate a new application's access.",
+      "fix": "Have a primary admin or full access admin enable and authenticate the application.",
+      "contact": null,
+      "facts": [
+        "F11"
+      ]
+    },
+    {
+      "title": "Redirect URI rejected",
+      "symptom": "OAuth2 setup rejects a redirect URI with a wildcard or fragment.",
+      "fix": "Provide a redirect URI without wildcards or fragments.",
+      "contact": "https://docs.gusto.com/app-integrations/docs/oauth2",
+      "facts": [
+        "F9"
+      ]
+    },
+    {
+      "title": "Production access not approved",
+      "symptom": "Production access or keys are not available before approval and Security Review.",
+      "fix": "Complete Production Pre-Approval and the subsequent Security Review.",
+      "contact": null,
+      "facts": [
+        "F23",
+        "F29"
+      ]
+    },
+    {
+      "title": "Scope request returns 403",
+      "symptom": "A production request outside the assigned scopes returns 403.",
+      "fix": "Contact your Technical Solutions representative to request scope changes.",
+      "contact": null,
+      "facts": [
+        "F36",
+        "F37"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Multiple companies",
+      "when": "A user wants to authorize more than one company.",
+      "difference": "Complete OAuth separately for each company.",
+      "facts": [
+        "F13"
+      ]
+    },
+    {
+      "label": "Demo redirect change",
+      "when": "You need to change a demo application's redirect URI.",
+      "difference": "Change it in the Developer Portal Applications tab.",
+      "facts": [
+        "F10"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Technical Solutions representative",
+      "url": "https://docs.gusto.com/embedded-payroll/docs/quickstart"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://docs.gusto.com/embedded-payroll/docs/quickstart",
+      "title": "Quickstart",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://docs.gusto.com/app-integrations/docs/oauth2",
+      "title": "OAuth2",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+      "title": "Introduction",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://docs.gusto.com/app-integrations/v2025-06-15/docs/security-review",
+      "title": "Security Review",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://docs.gusto.com/embedded-payroll/docs/api-fundamentals",
+      "title": "API fundamentals",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://docs.gusto.com/embedded-payroll/v2025-11-15/docs/quickstart",
+      "title": "Quickstart",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "A Gusto Developer Portal account is listed as a prerequisite.",
+      "quote": "A Gusto Developer Portal account, sign up here.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "When creating a Developer Portal account, select Yes when asked whether you are building embedded payroll.",
+      "quote": "When creating an account, you’ll be asked `Are you building embedded payroll?` → select **Yes**.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Applications can be created in the Gusto Developer Portal.",
+      "quote": "You can create multiple applications for testing in our Demo environment on the Gusto Developer Portal.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "An application generates a client ID and secret key for API calls.",
+      "quote": "An **Application** generates the credentials (client ID and secret key) necessary for making API calls.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Gusto generates the application ID and secret when you supply a redirect URI.",
+      "quote": "The id and secret will be generated when you supply a `redirect_uri` to Gusto.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "OAuth2 redirect URIs cannot contain wildcards or fragments.",
+      "quote": "OAuth2 does not support wildcard URIs or URIs with fragments (e.g #).",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "Demo application redirect URIs can be changed in the Developer Portal Applications tab.",
+      "quote": "Your demo application redirect URI(s) can be changed via the Applications tab of your Developer Portal account.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "Only primary admins or full access admins on a Gusto account can enable and authenticate a new application’s access.",
+      "quote": "Only primary admins or full access admins on the Gusto account can enable and authenticate a new application’s access (the “user” in the outline below).",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "During authorization, Gusto prompts the user to select the company to provide access to.",
+      "quote": "During the authorization step, Gusto will automatically prompt the user to select which company they would like to provide access to.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Since version v2023-05-01, a user authorizing multiple companies must complete OAuth separately for each company.",
+      "quote": "As of version`v2023-05-01`, if the user wishes to authorize multiple companies, they must go through the OAuth2 flow for each company individually",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Access tokens expire after 2 hours.",
+      "quote": "Access tokens expire 2 hours after they are issued.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Refresh tokens never expire but become invalid after one use.",
+      "quote": "**Expiration Time:** Never (invalid after one use)",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "The API is restricted to Gusto App Integration and Embedded Payroll partners.",
+      "quote": "The Gusto API is currently restricted to Gusto App Integration and Embedded Payroll partners.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "create_app",
+      "text": "A developer needs a Developer Portal account and completed Organization setup before creating an application for API credentials.",
+      "quote": "Once you’ve created an account and completed your Organization setup, you can then create an application to obtain API credentials",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "redirect_uri",
+      "text": "Creating an application requires at least one redirect URI; multiple redirects can be added to one application.",
+      "quote": "To create an application, you will need to provide at least one(1) redirect URI. You can enter multiple redirects for a single application",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "other",
+      "text": "A developer can create a demo company and connect the application to Gusto via OAuth2 to begin making API calls.",
+      "quote": "After you create an application you will need to create a demo company so that you can explore our product and successfully connect your application to Gusto via OAuth2 to begin making calls to the API.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S3",
+      "topic": "pre_approval_limits",
+      "text": "Production access depends on approval, which is not guaranteed, and developers can build beforehand at their own risk.",
+      "quote": "You can begin building beforehand, but because production access depends on approval — which is not guaranteed — building first is at your own risk.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "All API builds require a quality review and an approved Production Pre-Approval application before production keys are issued.",
+      "quote": "Gusto requires a quality review (\"QA\") and an approved Production Pre-Approval application for all builds using our API before we issue production keys.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S3",
+      "topic": "scopes",
+      "text": "During review, Gusto assigns API scopes based on the integration use case; they must be tested in demo and are enforced in production.",
+      "quote": "During review, all applications will be assigned API scopes based on your integration use-case. These scopes must be tested in our demo environment and will be enforced in our production environment upon approval.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S3",
+      "topic": "tokens",
+      "text": "After approval, Developer Relations issues production keys to the developer account.",
+      "quote": "Once your integration is approved, Gusto’s Developer Relations team will issue your production keys to your developer account to access at any time.",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S3",
+      "topic": "pre_approval_limits",
+      "text": "The initial API keys available in the Developer Portal are for the sandbox environment only.",
+      "quote": "The API keys initially accessible from Gusto's Developer Portal are for our sandbox environment only",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "Production access requires approved Production Pre-Approval followed by a Security Review.",
+      "quote": "in order to be eligible for access to Gusto’s production environment, an approved [Production Pre-Approval](https://gusto.az1.qualtrics.com/jfe/form/SV_1Oob0rNZpUwhSoS) and subsequent Security Review is required.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The pre-approval application usually provides the information needed for the Security Review, but Gusto may request more information and pause the review until it receives a response.",
+      "quote": "in certain cases additional information may be required. Please keep an eye out for such requests as your Security Review will be put on hold until we receive a response.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "Applicants should prepare security audits and supporting documentation, penetration test reports, and other relevant security and privacy materials.",
+      "quote": "All current security related audits and supporting documentation\n * E.g. SOC 2 Type 2, ISO 27001 + SOA, PCI DSS etc.\n * Penetration test report(s)",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "Applicants should provide security and incident-response contact names, titles, and email addresses.",
+      "quote": "Security contact name, title and email address\n * Incident Response contact name, title and email address",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "If the applicant lacks a formal security audit, the questionnaire asks for information about specified security and privacy practices.",
+      "quote": "If you do not have a formal security audit (SOC 2 Type 2, ISO 27001, PCI DSS etc.), information on:\n * Background check policies\n * Confidentiality agreements",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "After filing for Production Pre-Approval, the applicant need not take further action until Gusto responds; Partnerships reviews the application within 1–2 weeks, and Developer Relations starts the Security Review if it is approved.",
+      "quote": "Our Partnerships team will review your application within 1-2 weeks and if approved, our Developer Relations team will then kick off your Security Review via our security review vendor, VISO Trust.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S5",
+      "topic": "scopes",
+      "text": "Before production, scopes are granted based on the Embedded Payroll use case; requests outside assigned scopes return 403.",
+      "quote": "Before going to production, your application will be granted scopes based on your Embedded Payroll use case. Requests outside your assigned scopes will return a `403 Forbidden` error.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S5",
+      "topic": "scopes",
+      "text": "To request scope changes, contact your Technical Solutions representative.",
+      "quote": "To request scope changes, contact your Technical Solutions representative.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S5",
+      "topic": "scopes",
+      "text": "In the demo environment, scopes are not enforced by default.",
+      "quote": "By default, scopes are not enforced in the demo environment (`api.gusto-demo.com`), so you can build integrations before production scopes are finalized.",
+      "verified": true
+    },
+    {
+      "id": "F55",
+      "sourceId": "S10",
+      "topic": "tokens",
+      "text": "The application generates a unique client ID and client secret, which should be stored securely.",
+      "quote": "Your application will generate a unique `client_id` and `client_secret`. Store these securely, because you'll need them for authentication.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "gusto",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      },
+      {
+        "name": "full",
+        "label": "Base URL"
+      },
+      {
+        "name": "generic_id",
+        "label": "API Version"
+      }
+    ],
+    "defaultScopes": [
+      "companies:read",
+      "employees:read",
+      "payrolls:read"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

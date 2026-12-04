@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 1,
+  "slug": "miro",
+  "name": "Miro",
+  "provider": "Miro",
+  "website": "https://miro.com",
+  "category": "Design",
+  "composioToolkit": "miro",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Create a Miro app, configure its permissions, and have each user install and authorize it. Private distribution is available through the app’s installation URL; public Marketplace publication requires partnership approval and review, which may take up to 8–12 weeks.",
+  "assumes": "This guide assumes a SaaS product or agent will use OAuth to access and write data in users’ accounts outside the developer’s organization, with private distribution rather than Marketplace publication.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F38",
+      "F39"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F8"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review wait is specified for private distribution.",
+      "facts": [
+        "F38",
+        "F39"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Install Node.js",
+          "detail": "Set up a development environment with Node.js 14.15 or later.",
+          "link": "https://developers.miro.com/docs/build-your-first-hello-world-rest-api-app",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create a Miro app",
+          "detail": "Sign in to Miro and open Your apps. Create a new app from that page.",
+          "link": "https://developers.miro.com/docs/teams-api-securely-manage-boards-teams-at-scale",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F7",
+            "F43"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Copy app credentials",
+          "detail": "Open App Credentials and copy the Client ID and Client Secret.",
+          "link": "https://developers.miro.com/docs/build-your-first-hello-world-rest-api-app",
+          "minutes": {
+            "min": 2,
+            "max": 5
+          },
+          "facts": [
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Choose requested permissions",
+          "detail": "Select the scopes your use case needs. Users will review the requested permissions before approving or rejecting authorization.",
+          "link": "https://developers.miro.com/docs/getting-started-with-oauth",
+          "minutes": {
+            "min": 5,
+            "max": 20
+          },
+          "facts": [
+            "F8",
+            "F32"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Set token expiration",
+          "detail": "Use the app creation option to expire the user authorization token. Miro recommends expiring access tokens.",
+          "link": "https://developers.miro.com/docs/build-your-first-hello-world-rest-api-app",
+          "minutes": {
+            "min": 2,
+            "max": 5
+          },
+          "facts": [
+            "F2",
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Install and authorize the app",
+          "detail": "Use the Developer Dashboard to install the app and obtain an OAuth token. The tutorial describes installing and authorizing the app for a selected developer team.",
+          "link": "https://developers.miro.com/docs/getting-started-with-oauth",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F4",
+            "F47"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Share the installation URL",
+          "detail": "For private distribution, share the installation URL from your app settings so users can install the app.",
+          "link": "https://developers.miro.com/changelog/updated-submission-process-for-the-miro-marketplace",
+          "minutes": {
+            "min": 2,
+            "max": 10
+          },
+          "facts": [
+            "F38",
+            "F39"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Public Marketplace",
+      "when": "You want to publish the app publicly on the Miro Marketplace.",
+      "difference": "Complete the Partner Interest Form and receive partnership approval before submitting listing assets for review. Marketplace review may take up to 8–12 weeks after submission.",
+      "facts": [
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F16"
+      ]
+    },
+    {
+      "label": "Enterprise API",
+      "when": "You need the Enterprise API and Enterprise scopes.",
+      "difference": "A company administrator on a Miro Enterprise account is required. Submit the temporary sandbox account form; requests are processed weekly and may take up to ten business days. Sandbox access follows approval and lasts six months.",
+      "facts": [
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F32",
+        "F33",
+        "F44"
+      ]
+    },
+    {
+      "label": "Internal or private distribution",
+      "when": "You are distributing the app internally or privately rather than publishing it publicly.",
+      "difference": "The Marketplace partnership process does not apply; private distribution can use the installation URL from app settings.",
+      "facts": [
+        "F38",
+        "F39"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.miro.com/docs/build-your-first-hello-world-rest-api-app",
+      "title": "Build your first Hello World REST API app",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.miro.com/docs/getting-started-with-oauth",
+      "title": "Get started with OAuth 2.0 and Miro",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.miro.com/docs/publish-your-app",
+      "title": "Publish your app",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://developers.miro.com/docs/getting-started-with-enterprise-api",
+      "title": "Access Enterprise APIs",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://developers.miro.com/changelog/updated-submission-process-for-the-miro-marketplace",
+      "title": "Updated Submission Process for the Miro Marketplace",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.miro.com/docs/teams-api-securely-manage-boards-teams-at-scale",
+      "title": "Securely manage boards and teams at scale",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "The app creation form includes an option to expire the user authorization token.",
+      "quote": "Select the **Expire user authorization token** option.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "After app creation, the developer can copy the Client ID and Client Secret from App Credentials.",
+      "quote": "In the **App Credentials** section, copy the **Client ID** and **Client Secret** values.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "The guide describes installing the app and getting an OAuth token through the Developer Dashboard.",
+      "quote": "In the Miro Developer Dashboard, select **Install app and get OAuth token**.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "The development environment must include Node.js 14.15 or a later version.",
+      "quote": "Your development environment includes Node.js 14.15 or a later version .",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Developers can open their apps by signing in to Miro and opening Your apps.",
+      "quote": "Sign in to Miro, and then open [Your apps](https://miro.com/app/settings/user-profile/apps).",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Users review the permissions requested by the app before approving or rejecting the request.",
+      "quote": "Review the permissions your app is requesting.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Miro recommends expiring access tokens; by default, access tokens last 60 minutes and refresh tokens last 60 days.",
+      "quote": "Miro recommends using expiring access tokens. By default, an access token is valid for 60 minutes and includes a **refresh token** that remains valid for 60 days.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "The review process may take up to 8–12 weeks.",
+      "quote": "The review process may take up to 8-12 weeks.",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S6",
+      "topic": "create_app",
+      "text": "The page directs developers to create a Miro app and select Enterprise scopes.",
+      "quote": "Create a Miro app, and then select the necessary Enterprise scopes.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "To express interest in the Enterprise API, developers must complete a temporary sandbox account form.",
+      "quote": "First, complete the temporary sandbox account form to express your interest in Miro’s Enterprise API.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S6",
+      "topic": "review_timeline",
+      "text": "Sandbox requests are processed weekly and may take up to ten business days.",
+      "quote": "Requests are processed weekly and your request may take up to ten business days.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "The page says sandbox account creation follows approval and access lasts six months.",
+      "quote": "Once approved, you will be notified that your Enterprise sandbox account has been created. Access is granted for six months.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S6",
+      "topic": "scopes",
+      "text": "Developers should choose Enterprise scopes needed for their use case.",
+      "quote": "Ensure you choose the scopes needed for your use case.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S6",
+      "topic": "admin_approval",
+      "text": "The page says a Company Admin role is required to access the Enterprise APIs.",
+      "quote": "Click Team profile > Company and ensure you are marked as a Company Admin to access the APIs.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "Apps intended for public publication on the Miro Marketplace require partnership approval before submission for review.",
+      "quote": "only developers who apply through our Partner Interest Form and are approved by the Partnerships team are eligible to submit an app for review.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "To submit an app to the Miro Marketplace, developers must first complete the Partner Interest Form.",
+      "quote": "To submit an app to the Miro Marketplace, you must first complete the Partner Interest Form.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "The Partnerships team reviews the submission and decides whether to proceed with a partnership.",
+      "quote": "The Miro Partnerships team will review your submission and decide whether to move forward with the partnership.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "Only approved partners receive a link to submit their app listing assets for review.",
+      "quote": "Only approved partners will receive a link to submit their app listing assets for review.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "The updated process applies to apps developers want to publish publicly on the Marketplace, not apps for internal use or private distribution.",
+      "quote": "This change doesn't affect apps you build for internal use or distribute privately — it only applies to apps you want to publish publicly on the Miro Marketplace.",
+      "verified": true
+    },
+    {
+      "id": "F39",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "Developers can distribute apps privately by sharing the installation URL from their app settings.",
+      "quote": "To distribute apps you can simply use the installation URL in your app settings and share that as you wish.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "Create a new app from the Your apps page in Miro settings.",
+      "quote": "To create a new app, click **+ Create new app** under [**Your apps**](https://miro.com/app/settings/user-profile/apps).",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "Requesting Team API access requires a company administrator role on a Miro Enterprise account.",
+      "quote": "To request Team's API access, you need to have a company administrator role on a [Miro Enterprise account](https://miro.com/enterprise/).",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "The app setup instructions install and authorize the app for a selected developer team to obtain an OAuth token.",
+      "quote": "Select the developer team that you want to install the app for, check the permissions that the app requests, and then click **Install & authorize** to obtain an OAuth token.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "miro",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "boards:export",
+      "boards:read",
+      "boards:write"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

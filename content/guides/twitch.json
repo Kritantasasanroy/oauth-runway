@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "slug": "twitch",
+  "name": "Twitch",
+  "provider": "Twitch",
+  "website": "https://twitch.tv",
+  "category": "Social & content",
+  "composioToolkit": "twitch",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Register an app in the Twitch developer console, set its callback URL, and use an OAuth flow to obtain tokens. The facts give no review wait time.",
+  "assumes": "This guide assumes an agent or SaaS product reads and writes data in users’ Twitch accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F1",
+      "F13"
+    ],
+    "admin": "never",
+    "adminFacts": [],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review decision time is stated.",
+      "facts": []
+    },
+    "milestones": [
+      {
+        "text": "Verify the Twitch account by email and enable two-factor authentication before proceeding.",
+        "facts": [
+          "F2",
+          "F3"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Verify and secure your account",
+          "detail": "Verify the Twitch account by email and enable two-factor authentication before proceeding.",
+          "link": "https://dev.twitch.tv/docs/authentication/register-app",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F2",
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Register a Twitch application",
+          "detail": "Use the Twitch developer console and a Twitch account to register the application. Choose a name that is unique among Twitch applications.",
+          "link": "https://dev.twitch.tv/docs/authentication/register-app",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F1",
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Set the callback URL",
+          "detail": "Set the OAuth redirect URL to the callback URL your app uses for authorizations.",
+          "link": "https://dev.twitch.tv/docs/authentication/register-app",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Protect the client secret",
+          "detail": "The Authorization Code Grant Flow requires a client secret. Keep any client secret confidential and never expose it to users.",
+          "link": "https://dev.twitch.tv/docs/authentication/register-app",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F6",
+            "F7"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Validate access tokens",
+          "detail": "If your third-party app calls Twitch APIs and maintains an OAuth session, validate access tokens using the /validate endpoint.",
+          "link": "https://dev.twitch.tv/docs/authentication/getting-tokens-oauth",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F9"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Sign-in with OpenID Connect",
+      "when": "When the product needs OAuth user access tokens using OpenID Connect.",
+      "difference": "The authorization code flow returns an access token, refresh token, and ID token. A refresh token can obtain a new access token when the current one expires.",
+      "facts": [
+        "F21",
+        "F22",
+        "F23"
+      ]
+    },
+    {
+      "label": "PKCE-enhanced flow",
+      "when": "When using the PKCE-enhanced flow.",
+      "difference": "The authorization code expires after 10 minutes.",
+      "facts": [
+        "F10"
+      ]
+    },
+    {
+      "label": "Device Code Flow",
+      "when": "When using Device Code Flow.",
+      "difference": "Refresh tokens are one-time use and expire after 30 days of inactivity.",
+      "facts": [
+        "F11"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://dev.twitch.tv/docs/authentication/register-app",
+      "title": "Register Your App",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://dev.twitch.tv/docs/authentication/getting-tokens-oauth",
+      "title": "Getting OAuth Access Tokens",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://dev.twitch.tv/docs/api/get-started.md",
+      "title": "dev.twitch.tv/docs/api/get-started.md",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://dev.twitch.tv/docs/authentication/getting-tokens-oidc",
+      "title": "Using OIDC to get OAuth Access Tokens",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Register the application through the Twitch developer console using a Twitch account.",
+      "quote": "Log in to the developer console using your Twitch account. If you donât have an account, select the Sign Up tab to create one.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Verify the Twitch account by email before proceeding.",
+      "quote": "When you sign up for an account, Twitch sends you an email to verify your account. Be sure to open the email and verify your account before proceeding.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Enable two-factor authentication for the Twitch account.",
+      "quote": "You must also enable two-factor authentication (2FA) for your account. To enable 2FA, navigate to Security and Privacy, and follow the steps for enabling 2FA under the Security section.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "Set the OAuth redirect URL to the callback URL used by the app for authorizations.",
+      "quote": "Set OAuth Redirect URLs to the callback URL that your app uses for authorizations. After adding your redirect URL, click Add .",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The app name must be unique among all Twitch applications.",
+      "quote": "Set Name to your applicationâs name. The name must be unique among all Twitch applications.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "A client secret may be needed depending on the token flow; the Authorization Code Grant Flow requires one.",
+      "quote": "Depending on the flow you use to get a token, you may need a client secret. For example, the Authorization Code Grant Flow requires a client secret.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "Client secrets must be kept confidential and never exposed to users.",
+      "quote": "You must keep it confidential and never expose it to users, even in an obscured form.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Third-party apps that call Twitch APIs and maintain an OAuth session must validate access tokens using the /validate endpoint.",
+      "quote": "Third-party apps that call the Twitch APIs and maintain an OAuth session must call the /validate endpoint to verify that the access token is still valid.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "The authorization code in the PKCE-enhanced flow expires after 10 minutes.",
+      "quote": "The authorization code expires after 10 minutes.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "For Device Code Flow, refresh tokens are one-time use and expire after 30 days of inactivity.",
+      "quote": "There is an expiry on the refresh token which is inactive, which is set to 30 days.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S9",
+      "topic": "create_app",
+      "text": "Twitch integrations require registering an app with Twitch.",
+      "quote": "All Twitch integrations require you to register your app with Twitch.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "Twitch supports getting OAuth user access tokens using OpenID Connect.",
+      "quote": "Twitch supports getting OAuth user access tokens using OpenID Connect.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S10",
+      "topic": "tokens",
+      "text": "The authorization code flow returns an access token, refresh token, and ID token.",
+      "quote": "If the request succeeds, it returns an access token, refresh token, and ID token.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S10",
+      "topic": "tokens",
+      "text": "A refresh token can be used to get a new access token when the current access token expires.",
+      "quote": "When the access token expires, use the refresh token to get a new access token.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "twitch",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

@@ -1,0 +1,869 @@
+{
+  "schemaVersion": 1,
+  "slug": "rippling",
+  "name": "Rippling",
+  "provider": "Rippling",
+  "website": "https://rippling.com",
+  "category": "HR & recruiting",
+  "composioToolkit": "rippling",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Rippling uses OAuth 2.0, and each customer authorizes the connection and consents to scopes. The path includes partner application, beta testing, and launch review; Rippling aims to review new applications within 10 days, but does not give a definitive decision timeline.",
+  "assumes": "This guide assumes a SaaS product or agent that connects to external customers’ Rippling accounts and needs API access.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F18",
+      "F28",
+      "F46"
+    ],
+    "admin": "usually",
+    "adminFacts": [
+      "F10",
+      "F22",
+      "F62"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F21",
+      "F44",
+      "F61"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "Rippling aims to review new applications within 10 days of submission but gives no definitive decision timeline.",
+      "facts": [
+        "F39",
+        "F40"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "At least three companies outside your test company must install the beta listing before you can submit for Launch Review.",
+        "facts": [
+          "F19",
+          "F20"
+        ]
+      },
+      {
+        "text": "Customers must have the Identity & Access Management package to complete production installation.",
+        "facts": [
+          "F23",
+          "F62"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "Beta listings are not publicly searchable in the App Shop. After beta testing approval, outside companies can test the listing; beta testers get the same functionality as published customers.",
+      "facts": [
+        "F18",
+        "F25",
+        "F26"
+      ]
+    },
+    {
+      "text": "The sandbox credentials are available only after the listing is deployed. Production credentials are available only after approval for beta testing.",
+      "facts": [
+        "F8",
+        "F9"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Read partner requirements",
+          "detail": "Read the Partner Requirements and Integration Checklist before applying to the App Shop.",
+          "link": "https://developer.rippling.com/documentation/developer-portal",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F34"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Apply to the App Shop",
+          "detail": "Apply through the App Shop application page. Rippling reviews the application before you can register a Developer account.",
+          "link": "https://developer.rippling.com/documentation/developer-portal/getting-started/process",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F35",
+            "F46"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Complete partner onboarding",
+          "detail": "After approval, use the onboarding email to register and log in to a Rippling account. You receive a dedicated test company for development installs.",
+          "link": "https://developer.rippling.com/documentation/developer-portal/getting-started/process",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F36",
+            "F54"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Create a sandbox listing",
+          "detail": "In your partner company, create a new listing and deploy it as a sandbox app. The Create a new listing button starts the listing flow.",
+          "link": "https://developer.rippling.com/documentation/developer-portal/creating-publishing/create",
+          "minutes": {
+            "min": 20,
+            "max": 45
+          },
+          "facts": [
+            "F2",
+            "F56"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Set redirect URLs and scopes",
+          "detail": "Configure the default redirect URL under Integration > Redirect and scopes under Integration > Scopes. Rippling redirects only to URLs configured in the listing; scopes determine which endpoints the app can call.",
+          "link": "https://developer.rippling.com/documentation/developer-portal/creating-publishing/create",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F4",
+            "F5",
+            "F12"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Use OAuth for each company",
+          "detail": "Use OAuth 2.0 for customer connections. Each installed company needs its own access token, and each customer authorizes the connection and consents to scopes.",
+          "link": "https://developer.rippling.com/documentation/developer-portal/v2-guides/installation",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F31",
+            "F33",
+            "F64",
+            "F71"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Complete installation flow",
+          "detail": "Use the configured redirect URL when exchanging the authorization code, then call the Mark App Installed endpoint to finalize installation. For new scopes, direct admins to the app’s Authorize installation step to reauthorize.",
+          "link": "https://developer.rippling.com/documentation/developer-portal/v2-guides/installation",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F69",
+            "F72",
+            "F74",
+            "F75"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Install in your test company",
+          "detail": "Switch to your test company and install the sandbox listing there. Use the Testing tab to deploy to a test company and track beta tester access.",
+          "link": "https://developer.rippling.com/documentation/developer-portal/creating-publishing/testing",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F6",
+            "F57"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Submit for beta testing",
+          "detail": "Complete the Integration Review form in the partner company’s Managed Listings tab and submit the listing for beta testing. The form covers checklists, installation-flow videos, capabilities, user management, data sync, support, maintenance, and beta testers.",
+          "link": "https://developer.rippling.com/documentation/developer-portal/creating-publishing/testing",
+          "minutes": {
+            "min": 60,
+            "max": 180
+          },
+          "facts": [
+            "F16",
+            "F17",
+            "F58"
+          ]
+        },
+        {
+          "id": "s10",
+          "title": "Collect outside installs",
+          "detail": "After beta approval, have at least three companies outside your test company install the listing before moving to Launch Review.",
+          "link": "https://developer.rippling.com/documentation/developer-portal/creating-publishing/testing",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F18",
+            "F19"
+          ]
+        },
+        {
+          "id": "s11",
+          "title": "Submit for Launch Review",
+          "detail": "Complete and submit the Launch Review form after the required outside-company installs. Include integration documentation; a sales demo is optional.",
+          "link": "https://developer.rippling.com/documentation/developer-portal/creating-publishing/testing",
+          "minutes": {
+            "min": 45,
+            "max": 120
+          },
+          "facts": [
+            "F20",
+            "F21"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s12",
+          "title": "Check review status",
+          "detail": "Check the Pending requests tab to see whether the next action is needed from your team or Rippling. Rippling says it will notify applicants when a decision is made.",
+          "link": "https://developer.rippling.com/documentation/developer-portal/partner-company/partnersettings",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F40",
+            "F51"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s13",
+          "title": "Publish the approved listing",
+          "detail": "Publish after the listing is approved for launch. Approved listings become discoverable to Rippling customers in the App Shop.",
+          "link": "https://developer.rippling.com/documentation/developer-portal/creating-publishing/testing",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F28",
+            "F38"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "The Integration Review form covers checklists, installation-flow videos, integration capabilities, user management, data sync, support and maintenance, and beta testers.",
+      "facts": [
+        "F17"
+      ]
+    },
+    {
+      "text": "The Launch Review form requires integration documentation and may include a sales demo for customers.",
+      "facts": [
+        "F21"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "No Developer account yet",
+      "symptom": "You cannot register a Developer account before your application is approved.",
+      "fix": "Apply to the App Shop and wait for approval before registering.",
+      "contact": null,
+      "facts": [
+        "F35",
+        "F46"
+      ]
+    },
+    {
+      "title": "Redirect URL rejected",
+      "symptom": "Rippling does not redirect to a URI that is not configured in the app.",
+      "fix": "Add the redirect URI to the app listing and use the configured URL in the flow.",
+      "contact": "https://developer.rippling.com/documentation/developer-portal/v2-guides/installation",
+      "facts": [
+        "F12",
+        "F67",
+        "F69"
+      ]
+    },
+    {
+      "title": "Listing review rejected",
+      "symptom": "A rejected listing requires updates.",
+      "fix": "Return the listing to draft, address the feedback, redeploy, and submit again for beta review.",
+      "contact": "https://developer.rippling.com/documentation/developer-portal/creating-publishing/testing",
+      "facts": [
+        "F27",
+        "F52"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Sign-in only",
+      "when": "The app needs Rippling OIDC for single sign-on after installation.",
+      "difference": "Include the openid scope. The OIDC flow is for sign-in after installation, not for initial installation.",
+      "facts": [
+        "F11",
+        "F14"
+      ]
+    },
+    {
+      "label": "Internal integration",
+      "when": "A Rippling customer is building an integration for internal use.",
+      "difference": "The partner documentation describes itself as not intended for customers building internal integrations.",
+      "facts": [
+        "F30"
+      ]
+    },
+    {
+      "label": "Developer Program",
+      "when": "The integration follows the newer Developer Program route rather than the existing-partner App Shop documentation.",
+      "difference": "Access is behind a closed beta; applicants join a waitlist and must be approved before registering a Developer account.",
+      "facts": [
+        "F29",
+        "F43",
+        "F45",
+        "F46"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.rippling.com/documentation/developer-portal/creating-publishing/create",
+      "title": "developer.rippling.com/documentation/developer-portal/creating-publishing/create",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.rippling.com/documentation/developer-portal/v1-guides/openid",
+      "title": "developer.rippling.com/documentation/developer-portal/v1-guides/openid",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developer.rippling.com/documentation/developer-portal/creating-publishing/testing",
+      "title": "Manage Beta Testing | Rippling Developer",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.rippling.com/documentation/developer-portal",
+      "title": "developer.rippling.com/documentation/developer-portal",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://developer.rippling.com/documentation/rippling-platform/developer-program/apply",
+      "title": "Apply to the Developer Program | Rippling Developer",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://developer.rippling.com/documentation/developer-portal/partner-company/partnersettings",
+      "title": "developer.rippling.com/documentation/developer-portal/partner-company/partnersettings",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://developer.rippling.com/documentation/developer-portal/getting-started/process",
+      "title": "developer.rippling.com/documentation/developer-portal/getting-started/process",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developer.rippling.com/documentation/developer-portal/v2-guides/installation",
+      "title": "Installation (OAuth) | Rippling Developer",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "A new listing is created using the Create a new listing button.",
+      "quote": "Click the **Create a new listing** button. Type in your desired listing name and then select **Create new listing.**",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "The default redirect URL is configured under Integration > Redirect.",
+      "quote": "This setting can be found by navigating to _Integration > Redirect_.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "Scopes are configured under Integration > Scopes and determine which endpoints can be called after installation.",
+      "quote": "The scopes selected directly correlate to what endpoints you will be able to call after the customer has installed the app listing.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The Testing tab supports deployment to a test company and tracking beta tester access.",
+      "quote": "This tab is where you can deploy your app to your test company for testing. It is also where you can track which customers have access to your app listing as a beta tester.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "pre_approval_limits",
+      "text": "The sandbox client ID and client secret are available only after the listing is deployed.",
+      "quote": "The sandbox client ID and client secret will only be available once the app listing has been deployed.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "The production client ID and client secret become available only after approval for beta testing.",
+      "quote": "The production client ID and client secret will only become available once the app listing has been approved for [beta testing](https://developer.rippling.com/documentation/developer-portal/creating-publishing/testing).",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "A Rippling company admin installs the app and grants authorization and consent to its configured scopes.",
+      "quote": "As part of the initial installation flow, the Rippling company admin will grant authorization and consent to the scopes configured in your app.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The `openid` scope must be included to use Rippling’s OIDC functionality.",
+      "quote": "As part of those scopes, `openid` will need to be included to grant your app access to use Rippling's OIDC functionality.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "Rippling only redirects to redirect URIs already configured in the app.",
+      "quote": "Rippling will only use redirect URIs that have already been configured in your app.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The OIDC flow is intended for single sign-on after the app is installed, not for initial installation.",
+      "quote": "The OIDC flow should only be used after your app is installed in Rippling.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The Integration Review form is submitted from the partner company's Managed Listings tab.",
+      "quote": "This form can be found in the **Managed Listings** tab of your partner company, and will verify that your app listing completes certain requirements, including app installation flows, data syncing, etc.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The Integration Review form includes checklists, installation-flow videos, integration capabilities, user management, data sync, support and maintenance, and beta testers.",
+      "quote": "This form includes:\n\n- General requirements checklist\n- Installation flow requirements checklist\n- Installation flow videos\n- Integration capabilities (SSO)\n- User Management\n- Data sync\n- Support and maintenance Rippling test account\n- Beta testers",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "The app listing must pass beta testing approval before it is ready for testing by outside companies.",
+      "quote": "If the app listing is approved for beta testing, it will now be ready to test for outside companies.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "pre_approval_limits",
+      "text": "At least three companies outside the test company must install the listing before it can be approved for Launch Review.",
+      "quote": "It is required that at least **three** companies (outside of the test company) install the app listing in order to be approved for Launch Review.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "After at least three outside companies install the beta app, the developer completes and submits the Launch Review form.",
+      "quote": "Once the beta testing app listing has been successfully installed by at least three outside companies, you'll then complete and submit the Launch Review form.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The Launch Review form requires integration documentation and optionally includes a sales demo for customers.",
+      "quote": "- Integration documentation (required)\n- Sales demo for customers (optional)",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S3",
+      "topic": "admin_approval",
+      "text": "The company admin installing the listing must be a Super Admin, Full Admin, or App Admin.",
+      "quote": "The company admin installing the app listing must be designated as a **Super Admin**, **Full Admin**, or **App Admin** in order to complete the installation.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "The Identity & Access Management package is required to complete installation of the production app.",
+      "quote": "While any company with a link to the production URL can install and test this application, the Identity & Access Management package is still required to complete the installation.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S3",
+      "topic": "pre_approval_limits",
+      "text": "Beta listings are not publicly accessible or searchable on the App Shop.",
+      "quote": "During beta testing, unless changes are made to the app listing before publishing, the primary difference is that the app listing is not publicly accessible or searchable on the App Shop.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S3",
+      "topic": "pre_approval_limits",
+      "text": "Beta testers experience the same functionality as customers would after the app is published.",
+      "quote": "Beta testers interacting with your app will experience the same functionality as real customers would after the app is published.",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "If the listing is rejected for beta testing, the developer can return it to draft, address feedback, redeploy, and submit for beta review again.",
+      "quote": "Once the changes have been made, you can re-deploy the sandbox app listing and submit for beta review again using the Integration Review form.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The app listing must be approved for launch before it can be published.",
+      "quote": "Once the app listing is approved for launch, all that's left is to [publish your app listing](https://developer.rippling.com/documentation/developer-portal/creating-publishing/publish).",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "This page is for existing App Shop partners with integrations listed before January 13, 2027; developers with later integrations are directed to the Developer Program documentation.",
+      "quote": "The following documentation is for existing App Shop partners looking to maintain integrations created and listed to the App Shop before January 13, 2027.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "The page says this documentation is not for Rippling customers building integrations for internal use.",
+      "quote": "This is not for Rippling customers building an integration for their own internal use.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "Partners must use OAuth to integrate with Rippling's API; using an API key on behalf of another organization violates Rippling's Terms of Service.",
+      "quote": "It is a violation of Rippling's Terms of Service to use an API key on behalf of another organization to access Rippling APIs.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "Each customer authorizes the connection and consents to specific API scopes.",
+      "quote": "The customer authorizes the connection between Rippling and the developer, consenting to a specific set of API scopes.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "Developers are directed to read the Partner Requirements and Integration Checklist before applying to the App Shop.",
+      "quote": "Read through our Partner Requirements and Integration Checklist, then apply to the Rippling App Shop here.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S4",
+      "topic": "create_app",
+      "text": "Developers apply to the Rippling App Shop through the linked application page.",
+      "quote": "then apply to the Rippling App Shop here.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "Each developer gets a dedicated test company, which is the only way to install their app listing during development.",
+      "quote": "Each developer gets a dedicated test company, and it is the only way to install your app listing in Rippling during development.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "Once approved, an app listing becomes discoverable to Rippling customers in the App Shop.",
+      "quote": "Once approved, the listing becomes discoverable to Rippling customers in the App Shop.",
+      "verified": true
+    },
+    {
+      "id": "F39",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "Rippling aims to review new applications within 10 days of submission, but gives no definitive decision timeline because of high demand.",
+      "quote": "While we aim to review all applications within 10 days of submission, due to high demand, there is no definitive timeline as to when a decision will be reached.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "Applicants will be notified as soon as a decision has been made.",
+      "quote": "You will be notified as soon as a decision has been made.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "Access to the Developer Program is gated behind a closed beta.",
+      "quote": "Access to the **Developer Program** is gated behind a closed beta.",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "The application asks for the applicant’s name, work email, country, business name, company location, and integration details.",
+      "quote": "Enter your full name, work email, country, and click **Continue**.",
+      "verified": true
+    },
+    {
+      "id": "F45",
+      "sourceId": "S6",
+      "topic": "create_app",
+      "text": "Applicants must agree to the Developer Terms of Use and join the waitlist.",
+      "quote": "Read and agree to the [Developer Terms of Use](https://app.rippling.com/legal/developer) and click **Join waitlist**.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S6",
+      "topic": "review_required",
+      "text": "An application is reviewed and must be approved before the developer can register a Developer account.",
+      "quote": "After your application is reviewed and approved, you’ll receive an email inviting you to set up your Developer account.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "The Pending requests tab identifies whether the next action is needed from the partner team or Rippling.",
+      "quote": "App listings that appear in the Actions needed sub-tab signify that the next step is on your team. App listings that appear in the Pending on Rippling sub-tab signify that the next step is waiting on Rippling.",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S8",
+      "topic": "rejection_reasons",
+      "text": "A rejected app listing requires updates.",
+      "quote": "App listings that appear in the Rejected sub-tab signify that Rippling rejected your app listing because it requires updates.",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S9",
+      "topic": "prerequisite",
+      "text": "After approval, partners receive an onboarding email and register to log into a Rippling account.",
+      "quote": "If approved, look out for your onboarding email and register to log into your Rippling account.",
+      "verified": true
+    },
+    {
+      "id": "F56",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "Partners create and deploy a sandbox app listing in their partner company.",
+      "quote": "Create and then deploy your sandbox app listing in your partner company.",
+      "verified": true
+    },
+    {
+      "id": "F57",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "Partners install the sandbox app listing by switching to their test company.",
+      "quote": "Install your sandbox app listing by switching to your test company.",
+      "verified": true
+    },
+    {
+      "id": "F58",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "Partners complete an Integration Review form and submit the app listing for beta testing.",
+      "quote": "Complete the Integration Review form and submit the app listing for beta testing.",
+      "verified": true
+    },
+    {
+      "id": "F61",
+      "sourceId": "S9",
+      "topic": "cost",
+      "text": "Use of the Rippling API is free to partners as of the time described on the page.",
+      "quote": "The usage of the Rippling API is completely free to partners as of now.",
+      "verified": true
+    },
+    {
+      "id": "F62",
+      "sourceId": "S9",
+      "topic": "prerequisite",
+      "text": "Rippling customers must by default have the Identity & Access Management package to use integrations built against the API.",
+      "quote": "Rippling customers by default must have the Rippling Identity & Access Management package in order to use integrations built against Rippling's API.",
+      "verified": true
+    },
+    {
+      "id": "F64",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "Rippling integrations use OAuth 2.0, with Rippling acting as the server and the developer’s application as the client.",
+      "quote": "Rippling integrations rely on OAuth 2.0, in which Rippling is the server and your application is the client.",
+      "verified": true
+    },
+    {
+      "id": "F67",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "Rippling only redirects to URIs configured in the app, including additional redirect URLs configured in the app listing.",
+      "quote": "Rippling will only use redirect URIs that have already been configured in your app.",
+      "verified": true
+    },
+    {
+      "id": "F69",
+      "sourceId": "S10",
+      "topic": "tokens",
+      "text": "The token request uses basic authentication with the client ID and secret and must include the configured redirect URL.",
+      "quote": "The POST request should include a basic auth header with base64 encoded `clientid:clientsecret`, along with the following parameters:",
+      "verified": true
+    },
+    {
+      "id": "F71",
+      "sourceId": "S10",
+      "topic": "tokens",
+      "text": "Each access token grants access to one Rippling company, so each installed company needs its own token.",
+      "quote": "One Access Token will give access to one Rippling Company.",
+      "verified": true
+    },
+    {
+      "id": "F72",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "After the installation flow, the developer calls the Mark App Installed endpoint to finalize the installation.",
+      "quote": "After the installation flow is completed and the user is directed back to Rippling, you will call POST Mark App Installed to finalize the installation.",
+      "verified": true
+    },
+    {
+      "id": "F74",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "Existing customers must reauthorize and consent if the app adds new scopes.",
+      "quote": "No, current installs will need to reauthorize the app in order to grant the app access to the new scopes.",
+      "verified": true
+    },
+    {
+      "id": "F75",
+      "sourceId": "S10",
+      "topic": "admin_approval",
+      "text": "For reauthorization to grant new scopes, admins must be directed to the app’s Authorize installation step.",
+      "quote": "To reauthorize, admins must be directed to the Authorize installation step of their app's installation flow.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "rippling",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      },
+      {
+        "name": "subdomain",
+        "label": "Rippling App Name"
+      }
+    ],
+    "defaultScopes": [
+      "companies.read"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

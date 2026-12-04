@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "slug": "monday",
+  "name": "monday.com",
+  "provider": "monday.com",
+  "website": "https://monday.com",
+  "category": "Project management",
+  "composioToolkit": "monday",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Create an OAuth app, configure the scopes and redirect URL, and have users authorize it. Marketplace review is needed for a marketplace listing, not established as a requirement for users to connect.",
+  "assumes": "This guide assumes a SaaS product whose users connect their own monday.com accounts to read and write their data.",
+  "approval": {
+    "gate": "listing_only",
+    "gateFacts": [
+      "F29",
+      "F68",
+      "F69"
+    ],
+    "admin": "sometimes",
+    "adminFacts": [
+      "F4"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "Marketplace listing review is optional for this path. If you submit, an initial response is expected within 72 business hours; the remaining review duration varies.",
+      "facts": [
+        "F22",
+        "F23",
+        "F29"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Create an OAuth app",
+          "detail": "In the Developer Center, open Developers and select “+ Create app.” Copy the client ID and client secret.",
+          "link": "https://developer.monday.com/apps/docs/manage",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F1",
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Set scopes and redirect URL",
+          "detail": "Open OAuth & Permissions and select only the scopes the product needs. Register the redirect URL; authorization requests must use an exact match, and OAuth 2.1 requires HTTPS except for localhost during development.",
+          "link": "https://developer.monday.com/apps/docs/oauth.md",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F6",
+            "F9",
+            "F10",
+            "F11"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Enable the new OAuth flow",
+          "detail": "For a new app, OAuth 2.1 is on by default. To enable it on an existing app, create a draft version and turn on New OAuth flow under OAuth & Permissions.",
+          "link": "https://developer.monday.com/apps/docs/migrating-to-the-new-oauth-flow",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F12",
+            "F46",
+            "F47"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Test user authorization",
+          "detail": "Have a user authorize the app and verify that the returned access token can perform only the requested-scope actions. Check that the authorization request uses the registered redirect URL.",
+          "link": "https://developer.monday.com/apps/docs/oauth.md",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F7",
+            "F8",
+            "F10"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Release the OAuth integration",
+          "detail": "Users can authorize the app to act on their behalf, limited to the scopes they approved. Marketplace listing is a separate path.",
+          "link": "https://developer.monday.com/apps/docs/oauth.md",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F7",
+            "F29",
+            "F69"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "MCP custom app",
+      "when": "The integration connects to MCP with a custom app.",
+      "difference": "Turn on New OAuth flow. To let other accounts connect, use dynamic client registration; each customer's admin approves the additional connection and its redirect URIs through dynamic connectors.",
+      "facts": [
+        "F2",
+        "F4"
+      ]
+    },
+    {
+      "label": "Marketplace listing",
+      "when": "You want the app listed for access by monday.com users.",
+      "difference": "Complete the app listing guidelines and review checklist, publish the app, and submit its shareable link using the application form. An initial response is expected within 72 business hours; remaining review time varies.",
+      "facts": [
+        "F17",
+        "F18",
+        "F19",
+        "F22",
+        "F23",
+        "F29",
+        "F31"
+      ]
+    },
+    {
+      "label": "Install within your account",
+      "when": "The app is only for people on the developer's monday.com account.",
+      "difference": "Installing it on the developer's account makes it available as an option to anyone on that account.",
+      "facts": [
+        "F67"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.monday.com/api-reference/docs/control-mcp-access-with-oauth-app",
+      "title": "Control MCP access with your own OAuth app",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.monday.com/apps/docs/oauth.md",
+      "title": "developer.monday.com/apps/docs/oauth.md",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developer.monday.com/apps/docs/submit-your-app",
+      "title": "Submit your app to the marketplace",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://monday.com/developers/apps/submit-your-app",
+      "title": "monday Apps - Submit to the Marketplace",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://developer.monday.com/apps/docs/migrating-to-the-new-oauth-flow",
+      "title": "Migrating to OAuth 2.1",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developer.monday.com/apps/docs/manage",
+      "title": "Creating and updating apps",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Create an OAuth app in the monday.com Developer Center by logging in, opening Developers, and selecting “+ Create app.”",
+      "quote": "Log in to your monday.com account. Click your profile picture in the top-right corner and select **Developers** to open the Developer Center",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Turn on New OAuth flow in the app’s OAuth & Permissions settings to connect to MCP with a custom app.",
+      "quote": "You must turn this on to connect to MCP with a custom app — while the toggle is off, the app cannot authenticate to the MCP server",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "admin_approval",
+      "text": "To let other monday.com accounts connect, use dynamic client registration; the customer’s admin approves the additional connection and its redirect URIs through dynamic connectors.",
+      "quote": "To let other monday.com accounts connect your client, use [dynamic client registration](https://developer.monday.com/api-reference/docs/mcp-dynamic-client-registration). The customer's admin approves the additional connection and its redirect URIs through [dynamic connectors](https://developer.monday.com/api-reference/docs/mcp-dynamic-connectors).",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Create an app and copy its client_id and client_secret before configuring OAuth.",
+      "quote": "If you don't have an app yet, create an app and copy its client_id and client_secret",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Set the app's scopes and redirect URLs in the OAuth & Permissions tab of the Developer Center.",
+      "quote": "Then set the scopes and redirect URLs in the OAuth & Permissions tab of the Developer Center.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "When a user approves the app, it receives an access token that acts on the user's behalf and is limited to requested scopes.",
+      "quote": "When the user approves, your app gets an access token that acts on the user's behalf and is limited to the permission scopes your app requested.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Each monday API endpoint requires a specific permission scope.",
+      "quote": "Each endpoint in the monday API requires a specific permission scope, which is listed in the API reference.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Request only the scopes the app needs; adding scopes later requires a new app version and user approval.",
+      "quote": "Request only the scopes your app needs. Adding scopes later requires a new app version, and users must approve the new scopes.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The authorization request's redirect_uri must exactly match a registered URL.",
+      "quote": "The redirect_uri in an authorization request must exactly match one of your registered URLs.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "OAuth 2.1 redirect URLs must use HTTPS, except that plain HTTP is allowed for localhost during development.",
+      "quote": "For OAuth 2.1, redirect URLs must use HTTPS. Plain HTTP is only allowed for localhost during development.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "All new apps use OAuth 2.1, and it cannot be turned off for them.",
+      "quote": "All new apps use OAuth 2.1, and you can't turn it off for them.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "Before submission, developers should complete the app listing guidelines and app review checklist.",
+      "quote": "Complete the [app listing guidelines](https://developer.monday.com/apps/docs/app-listing-guidelines) and [app review checklist](https://developer.monday.com/apps/docs/app-review-checklist).",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "create_app",
+      "text": "To submit, open the Developer Center, publish the app from the Share tab, and use the resulting shareable link in the submission form.",
+      "quote": "Click the **Share** tab and publish your app. This creates a shareable link that starts with *auth.monday.com*, which is required to complete the submission form.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The submission form must be completed to submit the app.",
+      "quote": "Click **Submission form** and complete the required sections.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "An initial response is expected within 72 business hours of submission.",
+      "quote": "You can expect an initial response within 72 business hours of submission.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "The remaining review duration depends on the app's type, size, features, and progress addressing review-board items.",
+      "quote": "After that, the duration of this phase depends on the app type, size, features, and how quickly you make progress on the review board items.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "The page describes marketplace nomination and review as the process for listing an app in the marketplace.",
+      "quote": "The nomination process is handled by the marketplace review team and allows us to ensure that the apps in the marketplace are secure, deliver concrete value and provide a great experience to our users.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The app submission is made using the application form.",
+      "quote": "Tip: When you're ready to submit your app, fill out the application form here.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S7",
+      "topic": "other",
+      "text": "OAuth 2.1 is configured per app version and can only be changed on a draft version.",
+      "quote": "OAuth 2.1 is set per app version, and you can only change it on a draft version.",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S7",
+      "topic": "other",
+      "text": "To enable OAuth 2.1, open the app in Developer Center, create a draft version, and turn on the New OAuth flow toggle under OAuth & Permissions.",
+      "quote": "Go to OAuth & Permissions and open the Scopes tab.",
+      "verified": true
+    },
+    {
+      "id": "F67",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "Installing the app on the developer’s account makes it available as an option to anyone on that account.",
+      "quote": "Doing so allows anyone on your account to see it as an option and add its features to their boards.",
+      "verified": true
+    },
+    {
+      "id": "F68",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "The Share tab lets developers publish an app so other monday.com accounts can install it.",
+      "quote": "The *Share* tab lets you publish your app so other monday.com accounts can install it.",
+      "verified": true
+    },
+    {
+      "id": "F69",
+      "sourceId": "S10",
+      "topic": "review_required",
+      "text": "The page says developers can submit an app to the marketplace for access by all monday.com users.",
+      "quote": "After building your app, you can [submit it to the app marketplace](https://developer.monday.com/apps/docs/submit-your-app) so all monday.com users can access it.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "monday",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/monday",
+    "checkedOn": "2026-12-04"
+  }
+}

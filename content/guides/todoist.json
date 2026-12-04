@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "slug": "todoist",
+  "name": "Todoist",
+  "provider": "Todoist",
+  "website": "https://todoist.com",
+  "category": "Productivity",
+  "composioToolkit": "todoist",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Create an OAuth app, configure redirect URLs and permissions, and let users authorize access to their Todoist accounts. Certification is optional for sharing with users; if you submit for certification, Todoist aims to respond within 10 business days.",
+  "assumes": "This guide assumes an agent or SaaS product uses OAuth to read and write data in users’ Todoist accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F11",
+      "F54"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F51"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F6",
+      "F11"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review wait for the assumed path. Certification is optional and has a separate review target.",
+      "facts": [
+        "F11",
+        "F14"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Create an OAuth app",
+          "detail": "Open the App Management Console and create an application. Registered applications receive a Client ID and Client Secret.",
+          "link": "https://developer.todoist.com/api/v1",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F1",
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Set redirect URLs",
+          "detail": "Configure one or more valid OAuth2 redirect URLs for your app.",
+          "link": "https://developer.todoist.com/api/v1/authorization.md",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Choose requested permissions",
+          "detail": "Select the permissions your app needs. The authorization request sends the requested permissions as a comma-separated list.",
+          "link": "https://developer.todoist.com/api/v1/authorization.md",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F5",
+            "F51",
+            "F55"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Test user authorization",
+          "detail": "Run the consent flow so users can authorize your app to obtain an API token. Newly created applications have refresh tokens enabled by default, and access tokens expire after one hour.",
+          "link": "https://developer.todoist.com/api/v1/authorization.md",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F54",
+            "F56"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Integration certification",
+      "when": "You want Todoist to review and potentially publish your integration in its official integrations list.",
+      "difference": "Certification is optional for sharing with users. Submit the app form, installation instructions, website and privacy-policy links, an icon, screenshots, and a walkthrough video. Todoist aims to respond within 10 business days.",
+      "facts": [
+        "F7",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15"
+      ]
+    },
+    {
+      "label": "Dynamic registration",
+      "when": "Your client cannot pre-register through the App Management Console, including a multi-tenant integration.",
+      "difference": "Dynamic registration is available without authentication and is rate limited per caller. It accepts up to 10 redirect URIs, each no longer than 512 characters; HTTPS is required except localhost is allowed for testing.",
+      "facts": [
+        "F9",
+        "F58",
+        "F59",
+        "F60"
+      ]
+    },
+    {
+      "label": "UI extension lifecycle",
+      "when": "API calls happen during the Todoist UI extension lifecycle.",
+      "difference": "Short-lived access tokens can be used for API calls during that lifecycle and last a few minutes. Outside it, the integration must implement OAuth.",
+      "facts": [
+        "F49",
+        "F50"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S2",
+      "url": "https://developer.todoist.com/api/v1",
+      "title": "Todoist API (1)",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://todoist.com/help/articles/market-your-todoist-integration-B6C5sCKkn",
+      "title": "Market your Todoist integration",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://todoist.com/help/todoist/integrations/build-your-first-todoist-ui-extension-Tu1aQhceS",
+      "title": "Build your first Todoist UI extension",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developer.todoist.com/api/v1/authorization.md",
+      "title": "developer.todoist.com/api/v1/authorization.md",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Developers create applications in the App Management Console.",
+      "quote": "developers need to create their applications in the App Management Console",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "Developers must configure one or more valid OAuth2 redirect URLs.",
+      "quote": "configure one or more valid OAuth2 redirect URLs.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Registered applications receive a unique Client ID and Client Secret for OAuth2.",
+      "quote": "A registered Todoist application is assigned a unique `Client ID` and `Client Secret` which are needed for the OAuth2 flow.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The OAuth authorization request requires a comma-separated list of requested permissions.",
+      "quote": "A comma separated list of permissions that you would like the users to grant to your application.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S2",
+      "topic": "cost",
+      "text": "The page says the API can be used for free, though some features may depend on the account plan.",
+      "quote": "You can use our API for free, but depending on your Todoist account plan (or that of the authenticated user), some features may be restricted.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S2",
+      "topic": "review_steps",
+      "text": "Integrations can be submitted for evaluation and possible inclusion in Todoist's official integrations list.",
+      "quote": "Once done, they can also be submitted for evaluation and inclusion in [our official integrations list](https://www.todoist.com/integrations).",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The page says clients unable to pre-register through the App Management Console can register dynamically; no OAuth approval limits or review timeline are specified here.",
+      "quote": "Clients that cannot pre-register through the App Management Console — notably multi-tenant integrations, MCP servers, and AI agents acting on behalf of an end user — can register themselves at runtime via [RFC 7591](https://datatracker.ietf.org/doc/html/rfc7591).",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Certification is optional and is not required to develop with Todoist APIs or share the integration with users.",
+      "quote": "Certification isn't required to develop with the Todoist APIs and share the resulting integration with users.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "To submit an integration for certification, fill out the app submission form with a marketing description, installation instructions, and website and privacy-policy links.",
+      "quote": "Just add a marketing description, installation instructions, and links to your website and privacy policy.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The submission asks for an app icon and one or more screenshots in specified formats and sizes.",
+      "quote": "Your app icon, in JPG format on a white background. The size of the image should be 250x250px.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "Todoist aims to review integration submissions and respond with feedback within 10 business days.",
+      "quote": "We aim to review integration submissions and respond with any feedback within 10 business days.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The technical review checks a walkthrough video to confirm the integration works as described and has no critical bugs.",
+      "quote": "We'll review your walkthrough video to confirm the integration works as described, and that there are no critical bugs that prevent customers from having a good experience.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S9",
+      "topic": "tokens",
+      "text": "For Todoist API access outside the UI extension lifecycle, the integration must implement OAuth.",
+      "quote": "If you wish to use the Todoist API to query or manipulate user data outside the UI extension lifecycle, you must implement the OAuth flow into your extension.",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S9",
+      "topic": "tokens",
+      "text": "Short-lived access tokens are available for API calls during the UI extension lifecycle and last a few minutes.",
+      "quote": "These tokens have a limited lifetime, on the span of a few minutes.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S9",
+      "topic": "scopes",
+      "text": "The developer can select authorization scopes in the App Management Console; users are then presented with a consent flow.",
+      "quote": "Once enabled, users who install your integration (and users who use your integration for the first time after scopes are changed) will be presented with a consent flow:",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "OAuth lets external applications obtain a user-authorized API token.",
+      "quote": "It's especially useful for external applications to obtain a user authorized API token via the OAuth2 protocol.",
+      "verified": true
+    },
+    {
+      "id": "F55",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "The authorization request requires a comma-separated list of permissions the user is asked to grant.",
+      "quote": "A comma separated list of permissions that you would like the users to grant to your application.",
+      "verified": true
+    },
+    {
+      "id": "F56",
+      "sourceId": "S10",
+      "topic": "tokens",
+      "text": "Newly created applications have refresh tokens enabled by default, and their access tokens expire after one hour.",
+      "quote": "Access tokens issued to these applications expire one hour after they are issued, and clients must exchange the refresh token for a new access token to continue making requests.",
+      "verified": true
+    },
+    {
+      "id": "F58",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "Clients unable to pre-register, including multi-tenant integrations, can register dynamically without authentication.",
+      "quote": "Clients that cannot pre-register through the App Management Console — notably multi-tenant integrations, MCP servers, and AI agents acting on behalf of an end user — can register themselves at runtime via [RFC 7591](https://datatracker.ietf.org/doc/html/rfc7591).",
+      "verified": true
+    },
+    {
+      "id": "F59",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "Dynamic registration accepts up to 10 redirect URIs, each no longer than 512 characters, and requires HTTPS except localhost is allowed for testing.",
+      "quote": "Array of redirect URIs. Up to 10 entries, each ≤512 characters. Must be HTTPS (localhost is allowed for testing).",
+      "verified": true
+    },
+    {
+      "id": "F60",
+      "sourceId": "S10",
+      "topic": "rate_limits",
+      "text": "The dynamic registration endpoint is rate limited per caller.",
+      "quote": "No authentication is required, but the endpoint is rate limited per caller.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "todoist",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "data:read_write"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

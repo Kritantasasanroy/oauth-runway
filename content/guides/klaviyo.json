@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "slug": "klaviyo",
+  "name": "Klaviyo",
+  "provider": "Klaviyo",
+  "website": "https://klaviyo.com",
+  "category": "Marketing & ads",
+  "composioToolkit": "klaviyo",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Create an OAuth app, configure its scopes and redirect URLs, and let users install it to grant account access. Customers can install and use it before review, but they will see a warning; Marketplace listing requires formal review, and no review decision time is specified.",
+  "assumes": "This guide assumes your product needs to read and write data in Klaviyo accounts outside your organization.",
+  "approval": {
+    "gate": "listing_only",
+    "gateFacts": [
+      "F11",
+      "F22",
+      "F23"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F16",
+      "F19"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": true,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F43"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review decision time is specified.",
+      "facts": [
+        "F23",
+        "F66"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "Customers and testers can install and use the app before review and approval, but they will see an installation warning.",
+      "facts": [
+        "F22"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Create an OAuth app",
+          "detail": "Create an app in Klaviyo before starting an OAuth connection. Only owner, admin, and manager roles can create OAuth apps.",
+          "link": "https://developers.klaviyo.com/en/docs/create_a_public_oauth_app",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F1",
+            "F10"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Save the client credentials",
+          "detail": "Save the client ID and client secret securely after creating the app. The secret cannot be viewed again, but you can regenerate it.",
+          "link": "https://developers.klaviyo.com/en/docs/create_a_public_oauth_app",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F2"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Set the OAuth scopes",
+          "detail": "Include every scope needed for OAuth authorization requests. Keep the scope set to the least permissive set possible, and leave accounts:read in the list.",
+          "link": "https://developers.klaviyo.com/en/docs/create_a_public_oauth_app",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F3",
+            "F4",
+            "F5"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Allowlist redirect URLs",
+          "detail": "Enter the Redirect URLs Klaviyo may use after users authorize the app. The redirect URI must exactly match a URL in the integration allowlist.",
+          "link": "https://developers.klaviyo.com/en/docs/set_up_oauth.md",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F6",
+            "F15"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Test user authorization",
+          "detail": "Test the OAuth flow and confirm that a user can install the app and grant it permission to use Klaviyo APIs on their behalf.",
+          "link": "https://developers.klaviyo.com/en/docs/set_up_oauth.md",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F8",
+            "F16"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Share the installation URL",
+          "detail": "You can share the installation URL with customers without listing the app. Each installation grants the app permission to make API calls to that account using an OAuth access token.",
+          "link": "https://developers.klaviyo.com/en/docs/set_up_oauth.md",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F8",
+            "F11"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Marketplace listing",
+      "when": "You want the app considered for Klaviyo’s App Marketplace.",
+      "difference": "OAuth is required for consideration. Submission requires at least five active customer installs with live API activity; test accounts do not count. Formal review is required, and approval is not guaranteed.",
+      "facts": [
+        "F9",
+        "F21",
+        "F23",
+        "F33"
+      ]
+    },
+    {
+      "label": "Marketplace submission materials",
+      "when": "You submit the app for Marketplace review.",
+      "difference": "Complete the registration and security forms, provide testing instructions adapted from Klaviyo’s template, and include a Google Doc with Commenter access and detailed OAuth installation and use-case testing steps. The submission also asks for company and contact information and app listing information.",
+      "facts": [
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F62",
+        "F63"
+      ]
+    },
+    {
+      "label": "Marketplace listing requirements",
+      "when": "You prepare a Marketplace listing.",
+      "difference": "The listing requirements include customer-facing setup documentation, a website describing customer benefits with current visuals and a demo video, and listing details such as features, support contact, logo, media gallery, and policy links.",
+      "facts": [
+        "F42",
+        "F43",
+        "F44"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.klaviyo.com/en/docs/create_a_public_oauth_app",
+      "title": "Create a public OAuth app",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.klaviyo.com/en/docs/set_up_oauth.md",
+      "title": "developers.klaviyo.com/en/docs/set_up_oauth.md",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+      "title": "Submit your app for review",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.klaviyo.com/en/docs/klaviyo_app_listing_requirements",
+      "title": "Klaviyo app listing requirements",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://academy.klaviyo.com/en-us/courses/build-an-oauth-app-with-klaviyo/lessons/submit-and-monitor-your-app",
+      "title": "Submit and monitor your app - Build an OAuth app with Klaviyo | Klaviyo Academy",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Only owner, admin, and manager roles can create OAuth apps in Klaviyo.",
+      "quote": "Note that only owner, admin, and manager roles can create OAuth apps in Klaviyo.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "After creating the app, save the client ID and client secret securely; the secret cannot be viewed again, but can be regenerated.",
+      "quote": "You won’t be able to view your client secret again, although you can generate a new one later.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "Set the scopes the app uses, including every scope needed for OAuth authorization requests.",
+      "quote": "Include all scopes that you will need for your OAuth authorization requests.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "Use the least permissive scope set possible and do not request unnecessary scopes.",
+      "quote": "In order for your app to meet our [app listing requirements](https://developers.klaviyo.com/en/docs/klaviyo_app_listing_requirements.md), you must use the least permissive scope set possible.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "The accounts:read scope is required by default and must remain in the scopes list.",
+      "quote": "Note that `accounts:read` is required by default and must remain in your scopes list.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "Set allowlisted Redirect URLs for where Klaviyo redirects users after they authorize the app.",
+      "quote": "These are the URLs that you have allowlisted Klaviyo to redirect users to after authorizing your app.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "When a user installs the app on their Klaviyo account, the app receives permission to make API calls to that account using an OAuth access token.",
+      "quote": "When a user installs your app on their Klaviyo account, your app receives permission to make API calls to their account using an OAuth access token.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "OAuth is required for an app to be considered for Klaviyo’s App Marketplace.",
+      "quote": "OAuth is required for your app to be considered for Klaviyo’s App Marketplace.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Create an app in Klaviyo before initiating an OAuth connection.",
+      "quote": "Before you can initiate an OAuth connection, you need to create an app in Klaviyo.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "pre_approval_limits",
+      "text": "An app does not have to be listed for its installation URL to be shared with customers and used.",
+      "quote": "Your app does not have to be listed to share and use your installation URL with customers.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The redirect URI must exactly match a URL entered in the integration allowlist.",
+      "quote": "This must exactly match a URL that has been entered in the allowlist for your integration at .",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "When a user installs the integration, that user grants the app permission to use Klaviyo APIs on their behalf.",
+      "quote": "When a Klaviyo user installs your integration, they grant your app permission to use Klaviyo’s APIs on their behalf.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "For user-scoped apps, tokens grant access as the authorizing user, limited by that user's role.",
+      "quote": "For user-scoped apps, they grant access as the user who authorized the app, limited to what that user's role allows.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "An app needs at least five active customer installs with live API activity to be submitted; test accounts do not count.",
+      "quote": "Your app must have at least 5 active customer installs for submission. These must be real customer accounts with live API activity—test accounts do not qualify.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S3",
+      "topic": "pre_approval_limits",
+      "text": "Customers and testers can install and use an app before it is reviewed and approved, but they will see an installation warning.",
+      "quote": "While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Submitting an app for inclusion in the App Marketplace requires formal review.",
+      "quote": "Once your OAuth app has 5 or more installs with API activity, you have the option to submit your app to Klaviyo’s App Marketplace , which requires a formal review.",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Testing instructions must be an adapted copy of Klaviyo’s template; links to public-facing documentation are not accepted.",
+      "quote": "The testing instructions you submit for your app must be an adapted copy of our Klaviyo App & Testing Requirements template. Links to public-facing documentation will not be accepted.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Testing instructions must include a Google Doc URL with Commenter access and detailed steps to test OAuth installation and use cases.",
+      "quote": "This document must contain clear and detailed instructions for us to fully test your OAuth installation flow and use cases.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The developer must complete a registration form and accept the terms before submitting.",
+      "quote": "It is required to register your integration and accept our terms before you submit your app.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "A security form is required for each unique app submitted by the company.",
+      "quote": "The security form must be submitted for each unique app your company submits.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Klaviyo may reject an app submission or choose not to list an app.",
+      "quote": "Note that not all submitted apps will be approved. Klaviyo reserves the right to not list your app for any reason.",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "The app must provide customer-facing setup documentation, including data exchange and common use cases.",
+      "quote": "Your app has step-by-step supporting documentation covering setup instructions, data exchange between your app and Klaviyo, and guidance on achieving common use cases.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "The app must include a website describing customer benefits, with current visuals and a demo video.",
+      "quote": "Your app has a website that outlines the app’s benefits to customers, including up-to-date visuals and a demo video.",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "The app listing must include a description, two to six key features, one to four linked articles, support contact information, a logo and media gallery, and Terms of Service and Privacy Policy links.",
+      "quote": "Your app listing links to 1-4 articles, each serving as a user guide or case study.",
+      "verified": true
+    },
+    {
+      "id": "F62",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "The submission requires company and contact information.",
+      "quote": "Company details: providecompany and contact information.",
+      "verified": true
+    },
+    {
+      "id": "F63",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "The submission requires app listing information, including security and registration forms.",
+      "quote": "Application details: app listing information including security and registration forms.",
+      "verified": true
+    },
+    {
+      "id": "F66",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "After submission, Klaviyo conducts technical and security reviews.",
+      "quote": "After submitting your app, the Klaviyo team will provide a technical and security review of your app.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "klaviyo",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "accounts:read",
+      "brands:read",
+      "brands:write",
+      "campaigns:read",
+      "campaigns:write",
+      "catalogs:read",
+      "catalogs:write",
+      "conversations:read",
+      "conversations:write",
+      "coupon-codes:read",
+      "coupon-codes:write",
+      "coupons:read",
+      "coupons:write",
+      "custom-objects:read",
+      "custom-objects:write",
+      "data-privacy:read",
+      "data-privacy:write",
+      "events:read",
+      "events:write",
+      "flows:read",
+      "flows:write",
+      "forms:read",
+      "forms:write",
+      "images:read",
+      "images:write",
+      "lists:read",
+      "lists:write",
+      "metrics:read",
+      "metrics:write",
+      "profiles:read",
+      "profiles:write",
+      "push-tokens:read",
+      "push-tokens:write",
+      "reviews:read",
+      "reviews:write",
+      "segments:read",
+      "segments:write",
+      "sender-config:read",
+      "sender-config:write",
+      "subscriptions:read",
+      "subscriptions:write",
+      "tags:read",
+      "tags:write",
+      "templates:read",
+      "templates:write",
+      "tracking-settings:read",
+      "tracking-settings:write",
+      "translations:read",
+      "translations:write",
+      "usage:read",
+      "web-feeds:read",
+      "web-feeds:write",
+      "webhooks:read",
+      "webhooks:write"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/klaviyo",
+    "checkedOn": "2026-12-04"
+  }
+}

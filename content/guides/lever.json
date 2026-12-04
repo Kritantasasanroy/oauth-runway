@@ -1,0 +1,497 @@
+{
+  "schemaVersion": 1,
+  "slug": "lever",
+  "name": "Lever",
+  "provider": "Lever",
+  "website": "https://lever.co",
+  "category": "HR & recruiting",
+  "composioToolkit": "lever",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Lever uses OAuth for integrations, but its team creates the OAuth app and provides the credentials. Production access requires submission materials and a QA walkthrough; no review duration is stated.",
+  "assumes": "This guide assumes an integration that reads and writes data in customers’ Lever accounts and needs production access.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F6",
+      "F9",
+      "F10",
+      "F11"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F18"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "Lever does not state a review duration.",
+      "facts": []
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "You can build against a sandbox account; API calls use the sandbox API.",
+      "facts": [
+        "F1",
+        "F5"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Express interest in an integration",
+          "detail": "Complete the Partnership Interest Form. Lever’s partnerships team reviews submissions for alignment and fit.",
+          "link": "https://lever.co/partnershipinterest",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F24",
+            "F25"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Request OAuth app registration",
+          "detail": "Use the OAuth registration form linked from Lever’s partner page. Someone on the Lever team creates the app and sends you its client ID and secret.",
+          "link": "https://hire.lever.co/developer/partner",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F2",
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Set the redirect URI",
+          "detail": "Register the redirect URI your application will use. The URI in the authorization request must exactly match the registered value.",
+          "link": "https://hire.lever.co/developer/documentation",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F16"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Request the needed scopes",
+          "detail": "Include requested permissions in the authorization request, separated by spaces. Include offline_access if you need a refresh token.",
+          "link": "https://hire.lever.co/developer/documentation",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F17"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Build and test in sandbox",
+          "detail": "Use the development environment Lever provides after its internal review. Sandbox API calls use the sandbox API.",
+          "link": "https://lever.co/partnershipinterest",
+          "minutes": {
+            "min": 30,
+            "max": 60
+          },
+          "facts": [
+            "F26",
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Prepare production review materials",
+          "detail": "Submit a help center article, a sandbox login, ecosystem listing information, and technical support information. The article should explain how to enable and use the integration, show how it looks in Lever, and include a picture of the scopes customers authorize.",
+          "link": "https://hire.lever.co/developer/partner",
+          "minutes": {
+            "min": 60,
+            "max": 180
+          },
+          "facts": [
+            "F6",
+            "F7",
+            "F8"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Provide two sandbox logins",
+          "detail": "Give Lever two sandbox logins so it can review the integration against the technical details and help center article.",
+          "link": "https://hire.lever.co/developer/partner",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Complete the QA walkthrough",
+          "detail": "After you provide the submission materials, Lever schedules a QA meeting to walk through connecting and using the integration.",
+          "link": "https://hire.lever.co/developer/partner",
+          "minutes": {
+            "min": 30,
+            "max": 60
+          },
+          "facts": [
+            "F10"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Use production OAuth credentials",
+          "detail": "Lever provides production OAuth credentials after final touches are complete and the integration is ready for customers.",
+          "link": "https://hire.lever.co/developer/partner",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F11"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Lever asks for a help center article, a sandbox login, ecosystem listing information, and technical support information.",
+      "facts": [
+        "F6"
+      ]
+    },
+    {
+      "text": "The article should explain setup and use, show the integration in Lever, and picture the scopes customers authorize. Lever asks for two sandbox logins and schedules a QA walkthrough.",
+      "facts": [
+        "F7",
+        "F8",
+        "F9",
+        "F10"
+      ]
+    }
+  ],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Marketplace listing",
+      "when": "You also want a listing in Lever’s marketplace.",
+      "difference": "Lever reviews every listing before it goes live. The listing form asks for a company name, website URL, provider type, and short description; a lead email is optional. No listing review time is stated.",
+      "facts": [
+        "F21",
+        "F22",
+        "F23"
+      ]
+    },
+    {
+      "label": "Internal workflows",
+      "when": "A Lever customer is building an internal workflow rather than connecting an outside product.",
+      "difference": "Lever distinguishes API keys for customer-built internal workflows from OAuth integrations.",
+      "facts": [
+        "F15"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Lever integration partnership",
+      "url": "https://lever.co/partnershipinterest"
+    },
+    {
+      "label": "Lever developer guide",
+      "url": "https://hire.lever.co/developer/partner"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://hire.lever.co/developer/partner",
+      "title": "Lever Developer",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://hire.lever.co/developer/documentation",
+      "title": "Lever Developer",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://lever.co/marketplace/list-your-company",
+      "title": "List Your Company | Marketplace",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://lever.co/partnershipinterest",
+      "title": "Become an Integration Partner",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Start by expressing interest in building a product integration; Lever says it will provide a sandbox account once approved.",
+      "quote": "First, let us know you're interested in building a product integration. Once approved, we will set you up for success by providing you a Lever sandbox account.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Register for OAuth using the registration form linked from the partner page; the page links to Lever’s integrations settings.",
+      "quote": "Follow the link to the Registration form. Find documentation, and a review of requirements on the OAuth page.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Someone on the Lever team creates the OAuth app and sends the developer its client ID and secret.",
+      "quote": "Someone on the Lever team will create your OAuth app and send over your ClientID and Secret.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "pre_approval_limits",
+      "text": "While building with a sandbox account, API calls use the sandbox API.",
+      "quote": "While you are building with a sandbox account you will be making calls to the sandbox API, so make sure you are using https://api.sandbox.lever.co/v1/ as your baseURL",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "To move the integration to production, submit four items: a help center article, a sandbox login, ecosystem listing information, and technical support information.",
+      "quote": "There are ⭐️ 4 things to submit on this step that will all come together to get us ready to have customer start using the integration:",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "The help center article should explain how to enable and use the integration and show what it looks like in Lever.",
+      "quote": "Tell us all about what you’ve built in simple terminology and easy steps. We will turn this into a help center article on our customer-facing support guide",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "The help center article should include a picture of the scopes customers authorize.",
+      "quote": "Where and How to enable the integration - Make sure to include a picture of the scopes the customers are authorizing.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "Provide two sandbox logins for Lever to review the integration against the technical details and help center article.",
+      "quote": "Create two sandbox logins for the Lever team to review your integration against your technical details and help center article.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "After the submission materials are provided, Lever schedules a QA meeting for a walkthrough of connecting and using the integration.",
+      "quote": "Once all assets from step 3 are submitted we will be in contact to schedule the call with your team. We will be looking for you to share your screen and go through the full journey of connecting the integration and its use as if you were a customer.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "Lever provides production OAuth credentials after final touches are complete and the integration is ready for customers.",
+      "quote": "With all the final touches done and the integration ready for customers the Lever team will provide production OAuth credentials for you.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "Lever distinguishes OAuth integrations from API keys, which customers use to build internal workflows.",
+      "quote": "API Keys are used by customers to build internal workflows. Integrations are built using OAuth authentication.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The redirect URI must exactly match the value registered for the application.",
+      "quote": "The redirect URI must exactly match the value that the application was registered with.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The authorization request must include requested permissions, separated by spaces; offline_access requests a refresh token.",
+      "quote": "A list of permissions that your application requires. Permissions are separated by a space character. Include offline_access to get a Refresh Token.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "The authorization flow directs the user to consent to granting the application access.",
+      "quote": "If the user consents to grant access to your application, the user will then be redirected to the redirect_uri with the following parameters appended.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "Lever says its team reviews every marketplace listing before it goes live.",
+      "quote": "our team reviews every listing before it goes live.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "The listing form asks for a company name, website URL, provider type, and short description.",
+      "quote": "Company name * Website URL * Where the “Learn more” button links to. Provider type * Technology Provider HR Service Provider Short description * 0/280",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "A lead email is optional and can be confirmed during review.",
+      "quote": "Lead email Optional — where inquiry leads should be sent (you can confirm this during review).",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S5",
+      "topic": "create_app",
+      "text": "A developer interested in becoming a Lever integration partner should complete the Partnership Interest Form.",
+      "quote": "Thank you for your interest in becoming a Lever integration partner. Complete the form and a member of the team will get back to you following our internal review.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S5",
+      "topic": "review_steps",
+      "text": "Lever's partnerships team internally reviews submissions for alignment and fit.",
+      "quote": "Internal Review\nOur partnerships team evaluates alignment and fit",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S5",
+      "topic": "review_steps",
+      "text": "After internal review, Lever provides a development environment to build and test the integration.",
+      "quote": "Sandbox Access\nGet a dev environment to build and test your integration",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "lever",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      },
+      {
+        "name": "full",
+        "label": "Base URL"
+      },
+      {
+        "name": "authorizationUrl",
+        "label": "Authorization URL"
+      },
+      {
+        "name": "tokenUrl",
+        "label": "Token URL"
+      }
+    ],
+    "defaultScopes": [
+      "files:write:admin",
+      "form_templates:write:admin",
+      "forms:write:admin",
+      "interviews:write:admin",
+      "notes:write:admin",
+      "offers:read:admin",
+      "opportunities:write:admin",
+      "panels:write:admin",
+      "postings:write:admin",
+      "referrals:read:admin",
+      "requisition_fields:write:admin",
+      "requisitions:write:admin",
+      "resumes:read:admin",
+      "sources:read:admin",
+      "stages:read:admin",
+      "tags:read:admin",
+      "tasks:read:admin",
+      "uploads:write:admin",
+      "users:write:admin"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

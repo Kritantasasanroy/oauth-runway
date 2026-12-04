@@ -1,0 +1,523 @@
+{
+  "schemaVersion": 1,
+  "slug": "ebay",
+  "name": "eBay",
+  "provider": "eBay",
+  "website": "https://ebay.com",
+  "category": "Commerce",
+  "composioToolkit": "ebay",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "eBay offers OAuth user tokens for apps that access or update a user’s account data. A developer account is required, and users must grant consent; the facts give no review wait for this main path.",
+  "assumes": "This guide assumes an app that reads and writes data in accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F2",
+      "F6"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F5",
+      "F6"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F13",
+      "F58"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review wait is stated for the main path.",
+      "facts": [
+        "F2",
+        "F6"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Get an active eBay Developer Program account to obtain OAuth credentials.",
+        "facts": [
+          "F2"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "Default API call limits let developers test and explore API capabilities. Higher call limits or restricted APIs in production require an Application Growth Check.",
+      "facts": [
+        "F22",
+        "F24",
+        "F56"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Join the Developers Program",
+          "detail": "Get an active eBay Developer Program account. It is required for OAuth credentials.",
+          "link": "https://developer.ebay.com/develop/guides/authorization/authorization",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F2"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create production credentials",
+          "detail": "In the Developer Program, open Your Account > Application Keys and obtain the Production OAuth credentials. Sandbox and Production credentials are separate.",
+          "link": "https://developer.ebay.com/devzone/rest/ebay-rest/content/oauth-gen-user-token.html",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F10",
+            "F11"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Set up the RuName",
+          "detail": "Create the application’s RuName and confirm contact information using the legal-address form. Configure a privacy policy URL and accepted and declined authorization URLs.",
+          "link": "https://developer.ebay.com/develop/guides/authorization.md",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F4",
+            "F60",
+            "F61"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Choose required OAuth scopes",
+          "detail": "Match requested scopes to the REST interfaces the app plans to call. Include the scopes needed for the resources requested in the consent flow.",
+          "link": "https://developer.ebay.com/devzone/rest/ebay-rest/content/oauth-gen-user-token.html",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F15",
+            "F62"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Test with Sandbox credentials",
+          "detail": "Use the separate Sandbox credentials to test the app’s API calls.",
+          "link": "https://developer.ebay.com/devzone/rest/ebay-rest/content/oauth-gen-user-token.html",
+          "minutes": {
+            "min": 15,
+            "max": 60
+          },
+          "facts": [
+            "F11",
+            "F22"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Request user authorization",
+          "detail": "Send the user through eBay’s Grant Application Access page with the requested scopes. The user must consent before the app can access or update confidential resources.",
+          "link": "https://developer.ebay.com/devzone/rest/ebay-rest/content/oauth-gen-user-token.html",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F5",
+            "F6",
+            "F16"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Handle token renewal",
+          "detail": "Use the access token and refresh token returned for the user. When a refresh token expires, repeat the user-permission process.",
+          "link": "https://developer.ebay.com/devzone/rest/ebay-rest/content/oauth-gen-user-token.html",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F17",
+            "F19"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Higher limits or restricted APIs",
+      "when": "The app needs higher API call limits or restricted APIs in Production.",
+      "difference": "Complete an Application Growth Check. It is free to Developer Program members; no decision time is stated.",
+      "facts": [
+        "F24",
+        "F56",
+        "F58",
+        "F59"
+      ]
+    },
+    {
+      "label": "Buy APIs",
+      "when": "The app uses Buy APIs.",
+      "difference": "Requirements depend on the use case. Some access needs eBay approval, a support ticket, an Application Growth Check, or Partner Network membership; Buy APIs also require an additional license.",
+      "facts": [
+        "F25",
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F33",
+        "F35",
+        "F36"
+      ]
+    },
+    {
+      "label": "Controlled notification topics",
+      "when": "The app needs a controlled Commerce Notification API topic.",
+      "difference": "Some topics are available only to approved partners and require specific OAuth scopes.",
+      "facts": [
+        "F40",
+        "F41"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Developer Technical Support",
+      "url": "https://developer.ebay.com/develop/get-started/get-started-on-a-buying-application"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.ebay.com/develop/guides/authorization/authorization",
+      "title": "Authorization | eBay Developers Program",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.ebay.com/devzone/rest/ebay-rest/content/oauth-gen-user-token.html",
+      "title": "Page Redirection",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://developer.ebay.com/develop/api/buy/api_call_limits",
+      "title": "API Call Limits | eBay Developers Program",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://developer.ebay.com/develop/get-started/get-started-on-a-buying-application",
+      "title": "Get Started on a Buying Application",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://developer.ebay.com/develop/api/buy/notification_events",
+      "title": "Notification Topics | eBay Developers Program",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://developer.ebay.com/support/app-check",
+      "title": "Compatible Application Check",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developer.ebay.com/develop/guides/authorization.md",
+      "title": "developer.ebay.com/develop/guides/authorization.md",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "An active eBay Developer Program account is required to get the OAuth credentials needed to create access tokens.",
+      "quote": "You must have an active eBay Developer Program account to get the OAuth 2.0 client credentials you need to create access tokens.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "For user tokens, the RuName configuration includes a privacy policy URL and URLs for accepted and declined authorization.",
+      "quote": "URLs to your privacy policy and your accept and decline URLs are needed only if you are using User access tokens.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "The user must consent to the permissions represented by the scopes requested by the application.",
+      "quote": "The user scopes imply a permission grant, and users must consent to all the permissions your scopes represent before they can use your application.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "When an application acts on behalf of an eBay user, it must obtain that user's consent before accessing or updating the user's confidential resources.",
+      "quote": "If your eBay application acts on the behalf of an eBay user, your application must obtain the user's consent before it can make requests that access and update that user's confidential resources.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Developers can obtain an application's OAuth credentials from the eBay Developer Program under Your Account > Application Keys.",
+      "quote": "Log in to the eBay Developer Program and navigate to **Your Account > Application Keys**.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "Each application has separate OAuth credentials for the Sandbox and Production environments.",
+      "quote": "Each application has two sets of OAuth credentials:",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "Creating a RuName involves confirming the primary contact or business legal address.",
+      "quote": "This displays the **Confirm the Legal Address for the Primary Contact or Business** form.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The requested OAuth scopes must match scopes required by the REST interfaces the application plans to call.",
+      "quote": "The scope(s) you use to generate your access token must match at least one of the scopes required by each of the interfaces you plan to call.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Users are prompted to grant the application permissions through eBay's Grant Application Access page.",
+      "quote": "The first step is to redirect the user to eBay, where they are prompted to grant their permissions through the **Grant Application Access** page.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "A User token response includes an access token, its expiration, a refresh token, and the refresh token's expiration.",
+      "quote": "After submitting the request, eBay returns a JSON payload containing `access_token`, `expires_in`, `refresh_token`, and `refresh_token_expires_in` values:",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S2",
+      "topic": "renewal",
+      "text": "When a refresh token expires, the user-permission process must be repeated to obtain tokens again.",
+      "quote": "To get a new access token after the refresh token expires, you must start the process from the top by getting the user's permissions.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S5",
+      "topic": "pre_approval_limits",
+      "text": "Default API call limits allow developers to test and explore API capabilities.",
+      "quote": "The default call limits on the eBay APIs allow you to test and explore the API capabilities.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S5",
+      "topic": "review_steps",
+      "text": "An Application Growth Check can be completed to seek higher call limits and verify compliance with the API License Agreement and API usage efficiency.",
+      "quote": "If you need higher call limits, you can complete our Application Growth Check, to verify that your application is adhering to eBay's API License Agreement, and that you've made the most efficient use of the APIs you've implemented.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S5",
+      "topic": "other",
+      "text": "Buy APIs require an additional license.",
+      "quote": "Buy APIs require an additional license. See the API documentation for details.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "A developer account is required to follow the page’s process for requesting access to the Buy APIs.",
+      "quote": "You must have an eBay Developer account and be familiar with the material and complete developer account procedures",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "Buy API integrations must meet requirements defined by eBay, depending on the use case.",
+      "quote": "Depending on your use case, your application must meet requirements defined by eBay.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "Affiliate and guest checkout use cases need eBay Partner Network membership.",
+      "quote": "eBay Affiliate and eBay guest checkouts (Checkout with eBay) need to be a member of the eBay Partner Network.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S6",
+      "topic": "review_required",
+      "text": "Member checkout access requires eBay approval of the business use case.",
+      "quote": "To obtain eBay member checkout access, your business use case should be approved by eBay.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "Offer API Production access requires filing a support ticket with the use case and requested APIs.",
+      "quote": "File a support ticket via your developer account with your use case and the APIs you would like to use.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S6",
+      "topic": "review_required",
+      "text": "An Application Growth Check is mandatory for restricted Buy APIs in Production.",
+      "quote": "The Application Growth Check is a mandatory step for using restricted Buy APIs in Production.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "The eBay team conducts the Application Growth Check as a final step before granting Production access to the production keyset.",
+      "quote": "This is done by the eBay team as a final step before granting Production access to the partner’s production keyset to access Buy APIs.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S7",
+      "topic": "review_required",
+      "text": "Access to some Commerce Notification API topics is controlled and may only be available to approved partners.",
+      "quote": "Access to these topics is controlled and may only be available to approved partners.",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S7",
+      "topic": "scopes",
+      "text": "Some Commerce Notification API topics require specific OAuth scopes, which can be checked using getTopics.",
+      "quote": "To determine the required scope(s) for each topic, use the getTopics method.",
+      "verified": true
+    },
+    {
+      "id": "F56",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "The page says an Application Growth Check is required to increase an application's API call limits or use restricted APIs in production.",
+      "quote": "Requesting an Application Growth Check is required if you want to: Increase the API call limits for your application Use restricted APIs in production",
+      "verified": true
+    },
+    {
+      "id": "F58",
+      "sourceId": "S9",
+      "topic": "cost",
+      "text": "The Application Growth Check is free to eBay Developers Program members and has no cost.",
+      "quote": "The Application Growth Check is a free service that the eBay Developers Program provides to its members.",
+      "verified": true
+    },
+    {
+      "id": "F59",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "Developers can apply for a check through the linked application form.",
+      "quote": "Apply for an Application Growth Check now or learn more about the application growth check in the Request an Application Growth Check",
+      "verified": true
+    },
+    {
+      "id": "F60",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "For user-token OAuth, the redirect URI is an eBay-generated RuName assigned to the application.",
+      "quote": "Instead of a URL, the OAuth flow requires a custom RuName value that eBay generates and assigns to your application.",
+      "verified": true
+    },
+    {
+      "id": "F61",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "To create an RuName, the developer confirms contact information using the legal-address form.",
+      "quote": "Complete the form to confirm your contact information, then click the Continue to create RuName button.",
+      "verified": true
+    },
+    {
+      "id": "F62",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "The authorization consent request must include the OAuth scopes needed for the application’s resources.",
+      "quote": "A list of OAuth scopes that provide access to the resources used by your application.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "ebay",
+    "managedOAuth": false,
+    "oauthSupported": false,
+    "requiredFields": [],
+    "defaultScopes": [],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

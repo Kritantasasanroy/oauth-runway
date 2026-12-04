@@ -1,0 +1,754 @@
+{
+  "schemaVersion": 1,
+  "slug": "meta-ads",
+  "name": "Meta Ads",
+  "provider": "Meta",
+  "website": "https://facebook.com/business/ads",
+  "category": "Marketing & ads",
+  "composioToolkit": "metaads",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Users sign in through Facebook Login for Business and approve the requested permissions. For access to other businesses’ ad accounts, request advanced access through App Review; the decision should arrive within a week.",
+  "assumes": "This guide assumes a product that reads and writes data in customers’ Meta Ads accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F54",
+      "F68",
+      "F69"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F75"
+    ],
+    "flags": {
+      "businessVerification": true,
+      "feeOrPaidPlan": false,
+      "demoVideo": true,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F55",
+      "F25"
+    ],
+    "wait": {
+      "minBusinessDays": 5,
+      "maxBusinessDays": 5,
+      "note": "Meta says a review decision should arrive within a week.",
+      "facts": [
+        "F26"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Make at least 500 successful Marketing API calls in the past 15 days and keep the error rate below 15% for the last 500 calls to qualify for the full access tier.",
+        "facts": [
+          "F76",
+          "F77"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "Marketing API Limited access is available for development, but is heavily rate-limited per ad account and is not for live-advertiser production apps.",
+      "facts": [
+        "F67",
+        "F73"
+      ]
+    },
+    {
+      "text": "Unapproved permissions and features are active only for users with a role on the app.",
+      "facts": [
+        "F9",
+        "F10"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Verify your business",
+          "detail": "Complete Business Verification before requesting Advanced Access. If the organization is not verified, submit Business Verification from Business Suite.",
+          "link": "https://developers.facebook.com/docs/marketing-api/access",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F55",
+            "F48"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Prepare the app details",
+          "detail": "Set an app icon, privacy policy URL, app category, business email, and available platforms. Prepare data protection answers about the app’s purpose, data sharing, deletion, and security.",
+          "link": "https://developers.facebook.com/documentation/resp-plat-initiatives/appreview/content",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F49",
+            "F51"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Build and test each permission",
+          "detail": "Finish the app and make at least one successful API call for each permission requesting Advanced Access within 30 days before submission. Reviewers must be able to access the app or follow your access instructions.",
+          "link": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review/submission-guide",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F19",
+            "F20",
+            "F22"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Create a developer app",
+          "detail": "Create a new Meta developer app or use an existing one. Add the Marketing API product.",
+          "link": "https://developers.facebook.com/docs/marketing-api/access",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F1",
+            "F67"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Set up business login",
+          "detail": "Use Facebook Login for Business. Set the app’s redirect URL to match the OAuth client.",
+          "link": "https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-get-started.md",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F3",
+            "F4"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Request necessary ad permissions",
+          "detail": "Request ads_read for reporting, ads_management for reading and managing ads, or both if needed. Request only permissions the app requires.",
+          "link": "https://developers.facebook.com/docs/apps/review/login-permissions",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F62",
+            "F65",
+            "F61",
+            "F21"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Test the requested permissions",
+          "detail": "Make a successful API call for each permission you plan to request. Give reviewers access to the app or instructions and test credentials if needed.",
+          "link": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review/submission-guide",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F22",
+            "F20",
+            "F52"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Request Advanced Access",
+          "detail": "In the app dashboard, open App Review, then Permissions and Features. Select each needed permission or feature, request Advanced Access, and continue to the submission process.",
+          "link": "https://developers.facebook.com/docs/marketing-api/access",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F70",
+            "F71",
+            "F21"
+          ]
+        },
+        {
+          "id": "s9",
+          "title": "Add descriptions and recordings",
+          "detail": "Provide a separate usage description and screen recording for each requested permission or feature. For ads_management, show login, the user granting permission, and the business accessing ad performance data.",
+          "link": "https://developers.facebook.com/docs/apps/review/login-permissions",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F25",
+            "F64"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s10",
+          "title": "Wait for the review decision",
+          "detail": "Meta tests whether the app uses the requested permissions and features. The stated review decision time is within a week after submission.",
+          "link": "https://developers.facebook.com/docs/apps/review",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F11",
+            "F26"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s11",
+          "title": "Enable approved permissions",
+          "detail": "Users can grant approved permissions after the review results. Users may grant only a subset of the requested permissions.",
+          "link": "https://developers.facebook.com/docs/apps/review/login-permissions",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F18",
+            "F59"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Explain how the app uses data tied to the requested permissions and how it may improve the user experience.",
+      "facts": [
+        "F50"
+      ]
+    },
+    {
+      "text": "Provide a separate usage description and screen recording for each requested permission or feature.",
+      "facts": [
+        "F25"
+      ]
+    },
+    {
+      "text": "For ads_read, give specific examples of why the app needs to access other businesses’ ads and related statistics.",
+      "facts": [
+        "F66"
+      ]
+    },
+    {
+      "text": "For ads_management, give specific examples of why the app needs to manage ads for other businesses.",
+      "facts": [
+        "F63"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Business not verified",
+      "symptom": "The app cannot request Advanced Access until its organization completes Business Verification.",
+      "fix": "Submit Business Verification from Business Suite.",
+      "contact": "https://developers.facebook.com/docs/marketing-api/access",
+      "facts": [
+        "F55",
+        "F48"
+      ]
+    },
+    {
+      "title": "Reviewer cannot test the app",
+      "symptom": "Meta rejects the entire submission if it cannot access the app to test it.",
+      "fix": "Provide reviewer access or clear instructions for accessing the app.",
+      "contact": "https://developers.facebook.com/docs/apps/review",
+      "facts": [
+        "F12",
+        "F20"
+      ]
+    },
+    {
+      "title": "Permission functionality unavailable",
+      "symptom": "A permission or feature may not be approved if the reviewer cannot test the functionality that requires it.",
+      "fix": "Make the relevant functionality accessible and explain how the reviewer can test it.",
+      "contact": "https://developers.facebook.com/docs/apps/review",
+      "facts": [
+        "F13",
+        "F20"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Internal app users",
+      "when": "Only people with a role on the app will use it.",
+      "difference": "App Review is not required for that use, but unapproved permissions and features are limited to app-role users.",
+      "facts": [
+        "F8",
+        "F9",
+        "F10"
+      ]
+    },
+    {
+      "label": "Sign-in only",
+      "when": "The app needs users to sign in and approve permissions but does not need access to other businesses’ ad-account data.",
+      "difference": "This guide’s external-account Advanced Access path may not apply; users approve or deny requested permissions.",
+      "facts": [
+        "F3",
+        "F59"
+      ]
+    },
+    {
+      "label": "Higher Marketing API tier",
+      "when": "The app needs the full Marketing API Access Tier.",
+      "difference": "Meet the 500-call and error-rate requirements before requesting the tier through App Review.",
+      "facts": [
+        "F29",
+        "F76",
+        "F77"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Meta App Review",
+      "url": "https://developers.facebook.com/docs/apps/review"
+    },
+    {
+      "label": "Marketing API access",
+      "url": "https://developers.facebook.com/docs/marketing-api/access"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-get-started.md",
+      "title": "Get started",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.facebook.com/docs/apps/review",
+      "title": "App Review process - Responsible Platform Initiatives",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review/submission-guide",
+      "title": "App Review submission walkthrough",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/rate-limiting",
+      "title": "Marketing API Rate Limiting",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://developers.facebook.com/documentation/resp-plat-initiatives/appreview/content",
+      "title": "App Review content requirements",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://developers.facebook.com/docs/apps/review/login-permissions",
+      "title": "Permissions Reference for Meta Technologies APIs",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.facebook.com/docs/marketing-api/access",
+      "title": "Authorization | Meta for Developers",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Create a new Meta developer app or use an existing app.",
+      "quote": "create a new app, or open an existing app.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The OAuth flow uses the Facebook Login for Business dialog, where users sign in and approve requested permissions.",
+      "quote": "You sign in with your Facebook account or your Meta Managed Account (MMA) and approve the requested permissions.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "Configure the Meta developer app’s redirect URL to match the MCP client.",
+      "quote": "Make sure your Meta developer app&#039;s **redirect URL** is configured correspondingly with your choice of MCP client",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S2",
+      "topic": "review_required",
+      "text": "App Review is not required when only app users with a role on the app will use it.",
+      "quote": "If your app will only be used by app users who have a role on the app itself, App Review is not required.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "pre_approval_limits",
+      "text": "Unapproved permissions can only be requested from app users who have a role on the requesting app.",
+      "quote": "Permissions that have been approved through App Review can be requested from any app user, but unapproved permissions can only be requested from app users who have a role on the requesting app.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "pre_approval_limits",
+      "text": "Unapproved features are only active for users with a role on the app.",
+      "quote": "Similarly, approved features are active for all app users, but unapproved features are only active for users with a role on the app.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "review_steps",
+      "text": "Meta tests the app to verify that it uses the permissions and features being requested.",
+      "quote": "As part of the review process we will test your app to verify that it actually uses the permissions and features you are requesting.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "rejection_reasons",
+      "text": "The entire submission is rejected if Meta cannot access the app to test it.",
+      "quote": "If we are unable to access your app to test it, your entire submission will be rejected.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "review_required",
+      "text": "A permission or feature will not be approved if Meta can test the app but cannot test functionality requiring it.",
+      "quote": "If we are able to test your app but cannot test functionality that requires a specific permission or feature that you are requesting, you will not be approved for that permission or feature.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "App Review is used to request approval for specific permissions and features, and app users can grant approved permissions after the results.",
+      "quote": "After you receive your App Review results, any app user will be able to grant your app any permissions for which you have been approved.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "The app should be fully developed before submitting it for review.",
+      "quote": "Use this guide to help you create an App Review submission once you have completed all app development",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "Reviewers must be able to access the app or receive instructions for accessing it.",
+      "quote": "Your app must be publicly available or you must provide instructions on how to access it.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "scopes",
+      "text": "Request advanced access only for permissions and features the app needs.",
+      "quote": "Only request the permissions and features that your app needs.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "At least one successful API call for each permission requesting advanced access must be made within 30 days before submission.",
+      "quote": "You are required to make at least 1 successful API call using each permission for which you are requesting advanced access.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The submission requires a separate usage description and screen recording for every requested permission or feature.",
+      "quote": "Each permission and feature must have its own description. Do not copy and paste.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "A review decision should arrive within a week after submission.",
+      "quote": "Once you accept the terms and submit, your submission will be queued and you should receive a decision within a week.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "To get the higher Marketing API access tier, upgrade through App Review; the app needs 500 or more Marketing API calls in the past 15 days and an error rate below 15% for the last 500 calls.",
+      "quote": "Your app needs 500+ Marketing API calls in the past 15 days and an error rate below 15% for the last 500 calls.",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S8",
+      "topic": "prerequisite",
+      "text": "If the organization is not verified, Business Verification must be submitted from Business Suite.",
+      "quote": "If your organization is not verified, you will need to submit Business Verification from the Business Suite.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "App settings require an app icon, privacy policy URL, app category, business email, and available platforms.",
+      "quote": "The app settings section will require you to upload your app icon, your privacy policy URL, app category, and business email.",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "The app must describe how it will use data tied to requested permissions and how it may enhance user experience.",
+      "quote": "You will be asked to describe how your app will use the data tied to the permissions requested and how it may enhance the user experience.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "Data protection questions cover app purpose, data sharing, data deletion, and data security requirements.",
+      "quote": "These questions cover app purpose, data sharing, data deletion and data security requirements.",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "Reviewer instructions may include where the app is accessible and test credentials or payment codes.",
+      "quote": "Examples of information may include: specifics on which locations your app is accessible, provision of test credentials and/or payment codes to enable app access.",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "Meta App Review is required for apps that need access to data they do not own or manage.",
+      "quote": "Meta App Review – For apps that needs access to data that you do not own or manage",
+      "verified": true
+    },
+    {
+      "id": "F55",
+      "sourceId": "S9",
+      "topic": "prerequisite",
+      "text": "Business Verification is required for apps making requests for Advanced Access.",
+      "quote": "Business Verification – is required for all apps making requests for Advanced Access",
+      "verified": true
+    },
+    {
+      "id": "F59",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "Users can grant or deny requested permissions, including granting only a subset.",
+      "quote": "Your app users can grant or deny the requested permissions or any subset of them.",
+      "verified": true
+    },
+    {
+      "id": "F61",
+      "sourceId": "S9",
+      "topic": "rejection_reasons",
+      "text": "Selecting permissions the app does not need is a common reason for rejection during app review.",
+      "quote": "Selecting unneeded permissions is a common reason for rejection during app review.",
+      "verified": true
+    },
+    {
+      "id": "F62",
+      "sourceId": "S9",
+      "topic": "scopes",
+      "text": "The ads_management permission allows an app to read and manage an ad account it owns or has been granted access to.",
+      "quote": "The ads_management permission allows your app to both read and manage the Ads account it owns, or has been granted access to, by the Ad account owner.",
+      "verified": true
+    },
+    {
+      "id": "F63",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "For ads_management review, the app must provide specific examples of why it needs to manage ads for other businesses.",
+      "quote": "Provide specific examples of why your app requires managing ads on behalf of other businesses.",
+      "verified": true
+    },
+    {
+      "id": "F64",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "The ads_management screencast should demonstrate Facebook login, the user granting the permission, and the business accessing ads performance data.",
+      "quote": "Demonstrate the complete Facebook login process on your app platform, showing how your app user grants your app this permission.",
+      "verified": true
+    },
+    {
+      "id": "F65",
+      "sourceId": "S9",
+      "topic": "scopes",
+      "text": "The ads_read permission provides access to Ads Insights API reporting for accounts the app owns or has been granted access to.",
+      "quote": "The ads_read permission allows your app to access the Ads Insights API to pull Ads report information for Ad accounts you own or have been granted access to by the owner or owners of other ad accounts through this permission.",
+      "verified": true
+    },
+    {
+      "id": "F66",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "For ads_read review, the app must provide specific examples of why it needs to access ads and related statistics for other businesses.",
+      "quote": "Provide specific examples of why your app requires accessing ads and related statistics on behalf of other businesses.",
+      "verified": true
+    },
+    {
+      "id": "F67",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "Adding the Marketing API product to an app automatically grants Limited access.",
+      "quote": "Automatically granted when you add the Marketing API product to your app.",
+      "verified": true
+    },
+    {
+      "id": "F68",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "For managing other people's ad accounts, the app needs advanced access to ads_read and/or ads_management.",
+      "quote": "If your app is managing other people&#039;s ad accounts, you need advanced access to the `ads_read` and/or `ads_management` permissions.",
+      "verified": true
+    },
+    {
+      "id": "F69",
+      "sourceId": "S10",
+      "topic": "review_required",
+      "text": "Advanced access must be approved through App Review for each permission or feature.",
+      "quote": "Advanced access must be approved through the [App Review](https://developers.facebook.com/docs/app-review) process on an individual permission and feature basis.",
+      "verified": true
+    },
+    {
+      "id": "F70",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "Request advanced access in the app dashboard under App Review, then Permissions and Features.",
+      "quote": "To request advanced access, go to your app&#039;s dashboard and click **App Review** &gt; **Permissions and Features**.",
+      "verified": true
+    },
+    {
+      "id": "F71",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "Select the permission or feature, request advanced access, and continue the request to reach the submission process.",
+      "quote": "Find the permission or feature you would like to access and, under **Action**, click **Request advanced access**.",
+      "verified": true
+    },
+    {
+      "id": "F73",
+      "sourceId": "S10",
+      "topic": "pre_approval_limits",
+      "text": "Limited access is heavily rate-limited per ad account and is for development, not live-advertiser production apps.",
+      "quote": "Heavily rate-limited per ad account. For development only. Not for production apps running for live advertisers.",
+      "verified": true
+    },
+    {
+      "id": "F75",
+      "sourceId": "S10",
+      "topic": "admin_approval",
+      "text": "For someone else's ads, the app requests ads_management or ads_read, and access is granted when that person clicks Allow.",
+      "quote": "If you&#039;re managing someone&#039;s ads, use the `scope` parameter to prompt them for the `ads_management` or `ads_read` permissions. Your app gets access when they click **Allow**.",
+      "verified": true
+    },
+    {
+      "id": "F76",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "Full Marketing API Access Tier requires at least 500 successful Marketing API calls in the past 15 days.",
+      "quote": "Have successfully made at least 500 Marketing API calls in the last 15 days.",
+      "verified": true
+    },
+    {
+      "id": "F77",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "Full Marketing API Access Tier also requires an error rate below 15% in the last 500 calls.",
+      "quote": "Have made Marketing API calls with an error rate of less than 15% in the last 500 calls.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "metaads",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "ads_read",
+      "ads_management",
+      "business_management"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

@@ -1,0 +1,506 @@
+{
+  "schemaVersion": 1,
+  "slug": "typeform",
+  "name": "Typeform",
+  "provider": "Typeform",
+  "website": "https://typeform.com",
+  "category": "Productivity",
+  "composioToolkit": "typeform",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Typeform offers OAuth so users can grant an app access to their account. Register the app, configure its callback and requested scopes, then have users authorize it; the facts give no review wait for this path.",
+  "assumes": "This guide assumes an agent or SaaS product will read and write data in Typeform accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F7",
+      "F12"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F7",
+      "F12"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review wait is stated for this path.",
+      "facts": [
+        "F7",
+        "F12"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Get a Typeform account",
+          "detail": "You need a Typeform account to register an application. Developer features and API access are available for standard accounts.",
+          "link": "https://typeform.com/developers/get-started",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F2",
+            "F21"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Choose required scopes",
+          "detail": "List the actions your app needs and request only the corresponding scopes. For example, forms:read retrieves forms, forms:write creates forms, and responses:read retrieves responses and submission information.",
+          "link": "https://typeform.com/developers/get-started/scopes",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F10",
+            "F11",
+            "F14",
+            "F15",
+            "F16"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Register your application",
+          "detail": "In the Typeform admin panel, open Organization > Developer Apps and select Register a new app. Enter the app name and complete homepage and callback URLs; registration provides a client_id and client_secret.",
+          "link": "https://typeform.com/developers/get-started/applications",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F1",
+            "F3",
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Set the callback URL",
+          "detail": "Enter the callback URL in the Redirect URI field. Use HTTPS with a validated SSL/TLS certificate.",
+          "link": "https://typeform.com/developers/get-started/applications",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F5",
+            "F34"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Request OAuth scopes",
+          "detail": "Include a space-delimited scope value in the authorization request. Add offline if the app needs to request a refresh token.",
+          "link": "https://typeform.com/developers/get-started/applications",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F6",
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Test user authorization",
+          "detail": "Run the authorization flow and check that the user can log in and grant or deny the requested access. Users see the requested scopes on the consent screen.",
+          "link": "https://typeform.com/developers/get-started/scopes",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F7",
+            "F12"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Handle token expiry",
+          "detail": "Account for access tokens expiring after one week by default. Request offline during authorization if the app needs to request a refresh token.",
+          "link": "https://typeform.com/developers/get-started/applications",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F8",
+            "F9"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Marketplace listing",
+      "when": "You want to publish the integration in the App Marketplace.",
+      "difference": "The provider describes reviewing and publishing the integration before listing it. No listing review time is given.",
+      "facts": [
+        "F19",
+        "F25"
+      ]
+    },
+    {
+      "label": "Technology partner",
+      "when": "Your team wants to apply to Typeform’s Technology Partner Program.",
+      "difference": "This is a separate partner application path; the program is free to join. No approval time is given.",
+      "facts": [
+        "F22",
+        "F23",
+        "F24"
+      ]
+    },
+    {
+      "label": "EU Responses Data Center",
+      "when": "You use the EU Responses Data Center, which applies to eligible Typeform Enterprise customers with the feature enabled.",
+      "difference": "No scope changes are needed, but the new EU data center has a separate OAuth authorization endpoint and its tokens are unique to calls for that region.",
+      "facts": [
+        "F26",
+        "F27",
+        "F29",
+        "F31"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Typeform application documentation",
+      "url": "https://typeform.com/developers/get-started/applications"
+    },
+    {
+      "label": "Typeform scopes documentation",
+      "url": "https://typeform.com/developers/get-started/scopes"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://typeform.com/developers/get-started/applications",
+      "title": "Create applications that integrate with Typeform's APIs",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://typeform.com/developers/get-started/scopes",
+      "title": "OAuth 2.0 scopes for your applications",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://typeform.com/partners/technology",
+      "title": "Technology Partnerships with Typeform",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://typeform.com/developers/get-started",
+      "title": "Get started",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://typeform.com/partners",
+      "title": "Empower people with unforgettable online interactions",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://typeform.com/developers/get-started/responses-data-center",
+      "title": "Interacting with the EU Responses Data Center",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://typeform.com/connect-integration/rapidly-deliver-native-integrations-within-your-application",
+      "title": "Rapidly deliver native integrations within your application | Typeform Connect",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Register the application in the Typeform admin panel under Organization > Developer Apps by selecting Register a new app.",
+      "quote": "Under Organization section, click Developer Apps . Click Register a new app .",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "The developer needs a Typeform account to register an application.",
+      "quote": "You need to register your application in your Typeform account for it work with the Typeform OAuth 2.0 mechanism.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Registering the app provides a client_id and client_secret for the OAuth process.",
+      "quote": "When you register your app, you'll receive the client_id and client_secret for your application, which are used during the OAuth 2.0 process to generate an access token.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The registration form asks for the app name and complete URLs for its homepage and callback.",
+      "quote": "In the App Name field, type the name for your new app. In the App website field, type the complete URL for your app's homepage.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "The redirect URI is the callback URL and should use HTTPS with a validated SSL/TLS certificate.",
+      "quote": "We recommend using https for your redirect_uri because it is more secure. If you use https , your SSL/TLS certificate must be validated",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "The authorization request must include a space-delimited scope identifying the access the application requires.",
+      "quote": "Space-delimited list that identifies the extent of access that your application requires.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The authorization flow prompts the user to log in and grant or deny the requested access.",
+      "quote": "Then, they'll see a consent screen that lists the scope of access and prompts them to grant or deny access to your app.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "Access tokens expire after one week by default.",
+      "quote": "NOTE: The default expiration period for the access tokens is 1 week.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "An application can request a refresh token by including the offline scope during authorization.",
+      "quote": "To receive a refresh token in the first place, your application must pass an extra offline scope during the authorization code request:",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "OAuth 2.0 scopes define how much access an application has to users’ data.",
+      "quote": "When you write your application to integrate with Typeform's APIs, you'll use OAuth 2.0 scopes to define the extent of your application's access to app users' data.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "An application can request users’ permission to perform specific actions on their behalf.",
+      "quote": "This way, your app can request each user's permission to do specific actions on the user's behalf.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Users see a consent screen listing the requested access and can grant or deny access.",
+      "quote": "When your app is up and running, users will see a consent screen that lists the scope of access for your app and prompts them to grant or deny access to your app.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The forms:write scope can create new forms in a Typeform account.",
+      "quote": "forms:write Create new forms in your Typeform account.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The forms:read scope can retrieve a list of forms from a Typeform account.",
+      "quote": "forms:read Retrieve a list of forms from your Typeform account.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The responses:read scope returns form responses and landing and submission information.",
+      "quote": "responses:read Return form responses and landing and submission information.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The page says to review and publish the integration, then list it in the App Marketplace.",
+      "quote": "Once you're ready, review and publish your integration - then list it on our App Marketplace so users can easily find and start using it.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S5",
+      "topic": "prerequisite",
+      "text": "Developer features and API access are available for standard Typeform accounts.",
+      "quote": "However, developer features and API access are available for standard Typeform accounts.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "Typeform describes its Technology Partner Program as intended for platforms, product teams, and developers building with Typeform APIs and tools.",
+      "quote": "If you’re a platform, product team, or developer building with Typeform, use our APIs and tools to unlock new use cases and automate workflows for your users.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S6",
+      "topic": "cost",
+      "text": "The Typeform Partner Program is free to join.",
+      "quote": "Join for free and start delivering more for your clients.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "Typeform invites technology partners to apply to its Technology Partner Program.",
+      "quote": "If you’re a platform, product team, or developer building with Typeform, use our APIs and tools to unlock new use cases and automate workflows for your users.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "Typeform offers an App Marketplace where developers can publish apps.",
+      "quote": "Publish your app in Typeform’s App Marketplace to boost adoption, increase visibility, and provide more value to our shared customers.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S7",
+      "topic": "prerequisite",
+      "text": "The page says its EU Responses Data Center information applies only to Typeform Enterprise customers with the feature enabled.",
+      "quote": "This information is only relevant if you're a Typeform Enterprise customer with the EU Responses Data Center enabled.",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S7",
+      "topic": "scopes",
+      "text": "No token-scope changes are needed for the EU data center.",
+      "quote": "You can keep the same token scopes, as no changes are needed.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S7",
+      "topic": "other",
+      "text": "The new EU data center has a separate OAuth authorization endpoint.",
+      "quote": "But for the new EU data center, the OAuth authorization endpoint is different: https://api.typeform.eu/oauth/authorize .",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S7",
+      "topic": "tokens",
+      "text": "OAuth tokens for the new EU region are unique to calls for that region.",
+      "quote": "Both OAuth token and Personal Access Tokens are unique for calls for the new EU region.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "The app setup requires entering the callback URL in the Redirect URI field.",
+      "quote": "Setup the \"Redirect URI\" field by entering your callback URL.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "typeform",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "accounts:read",
+      "forms:read",
+      "forms:write",
+      "images:read",
+      "images:write",
+      "themes:read",
+      "themes:write",
+      "responses:read",
+      "responses:write",
+      "webhooks:read",
+      "webhooks:write",
+      "workspaces:read",
+      "workspaces:write",
+      "offline"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

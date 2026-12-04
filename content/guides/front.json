@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "slug": "front",
+  "name": "Front",
+  "provider": "Front",
+  "website": "https://front.com",
+  "category": "Support",
+  "composioToolkit": "front",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Front supports OAuth for developer apps, and users can authorize individually with their own permissions. No review wait is stated for this path; the 1–2 week timing is for the partner process.",
+  "assumes": "This guide assumes a SaaS product or agent using OAuth to access and write data in users’ Front accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F16",
+      "F23"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F23"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review timeline is stated for the assumed OAuth connection path.",
+      "facts": [
+        "F16",
+        "F23"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Create a developer app",
+          "detail": "Create the app in Front’s Developer settings. Add an OAuth feature in the app’s Features tab.",
+          "link": "https://community.front.com/beta-mcp-server-83/mcp-registration-url-missing-for-chatgpt-connector-3966",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F20",
+            "F24"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Set OAuth scopes",
+          "detail": "Add OAuth credentials and select the resource permissions your product needs. Check the Developer Portal for available scopes.",
+          "link": "https://community.front.com/api-news-updates-40/expanded-oauth-scopes-are-finally-here-2277",
+          "minutes": {
+            "min": 10,
+            "max": 25
+          },
+          "facts": [
+            "F15",
+            "F17",
+            "F18"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Configure OAuth flow",
+          "detail": "Front states that OAuth supports PKCE. The cited documentation covers OAuth for the Core API.",
+          "link": "https://community.front.com/developer-q-a-37/do-you-support-oauth-how-can-i-get-my-oauth-credentials-and-update-redirect-urls-102",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F25",
+            "F26"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Test user authorization",
+          "detail": "Have a user authorize individually and verify the app only accesses data allowed by that user’s Front permissions.",
+          "link": null,
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F16",
+            "F23"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [
+    {
+      "title": "Invalid scope",
+      "symptom": "The authorization attempt may return an invalid-scope error when requesting `read` and `write`.",
+      "fix": "Check the available scopes and align the requested scope with the app’s configured resource permissions.",
+      "contact": "https://community.front.com/beta-mcp-server-83/invalid-scope-read-write-not-supported-custom-cursor-connector-4016",
+      "facts": [
+        "F18",
+        "F28",
+        "F29"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "App Store listing",
+      "when": "You want the integration listed in Front’s App Store.",
+      "difference": "The partner process typically takes 1–2 weeks. With all assets in order at submission, the integration can be live within a week.",
+      "facts": [
+        "F10",
+        "F12"
+      ]
+    },
+    {
+      "label": "MCP Server beta",
+      "when": "You are building a connection to Front’s MCP Server beta.",
+      "difference": "Submit the access form; Front enabled access for a company after it submitted the form. This beta path is separate from the assumed general OAuth integration.",
+      "facts": [
+        "F2",
+        "F4"
+      ]
+    },
+    {
+      "label": "Internal OAuth client",
+      "when": "You are considering setting up customers with internal OAuth clients while waiting for partner review.",
+      "difference": "Front’s developer relations representative does not recommend this approach while review is pending.",
+      "facts": [
+        "F11"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "OAuth Core API documentation",
+      "url": "https://community.front.com/developer-q-a-37/do-you-support-oauth-how-can-i-get-my-oauth-credentials-and-update-redirect-urls-102"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S2",
+      "url": "https://community.front.com/beta-mcp-server-83/unable-to-configure-mcp-with-claude-3827?postid=8358",
+      "title": "Unable to Configure MCP With Claude | Community",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://community.front.com/developer-q-a-37/how-long-does-the-partnering-with-front-process-take-2484",
+      "title": "How long does the \"Partnering With Front\" process take? | Community",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://community.front.com/api-news-updates-40/expanded-oauth-scopes-are-finally-here-2277",
+      "title": "Expanded OAuth scopes are finally here!",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://community.front.com/beta-mcp-server-83/mcp-registration-url-missing-for-chatgpt-connector-3966",
+      "title": "MCP Registration URL missing for ChatGPT Connector | Community",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://community.front.com/developer-q-a-37/do-you-support-oauth-how-can-i-get-my-oauth-credentials-and-update-redirect-urls-102",
+      "title": "Do you support OAuth? How can I get my OAuth credentials and update redirect URLs? | Community",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://community.front.com/beta-mcp-server-83/invalid-scope-read-write-not-supported-custom-cursor-connector-4016",
+      "title": "invalid_scope: read, write not supported (custom Cursor connector) | Community",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "The page describes submitting a form to get access to the MCP Server beta.",
+      "quote": "I don’t think you submitted the form to get access, but I added you about ten minutes ago.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S2",
+      "topic": "review_steps",
+      "text": "Front enabled MCP Server access for a company after it submitted the form.",
+      "quote": "We just enabled MCP server access for your company. Thanks for submitting the form.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "The process typically takes 1–2 weeks.",
+      "quote": "the process typically takes 1-2 weeks. I don’t recommend setting up customers with internal OAuth clients.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S3",
+      "topic": "pre_approval_limits",
+      "text": "The developer relations representative does not recommend setting up customers with internal OAuth clients while waiting for review.",
+      "quote": "the process typically takes 1-2 weeks. I don’t recommend setting up customers with internal OAuth clients.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "If all assets are in order at submission, the integration can be live on the App Store within a week.",
+      "quote": "If all your assets are in order when you submit your integration to us, it won’t be longer than a week before you are live on our App Store.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S5",
+      "topic": "create_app",
+      "text": "OAuth scopes can be managed when adding OAuth credentials for a developer app.",
+      "quote": "You can manage scopes when you add OAuth credentials for your developer app.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S5",
+      "topic": "other",
+      "text": "Customers can install an integration by agreeing to its OAuth screen instead of manually generating and supplying an API token.",
+      "quote": "OAuth makes it much easier for customers to install your integration by simply agreeing to the OAuth screen instead of requesting that the customer manually generate and supply your integration an API token.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S5",
+      "topic": "scopes",
+      "text": "OAuth can access all available Front permission scopes, including personal resources, knowledge base data, and shared workspace data.",
+      "quote": "partners and developers can now use OAuth to access all available Front permission scopes, such as personal resources and knowledge base data in addition to shared workspace data.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S5",
+      "topic": "scopes",
+      "text": "The Developer Portal lists available scopes.",
+      "quote": "Visit our Developer Portal to view the full list of available scopes.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S7",
+      "topic": "create_app",
+      "text": "Create a developer app in Front and add an OAuth feature in its Features tab.",
+      "quote": "In Front, create a developer app, then in the Features tab add an OAuth feature.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S7",
+      "topic": "admin_approval",
+      "text": "Each user authorizes individually, and the agent inherits that user's Front permissions.",
+      "quote": "Each user authorizes individually, and the agent inherits that user's Front permissions.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S8",
+      "topic": "create_app",
+      "text": "An app can be created in Developer settings, where OAuth can also be configured.",
+      "quote": "You can create an app in the Developer settings page and configure OAuth for it as described here:",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S8",
+      "topic": "other",
+      "text": "Front states that OAuth supports PKCE.",
+      "quote": "Yes, we do support OAuth! And it does support PKCE.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S8",
+      "topic": "other",
+      "text": "The page links to documentation about OAuth for the Core API.",
+      "quote": "You can also read more about OAuth for the Core API in the following topics:",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S9",
+      "topic": "scopes",
+      "text": "Requesting `read` and `write` caused an invalid-scope error in this connection attempt.",
+      "quote": "Authorize returns invalid_scope: The requested scope is not supported: read, write — immediately after the company-domain screen.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S9",
+      "topic": "scopes",
+      "text": "The app had Read, Write, and Send enabled as resource permissions, while the client requested only read and write.",
+      "quote": "Resource permissions: Read + Write + Send enabled on the app as a ceiling. Client requests scope=read+write only (no send on the token).",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "front",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "feature:public_api"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

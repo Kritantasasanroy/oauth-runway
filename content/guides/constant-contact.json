@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 1,
+  "slug": "constant-contact",
+  "name": "Constant Contact",
+  "provider": "Constant Contact",
+  "website": "https://constantcontact.com",
+  "category": "Marketing & ads",
+  "composioToolkit": "constant_contact",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "V3 API applications use OAuth 2.0, and the user authorizes access to their data. New apps are private; contact support to begin approval so other Constant Contact users can grant access.",
+  "assumes": "This guide assumes a SaaS product or agent that needs users outside the developer's organization to authorize read and write access to their Constant Contact data.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F36",
+      "F37",
+      "F38",
+      "F40",
+      "F41"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F49"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No decision time is stated for the approval process.",
+      "facts": [
+        "F37",
+        "F38",
+        "F41"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "The app starts with private access. Only the Constant Contact user who created it can grant access.",
+      "facts": [
+        "F36",
+        "F40"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Get a developer account",
+          "detail": "You need a Constant Contact account to use My Applications. Open the V3 API Developer Portal and use My Applications to manage apps.",
+          "link": "https://developer.constantcontact.com/api_guide/getting-started/developer-portal",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F1",
+            "F2"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create an application",
+          "detail": "In the V3 API Developer Portal, open My Applications and create an app. Enter a name of up to 50 characters; it cannot contain “Constant Contact”.",
+          "link": "https://developer.constantcontact.com/api_guide/apps_create_archive.html",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F4",
+            "F39",
+            "F52",
+            "F53"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Set the redirect URI",
+          "detail": "Register an absolute redirect URI in My Applications. You can add multiple URIs; URI fragments are not supported. The URI in the authorization request must match a registered URI.",
+          "link": "https://developer.constantcontact.com/api_guide/auth_overview.html",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F14",
+            "F43",
+            "F44",
+            "F54"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Save OAuth credentials",
+          "detail": "Get the API key and client secret from the app details. Save the secret securely; it is shown only when initially created, but you can generate a new one if it is lost.",
+          "link": "https://developer.constantcontact.com/api_guide/getting-started/developer-portal",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F3",
+            "F7",
+            "F58"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Choose requested scopes",
+          "detail": "Request only the scopes the app needs. Users see the requested data types during authorization. Include offline_access if the app needs a refresh token.",
+          "link": "https://developer.constantcontact.com/api_guide/auth_overview.html",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F10",
+            "F15",
+            "F46",
+            "F49"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Test user authorization",
+          "detail": "Test with a Constant Contact client user account that has granted the app access. The authorization flow prompts the user to grant or decline access to the requested scopes.",
+          "link": "https://developer.constantcontact.com/api_guide/auth_overview.html",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F34",
+            "F49",
+            "F57"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Contact support for approval",
+          "detail": "Contact Constant Contact support to begin the approval process that lets all Constant Contact users grant access to the app.",
+          "link": "https://developer.constantcontact.com/api_guide/what-s-new/release-notes",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F37",
+            "F38",
+            "F41"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Enable outside-user authorization",
+          "detail": "After the approval process allows all Constant Contact users to grant access, users authorize the app for their own data.",
+          "link": null,
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F37",
+            "F49",
+            "F50"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [
+    {
+      "title": "App is private",
+      "symptom": "Only the Constant Contact user who created the app can grant it access.",
+      "fix": "Contact Constant Contact support to begin the approval process for access by all Constant Contact users.",
+      "contact": "https://developer.constantcontact.com/api_guide/what-s-new/release-notes",
+      "facts": [
+        "F36",
+        "F37",
+        "F38",
+        "F40",
+        "F41"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Technology partner",
+      "when": "You want partner endpoints or want to promote the integration to Constant Contact's small business audience.",
+      "difference": "Partner endpoints require approval by the Partner Management Team. After approval, the V3 API Support Team converts the account, registers the partner app, and provides partner credentials.",
+      "facts": [
+        "F20",
+        "F32",
+        "F33"
+      ]
+    },
+    {
+      "label": "Marketplace listing",
+      "when": "You want to list the app or integration in MarketPlace.",
+      "difference": "Technology partners may list their app or integration for free. The facts do not state a listing review time.",
+      "facts": [
+        "F20",
+        "F21"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.constantcontact.com/api_guide/getting-started/developer-portal",
+      "title": "Using the Developer Portal",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.constantcontact.com/api_guide/oauth2-authorization/pkce-flow",
+      "title": "OAuth2 PKCE Flow",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.constantcontact.com/get-started/how-to-launch.html",
+      "title": "How to Launch",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://developer.constantcontact.com/api_guide/technology-partners/partners-signup-dev-account",
+      "title": "Signup for a Technology Partner Developer Account",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://developer.constantcontact.com/api_guide/what-s-new/release-notes",
+      "title": "Release Notes",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://developer.constantcontact.com/api_guide/auth_overview.html",
+      "title": "OAuth2 Overview",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developer.constantcontact.com/api_guide/apps_create_archive.html",
+      "title": "Create an Application Integration (ARCHIVE)",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Developers register and manage V3 API applications in My Applications.",
+      "quote": "My Applications is where you register and manage your applications in our V3 API ecosystem.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "A Constant Contact account is required to use My Applications.",
+      "quote": "You need to have a Constant Contact account to use My Applications.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Registering an application provides an API key, client secret, and redirect URI setup.",
+      "quote": "Register your application to get an API key, client_secret, and set a redirect_uri.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The app registration form asks for an application name of up to 50 characters.",
+      "quote": "Enter the name of your application, up to 50 characters.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "The client secret is shown only once when initially created, and a new one can be generated if lost.",
+      "quote": "We only show you the client secret once when it is initially created.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "Users see the data types the app is requesting access to during authorization.",
+      "quote": "Your users will also see the type of data in their Constant Contact account that your application is requesting access to.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The redirect URI must be an absolute URI; wildcards are unsupported except at the domain root level.",
+      "quote": "Specify the absolute URI that you want Constant Contact to use when redirecting a user to your application. After a user authorizes your application, Constant Contact redirects the user to your application and appends the authorization code and state (and optionally the scope ) values to the URI as query parameters. Wildcards are not supported except at the domain root level.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The V3 API supports account_read, account_update, contact_data, offline_access, and campaign_data scopes.",
+      "quote": "The V3 API currently supports the account_read , account_update , contact_data , offline_access , and campaign_data scopes.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "The page encourages developers to become a Technology Partner to promote their app or integration to Constant Contact’s small business audience.",
+      "quote": "Become a Technology Partner and we’ll help you get your app or integration in front of our small business audience.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "Partners may list their app or integration in MarketPlace for free.",
+      "quote": "Partners are welcome to list their app or integration in MarketPlace for free.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S6",
+      "topic": "review_required",
+      "text": "Partner endpoints are unavailable until the Partner Management Team approves the developer as a technology partner.",
+      "quote": "you cannot access partner endpoints until after the Partner Management Team approves you as a technology partner",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "After approval, the V3 API Support Team converts the account, registers the partner app, and provides partner credentials.",
+      "quote": "and our V3 API Support Team converts your account to a technology partner account, registers your partner app, and gives you your partner credentials.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "Using standard account endpoints requires a CTCT client user account that has granted access to the application.",
+      "quote": "In order to use standard account endpoints, you need to call into a CTCT client user account that has granted access to the application that you are building.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S7",
+      "topic": "pre_approval_limits",
+      "text": "New applications are initially limited to private access, with access grantable only by the Constant Contact user who created the application.",
+      "quote": "You will initially only be able to grant access to new applications using the Constant Contact user that created the application.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S7",
+      "topic": "review_required",
+      "text": "To let all Constant Contact users grant access, the developer must begin an approval process.",
+      "quote": "In order to allow all Constant Contact users to grant access to your application, contact support by calling 866-289-2101 to begin the approval process.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S7",
+      "topic": "support_contact",
+      "text": "The page directs developers to call Constant Contact support to begin the approval process.",
+      "quote": "contact support by calling 866-289-2101 to begin the approval process.",
+      "verified": true
+    },
+    {
+      "id": "F39",
+      "sourceId": "S9",
+      "topic": "create_app",
+      "text": "Create the application in the V3 API Developer Portal on the My Applications tab.",
+      "quote": "you must first create your application in the V3 API Developer Portal on the My Applications tab.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S9",
+      "topic": "pre_approval_limits",
+      "text": "New applications initially have private access, and only the user who created the application can grant access to them.",
+      "quote": "Applications you create are initially limited to private access only. You can only grant access to new applications using the Constant Contact user that created the application.",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "To allow all Constant Contact users to grant access, contact support to begin the approval process.",
+      "quote": "In order to allow all Constant Contact users to grant access to your application, contact support by calling 866-289-2101 to begin the approval proces.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S9",
+      "topic": "redirect_uri",
+      "text": "You can specify multiple redirect URIs for your application.",
+      "quote": "You can specify multiple redirect_uri's to use for your app.",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S9",
+      "topic": "redirect_uri",
+      "text": "The redirect URI in an authorization request must match an absolute URI registered for the application in My Applications.",
+      "quote": "The only time a 400 error is returned for an application is when the redirect_uri value passed in the authorization request does not match any of the absolute URIs registered for your application on the My Applications tab.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S9",
+      "topic": "scopes",
+      "text": "The offline_access scope is required to get a refresh token for Authorization Code and PKCE flows.",
+      "quote": "The offline_access scope is required to get a refresh token for Authorization Code and PKCE OAuth2 flows.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S9",
+      "topic": "admin_approval",
+      "text": "The account owner or an authorized user must grant access to all requested scopes or decline the application’s access.",
+      "quote": "The account owner or authorized user must either grant access to all of your scopes or decline access to your application.",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "Applications integrating with Constant Contact using the V3 API must use OAuth2 to authenticate users and obtain access to their data.",
+      "quote": "Applications that integrate with Constant Contact using the V3 API, must use the OAuth2 authorization protocol to securely authenticate a Constant Contact user account, and to be granted access to that user's data.",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "Create an application from My Applications in the V3 API Developer Portal.",
+      "quote": "Open the [V3 API Developer Portal](https://v3.developer.constantcontact.com/) and click **My Applications**.",
+      "verified": true
+    },
+    {
+      "id": "F53",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "Register the application by entering a name and saving it; the name cannot contain “Constant Contact”.",
+      "quote": "The application name cannot contain “Constant Contact”.",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "You can specify multiple redirect URIs, but URI fragments are not supported.",
+      "quote": "You can specify multiple `redirect_uri's`. URI fragments are not supported.",
+      "verified": true
+    },
+    {
+      "id": "F57",
+      "sourceId": "S10",
+      "topic": "admin_approval",
+      "text": "The page says users are prompted to grant or authorize the application access to their data.",
+      "quote": "Your application name displays to the user when Constant Contact prompts them to grant your application access to their data.",
+      "verified": true
+    },
+    {
+      "id": "F58",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "The application details page provides an API Key and secret, which should be saved securely.",
+      "quote": "You should save the API Key and secret to a secure location.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "constant_contact",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "account_read",
+      "account_update",
+      "contact_data",
+      "campaign_data",
+      "offline_access"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

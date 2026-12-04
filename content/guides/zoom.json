@@ -1,0 +1,795 @@
+{
+  "schemaVersion": 1,
+  "slug": "zoom",
+  "name": "Zoom",
+  "provider": "Zoom",
+  "website": "https://zoom.us",
+  "category": "Chat & meetings",
+  "composioToolkit": "zoom",
+  "status": "reviewed",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Zoom OAuth lets a user grant an app access to their account. For outside users, the app must pass Marketplace review before they can discover and install it; publishing typically takes 2–4 weeks.",
+  "assumes": "This guide assumes a public app that reads and writes data in accounts outside the developer’s Zoom organization.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F1",
+      "F70"
+    ],
+    "admin": "sometimes",
+    "adminFacts": [
+      "F15",
+      "F16"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": true
+    },
+    "flagFacts": [
+      "F4",
+      "F5"
+    ],
+    "wait": {
+      "minBusinessDays": 10,
+      "maxBusinessDays": 20,
+      "note": "Zoom answers each submission within 5 business days; the whole publishing process typically takes 2-4 weeks with revisions.",
+      "facts": [
+        "F78",
+        "F40"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "Until it is approved, only members of your own Zoom account can use the app, through Beta access.",
+      "facts": [
+        "F23",
+        "F39"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Verify callback domains",
+          "detail": "Verify the domains associated with the app, including the domain that receives Zoom callbacks. Use a TXT record, HTML file, page tag, or manual approval request to Zoom support.",
+          "link": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review",
+          "minutes": {
+            "min": 15,
+            "max": 60
+          },
+          "facts": [
+            "F4",
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create a General app",
+          "detail": "In the Zoom App Marketplace, create a General app using an account with developer permissions.",
+          "link": "https://developers.zoom.us/docs/integrations/create",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F14"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Register OAuth redirect URLs",
+          "detail": "Enter the OAuth redirect URL and add it to the OAuth allow list. The redirect URI used during authorization must match a registered URI.",
+          "link": "https://developers.zoom.us/docs/integrations/create",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F17",
+            "F18",
+            "F25"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Select and explain scopes",
+          "detail": "Choose the scopes the app needs and explain why each is necessary. Adding a scope submits a request to Zoom’s Security Review team for access to specific API endpoints.",
+          "link": "https://developers.zoom.us/docs/integrations/create",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F19",
+            "F20"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Store generated credentials",
+          "detail": "Use the generated client ID and client secret. Zoom provides separate credentials for development and production.",
+          "link": "https://developers.zoom.us/docs/integrations/create",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F22"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Test OAuth authorization",
+          "detail": "Request authorization with the registered redirect URI and the scopes defined for the app. Use the access token to make API requests on behalf of the authorized user.",
+          "link": "https://marketplace.zoom.us/docs/guides/authorization/oauth-with-zoom",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F25",
+            "F26",
+            "F27"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Prepare reviewer test materials",
+          "detail": "Add a test plan to the reviewer release notes and provide test credentials, ideally for an account populated with placeholder data. Include credentials for every supported user role.",
+          "link": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F6",
+            "F7",
+            "F8"
+          ]
+        },
+        {
+          "id": "s8",
+          "title": "Confirm production authorization",
+          "detail": "For a first submission, make sure the environment uses the Production Client ID during authorization. Read the Marketplace Development Agreement and confirm the submitted information is true and correct.",
+          "link": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F9",
+            "F10"
+          ]
+        },
+        {
+          "id": "s9",
+          "title": "Request publication",
+          "detail": "Log into the Zoom Marketplace, open Manage, choose Request to Publish for the app, provide the requested information, and submit.",
+          "link": "https://marketplace.zoom.us/docs/guides/publishing/app-submission/submission-review",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F72"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s10",
+          "title": "Review feedback and respond",
+          "detail": "Check the review notes. Respond to or acknowledge notes and complete requested changes before resubmitting.",
+          "link": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review",
+          "minutes": {
+            "min": 10,
+            "max": 60
+          },
+          "facts": [
+            "F11",
+            "F77"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s11",
+          "title": "Activate the approved app",
+          "detail": "The app must be activated before use. Choose activation by Zoom after approval or activate it manually later.",
+          "link": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F12",
+            "F13"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Review checks metadata, technical design documentation, and security information, then evaluates functionality, usability, and compliance.",
+      "facts": [
+        "F30",
+        "F31"
+      ]
+    },
+    {
+      "text": "Functional testing covers installation, uninstallation, configuration, sign-up, and Zoom integration data flow.",
+      "facts": [
+        "F32"
+      ]
+    },
+    {
+      "text": "Security review checks that the app requests only the minimum scopes needed. Security testing includes OWASP Top 10 assessments, web application scanning, manual testing, and vulnerable-library checks.",
+      "facts": [
+        "F33",
+        "F34"
+      ]
+    },
+    {
+      "text": "Reviewers may assess authorization and deauthorization, onboarding, configuration, user experience, support resources, and Zoom data handling, including the OAuth implementation.",
+      "facts": [
+        "F74",
+        "F75"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Scope request rejected",
+      "symptom": "Zoom’s Security Review team may reject a requested scope as unnecessary.",
+      "fix": "Remove unnecessary scopes and explain why each remaining scope is needed.",
+      "contact": null,
+      "facts": [
+        "F19",
+        "F21",
+        "F33"
+      ]
+    },
+    {
+      "title": "Review changes required",
+      "symptom": "The app may fail review and receive a report describing reasons and remediation actions.",
+      "fix": "Complete the open items, respond to review notes, and resubmit.",
+      "contact": null,
+      "facts": [
+        "F11",
+        "F38"
+      ]
+    },
+    {
+      "title": "Unclear review materials",
+      "symptom": "Poorly described scopes, confusing UI, or unclear listing information may lengthen review.",
+      "fix": "Clarify the scope descriptions, user interface, and listing information before submitting.",
+      "contact": null,
+      "facts": [
+        "F36",
+        "F42"
+      ]
+    },
+    {
+      "title": "Security review fails",
+      "symptom": "Zoom returns a report with remediation actions.",
+      "fix": "Fix every item in the report and resubmit.",
+      "contact": null,
+      "facts": [
+        "F38",
+        "F34"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Internal use",
+      "when": "The app is intended only for users within the developer’s Zoom account.",
+      "difference": "The standard Marketplace review is not required.",
+      "facts": [
+        "F2"
+      ]
+    },
+    {
+      "label": "Beta access",
+      "when": "You want users to authorize the app before it is approved and published.",
+      "difference": "You can request Beta access, but Beta apps cannot be published to the Marketplace and Beta access is limited to members of the developer’s Zoom account.",
+      "facts": [
+        "F23",
+        "F39"
+      ]
+    },
+    {
+      "label": "ISV Marketplace integration",
+      "when": "You are pursuing the Zoom Marketplace integration path of the ISV Program.",
+      "difference": "This path is invite-only and identifies a Marketplace-listed app and a completed application as core requirements.",
+      "facts": [
+        "F49",
+        "F50"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Marketplace functional review support",
+      "url": "https://marketplace.zoom.us/docs/guides/publishing/app-submission/submission-review"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review",
+      "title": "developers.zoom.us",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.zoom.us/docs/integrations/create",
+      "title": "developers.zoom.us/docs/integrations/create",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://marketplace.zoom.us/docs/guides/authorization/oauth-with-zoom",
+      "title": "OAuth with Zoom - Authorization - Documentation",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.zoom.us/docs/distribute/app-review-process",
+      "title": "developers.zoom.us/docs/distribute/app-review-process",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://devforum.zoom.us/t/is-there-a-way-to-allow-users-to-use-zoom-now-length-of-verification-process/132859/2.md",
+      "title": "devforum.zoom.us/t/is-there-a-way-to-allow-users-to-use-zoom-now-length-of-verification-process/132859/2.md",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://zoom.com/en/isv",
+      "title": "Zoom ISV Partner Program",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://marketplace.zoom.us/docs/guides/publishing/app-submission/submission-review",
+      "title": "Zoom Developer Docs",
+      "official": true
+    },
+    {
+      "id": "S11",
+      "url": "https://developers.zoom.us/blog/how-long-does-app-review-take",
+      "title": "developers.zoom.us/blog/how-long-does-app-review-take",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "Apps intended for external Zoom users must pass Zoom's review before users can discover and install them from the Marketplace.",
+      "quote": "External Zoom users can discover and install your app from the Zoom App Marketplace after it passes Zoom's review process.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "Apps intended only for users within the developer's Zoom account do not require the standard Marketplace review.",
+      "quote": "These apps are intended for internal use and don't require the standard Marketplace review.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "The developer must verify domains associated with the app, including the domain where Zoom callbacks are received.",
+      "quote": "We perform a one-time verification to make sure that the domain where you receive Zoom callbacks is owned by you.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Domain verification can be completed using a TXT record, an HTML file, a page tag, or a manual approval request to Zoom support.",
+      "quote": "The build flow provides several methods to verify your domain addresses.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "The developer should include a test plan in the reviewer release notes to help reviewers begin functional testing on the first submission.",
+      "quote": "The best practice for this field is to include a test plan, so that reviewers have everything they need to begin functional testing on the first submission.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "The developer should provide test credentials, ideally for a test account populated with placeholder data.",
+      "quote": "Ideally, use a test account populated with placeholder data to help us quickly validate your app's functionality.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "If the app supports multiple user roles, the developer should provide credentials for every role so reviewers can test each flow end-to-end.",
+      "quote": "If your app supports multiple user roles (e.g., doctor and patient, teacher and student), be sure to include login credentials for all roles so we can test each user flow end-to-end.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "For first-time submissions, the environment must use the Production Client ID during authorization.",
+      "quote": "Make sure your environment is using the Production Client ID during authorization.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "The developer must read the Marketplace Development Agreement and confirm that the provided information is true and correct.",
+      "quote": "Read the Marketplace Development Agreement and confirm the information you provided is true and correct.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "The developer must review all review notes and respond to or acknowledge them before resubmitting the app.",
+      "quote": "You must review all notes from the Review Team and respond to or acknowledge them before resubmitting your app.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The app must be activated before it can be used.",
+      "quote": "You must activate your app before it can be used.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The developer can choose to have Zoom activate the app after approval or activate it manually later.",
+      "quote": "These are options for when it gets activated:",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Create a General app from the Zoom App Marketplace using an account with developer permissions.",
+      "quote": "Use an account with developer permissions. Go to the Zoom App Marketplace, and sign-in.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "A Zoom OAuth app can be managed across an account by admins or managed individually by users.",
+      "quote": "This app type can be either added and managed across an account by account admins (account-level app) or by users individually (user-managed app).",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Admin-managed apps can access and manage user data on the account depending on their scope; user-managed apps access only the authorizing user's data.",
+      "quote": "The app has access to only the user's authorized data.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "An OAuth redirect URL is required to set up OAuth between the app and Zoom.",
+      "quote": "OAuth redirect URL (required): Enter your development redirect URL or endpoint to set up OAuth between your app and Zoom.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "OAuth allow lists are required and contain URLs Zoom should allow as valid OAuth redirects.",
+      "quote": "OAuth allow lists (required): Add any unique URLs that Zoom should allow as valid redirects for your OAuth flows.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The developer selects scopes that define the information and capabilities available to the user and explains why each requested scope is necessary.",
+      "quote": "On the Scopes page, select the Zoom API methods your app is allowed to call. This defines which information and capabilities are available to your user.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S2",
+      "topic": "review_required",
+      "text": "Adding a scope submits a request to the Zoom Security Review team for access to specific API endpoints.",
+      "quote": "When you add a scope, you are actually submitting a request to the Zoom Security Review team to allow your app to access specific Zoom API endpoints.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S2",
+      "topic": "rejection_reasons",
+      "text": "The Security Review team may reject a scope request if it determines the requested scope is unnecessary.",
+      "quote": "If the Zoom Security Review team determines the requested scope is not necessary for your app, they may reject the scope request.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "The build flow generates client ID and client secret credentials, with separate credentials for development and production.",
+      "quote": "The build flow automatically generates app credentials (client ID & client secret) for your app. App credentials for development differ from app credentials for production.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S2",
+      "topic": "pre_approval_limits",
+      "text": "Beta apps cannot be published to the Zoom Marketplace, and beta access is limited to members of the developer's Zoom account.",
+      "quote": "We don't allow beta apps to be published to the Zoom Marketplace, and we allow beta app access only to members of the developer's Zoom account.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S3",
+      "topic": "redirect_uri",
+      "text": "The redirect URI must match one of the URIs registered for the app.",
+      "quote": "Your app’s url to which Zoom redirects the user with the authorization code or an error response code. This must match one of the redirect URIs used during registration.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S3",
+      "topic": "scopes",
+      "text": "The authorization request can specify scopes; if it does not, Zoom uses the scopes defined during app registration.",
+      "quote": "If you do not provide this during the request, we will fallback to the scopes you defined during your application registration.",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S3",
+      "topic": "tokens",
+      "text": "An access token is used to make API requests on behalf of the authorized user.",
+      "quote": "This is the token that you will use to make subsequent requests on behalf of the authorized user.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "Submission completeness checks metadata, technical design documentation, and security information.",
+      "quote": "Requirements include accurate metadata, technical design documentation, security information.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "Functionality, usability, and compliance reviews check user experience, technical errors, and functional or business logic issues.",
+      "quote": "All apps undergo functionality, usability and compliance review to check for user experience issues and technical errors, as well as functional or business logic issues.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "Functionality review includes installation, uninstallation, configuration, sign-up, and Zoom integration data flow.",
+      "quote": "We confirm the installation and uninstallation processes, configuration settings, and user sign-up process. We also attempt to use the Zoom integration within your app to ensure data flow.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S4",
+      "topic": "scopes",
+      "text": "The security review verifies that the app requests only the minimum OAuth scopes needed for its functionality.",
+      "quote": "The Marketplace Security Review Team verifies that the app only requests the minimum necessary OAuth scopes required for its functionality.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "Security testing includes OWASP Top 10 assessments, web application scanning, manual testing, and vulnerable-library checks.",
+      "quote": "Apps are tested against the OWASP Top 10 risks and undergo a variety of assessments, including:",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S4",
+      "topic": "rejection_reasons",
+      "text": "Poorly described scopes, confusing UI, or unclear listing information may lengthen review.",
+      "quote": "Apps with poorly described scopes, confusing UI, or unclear listing information may require a lengthy review process.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "Apps that fail review receive a report explaining the reasons and remediation actions, and can be resubmitted after completing open items.",
+      "quote": "Once you have completed all open items you can resubmit the app for review.",
+      "verified": true
+    },
+    {
+      "id": "F39",
+      "sourceId": "S5",
+      "topic": "pre_approval_limits",
+      "text": "You can request a Beta to let users authorize the application before it is approved and published.",
+      "quote": "Yes, you can request a Beta to allow your users to authorize the application before it is approved and published.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S5",
+      "topic": "review_timeline",
+      "text": "The Marketplace Publishing process typically takes 2–4 weeks, depending on how quickly the developer responds and resolves review findings.",
+      "quote": "Our Marketplace Publishing process typically takes between 2-4 weeks, depending on how quickly a developer can respond and resolve our review findings.",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S5",
+      "topic": "rejection_reasons",
+      "text": "The page recommends reviewing common rejection issues and ensuring the app fulfills the requirements before submitting.",
+      "quote": "Before you submit your application, please review our most common issues for rejection, and ensure your app fulfills these requirements:",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S7",
+      "topic": "review_required",
+      "text": "The Zoom Marketplace integration path of the ISV Program is invite-only.",
+      "quote": "This path of the ISV Program is invite-only, and the core requirement is to have an app listed on the Zoom App Marketplace in addition to completing an application.",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S7",
+      "topic": "review_steps",
+      "text": "The page identifies having a Marketplace-listed app and completing an application as core requirements for the integration path.",
+      "quote": "the core requirement is to have an app listed on the Zoom App Marketplace in addition to completing an application.",
+      "verified": true
+    },
+    {
+      "id": "F70",
+      "sourceId": "S10",
+      "topic": "review_required",
+      "text": "Submission review is required for public apps published on the Zoom Marketplace, but not for private apps.",
+      "quote": "Submission Reviews are only required for Public apps, which are published on the Zoom Marketplace. Private apps do not require Submission Review.",
+      "verified": true
+    },
+    {
+      "id": "F72",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "To submit an app, log into the Zoom Marketplace, open Manage, choose Request to Publish for the app, provide the requested information, and submit.",
+      "quote": "Log into the Zoom Marketplace and click **Manage**.\n2. Hover over the **Action** menu for your app and select **Request to Publish**.",
+      "verified": true
+    },
+    {
+      "id": "F74",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "Functional and usability testing also reviews authorization and deauthorization, onboarding, configuration, user experience, and support documentation and feedback resources.",
+      "quote": "Authorization / Deauthorization process.\n2. User onboarding or Zoom enablement process.\n3. Configuration settings.",
+      "verified": true
+    },
+    {
+      "id": "F75",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "The security and compliance audit includes focused testing of Zoom data handling, including the Zoom OAuth implementation.",
+      "quote": "The testing is focused on Zoom Data handling, including but not limited to:\n\n- Zoom OAuth implementation.",
+      "verified": true
+    },
+    {
+      "id": "F77",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "During review, developers can view reviewer feedback in Notes and reply after completing required changes and submitting changes.",
+      "quote": "To send replies back to the review team, complete all required changes to the application and then click **Submit Changes**.",
+      "verified": true
+    },
+    {
+      "id": "F78",
+      "sourceId": "S11",
+      "topic": "review_timeline",
+      "text": "Zoom responds to each app review submission within 5 business days.",
+      "quote": "The app review submission response time is within 5 business days.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "zoom",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "contact:read:list_contacts",
+      "meeting:read:summary",
+      "meeting:read:list_registrants",
+      "meeting:read:list_past_participants",
+      "meeting:read:list_meetings",
+      "meeting:write:meeting",
+      "meeting:update:meeting",
+      "meeting:write:registrant",
+      "meeting:read:meeting",
+      "webinar:read:webinar",
+      "webinar:read:list_registrants",
+      "webinar:read:list_webinars",
+      "webinar:read:list_past_participants",
+      "webinar:read:participant",
+      "webinar:write:registrant",
+      "archiving:read:archived_files",
+      "archiving:read:list_archived_files",
+      "cloud_recording:delete:meeting_transcript",
+      "cloud_recording:read:meeting_transcript",
+      "cloud_recording:read:list_user_recordings",
+      "cloud_recording:read:list_recording_registrants",
+      "cloud_recording:read:list_recording_files",
+      "user:read:list_collaboration_devices",
+      "user:read:collaboration_device",
+      "user:read:settings",
+      "user:read:user"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/zoom",
+    "checkedOn": "2026-12-04"
+  }
+}

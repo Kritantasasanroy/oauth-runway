@@ -1,0 +1,739 @@
+{
+  "schemaVersion": 1,
+  "slug": "bigcommerce",
+  "name": "BigCommerce",
+  "provider": "BigCommerce",
+  "website": "https://bigcommerce.com",
+  "category": "Commerce",
+  "composioToolkit": "bigcommerce",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "BigCommerce supports OAuth apps, but an app must be submitted for approval before stores outside the app owner's email-registered store can install it. The facts give no review decision time; after approval, a Marketplace listing may take up to 24 hours to appear.",
+  "assumes": "This guide assumes an agent or SaaS product that reads and writes data in BigCommerce accounts outside the developer's organization.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F5",
+      "F22"
+    ],
+    "admin": "usually",
+    "adminFacts": [
+      "F12",
+      "F33"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": true,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F34"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review decision time is given; a Marketplace listing may appear up to 24 hours after approval.",
+      "facts": [
+        "F38"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Before Marketplace submission, have an active Technology Partner account, have its primary contact accept the Technology Partner Agreement, assign a contact the Billing/Financial role, and enter the Partner ID in the Developer Portal.",
+        "facts": [
+          "F14",
+          "F15",
+          "F16"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "An unapproved app can be installed only in a store where the app owner's email address is registered. The store owner or a user with Install Applications permission must install it.",
+      "facts": [
+        "F4"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Set up a test store",
+          "detail": "Use a BigCommerce store for testing. You do not need to be a partner to build and test an app.",
+          "link": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/beginning-development",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F45",
+            "F71"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Open the Developer Portal",
+          "detail": "Sign in to the Developer Portal to create and manage apps. If you do not have an account, the portal directs you to information about becoming a partner.",
+          "link": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/managing-apps-in-dev-portal",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F1",
+            "F2",
+            "F49"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Create a draft app",
+          "detail": "In the Developer Portal, create a draft app profile. Register callback URLs, including Auth and Load URLs; the Uninstall URL is optional.",
+          "link": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/beginning-development",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F8",
+            "F70",
+            "F73"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Set callback URLs",
+          "detail": "In the app information tab, specify callback URLs. Use HTTPS for all callback URLs.",
+          "link": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/publishing-apps",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F20",
+            "F30"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Select required scopes",
+          "detail": "In the app editor's Scopes tab, select only the OAuth scopes the app needs and save. Apps configured with all scopes are not approved for public Marketplace listing.",
+          "link": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/managing-apps-in-dev-portal",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F3",
+            "F10",
+            "F19",
+            "F74"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Complete OAuth installation",
+          "detail": "During installation, exchange the authorization code for a token. Do not store bearer tokens against a user's email address.",
+          "link": "https://docs.bigcommerce.com/developer/docs/integrations/apps/quick-start",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F11",
+            "F21"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Test the draft app",
+          "detail": "Install and test the app in a store where the app owner's email is registered. A store owner or a user with Install Applications permission can install it and approve the requested scopes.",
+          "link": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/beginning-development",
+          "minutes": {
+            "min": 15,
+            "max": 60
+          },
+          "facts": [
+            "F4",
+            "F12",
+            "F46",
+            "F76",
+            "F77"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Prepare reviewer instructions",
+          "detail": "Include instructions for testing the app and any credentials reviewers need. The app must be production ready; staging and sandbox apps are not listed in the App Marketplace.",
+          "link": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/approval-requirements",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F23",
+            "F24"
+          ]
+        },
+        {
+          "id": "s9",
+          "title": "Submit for approval",
+          "detail": "From the Apps overview, choose Publish app, verify the information, and submit for review. Marketplace publication requires completing the review fee payment.",
+          "link": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/publishing-apps",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F6",
+            "F34"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s10",
+          "title": "Respond to review feedback",
+          "detail": "The Marketplace team tests the app. If changes are needed, it emails a PDF report; respond to feedback within 30 days.",
+          "link": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/publishing-apps",
+          "minutes": {
+            "min": 15,
+            "max": 60
+          },
+          "facts": [
+            "F35",
+            "F36",
+            "F37"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s11",
+          "title": "Share the install link",
+          "detail": "After approval, the app is immediately installable through its single-click URL. Its Marketplace listing may take up to 24 hours to appear.",
+          "link": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/publishing-apps",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F38"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "The Marketplace team tests each submission against its standards, including listing content, installation, functionality, security, and compatibility requirements.",
+      "facts": [
+        "F22",
+        "F52",
+        "F53"
+      ]
+    },
+    {
+      "text": "Provide test instructions and required credentials. The app must be production ready and must request only the OAuth scopes needed for its functionality.",
+      "facts": [
+        "F19",
+        "F23",
+        "F24"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "All scopes selected",
+      "symptom": "The app is not approved for public Marketplace listing.",
+      "fix": "Select only the OAuth scopes the app needs.",
+      "contact": null,
+      "facts": [
+        "F19",
+        "F25"
+      ]
+    },
+    {
+      "title": "Missed review feedback",
+      "symptom": "The app can be rejected for inactivity if you do not respond to feedback.",
+      "fix": "Respond to review feedback within 30 days.",
+      "contact": null,
+      "facts": [
+        "F37",
+        "F40"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Build and test only",
+      "when": "You are testing an app rather than making it available to other stores.",
+      "difference": "You do not need to be a partner to build and test; an unapproved app can be installed only in a store where the app owner's email address is registered.",
+      "facts": [
+        "F4",
+        "F45"
+      ]
+    },
+    {
+      "label": "Marketplace listing",
+      "when": "You want the app listed in the BigCommerce App Marketplace.",
+      "difference": "An approved Technology Partner account is required, and the Marketplace team reviews submissions. After approval, the listing may take up to 24 hours to appear.",
+      "facts": [
+        "F38",
+        "F47",
+        "F62"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/managing-apps-in-dev-portal",
+      "title": "Managing Apps in the Developer Portal",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/quick-start",
+      "title": "Apps Quick Start",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/approval-requirements",
+      "title": "App Marketplace Approval Requirements",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/publishing-apps",
+      "title": "Publishing an App",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://docs.bigcommerce.com/developer/docs/integrations/becoming-a-partner",
+      "title": "Becoming a Partner",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://docs.bigcommerce.com/developer/changelog/2026/11/2",
+      "title": "November 2, 2026",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://developer.bigcommerce.com/api-docs/partner/app-store-approval-requirements",
+      "title": "BigCommerce Docs",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/beginning-development",
+      "title": "Beginning App Development",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Create and manage the app in the Developer Portal.",
+      "quote": "Create, edit, and submit apps for approval using the Developer Portal.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "If you do not have a Developer Portal account, the page directs you to information about becoming a partner.",
+      "quote": "If you don't have an account yet, see Becoming a partner.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "The app editor lets you select the OAuth scopes the app needs.",
+      "quote": "Toggle the necessary OAuth scopes for your app.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "pre_approval_limits",
+      "text": "An unapproved app can be installed only in a store where the app owner's email address is registered, by the store owner or a user with the Install Applications permission.",
+      "quote": "Apps that aren't approved for distribution through the App Marketplace can be installed by the store owner or by a user with the Install Applications permission, in a store where the app owner's email address is registered.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "To make an app available to other stores, submit it for approval.",
+      "quote": "To make an app available to other stores, submit it for approval.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "Submit the app for Marketplace approval from the Apps overview using the Publish app option, then verify the information and submit it for review.",
+      "quote": "Submit apps for App Marketplace approval by navigating to the Dev Portal's Apps overview, then finding the app you want approved and clicking the Publish app… option from the action menu to the right of its listing.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Create a draft app profile in the Developer Portal.",
+      "quote": "Next, create a draft app profile in the Developer Portal using the following steps:",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Set the OAuth scopes the app requires in the Scopes tab.",
+      "quote": "Click the **Scopes** tab and set the OAuth scopes the starter app requires:",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "The app exchanges an authorization code for a token during installation.",
+      "quote": "BigCommerce calls `/api/app/auth`, which exchanges the code for a token, saves the store, mints a session cookie, and redirects into `/store/{store_hash}/`.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "Installation requires a store owner or a user with Install Applications permission, and the installer approves the requested scopes.",
+      "quote": "Sign in to the store, navigate to **Apps** > [**Develop**](https://login.bigcommerce.com/deep-links/manage/marketplace/apps/develop), and install the app, then approve the requested scopes.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "A valid, active Technology Partner account is required before submission.",
+      "quote": "Your Technology Partner account is valid and active. To create one, see Becoming a partner.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "The partner account’s primary contact must accept the Technology Partner Agreement.",
+      "quote": "The primary contact on your partner account has accepted the Technology Partner Agreement.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "A partner-account contact must have the Billing/Financial role, and the Partner ID must be entered in the Developer Portal.",
+      "quote": "A contact on your partner account has the Billing/Financial role.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "scopes",
+      "text": "The app must request only the OAuth scopes needed for its functionality; apps configured with all scopes are not approved.",
+      "quote": "The app requests only the OAuth scopes its functionality needs. Apps configured with all scopes aren't approved.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S3",
+      "topic": "redirect_uri",
+      "text": "All app callback URLs must use HTTPS.",
+      "quote": "The app serves all callback URLs over HTTPS.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "tokens",
+      "text": "The app must not store bearer tokens against a user’s email address.",
+      "quote": "The app doesn't store bearer tokens against the user's email address, which avoids problems with ownership changes and multiple users.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "The Marketplace team reviews every app submission and tests it against the page’s standards before listing it.",
+      "quote": "The Marketplace team reviews every app submission and tests the app against the standards on this page before listing it in the App Marketplace.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Submission test instructions must include what reviewers need to test the app, including required credentials.",
+      "quote": "The submission's test instructions include everything the Marketplace team needs to test the app, including any test credentials for the app and for third-party services it requires.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The app must be production ready; staging and sandbox apps are not listed in the App Marketplace.",
+      "quote": "The app is production ready. The app and its callback URLs run in a production environment. Staging and sandbox apps aren't listed in the App Marketplace.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S3",
+      "topic": "rejection_reasons",
+      "text": "Apps requesting all OAuth scopes are not approved.",
+      "quote": "The app requests only the OAuth scopes its functionality needs. Apps configured with all scopes aren't approved.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S4",
+      "topic": "redirect_uri",
+      "text": "The app information tab is where callback URLs are specified.",
+      "quote": "In the App information tab, provide the relevant technical information required for the app’s functionality. Specify callback URLs and multiple user support.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S4",
+      "topic": "admin_approval",
+      "text": "Installation authorization is requested when a store owner or authorized user clicks install.",
+      "quote": "Requested when store owner or authorized user clicks `install`",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "Marketplace publication requires submitting the app for approval and completing the review fee payment.",
+      "quote": "The app isn't submitted until the payment is complete.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The Marketplace team installs the app in a test store and checks it against the approval requirements.",
+      "quote": "The Marketplace team installs the app in a test store and checks it against the approval requirements.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "If changes are needed, the Marketplace team emails a PDF report to the app owner and the partner account's primary contact.",
+      "quote": "If the app needs changes, the Marketplace team emails a PDF report of the findings to the app's owner in the Developer Portal and to the primary contact on your partner account.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "Partners must respond to review feedback within 30 days.",
+      "quote": "Partners must respond within 30 days of receiving feedback.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "After approval, the app is immediately installable through its single-click URL, while its Marketplace listing may take up to 24 hours to appear.",
+      "quote": "The app is immediately installable through its single-click URL. Its Marketplace listing can take up to 24 hours to appear.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S4",
+      "topic": "rejection_reasons",
+      "text": "Failure to respond to feedback results in app rejection due to inactivity.",
+      "quote": "Non-responses result in app rejection due to inactivity.",
+      "verified": true
+    },
+    {
+      "id": "F45",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "You do not need to be a partner to build and test an app.",
+      "quote": "You don't need to be a partner to build and test an app.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "You can test an app in any BigCommerce store.",
+      "quote": "You can test in any BigCommerce store.",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S6",
+      "topic": "review_required",
+      "text": "An approved Technology Partner account is required to submit an app to the BigCommerce App Marketplace.",
+      "quote": "You need an approved Technology Partner account to submit an app to the BigCommerce App Marketplace.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S6",
+      "topic": "create_app",
+      "text": "After signing in to the Developer Portal, you can create and manage apps.",
+      "quote": "After you sign in to the Developer Portal, you can create and manage apps.",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S8",
+      "topic": "review_required",
+      "text": "The App Marketplace approval requirements list standards the Marketplace team reviews every app against.",
+      "quote": "The App Marketplace approval requirements now list the standards the Marketplace team reviews every app against",
+      "verified": true
+    },
+    {
+      "id": "F53",
+      "sourceId": "S8",
+      "topic": "review_required",
+      "text": "The review criteria cover listing content, installation, functionality, storefront scripts, orders, Unified Billing, security and checkout, uninstall, and compatibility badges.",
+      "quote": "The requirements cover listing content (including image sizes, character limits, and pricing formats), installation, functionality, storefront scripts, orders, Unified Billing, security and checkout, uninstall, and compatibility badges.",
+      "verified": true
+    },
+    {
+      "id": "F62",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "The Marketplace team reviews every app submission before listing it in the App Marketplace.",
+      "quote": "The Marketplace team reviews every app submission and tests the app against the standards on this page before listing it in the App Marketplace.",
+      "verified": true
+    },
+    {
+      "id": "F70",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "Register a draft app in the Developer Portal by creating an app and entering its callback URLs.",
+      "quote": "After you expose your app to the internet, register it as a draft app in the Developer Portal using the app's callback URLs.",
+      "verified": true
+    },
+    {
+      "id": "F71",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "You need a BigCommerce store for testing and a Developer Portal account to register apps.",
+      "quote": "A Developer Portal account (required to register apps).",
+      "verified": true
+    },
+    {
+      "id": "F73",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "The draft app registration requires callback URLs, including Auth and Load URLs; an Uninstall URL is optional.",
+      "quote": "Under Callback URLs, enter your app's callback URLs using your tunnel URL.",
+      "verified": true
+    },
+    {
+      "id": "F74",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "Select the OAuth scopes the app needs in the app editor, then save the changes.",
+      "quote": "Click the Scopes tab and select the OAuth scopes your app needs.",
+      "verified": true
+    },
+    {
+      "id": "F76",
+      "sourceId": "S10",
+      "topic": "pre_approval_limits",
+      "text": "A draft app can be installed only in a store where the app owner's email address is registered.",
+      "quote": "A draft app can be installed by the store owner or by a user with the Install Applications permission, in a store where the app owner's email address is registered.",
+      "verified": true
+    },
+    {
+      "id": "F77",
+      "sourceId": "S10",
+      "topic": "admin_approval",
+      "text": "A store owner or a user with the Install Applications permission can install a draft app.",
+      "quote": "A draft app can be installed by the store owner or by a user with the Install Applications permission, in a store where the app owner's email address is registered.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "bigcommerce",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "store_v2_products",
+      "store_v2_orders",
+      "store_v2_transactions",
+      "store_v2_customers",
+      "store_cart",
+      "store_checkout",
+      "store_channel_settings",
+      "store_channel_listings",
+      "store_sites",
+      "store_inventory",
+      "store_locations",
+      "store_v2_marketing",
+      "store_v2_information",
+      "store_v2_content",
+      "store_content_checkout",
+      "store_payments_methods_read",
+      "store_metafield_write"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

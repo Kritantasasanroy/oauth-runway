@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "slug": "dynamics-365",
+  "name": "Dynamics 365",
+  "provider": "Microsoft",
+  "website": "https://dynamics.microsoft.com",
+  "category": "CRM & sales",
+  "composioToolkit": "dynamics365",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "medium",
+  "summary": "Register an app in your tenant to authenticate with OAuth and let customers connect it to Dynamics 365. The facts give no review step or review wait for this connection path.",
+  "assumes": "This guide assumes an ISV app that reads and writes user data in customers’ Dynamics 365 accounts.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F5"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F5"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F9"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review wait is given for this connection path.",
+      "facts": [
+        "F5"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Have an Azure subscription; a trial account also works.",
+        "facts": [
+          "F3"
+        ]
+      },
+      {
+        "text": "Use an account with administrator permission in the Office 365 tenant intended for the app.",
+        "facts": [
+          "F10"
+        ]
+      },
+      {
+        "text": "Know the app’s redirect URL before registration.",
+        "facts": [
+          "F4"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Prepare an Azure account",
+          "detail": "Use an Azure subscription or trial account. Register the app with an account that has administrator permission in the Office 365 tenant intended for the app.",
+          "link": "https://learn.microsoft.com/en-us/previous-versions/dynamicscrm-2016/developers-guide/mt622431(v=crm.8)",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F3",
+            "F10"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Choose a redirect URL",
+          "detail": "Determine the app’s redirect URL before registering it.",
+          "link": "https://learn.microsoft.com/en-us/previous-versions/dynamicscrm-2016/developers-guide/mt622431(v=crm.8)",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Register the application",
+          "detail": "Register the app in your own tenant. The registration generates a client ID and includes a redirect URI.",
+          "link": "https://learn.microsoft.com/en-us/previous-versions/dynamicscrm-2016/developers-guide/mt622431(v=crm.8)",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F5",
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Set delegated permissions",
+          "detail": "Configure delegated permission to access Dynamics 365 as organization users.",
+          "link": "https://learn.microsoft.com/en-us/previous-versions/dynamicscrm-2016/developers-guide/mt622431(v=crm.8)",
+          "minutes": {
+            "min": 5,
+            "max": 20
+          },
+          "facts": [
+            "F7"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Let customers connect",
+          "detail": "Customers can download the app and connect it to their Dynamics 365 online or IFD organization.",
+          "link": "https://learn.microsoft.com/en-us/previous-versions/dynamicscrm-2016/developers-guide/mt622431(v=crm.8)",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F5"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Customer tenant workaround",
+      "when": "A customer wants to bypass the consent form.",
+      "difference": "The customer may optionally register the app in their own tenant.",
+      "facts": [
+        "F8"
+      ]
+    },
+    {
+      "label": "Copilot Studio connector",
+      "when": "Building a Copilot Studio custom connector using the Agent 365 Tooling Gateway.",
+      "difference": "Create a confidential single-tenant app, request the gateway’s delegated permission, obtain tenant admin consent in advance, then add the callback URL generated by Copilot Studio as a Web redirect URI.",
+      "facts": [
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F16",
+        "F17"
+      ]
+    },
+    {
+      "label": "Marketplace listing",
+      "when": "You also want to publish an offer in Microsoft Marketplace.",
+      "difference": "This is separate from connecting customers to the app. The publisher must enroll in the Microsoft 365 and Copilot program; the submission and approval typically take four to six weeks and often require multiple submissions.",
+      "facts": [
+        "F22",
+        "F23",
+        "F25"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://learn.microsoft.com/en-us/previous-versions/dynamicscrm-2016/developers-guide/mt622431(v=crm.8)",
+      "title": "Walkthrough: Register a Dynamics 365 app with Azure Active Directory",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/customer-service/develop/connect-agent-model-context-protocol",
+      "title": "Connect Dynamics 365 CX MCP Server - Service through Agent 365 Tooling Gateway",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/add-in-submission-guide",
+      "title": "Microsoft Marketplace step-by-step submission guide - Marketplace publisher",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "An Azure subscription is required for application registration, and a trial account also works.",
+      "quote": "A Microsoft Azure subscription for application registration. A trial account will also work.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "The developer must know the application's redirect URL before registration.",
+      "quote": "For either deployment type, you must know the redirect URL for your application.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "An ISV registers the app in its own tenant, and customers can download it and connect to their Dynamics 365 online or IFD organization.",
+      "quote": "The ISV’s customers download the app from the store and use it to connect to their Microsoft Dynamics 365 (online) or Internet-facing deployment (IFD) organization.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The Azure registration process generates a client ID, and the app registration includes a redirect URI.",
+      "quote": "Registers the external application in Microsoft Azure and provides a redirect URI during the registration process. The URI can be any valid and appropriate URI. The Microsoft Azure app registration process results in the generation of a client ID string.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "The app's delegated permission should allow access to Dynamics 365 as organization users.",
+      "quote": "In the Dynamics 365 (online)**Delegated Permissions** drop down list, check **Access Dynamics 365 (online) as organization users**.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "A customer may optionally register the app in their own tenant; the page says this is a workaround for bypassing the consent form.",
+      "quote": "The workaround to bypass the consent form is for the customer to register the app in the customer’s tenant.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "cost",
+      "text": "The account is free for application registration, and the credit card is not charged if the user only registers apps as described.",
+      "quote": "However, the account is free for application registration and your credit card won’t be charged if you only follow the procedures called out in this topic to register one or more apps.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The app is registered in the Azure portal using an account with administrator permission in the same Office 365 tenant intended for the app.",
+      "quote": "Sign in to the Microsoft Azure management portal by using an account with administrator permission. You must use an account in the same Office 365 subscription (tenant) as you intend to register the app with.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "For a Copilot Studio custom connector, the page instructs developers to create a confidential client app in Microsoft Entra ID.",
+      "quote": "To configure a custom connector in Copilot Studio, create your own confidential client app in Microsoft Entra ID.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "The app registration should be single-tenant.",
+      "quote": "Make sure you use a single-tenant app registration.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The app needs the delegated permission `McpServers.D365Service.All` exposed by the Agent 365 Tooling Gateway app.",
+      "quote": "Add the delegated permission that the Agent 365 Tooling Gateway app exposes for `McpServers.D365Service.All`.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "A tenant admin must grant admin consent for the delegated permission in advance.",
+      "quote": "The `/.default` scope doesn't support incremental or dynamic user consent. Admin consent must be granted in advance in the customer tenant.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "Leave the web redirect URI empty until Copilot Studio generates the callback URL, then add that URL as a Web redirect URI.",
+      "quote": "Leave the web redirect URI empty until Copilot Studio generates the callback URL during connector setup.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "After OAuth configuration, add the callback URL generated by Copilot Studio as a Web redirect URI on the app.",
+      "quote": "After you create the OAuth configuration, Copilot Studio displays a callback URL. Copy the callback URL and add it as a **Web** redirect URI on the Microsoft Entra app that you created for Copilot Studio.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S8",
+      "topic": "other",
+      "text": "This page gives general Microsoft Marketplace app submission instructions, but does not specifically describe creating an OAuth app for Dynamics 365.",
+      "quote": "This article is a step-by-step guide that details how to submit your app to Microsoft Marketplace.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S8",
+      "topic": "prerequisite",
+      "text": "The publisher must be enrolled in the Microsoft 365 and Copilot program.",
+      "quote": "The selected publisher must be enrolled in the Microsoft 365 and Copilot program and can't be modified after the offer is created.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S8",
+      "topic": "review_timeline",
+      "text": "The page says submission and approval typically take four to six weeks and often require multiple submissions.",
+      "quote": "It typically takes four to six weeks to complete an app submission and get it approved, and often require multiple submissions.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "dynamics365",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "https://{{subdomain}}.api.{{region}}/user_impersonation",
+      "offline_access"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/dynamics365",
+    "checkedOn": "2026-12-04"
+  }
+}

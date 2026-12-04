@@ -1,0 +1,727 @@
+{
+  "schemaVersion": 1,
+  "slug": "gorgias",
+  "name": "Gorgias",
+  "provider": "Gorgias",
+  "website": "https://gorgias.com",
+  "category": "Support",
+  "composioToolkit": "gorgias",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Build an OAuth2 app, submit it to Gorgias for review, and wait up to 10 business days for a decision. After approval, it appears in the App Store so Gorgias users can install it.",
+  "assumes": "This guide assumes an agent or SaaS product that reads and writes data in Gorgias accounts outside the developer's organization.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F1",
+      "F11",
+      "F22",
+      "F46"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F15"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": 10,
+      "note": "Gorgias says it will review a submitted app within two weeks.",
+      "facts": [
+        "F28"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "You can test the OAuth2 flow through the partner portal or with a testing URL using your sandbox subdomain and app client ID. The app appears for users to install after approval.",
+      "facts": [
+        "F7",
+        "F8"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Register on the Developer Portal",
+          "detail": "Register to submit an app and manage its listing. Read the API documentation to build your app.",
+          "link": "https://developers.gorgias.com/docs/overview",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F26",
+            "F27",
+            "F42"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Create a sandbox account",
+          "detail": "Create a trial account and reach out to have it converted to a Sandbox account. Complete the first two steps in the Developer Portal overview before requesting conversion.",
+          "link": "https://developers.gorgias.com/docs/overview",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F44",
+            "F45"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Create a draft app",
+          "detail": "In the Developer Portal, create a Draft app. The submission form asks for the app name, tagline, icon, app URL, and redirect URLs.",
+          "link": "https://developers.gorgias.com/docs/2-create-a-draft-app-submission-form",
+          "minutes": {
+            "min": 10,
+            "max": 25
+          },
+          "facts": [
+            "F43",
+            "F50"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Retrieve OAuth credentials",
+          "detail": "After creating the app, check the developer accounts' email for a one-time link to reveal the OAuth2 credentials.",
+          "link": "https://developers.gorgias.com/docs/oauth2-authentication-for-creating-apps-with-gorgias",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F2",
+            "F10"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Configure the OAuth redirect",
+          "detail": "Set the app URL and redirect URLs. The redirect URI must point to your backend endpoint, where Gorgias sends the user after authorization so your backend can obtain tokens.",
+          "link": "https://developers.gorgias.com/docs/2-create-a-draft-app-submission-form",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F5",
+            "F12",
+            "F51",
+            "F52"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Request required scopes",
+          "detail": "Include a scope parameter in the authorization request for the permissions your app needs. Developers can use granular scopes instead of only the full-access write:all scope.",
+          "link": "https://developers.gorgias.com/changelog/more-granular-oauth-scopes-now-available",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F6",
+            "F13",
+            "F35"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Implement token renewal",
+          "detail": "Use the refresh token to obtain another access token when the access token expires after 24 hours. The refresh token does not expire.",
+          "link": "https://developers.gorgias.com/docs/set-up-oauth2-app-store",
+          "minutes": {
+            "min": 30,
+            "max": 60
+          },
+          "facts": [
+            "F3",
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Test the OAuth flow",
+          "detail": "Before submission, test through the partner portal or use a testing URL with your sandbox subdomain and app client ID.",
+          "link": "https://developers.gorgias.com/docs/oauth2-authentication-for-creating-apps-with-gorgias",
+          "minutes": {
+            "min": 20,
+            "max": 45
+          },
+          "facts": [
+            "F8"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Complete the app form",
+          "detail": "Return to the Draft App form and fill in unfinished fields. You can save the form and return later; add screenshots because they will appear on the listing.",
+          "link": "https://developers.gorgias.com/docs/5-submit-app-for-review",
+          "minutes": {
+            "min": 20,
+            "max": 45
+          },
+          "facts": [
+            "F18",
+            "F19",
+            "F20"
+          ]
+        },
+        {
+          "id": "s10",
+          "title": "Add testing instructions",
+          "detail": "Include testing instructions with a test account in the submission.",
+          "link": "https://developers.gorgias.com/docs/overview",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F47"
+          ]
+        },
+        {
+          "id": "s11",
+          "title": "Submit the app",
+          "detail": "Submit the completed application for review. Gorgias's tech partnership team reviews functionality and alignment with its expectations.",
+          "link": "https://developers.gorgias.com/docs/5-submit-app-for-review",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F21",
+            "F22",
+            "F46"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s12",
+          "title": "Wait for the review result",
+          "detail": "Gorgias says it will review the submitted app within two weeks and notify you whether it is approved.",
+          "link": "https://gorgias.com/app-partners",
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F23",
+            "F28"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s13",
+          "title": "Make the app available",
+          "detail": "After approval, the app appears in the in-product App Store and on the public App Store page. Gorgias users can initiate installation from the helpdesk.",
+          "link": "https://developers.gorgias.com/docs/set-up-oauth2-app-store",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F7",
+            "F24",
+            "F30"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Gorgias reviews the app for functionality and alignment with its expectations. The submission should include screenshots and testing instructions with a test account.",
+      "facts": [
+        "F20",
+        "F22",
+        "F47"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Credentials link missing",
+      "symptom": "The one-time credentials link does not arrive or has expired.",
+      "fix": "Contact Gorgias support with the app name.",
+      "contact": null,
+      "facts": [
+        "F17"
+      ]
+    },
+    {
+      "title": "App not approved",
+      "symptom": "The app does not appear in the App Store after review.",
+      "fix": "Check the review result for what needs to be fixed or changed, then address it.",
+      "contact": null,
+      "facts": [
+        "F24",
+        "F25"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Technology partner tiers",
+      "when": "If you are pursuing the Technology Partner Program.",
+      "difference": "The program has tiers based on the annual contract value of won referrals to Gorgias, measured over 12 months and updated at the start of each quarter.",
+      "facts": [
+        "F33",
+        "F34"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.gorgias.com/docs/oauth2-authentication-for-creating-apps-with-gorgias",
+      "title": "OAuth2 authentication for creating apps with Gorgias",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.gorgias.com/docs/set-up-oauth2-app-store",
+      "title": "3. Set up OAuth2",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.gorgias.com/docs/5-submit-app-for-review",
+      "title": "5. Submit app for review",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://gorgias.com/app-partners",
+      "title": "App partners",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://docs.gorgias.com/en-US/technology-partner-program-81978",
+      "title": "Gorgias Technology Partner Program",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.gorgias.com/changelog/more-granular-oauth-scopes-now-available",
+      "title": "More granular OAuth scopes now available",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://developers.gorgias.com/docs/overview",
+      "title": "Overview",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.gorgias.com/docs/2-create-a-draft-app-submission-form",
+      "title": "2. Create a Draft App submission form",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "An app must use OAuth2 authentication to be an approved public app with Gorgias.",
+      "quote": "In order to be able to have an approved public app with Gorgias, it is required that the app is using OAuth2 for authentication.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "After an application is created, Gorgias emails its developer accounts a one-time link to the app's client credentials.",
+      "quote": "Once the application is created, we email its developer accounts a one-time link that gives its `client_id` and `client_secret`.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "The access token expires after 24 hours.",
+      "quote": "Bear in mind that this access token you receive has a 24 hours expiration time.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "A refresh token can be used to obtain another access token, and it does not expire.",
+      "quote": "Refresh token used to obtain the next token (does not have expiration time)",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "The authorization redirect must include a redirect_uri for the app's backend endpoint.",
+      "quote": "redirect_uri=(app’s backend endpoint where to redirect once the app is authorized in order to obtain the tokes)",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "An authorization request can include multiple scopes, depending on the app's requirements.",
+      "quote": "You can send multiple scopes in the requests, depending on the requirements of your app.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "Once approved, the app appears on the applications page in the helpdesk, where users can initiate installation.",
+      "quote": "Once the application is approved it will appear on the applications page in the helpdesk, and on that page, the connect app button will be available.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "Before submission, developers can test the OAuth2 flow through the partner portal or by using a testing URL with their sandbox subdomain and app client ID.",
+      "quote": "You can use your sandbox subdomain and your app client id values in order to generate the testing URL.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Create a draft app to receive OAuth2 credentials; Gorgias emails the app's developer accounts a one-time link to reveal them.",
+      "quote": "Once you've created your draft app, we email each developer account of your app a one-time link, with the subject \"Gorgias: Get the credentials of your app {app name}\".",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "review_required",
+      "text": "The app must be approved by Gorgias before it appears in the in-product App Store.",
+      "quote": "Once approved by our team, your app will appear in our in-product App Store (Settings → Integrations) where Gorgias users can install the app",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The redirect URI is where the user is sent after authorizing the app so the app's back end can get tokens.",
+      "quote": "Where to redirect (on the app's back-end) after the app is authorized in order to get the tokens.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The authorization request includes a scope parameter for the permissions the app requires.",
+      "quote": "\"permissions\" the app requires for completing the authorization flow.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "The Gorgias user sees a permissions consent page and, if they accept, is redirected to the redirect URI.",
+      "quote": "A permissions consent page will be displayed and if the customer accepts them they will be redirected into the redirect_uri with a code parameter and the very same state you provided.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "support_contact",
+      "text": "Contact support@gorgias.com with the app name if the credentials link expires or does not arrive.",
+      "quote": "If it expired, or nobody on your team got it, write to support@gorgias.com with your app's name and we'll send a new one.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "create_app",
+      "text": "The developer must return to the Draft App form and complete any unfinished fields.",
+      "quote": "You need to get back to your Draft App form and complete all the fields that you haven't completed yet.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The developer can save the form and return to it later if they are not ready to submit.",
+      "quote": "If you're unsure about some fields and not ready to submit your app yet, you can always click on **Save** and come back to this page later.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The developer should add screenshots to the app form; they will appear on the listing.",
+      "quote": "Add screenshots ([guide](https://docs.google.com/presentation/d/1qj-KRqAatZ5m7WTUKf7LLRWvcm2836Ud_wzCxElm0S4/edit?usp=sharing)) to the app form, they will appear on the listing and make your app more compelling for merchants.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "After completing the form, the developer submits the application.",
+      "quote": "Once done, click on **Submit Application**.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "The tech partnership team reviews the app for functionality and alignment with its expectations.",
+      "quote": "Our tech partnership team will review your app to make sure it works properly and is aligned with our expectations.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The team contacts the developer with the review result.",
+      "quote": "Once we complete the review we will reach out to you to let you know about the result.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S3",
+      "topic": "other",
+      "text": "If approved, the app appears in the in-product App Store and the public App Store page.",
+      "quote": "If it is approved, it will appear in both the in-product App Store and the [public App Store page](https://www.gorgias.com/apps).",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S3",
+      "topic": "rejection_reasons",
+      "text": "If the app is not approved, the team tells the developer what needs to be fixed or changed.",
+      "quote": "If it is not approved, we will let you know what needs to be fixed/changed for your app to be approved.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S4",
+      "topic": "create_app",
+      "text": "Developers can sign up for the Developer Portal to start a partnership.",
+      "quote": "Sign up for our Developer Portal to start our partnership!",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S4",
+      "topic": "create_app",
+      "text": "The page directs developers to read the API documentation to build their app.",
+      "quote": "Read our API documentation to find all the information you need.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "Gorgias says it will review a submitted app within two weeks and notify the developer whether it is approved.",
+      "quote": "We'll review it within two weeks and let you know if it's approved.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "Gorgias says it will include an app in its public App Store and in the Gorgias helpdesk.",
+      "quote": "We'll include your app in our public App Store and in the Gorgias helpdesk.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "The page describes the Technology Partner Program’s tiers, requirements, and benefits.",
+      "quote": "In this guide, you’ll find an overview of our Technology Partner Program’s tiers, requirements, and associated benefits.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "Technology partner tiers are based on the annual contract value of won referrals made to Gorgias, measured over 12 months, and updated at the start of each quarter.",
+      "quote": "Technology partners are tiered on one key metric: the annual contract value (ACV) of won-referrals made to Gorgias. We measure the ACV your company has delivered on a 12-month basis and update the tiers at the start of each quarter.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S7",
+      "topic": "scopes",
+      "text": "Application developers can use more granular scopes instead of only the full-access `write:all` scope.",
+      "quote": "Application developers now have access to more granular scopes, instead of only `write:all` that gives full read/write access to everything.",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S9",
+      "topic": "create_app",
+      "text": "Developers register on the Developer Portal to submit an app and manage its listing.",
+      "quote": "Register on the [Developer Portal]() to submit your app and manage your listing.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S9",
+      "topic": "create_app",
+      "text": "The next step is to create a Draft app in the Developer Portal.",
+      "quote": "Create a Draft app in the Developer Portal.",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S9",
+      "topic": "prerequisite",
+      "text": "To get a Sandbox account, create a trial account and reach out to have it converted; steps 1–2 must be completed first.",
+      "quote": "Get Gorgias Sandbox to test your app: [create a trial account](https://www.gorgias.com/signup) and reach out to to convert it into a Sandbox account.",
+      "verified": true
+    },
+    {
+      "id": "F45",
+      "sourceId": "S9",
+      "topic": "prerequisite",
+      "text": "Steps 1–2 must be completed before a Trial account can be converted to a Sandbox account.",
+      "quote": "You need to complete steps 1-2 to convert Trial to Sandbox account.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "After building and testing, developers complete the rest of the Developer Portal form and submit the app for review.",
+      "quote": "Complete the rest of the form on the Developer Portal and submit your app for review",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "The submission should include testing instructions with a test account.",
+      "quote": "Make sure to include testing instructions with a test account",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "The app submission form asks for the app name, tagline, icon, URL, and redirect URLs.",
+      "quote": "Add the following information about your app to the app submission form. Don't worry, you will be able to update this information later.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "The app URL is required to set up the OAuth flow, and Gorgias redirects users to it when they click Install.",
+      "quote": "Required to set up the OAuth flow for your app (e.g.`https://your-app.com/gorgias/oauth/install`). Once Gorgias user clicks the **Install** button we will redirect them to this URL.",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "Redirect URLs specify where users are sent after authorizing the app.",
+      "quote": "Specify where to redirect users after they have authorized your app (e.g.` https://your-app.com/gorgias/oauth/callback`).",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "gorgias",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "openid",
+      "email",
+      "profile",
+      "offline",
+      "account:read",
+      "account:write",
+      "users:read",
+      "users:write",
+      "customers:read",
+      "customers:write",
+      "tickets:read",
+      "tickets:write",
+      "custom_fields:read",
+      "custom_fields:write",
+      "events:read",
+      "events:write",
+      "integrations:read",
+      "integrations:write",
+      "jobs:read",
+      "jobs:write",
+      "macros:read",
+      "macros:write",
+      "rules:read",
+      "rules:write",
+      "satisfaction_survey:read",
+      "satisfaction_survey:write",
+      "statistics:read",
+      "tags:read",
+      "tags:write",
+      "apps:read",
+      "apps:write"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/gorgias",
+    "checkedOn": "2026-12-04"
+  }
+}

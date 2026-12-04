@@ -1,0 +1,755 @@
+{
+  "schemaVersion": 1,
+  "slug": "spotify",
+  "name": "Spotify",
+  "provider": "Spotify",
+  "website": "https://spotify.com",
+  "category": "Social & content",
+  "composioToolkit": "spotify",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Spotify offers OAuth authorization code flows, including a flow that supports refreshing access tokens. New apps start in Development Mode; moving to Extended Quota requires an approved partner application and a quota-extension request, with review taking up to six weeks and sometimes longer.",
+  "assumes": "This guide assumes a SaaS product that reads and writes data for users outside the developer’s organization and needs Extended Quota for broader access.",
+  "approval": {
+    "gate": "limited_until_approved",
+    "gateFacts": [
+      "F18",
+      "F20",
+      "F21",
+      "F29",
+      "F31"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F20",
+      "F21"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": 30,
+      "note": "Review can take up to six weeks; peak periods may take longer.",
+      "facts": [
+        "F31",
+        "F32"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Be an established, legally registered business or organization with an active, launched service and at least 250,000 monthly active users.",
+        "facts": [
+          "F24",
+          "F26",
+          "F27",
+          "F28"
+        ]
+      },
+      {
+        "text": "Get the partner application approved before asking Spotify to move the app into Extended Quota.",
+        "facts": [
+          "F29"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "In Development Mode, up to five authenticated Spotify users can use the app, and each must be added to its allowlist. The app owner must have Spotify Premium.",
+      "facts": [
+        "F19",
+        "F20",
+        "F21"
+      ]
+    },
+    {
+      "text": "Development Mode has limits on installs and API requests. Extended Quota removes the Development Mode allowlist and allows unlimited installs, with a higher rate limit.",
+      "facts": [
+        "F5",
+        "F22",
+        "F23"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Meet quota-extension requirements",
+          "detail": "Confirm that your organization is established and legally registered, your service is active and launched, and it has at least 250,000 monthly active users.",
+          "link": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F24",
+            "F26",
+            "F27",
+            "F28"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Plan OAuth authorization",
+          "detail": "Use an authorization code flow for a long-running application that needs refresh tokens. Include the scopes your app needs; without scopes, access is limited to publicly available information.",
+          "link": "https://developer.spotify.com/documentation/general/guides/authorization/code-flow",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F12",
+            "F16",
+            "F17"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Create a Spotify app",
+          "detail": "In the Spotify Developer Dashboard, select Create an App. Enter an app name and description, and accept the Developer Terms of Service.",
+          "link": "https://developer.spotify.com/documentation/general/guides/app-settings",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F1",
+            "F3"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Record the client credentials",
+          "detail": "After registering the app, get its Client ID and Client Secret from the app overview. These credentials are used to implement authorization flows.",
+          "link": "https://developer.spotify.com/documentation/general/guides/app-settings",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F4",
+            "F10",
+            "F14"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Add an HTTPS redirect URI",
+          "detail": "In app settings, add the redirect URI to the allowlist. Production apps must use HTTPS, and the URI must exactly match the value used in the authorization request and code exchange.",
+          "link": "https://developer.spotify.com/blog/2025-10-14-reminder-oauth-migration-27-nov-2025",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F7",
+            "F15",
+            "F53",
+            "F54",
+            "F73"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Set app details",
+          "detail": "Enter a website in the app settings if you want to help users learn about the application. The app name and description appear on the user grant screen.",
+          "link": "https://developer.spotify.com/documentation/general/guides/app-settings",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F9",
+            "F11"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Test user authorization",
+          "detail": "Request the scopes your app needs, exchange the authorization code for an access token, and handle the refresh token. In Development Mode, add each test user to the app allowlist.",
+          "link": "https://developer.spotify.com/documentation/general/guides/authorization/code-flow",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F16",
+            "F17",
+            "F20",
+            "F21"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Submit the partner application",
+          "detail": "Submit the quota-extension application through Spotify’s form using a company email. Spotify accepts these applications from organizations, not individuals.",
+          "link": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F24",
+            "F25"
+          ]
+        },
+        {
+          "id": "s9",
+          "title": "Request quota extension",
+          "detail": "After partner application approval, open the app settings in the Developer Dashboard, select the quota-extension request tab, complete the four-step questionnaire, and submit it.",
+          "link": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F29",
+            "F30"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s10",
+          "title": "Respond to review feedback",
+          "detail": "Spotify evaluates the app for Developer Policy compliance, tests it, and sends feedback by email. The process can be iterative; respond to feedback and provide clear, correct, sufficient information.",
+          "link": "https://community.spotify.com/t5/Spotify-for-Developers/Important-App-review-and-quota-extension-waiting-times/m-p/6147741/highlight/true",
+          "minutes": {
+            "min": 15,
+            "max": 60
+          },
+          "facts": [
+            "F31",
+            "F33",
+            "F34",
+            "F48"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s11",
+          "title": "Use the approved quota mode",
+          "detail": "After Spotify moves the app into Extended Quota, users can install it without the Development Mode allowlist, and the app has a higher rate limit.",
+          "link": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F29",
+            "F22",
+            "F23"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Spotify evaluates the app for Developer Policy compliance, tests it, and provides feedback by email.",
+      "facts": [
+        "F31",
+        "F47",
+        "F48"
+      ]
+    },
+    {
+      "text": "Submit clear, correct, sufficient information and follow Spotify’s terms, policies, and design guidelines.",
+      "facts": [
+        "F34"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Development Mode user cap",
+      "symptom": "Only up to five authenticated Spotify users can use the app, and each must be on its allowlist.",
+      "fix": "Add test users to the allowlist while in Development Mode, then pursue Extended Quota for broader access.",
+      "contact": null,
+      "facts": [
+        "F20",
+        "F21",
+        "F29"
+      ]
+    },
+    {
+      "title": "Premium prerequisite",
+      "symptom": "A Development Mode app does not function if its owner lacks Spotify Premium.",
+      "fix": "Ensure the app owner has Spotify Premium.",
+      "contact": null,
+      "facts": [
+        "F19"
+      ]
+    },
+    {
+      "title": "AI model training",
+      "symptom": "Spotify’s terms say using Spotify data or information to train AI or large language models is outside the platform’s intended scope.",
+      "fix": "Do not use Spotify data or information to train models.",
+      "contact": null,
+      "facts": [
+        "F38"
+      ]
+    },
+    {
+      "title": "Rejected quota request",
+      "symptom": "Spotify sends an email explaining rejection reasons and further instructions.",
+      "fix": "Read the rejection email, make necessary compliance changes, and resubmit; a resubmitted request receives another six-week review timeline.",
+      "contact": "https://community.spotify.com/t5/Spotify-for-Developers/Important-App-review-and-quota-extension-waiting-times/m-p/6147741/highlight/true",
+      "facts": [
+        "F35",
+        "F36"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Sign-in only",
+      "when": "The app needs OAuth but does not need user-specific data beyond publicly available information.",
+      "difference": "Without scopes, access is limited to publicly available information; the quota-extension path still applies if broader user access is needed.",
+      "facts": [
+        "F16",
+        "F29"
+      ]
+    },
+    {
+      "label": "Development Mode",
+      "when": "You are testing with a small set of users.",
+      "difference": "The app is limited to five authenticated users, each added to the allowlist; the owner needs Spotify Premium.",
+      "facts": [
+        "F19",
+        "F20",
+        "F21"
+      ]
+    },
+    {
+      "label": "Extended Quota",
+      "when": "The partner application is approved and the app is moved into Extended Quota.",
+      "difference": "Unlimited users can install the app without the Development Mode allowlist, and the app has a higher rate limit.",
+      "facts": [
+        "F29",
+        "F22",
+        "F23"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Developer community forum",
+      "url": "https://developer.spotify.com/blog/2025-10-14-reminder-oauth-migration-27-nov-2025"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.spotify.com/documentation/general/guides/app-settings",
+      "title": "Apps | Spotify for Developers",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.spotify.com/documentation/general/guides/authorization/code-flow",
+      "title": "Authorization Code Flow",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+      "title": "Quota modes",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://community.spotify.com/t5/Spotify-for-Developers/Important-App-review-and-quota-extension-waiting-times/m-p/6147741/highlight/true",
+      "title": "Re: Important: App review and quota extension waiting times",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://developers.spotify.com/documentation/web-api/concepts/quota-modes",
+      "title": "Quota modes",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://developer.spotify.com/blog/2025-10-14-reminder-oauth-migration-27-nov-2025",
+      "title": "Reminder: OAuth Migration - 27 November 2025",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developer.spotify.com/documentation/web-playback-sdk/howtos/web-app-player",
+      "title": "Building a Spotify Player inside a Web app",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Create an app from the Spotify Developer Dashboard using the Create an App button.",
+      "quote": "To create an app, go to your Dashboard and click on the Create an App button",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "The app creation form requires an app name, description, and acceptance of the Developer Terms of Service.",
+      "quote": "Enter an App Name and App Description of your choice (they will be displayed to the user on the grant screen), put a tick in the Developer Terms of Service checkbox",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The app provides a Client ID and Client Secret needed to implement authorization flows.",
+      "quote": "The app provides, among others, the Client ID and Client Secret needed to implement any of the authorization flows.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "pre_approval_limits",
+      "text": "By default, an app is in Development Mode with limits on the number of users who can install it and the number of API requests it can make.",
+      "quote": "By default, your app will be in Development Mode with limits on the number of users who can install it, and the number of API requests it can make.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "App settings allow developers to enter one or more redirect URIs to allowlist with Spotify.",
+      "quote": "In Redirect URIs enter one or more addresses that you want to allowlist with Spotify.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The app settings include a Website field for a web domain or URL to help users learn more about the application.",
+      "quote": "Add a web domain or URL to the Website field. This will help users to obtain more information about your application.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The app overview page includes app metrics, status, settings, Client ID, and Client Secret.",
+      "quote": "The app overview page provides access to different elements:",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The app name and description are shown to users on the grant screen.",
+      "quote": "Enter an App Name and App Description of your choice (they will be displayed to the user on the grant screen)",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Spotify provides an authorization code flow for long-running applications that can refresh access tokens.",
+      "quote": "The authorization code flow is suitable for long-running applications (e.g. web and mobile apps) that can refresh access tokens between user authorizations.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "The client ID is generated after registering the application.",
+      "quote": "The Client ID generated after registering your application.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The redirect URI must be entered in the app’s allowlist and match an allowlisted value exactly.",
+      "quote": "The value of redirect_uri here must exactly match one of the values you entered when you registered your application, including upper or lowercase, terminating slashes, and such.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The authorization request may include a space-separated list of scopes; without scopes, access is limited to publicly available information.",
+      "quote": "If no scopes are specified, authorization will be granted only to access publicly available information: that is, only information normally visible in the Spotify desktop, web, and mobile players.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "The authorization code can be exchanged for an access token, and a successful response includes an access-token validity period and a refresh token.",
+      "quote": "expires_in int The time period (in seconds) for which the access token is valid. refresh_token string See refreshing tokens.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "pre_approval_limits",
+      "text": "New apps start in development mode.",
+      "quote": "Newly-created apps begin in development mode.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "The app owner must have Spotify Premium for a development-mode app to function.",
+      "quote": "The app owner must have a Spotify Premium account for apps in development mode to function.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S3",
+      "topic": "pre_approval_limits",
+      "text": "Development-mode apps can be used by up to five authenticated Spotify users.",
+      "quote": "Up to 5 authenticated Spotify users can use an app that is in development mode",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "pre_approval_limits",
+      "text": "Each Spotify user must be added to the app's allowlist before using it in development mode.",
+      "quote": "Each Spotify user who installs your app will need to be added to your app's allowlist before they can use it.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S3",
+      "topic": "pre_approval_limits",
+      "text": "Extended quota mode allows an unlimited number of users to install the app, without the development-mode allowlist.",
+      "quote": "Apps in this category can be installed by an unlimited number of users and the allowlist in development mode no longer applies.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S3",
+      "topic": "rate_limits",
+      "text": "Extended quota apps have a higher rate limit than development-mode apps.",
+      "quote": "Extended quota mode apps also have access to a higher rate limit than development mode apps do.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "As of May 15, 2025, Spotify accepts applications only from organizations, not individuals.",
+      "quote": "Please note that as of May 15th 2025, Spotify only accepts applications from organizations (not individuals).",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S3",
+      "topic": "create_app",
+      "text": "The quota extension application must be submitted through a company email using Spotify's form.",
+      "quote": "Application must be sent through a company email by using this form.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "Applicants must be an established, legally registered business or organization.",
+      "quote": "Established Business Entity (legally registered business or organisation)",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "Applicants must operate an active, launched service.",
+      "quote": "Operating an active, and Launched Service",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "Applicants must have at least 250,000 monthly active users.",
+      "quote": "Maintaining a minimum of active users (at least 250k MAUs)",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "After the partner application is approved, the applicant can ask Spotify to move the app into extended quota mode.",
+      "quote": "If your Partner Application form is approved, you can ask Spotify to move your app from development mode into extended quota mode.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "To request quota extension, use the Developer Dashboard, open the app settings, select the quota extension request tab, complete the four-step questionnaire, and submit.",
+      "quote": "Tap on the Quota extension Request tab Tell us about your app by filling out the provided questionnaire (4 steps) Tap Submit",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "The review team evaluates the app for Developer Policy compliance, tests it, and emails feedback; review can take up to six weeks.",
+      "quote": "This review process can take up to six weeks.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "During peak periods, an app review may take longer than six weeks.",
+      "quote": "During peak periods, it may take longer than six weeks.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The review and quota-extension process is iterative and involves the developer and Spotify team determining what is needed for the application to find its audience.",
+      "quote": "The review and extension request process is an iterative process. It is a matter of the developer and the Spotify team finding exactly where things need to be in order for the application to find its audience.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "Developers should submit clear, correct, and sufficient information and comply with Spotify’s developer terms, policies, and design guidelines.",
+      "quote": "Make sure everything in your request is clear and correct, that you’re providing enough and correct information, adhering to Spotify’s developer terms, policies and design guidelines.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "A rejected request that is resubmitted receives another six-week review timeline.",
+      "quote": "If your request is rejected and needs to be resubmitted, an SLA of another 6 weeks will be applied after resubmission.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S4",
+      "topic": "rejection_reasons",
+      "text": "Spotify sends an email explaining the rejection reasons and providing further instructions on whether and how to proceed.",
+      "quote": "You will receive an email with applied rejection reasons, and further instructions on how (if) to proceed.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "The post says Spotify’s terms clarify that using Spotify data or information to train AI or large language models is outside the platform’s intended scope.",
+      "quote": "using Spotify data or information to train models is outside the scope of what the platform is built for.",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S5",
+      "topic": "review_steps",
+      "text": "Spotify's app review team evaluates the app for compliance with the Developer Policy.",
+      "quote": "Spotify's app review team will take a look at your app and evaluate it for compliance with our Developer Policy.",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S5",
+      "topic": "review_steps",
+      "text": "The review team reviews the submitted information, tests the app, and sends feedback by email to the address associated with the Spotify account.",
+      "quote": "The app review team will review the information that you have provided, test out your app and send you feedback by email, to the email address associated with your Spotify account.",
+      "verified": true
+    },
+    {
+      "id": "F53",
+      "sourceId": "S7",
+      "topic": "redirect_uri",
+      "text": "HTTP redirect URIs are no longer allowed under the migration rules.",
+      "quote": "HTTP redirect URIs will no longer be allowed.",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S7",
+      "topic": "redirect_uri",
+      "text": "Production apps must use HTTPS redirect URIs.",
+      "quote": "All production apps must use HTTPS redirect URIs.",
+      "verified": true
+    },
+    {
+      "id": "F73",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "The redirect URI used when exchanging the authorization code must exactly match the URI sent in the authorization request.",
+      "quote": "redirect_uri , must exactly match the same value sent on the user authorization request (previous step).",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "spotify",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "user-read-private",
+      "user-read-email",
+      "app-remote-control",
+      "streaming",
+      "user-modify-playback-state",
+      "user-read-playback-state",
+      "user-read-currently-playing"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

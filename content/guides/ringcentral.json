@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 1,
+  "slug": "ringcentral",
+  "name": "RingCentral",
+  "provider": "RingCentral",
+  "website": "https://ringcentral.com",
+  "category": "Chat & meetings",
+  "composioToolkit": null,
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "RingCentral supports authorization code OAuth for apps that access another user’s account. The facts give no review timeline for this path.",
+  "assumes": "This guide assumes a web app with a server that reads and writes data in users’ RingCentral accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F7",
+      "F13"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F18"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review timeline is given for the assumed path.",
+      "facts": [
+        "F7"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Prepare a server callback",
+          "detail": "Use a web application with a server that can receive HTTP requests from RingCentral. Choose a redirect URI; it must exactly match one you register for the app.",
+          "link": "https://developers.ringcentral.com/guide/authentication/auth-code-flow",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F8",
+            "F10"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Get a developer account",
+          "detail": "Sign in to the Developer Console. If you do not have a RingCentral account, you will be prompted to create one.",
+          "link": "https://developers.ringcentral.com/guide/getting-started/register-app",
+          "minutes": {
+            "min": 5,
+            "max": 20
+          },
+          "facts": [
+            "F3",
+            "F28"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Create the app",
+          "detail": "In the Developer Console, open the Apps tab and click Create App. Enter basic metadata such as the app name and icon, and provide a primary contact for important app communications.",
+          "link": "https://developers.ringcentral.com/guide/getting-started/register-app",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F47",
+            "F52",
+            "F53"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Choose required permissions",
+          "detail": "Set the app permissions it needs. RingCentral uses the permissions set in the app rather than the OAuth scope parameter; request only what the app needs.",
+          "link": "https://developers.ringcentral.com/guide/basics/permissions",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F11",
+            "F55",
+            "F56"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Set the redirect URI",
+          "detail": "Add the callback URI in the app settings. Use exactly the same URI in authorization requests.",
+          "link": "https://developers.ringcentral.com/guide/authentication/auth-code-flow",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Enable refresh tokens",
+          "detail": "Enable refresh tokens if users should not have to log in again after authenticating once. Your app can exchange the refresh token for a new access token.",
+          "link": "https://developers.ringcentral.com/guide/getting-started/register-app",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F58",
+            "F59"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Publish an authorization interface",
+          "detail": "Provide a user interface that lets users start authorization. RingCentral shows users an access request that discloses the app’s permissions.",
+          "link": "https://developers.ringcentral.com/guide/getting-started/register-app",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F51",
+            "F12"
+          ]
+        },
+        {
+          "id": "s8",
+          "title": "Test user authorization",
+          "detail": "Have a user authorize the app through RingCentral’s authorization page. Redeem the temporary authorization code in time; otherwise the user must repeat login and authorization.",
+          "link": "https://developers.ringcentral.com/guide/authentication/auth-code-flow",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F13",
+            "F14"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "For a restricted permission marked “(requires permission), provide a justification. Saving the settings files a request with support for review, approval, or rejection.",
+      "facts": [
+        "F19",
+        "F20",
+        "F21",
+        "F22"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Create button is disabled",
+      "symptom": "You cannot create an app from the Apps tab.",
+      "fix": "Ask the account administrator for permission to create an app.",
+      "contact": null,
+      "facts": [
+        "F49"
+      ]
+    },
+    {
+      "title": "User action is not permitted",
+      "symptom": "The app has the scope, but the user cannot perform the associated action.",
+      "fix": "Check whether the user’s role has the corresponding permission.",
+      "contact": null,
+      "facts": [
+        "F18"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "App Gallery listing",
+      "when": "You want to publish the app in the App Gallery.",
+      "difference": "RingCentral briefly reviews apps before publishing them. Certification is optional and adds a review of the gallery profile, user experience, and support experience; the vendor completes a technical and operational questionnaire.",
+      "facts": [
+        "F41",
+        "F42",
+        "F43",
+        "F45"
+      ]
+    },
+    {
+      "label": "ISV Partner Program",
+      "when": "You need partner-only APIs or early access programs.",
+      "difference": "Submit the partner form. A team member will contact you to schedule a discussion; allow 5–10 business days for a response.",
+      "facts": [
+        "F29",
+        "F30",
+        "F31"
+      ]
+    },
+    {
+      "label": "SMS permission",
+      "when": "Your app uses the SMS permission.",
+      "difference": "Manual review is required for graduation and may take up to five business days.",
+      "facts": [
+        "F36",
+        "F37"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Developer Console registration guide",
+      "url": "https://developers.ringcentral.com/guide/getting-started/register-app"
+    },
+    {
+      "label": "Authorization code flow guide",
+      "url": "https://developers.ringcentral.com/guide/authentication/auth-code-flow"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.ringcentral.com/guide/authentication/quick-start",
+      "title": "Getting started using OAuth authorization code flow",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.ringcentral.com/guide/authentication/auth-code-flow",
+      "title": "Authorization code flow",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.ringcentral.com/guide/basics/permissions",
+      "title": "Application permissions and scopes",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://developers.ringcentral.com/isv/request-access",
+      "title": "RingCentral Developers",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://community.ringcentral.com/apis-and-developer-console-32/sms-api-app-graduation-time-5699",
+      "title": "SMS API app graduation time? | Community",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://ringcentral.com/apps/p/app-certification",
+      "title": "App Gallery | RingCentral",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.ringcentral.com/guide/getting-started/register-app",
+      "title": "Registering an application and obtaining app credentials",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "If you do not already have a RingCentral account, you will be prompted to create one.",
+      "quote": "If you do not yet have a RingCentral account, you will be prompted to create one.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "RingCentral supports OAuth 2.0 authorization code flow to access another user's account through an API.",
+      "quote": "RingCentral supports the OAuth 2.0 authorization code flow, one of the most common authorization methods used by app developers to request and gain access to another user's account via an API.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "The authorization code flow is suited to web applications with a server component that can receive HTTP requests from RingCentral.",
+      "quote": "Your application has a server component capable of receiving HTTP requests from RingCentral.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The redirect URI used in the authorization request must exactly match a URI provided when creating the app.",
+      "quote": "The value of this parameter must exactly match one of the URIs you provided when creating your app.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "RingCentral ignores the OAuth scope parameter and uses the permissions set by the developer when creating the app.",
+      "quote": "the scope parameter is ignored by RingCentral deferring to the permissions set by the developer when the app was created.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "After login, RingCentral shows users an access request disclosing the permissions the app requests.",
+      "quote": "Once users have logged in, RingCentral prompts them with an \"Access Request,\" which discloses the permissions the app is requesting.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The user authorizes the app through RingCentral's authorization page.",
+      "quote": "When the user clicks \"Authorize,\" the user is then redirected to the redirect_uri that was passed in via the login URL constructed above.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "The authorization code is a temporary grant used to obtain an access token, and if it is not redeemed in time the user must repeat login and authorization.",
+      "quote": "If the token is not redeemed in the allotted time, the user will need to go through the login and authorization process again.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "admin_approval",
+      "text": "An application's scope alone does not grant a user permission to perform the associated action; the user's role must also have the corresponding permission.",
+      "quote": "the app must declare the corresponding scope, and the user must have been assigned a role that possesses the corresponding user permission as well.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Some scopes are restricted, as indicated by the text “(requires permission)” next to them.",
+      "quote": "you may notice some scopes have the text \"(requires permission)\" next to them.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "When adding a restricted scope, the developer is prompted to justify why the app needs it.",
+      "quote": "When you add a restricted app scope to your app, you will be prompted to provide a justification for why your app requires the ability to perform the actions associated with that app scope.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Saving the app settings after adding a restricted scope files a request with support for review, approval, or rejection.",
+      "quote": "when you save the settings of that app, a request will be filed with the support to review your petition, and approve (or reject) your request accordingly.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The page recommends providing a detailed, well-written justification to improve the likelihood of approval.",
+      "quote": "To maximize the likelihood of your request being approved, please provide a detailed, well-written response to the justification prompt.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "A developer account and the getting started guide are available for starting to build an application.",
+      "quote": "If you have not already, you can start building your application with a developer account and our getting started guide.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S6",
+      "topic": "review_timeline",
+      "text": "After submitting the form, allow 5–10 business days for a response.",
+      "quote": "After submitting the form, please allow 5-10 business days for a response.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "An ISV Marketing team member will contact the applicant to schedule a discussion about the company and partner program.",
+      "quote": "One of our ISV Marketing team members will reach out to schedule time to learn more about your company and share more about our partner program.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "The ISV Partner Program offers access to partner-only APIs and early access programs.",
+      "quote": "Access to partner only APIs and early access programs",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S8",
+      "topic": "review_required",
+      "text": "Apps with the SMS permission must undergo manual review for graduation.",
+      "quote": "Any app with the SMS permission needs to go through a manual review process for graduation.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S8",
+      "topic": "review_timeline",
+      "text": "Review and approval or rejection may take up to five business days.",
+      "quote": "It may take up to 5 business days for the team to review and approve or reject the app graduation.",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "RingCentral briefly reviews all apps before publishing them in the App Gallery.",
+      "quote": "RingCentral briefly reviews all apps prior to publishing them in our App Gallery.",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "App certification is optional and is an additional review for quality and usability.",
+      "quote": "The RingCentral App Certification program is an optional process developers can undertake to ensure their apps meet a higher quality and usability standard set by RingCentral.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "Certification review assesses the app's gallery profile content, user experience, and support experience.",
+      "quote": "Through the app certification process, the following will be assessed: App Gallery profile content . RingCentral carefully scrutinizes the app’s profile content.",
+      "verified": true
+    },
+    {
+      "id": "F45",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "The vendor must complete a questionnaire covering technical and operational topics.",
+      "quote": "In addition, software vendors are required to complete a questionnaire that covers a variety of technical and operational topics.",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "Register by signing in to the RingCentral Developer Console, then use the Create App button on the Apps tab.",
+      "quote": "To register your application, start by signing in to the RingCentral Developer Console with your account login and password.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "A developer account needs the required permission to create an app; if the button is disabled, ask the account administrator for permission.",
+      "quote": "If you see the \"Create App\" button, but it is disabled, then your account lacks the permission required to create an app.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "An app using 3-legged OAuth must publish a user interface so users can start authorization.",
+      "quote": "This flow requires that your app publish a user interface so that users can initiate the authorization process.",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "During registration, developers provide basic app metadata such as its name and icon.",
+      "quote": "Once you have selected your app type, next you need to provide some basic meta data about your app, like its name, icon, etc.",
+      "verified": true
+    },
+    {
+      "id": "F53",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "The primary contact is responsible for receiving and responding to important app communications.",
+      "quote": "Primary contact - designate a individual to be responsible for receiving and responding to important communications relating to this app.",
+      "verified": true
+    },
+    {
+      "id": "F55",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "App scopes define the actions the app is permitted to perform.",
+      "quote": "This effectively defines what actions your app will be permitted to perform.",
+      "verified": true
+    },
+    {
+      "id": "F56",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "The page advises requesting only the permissions the application needs.",
+      "quote": "For security, request only permissions your application requires.",
+      "verified": true
+    },
+    {
+      "id": "F58",
+      "sourceId": "S10",
+      "topic": "tokens",
+      "text": "Refresh tokens can keep locally stored access tokens active, and should be enabled if users should not have to log in again after authenticating once.",
+      "quote": "If you desire users to authenticate once to your platform, and not be asked to login again, then you should enable refresh tokens.",
+      "verified": true
+    },
+    {
+      "id": "F59",
+      "sourceId": "S10",
+      "topic": "tokens",
+      "text": "When refresh tokens are enabled, the app receives an additional refresh token that it can exchange for a new access token.",
+      "quote": "This token can be presented to RingCentral in order to obtain a new access token, which can then replace the previously issued access token.",
+      "verified": true
+    }
+  ],
+  "composio": null
+}

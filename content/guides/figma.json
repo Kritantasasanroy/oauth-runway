@@ -1,0 +1,789 @@
+{
+  "schemaVersion": 1,
+  "slug": "figma",
+  "name": "Figma",
+  "provider": "Figma",
+  "website": "https://figma.com",
+  "category": "Design",
+  "composioToolkit": "figma",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Figma offers OAuth apps for making API requests on behalf of users. Apps for users outside your organization must be public and approved by Figma; Figma gives no fixed review timeline.",
+  "assumes": "This guide assumes a public OAuth app that reads and writes data for users outside the developer’s organization.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F4",
+      "F12",
+      "F36",
+      "F37"
+    ],
+    "admin": "sometimes",
+    "adminFacts": [
+      "F46",
+      "F47",
+      "F48"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F6",
+      "F44"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "Approval times vary with review volume and team availability; no fixed timeline is given.",
+      "facts": [
+        "F17"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Before submitting, thoroughly test the app, review the guidelines, and establish a support contact method.",
+        "facts": [
+          "F13"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "In draft, only the creator and plan admins can test; the app cannot make requests for other users, including teammates. Private apps can make requests for users in the associated team or organization, but not users outside it.",
+      "facts": [
+        "F2",
+        "F3",
+        "F35"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Set up a callback endpoint",
+          "detail": "Provide an external server URL or endpoint to receive callbacks for exchanging and refreshing tokens.",
+          "link": "https://developers.figma.com/docs/rest-api/oauth-apps",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Plan scopes and support",
+          "detail": "Choose scopes that match the endpoints the app will call, and be ready to explain why each scope is needed. Establish a support contact method.",
+          "link": "https://help.figma.com/hc/en-us/articles/34963247780247-App-review-guidelines",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F9",
+            "F13",
+            "F38",
+            "F63"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Register an OAuth app",
+          "detail": "Go to the Figma developer apps page and click an OAuth app. Register a separate Community App for each application that calls Figma APIs.",
+          "link": null,
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F15",
+            "F57"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Add redirect URLs",
+          "detail": "Enter one or more redirect URLs. They must match the callbacks used for token exchange and refresh.",
+          "link": "https://developers.figma.com/docs/rest-api/oauth-apps",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F10",
+            "F39"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Select and explain scopes",
+          "detail": "Select scopes that match the endpoints the app will call. Explain why the app needs each selected scope.",
+          "link": "https://help.figma.com/hc/en-us/articles/35074258201495-Publish-apps-to-the-Figma-Community",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F8",
+            "F9",
+            "F38",
+            "F63"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Make the app public",
+          "detail": "A draft can be made public during configuration. Public status is required to publish the OAuth app to the Figma Community.",
+          "link": "https://help.figma.com/hc/en-us/articles/35074258201495-Publish-apps-to-the-Figma-Community",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F35",
+            "F58"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Test the app thoroughly",
+          "detail": "Test the app before submission. Make sure it works and uses Figma APIs correctly.",
+          "link": "https://help.figma.com/hc/en-us/articles/34963247780247-App-review-guidelines",
+          "minutes": {
+            "min": 30,
+            "max": 180
+          },
+          "facts": [
+            "F13",
+            "F19"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Prepare reviewer instructions",
+          "detail": "Explain how the reviewer can test the app and understand its features. If needed, provide a free trial URL or login credentials; a testing video is optional.",
+          "link": "https://help.figma.com/hc/en-us/articles/35074258201495-Publish-apps-to-the-Figma-Community",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F5",
+            "F6",
+            "F40",
+            "F41",
+            "F64",
+            "F65"
+          ]
+        },
+        {
+          "id": "s9",
+          "title": "Submit for review",
+          "detail": "Read the Community Apps Review Guidelines, then submit the app and Community listing for review at the end of the configuration flow.",
+          "link": "https://help.figma.com/hc/en-us/articles/35074258201495-Publish-apps-to-the-Figma-Community",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F7",
+            "F60",
+            "F66"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s10",
+          "title": "Watch for the decision",
+          "detail": "Figma sends its decision to the email address on your Figma account. Review duration varies, and no fixed timeline is given.",
+          "link": "https://help.figma.com/hc/en-us/articles/34963247780247-App-review-guidelines",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F17",
+            "F18"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s11",
+          "title": "Enable user authorization",
+          "detail": "After approval, users can authorize the app and it can make REST API requests on their behalf. Each user must authorize for their own account.",
+          "link": "https://developers.figma.com/docs/rest-api/republish-oauth-apps",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F11",
+            "F42",
+            "F49"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Testing instructions that let the reviewer test the app and understand its features.",
+      "facts": [
+        "F5",
+        "F40",
+        "F62",
+        "F64"
+      ]
+    },
+    {
+      "text": "An explanation of why each selected OAuth scope is needed.",
+      "facts": [
+        "F38",
+        "F63"
+      ]
+    },
+    {
+      "text": "A support contact method. A free trial URL or login credentials can be supplied if needed; a testing video is optional.",
+      "facts": [
+        "F6",
+        "F13",
+        "F41",
+        "F61",
+        "F65"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "App cannot access outside users",
+      "symptom": "A draft app cannot make requests on behalf of users other than its creator and plan admins.",
+      "fix": "Submit the app for public review; it can authorize outside users after approval.",
+      "contact": null,
+      "facts": [
+        "F2",
+        "F4",
+        "F12"
+      ]
+    },
+    {
+      "title": "Organization policy blocks the app",
+      "symptom": "Members cannot connect an app when their organization requires apps to be allowlisted and the app is not approved.",
+      "fix": "Ask the organization admin to allowlist the app using its Community URL or client ID. Members must still authorize it themselves.",
+      "contact": "https://help.figma.com/hc/en-us/articles/44716871463319",
+      "facts": [
+        "F48",
+        "F49",
+        "F51",
+        "F54"
+      ]
+    },
+    {
+      "title": "Review is rejected",
+      "symptom": "Figma may reject an app that does not work or use Figma APIs correctly, or that accesses or modifies files without users’ explicit awareness and consent.",
+      "fix": "Test the app, use Figma APIs correctly, and ensure users understand and consent to file access or changes.",
+      "contact": "https://help.figma.com/hc/en-us/articles/34963247780247-App-review-guidelines",
+      "facts": [
+        "F19",
+        "F20"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Private internal app",
+      "when": "The app serves only users in the developer’s associated team or organization.",
+      "difference": "Private apps can make requests for those users without Figma review; they are not for users outside that organization.",
+      "facts": [
+        "F3",
+        "F35"
+      ]
+    },
+    {
+      "label": "Community listing",
+      "when": "You also want the approved app listed in the Figma Community.",
+      "difference": "The public app and Community listing are submitted for review together; approval adds the listing to the Community.",
+      "facts": [
+        "F58",
+        "F60",
+        "F67"
+      ]
+    },
+    {
+      "label": "Organization admin approval",
+      "when": "A customer organization has turned on the policy requiring apps to be approved.",
+      "difference": "An admin must allowlist the app for organization resources, and each member must still authorize it for their own account.",
+      "facts": [
+        "F46",
+        "F47",
+        "F48",
+        "F49"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "OAuth app documentation",
+      "url": "https://developers.figma.com/docs/rest-api/oauth-apps"
+    },
+    {
+      "label": "Community app review guidelines",
+      "url": "https://help.figma.com/hc/en-us/articles/34963247780247-App-review-guidelines"
+    },
+    {
+      "label": "Publish apps to the Community",
+      "url": "https://help.figma.com/hc/en-us/articles/35074258201495-Publish-apps-to-the-Figma-Community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.figma.com/docs/rest-api/oauth-apps",
+      "title": "OAuth apps | Developer Docs",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://help.figma.com/hc/en-us/articles/34963247780247-App-review-guidelines",
+      "title": "App review guidelines",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://developers.figma.com/docs/rest-api/republish-oauth-apps",
+      "title": "Re-publish OAuth Apps | Developer Docs",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://help.figma.com/hc/en-us/articles/44716871463319",
+      "title": "Manage OAuth apps and MCP clients for your organization",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://help.figma.com/hc/en-us/articles/35074258201495-Publish-apps-to-the-Figma-Community",
+      "title": "Publish apps to the Figma Community",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "You need an external server URL or endpoint to receive callbacks for exchanging and refreshing tokens.",
+      "quote": "To use OAuth 2 to authenticate users, you’ll need a URL or endpoint on an external server that can be used as a callback for exchanging and refreshing tokens.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "pre_approval_limits",
+      "text": "In draft, the app can be tested by its creator and plan admins but cannot make requests on behalf of other users, including users in its team or organization.",
+      "quote": "While in draft, you and admins for your plan can test your OAuth app. The app can’t be used to make requests on behalf of other users, including those in your team or organization.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "pre_approval_limits",
+      "text": "A private app can make requests for users in the team or organization associated with the app, without Figma review.",
+      "quote": "Private OAuth apps can be used to make requests on behalf of users in team or organization you associated your app with when you created it. Unlike public OAuth apps, private OAuth apps don’t require review by Figma when you publish them.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "A public app is reviewed by Figma when published, and can authorize users after approval.",
+      "quote": "When you publish a public OAuth app, Figma reviews it. When Figma approves your public OAuth app, you can then start authorizing users.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "Public apps require testing instructions explaining how the reviewer can test the app and understand its features.",
+      "quote": "Enter all the steps that are required for in order for the OAuth app reviewer to successfully test your application and understand its features.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "A testing video is optional; a free trial URL or login credentials can be supplied if needed for the reviewer to use the app.",
+      "quote": "Optionally, add a link to a testing video. If necessary for working with your application, provide a free trial URL or login credentials that the OAuth app reviewer can use to access your application.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "The page instructs public app developers to read the Figma Community Apps Review Guidelines before submitting.",
+      "quote": "On the Review and submit page (public OAuth apps only), read the summary of what to expect during the review process. You should also read the Figma Community Apps Review Guidelines to ensure your application meets the requirements.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "Public app configuration includes describing the app, reviewing selected scopes, and submitting it for review.",
+      "quote": "On the Review scopes page, review the scopes that you selected for your OAuth app on the OAuth scopes page.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "During configuration, select the scopes the app needs and ensure they match the endpoints it will call.",
+      "quote": "You need to make sure the scopes you select for your app match the endpoints you’re making requests to.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "Add one or more redirect URLs, which must match the callbacks used for token exchange and refresh.",
+      "quote": "Redirect URLs correspond to the callback URLs you use for exchanging and refreshing tokens. The Figma REST API will only allow token exchange with the redirect URLs you specify.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "Users authorize the app by visiting an authentication URL and can review its requested scopes and consent to access.",
+      "quote": "When the user follows the URL, they’ll have the opportunity to review what scopes your OAuth app is requesting, and to consent to giving your application access.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "review_required",
+      "text": "A Figma Community App must be reviewed before it can be used outside the team or organization where it was registered.",
+      "quote": "Before a Figma Community App may be used outside of the team or org where it was registered, it needs to go through our review process.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "Before submitting, developers should thoroughly test the app, review the guidelines, and establish a support contact method.",
+      "quote": "Tested your Figma Community App thoroughly with a variety of scenarios and confirmed it’s free of bugs.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "A separate Figma Community App must be registered for each application that calls Figma APIs.",
+      "quote": "You’ll need to register a separate Figma Community App for each application that’s calling Figma’s APIs.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "review_timeline",
+      "text": "Approval times vary based on current review volume and team availability; the page gives no fixed timeline.",
+      "quote": "Approval times vary depending on current volume and the team’s availability.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S2",
+      "topic": "review_steps",
+      "text": "Figma notifies developers of its decision through the email address on their Figma account.",
+      "quote": "We will contact you via your Figma account email to notify you of our decision.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S2",
+      "topic": "rejection_reasons",
+      "text": "Apps may be rejected if they do not work or do not use Figma APIs correctly.",
+      "quote": "We won't be able to approve Figma Community Apps that do not work or don't use Figma's APIs correctly.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S2",
+      "topic": "rejection_reasons",
+      "text": "Apps may be rejected if they access or modify files without users’ explicit awareness and consent, or fail to adequately protect customer data.",
+      "quote": "we may reject Figma Community Apps that read or modify a Figma file without a user’s explicit awareness and consent, or that don't adequately protect the privacy and security of customer data (including how data is retained and served).",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S6",
+      "topic": "pre_approval_limits",
+      "text": "Private apps are limited to the developer’s organization, while public apps can be used by anyone with a Figma account.",
+      "quote": "Private apps are limited to your organization and don't require Figma approval. Public apps can be used by anyone with a Figma account and must be reviewed and approved by Figma.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S6",
+      "topic": "review_required",
+      "text": "Public OAuth apps must be reviewed and approved by Figma.",
+      "quote": "Public apps can be used by anyone with a Figma account and must be reviewed and approved by Figma.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S6",
+      "topic": "review_required",
+      "text": "An app intended for Figma users in general must be published as public and approved by Figma.",
+      "quote": "If your OAuth app supports an integration or application for Figma users in general, you'll need to publish your OAuth app as public and get Figma approval.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S6",
+      "topic": "scopes",
+      "text": "Developers select scopes that match the app’s functionality and explain why each selected scope is needed.",
+      "quote": "When you select a scope, you'll also need to provide reasoning why your app must use the scope.",
+      "verified": true
+    },
+    {
+      "id": "F39",
+      "sourceId": "S6",
+      "topic": "redirect_uri",
+      "text": "Developers add one or more redirect URLs, and token exchanges are allowed only with specified URLs.",
+      "quote": "The Figma REST API will only allow token exchange with the redirect URLs you specify.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "Public app submissions require testing instructions that enable reviewers to test the app and understand its features.",
+      "quote": "Enter all the steps that are required for in order for the OAuth app reviewer to successfully test your application and understand its features.",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "A testing video is optional, and reviewers may be given a free trial URL or login credentials if needed.",
+      "quote": "If necessary for working with your application, provide a free trial URL or login credentials that the OAuth app reviewer can use to access your application.",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "After review and approval, the app can authenticate users and make REST API requests on their behalf.",
+      "quote": "When your OAuth app has been reviewed and approved, you're ready to use your OAuth app to authenticate users and make REST API requests on their behalf.",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S8",
+      "topic": "prerequisite",
+      "text": "The page describes organization-level app approval controls as available on Organization and Enterprise plans, for admins only.",
+      "quote": "Organization and Enterprise plans\nAdmins only",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S8",
+      "topic": "admin_approval",
+      "text": "An organization can allow all apps or require apps to be approved by an admin.",
+      "quote": "You can choose whether people can connect any app or only apps you approve.",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S8",
+      "topic": "admin_approval",
+      "text": "Allow all apps is the default policy, and it lets people connect apps without admin approval.",
+      "quote": "Allow all apps (default) : People can connect apps without admin approval.",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S8",
+      "topic": "admin_approval",
+      "text": "With the only-admin-approved policy, apps must be allowlisted to access organization resources.",
+      "quote": "Only admin-approved apps : Apps must be on your organization’s allowlist to access organization resources.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S8",
+      "topic": "admin_approval",
+      "text": "Approval applies across the organization, but each person must separately authorize the app for their own Figma account.",
+      "quote": "Approval applies across your organization. Each person still needs to authorize the app to connect to their own Figma account.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S8",
+      "topic": "admin_approval",
+      "text": "Admins can add an app using its Figma Community URL or client ID.",
+      "quote": "You can add an app using its Figma Community URL or client ID.",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S8",
+      "topic": "admin_approval",
+      "text": "After an admin approves an app, members still need to finish authorizing it for their Figma accounts.",
+      "quote": "After approval, they still need to finish authorizing the app to connect to their Figma account.",
+      "verified": true
+    },
+    {
+      "id": "F57",
+      "sourceId": "S9",
+      "topic": "create_app",
+      "text": "To configure and publish an OAuth app, go to figma.com/developers/apps and click an OAuth app.",
+      "quote": "To configure and publish your OAuth app, you go to figma.com/developers/apps and click an OAuth app to go through the configuration flow.",
+      "verified": true
+    },
+    {
+      "id": "F58",
+      "sourceId": "S9",
+      "topic": "prerequisite",
+      "text": "An OAuth app must be public to be published to the Figma Community; a draft can be made public during configuration.",
+      "quote": "To publish your OAuth app to the Figma Community, it must be a public app. You can start with an existing public OAuth app or use a draft OAuth app.",
+      "verified": true
+    },
+    {
+      "id": "F60",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "The developer submits the app and community listing for Figma review at the end of the configuration flow.",
+      "quote": "At the end of the flow, you'll submit your app and community listing for review by Figma.",
+      "verified": true
+    },
+    {
+      "id": "F61",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "The listing requires a support contact, which can be an email address or URL.",
+      "quote": "A support contact (email or URL)",
+      "verified": true
+    },
+    {
+      "id": "F62",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "The listing requires testing instructions explaining how Figma can test the app during review.",
+      "quote": "Testing instructions for how Figma can test your app during the review process",
+      "verified": true
+    },
+    {
+      "id": "F63",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "For every selected OAuth scope, the developer must explain why the app needs access to it.",
+      "quote": "For each scope, describe why your app needs access to that scope.",
+      "verified": true
+    },
+    {
+      "id": "F64",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "The developer must provide the steps needed for the OAuth app reviewer to test the application and understand its features.",
+      "quote": "Enter all the steps that are required for in order for Figma's OAuth app reviewer to successfully test your application and understand its features.",
+      "verified": true
+    },
+    {
+      "id": "F65",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "If needed, the developer can provide a free trial URL or login credentials for the reviewer.",
+      "quote": "If necessary for working with your application, provide a free trial URL or login credentials that the OAuth app reviewer can use to access your application.",
+      "verified": true
+    },
+    {
+      "id": "F66",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "The developer should read the Figma Community Apps Review Guidelines before submitting.",
+      "quote": "You should also read the Figma Community Apps Review Guidelines to ensure your application meets the requirements.",
+      "verified": true
+    },
+    {
+      "id": "F67",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "An approved OAuth app and community listing will be added to the Figma Community.",
+      "quote": "When your OAuth app and community listing have been reviewed and approved, your app will be added to the Figma Community.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "figma",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      },
+      {
+        "name": "full",
+        "label": "Base URL"
+      }
+    ],
+    "defaultScopes": [
+      "file_comments:write",
+      "webhooks:write",
+      "current_user:read",
+      "file_content:read",
+      "file_comments:read",
+      "projects:read",
+      "library_assets:read",
+      "library_content:read",
+      "team_library_content:read",
+      "file_metadata:read",
+      "file_versions:read",
+      "webhooks:read"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

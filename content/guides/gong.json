@@ -1,0 +1,765 @@
+{
+  "schemaVersion": 1,
+  "slug": "gong",
+  "name": "Gong",
+  "provider": "Gong",
+  "website": "https://gong.io",
+  "category": "CRM & sales",
+  "composioToolkit": "gong",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Gong offers OAuth for integrations accessing the API on behalf of mutual customers. Outside customers need the app published, and Gong says it will be in touch within five business days after review submission to help finalize release and listing.",
+  "assumes": "This guide assumes an app that reads and writes data in Gong accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F25",
+      "F51",
+      "F12",
+      "F26",
+      "F52"
+    ],
+    "admin": "always",
+    "adminFacts": [
+      "F14",
+      "F15",
+      "F60"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": 5,
+      "note": "Gong says its team will be in touch within five business days to help finalize release and listing.",
+      "facts": [
+        "F26",
+        "F47",
+        "F52"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Request a Gong developer instance before setting up the integration; setup can take up to five working days.",
+        "facts": [
+          "F1",
+          "F10"
+        ]
+      },
+      {
+        "text": "Provide the IP addresses that can access the integration if they were not supplied during setup; the app cannot be published without them.",
+        "facts": [
+          "F46",
+          "F50"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "While being created, the app is private and can only be used by its developer in their Gong account.",
+      "facts": [
+        "F24",
+        "F45",
+        "F49"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Request a developer instance",
+          "detail": "Apply through Gong’s technology partner application form. Setup can take up to five working days.",
+          "link": "https://help.gong.io/docs/create-an-app-for-gong",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F1",
+            "F29"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Prepare production app details",
+          "detail": "Prepare descriptions, logos, and required scopes before submitting the Integration Review Form. Localhost redirect URIs cannot be used for a published app.",
+          "link": "https://collective.gong.io/pages/publishing",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F18",
+            "F19"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Enter integration details",
+          "detail": "In the integration setup, provide a name, description, two logo sizes, organizational contact emails, and links for service and privacy terms, a license agreement, a help article, and the page where authorization begins.",
+          "link": "https://help.gong.io/hc/en-us/articles/360056677792-Create-an-app-for-Gong",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F54",
+            "F57"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Choose scopes and redirects",
+          "detail": "Select the scopes the app needs and provide redirect URIs. The authorization request must use a redirect URI registered for the integration.",
+          "link": "https://help.gong.io/hc/en-us/articles/360056677792-Create-an-app-for-Gong",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F3",
+            "F55",
+            "F56"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Save and store credentials",
+          "detail": "Save the integration and record the Client ID and Client Secret shown in its row.",
+          "link": "https://help.gong.io/docs/create-an-app-for-gong",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F2",
+            "F58"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Configure trusted IP addresses",
+          "detail": "Set trusted IP addresses for access-token API calls and refresh-token calls. The lists are separate, apply to every customer using the app, and take effect immediately after saving.",
+          "link": "https://help.gong.io/v1/docs/configure-trusted-ips-for-your-integration",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F32",
+            "F36",
+            "F37",
+            "F38",
+            "F41",
+            "F42"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Test the authorization flow",
+          "detail": "Have a technical administrator authorize the requested scopes. The authorization request must use a registered redirect URI; after approval, Gong redirects the user.",
+          "link": "https://help.gong.io/docs/create-an-app-for-gong",
+          "minutes": {
+            "min": 15,
+            "max": 60
+          },
+          "facts": [
+            "F4",
+            "F7",
+            "F60"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Submit for publication",
+          "detail": "Submit the Technology Partner Integration Review & Enablement form to request publication of the completed OAuth application.",
+          "link": "https://help.gong.io/docs/list-your-app-in-the-gong-collective",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F25",
+            "F51"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Wait for release follow-up",
+          "detail": "Gong says its team will be in touch within five business days after review submission to help finalize the app’s release and listing.",
+          "link": "https://help.gong.io/docs/list-your-app-in-the-gong-collective",
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F26",
+            "F47",
+            "F52"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s10",
+          "title": "Enable customer installation",
+          "detail": "After publication, customers can install the app on their Gong instances. A tech admin must connect the integration for shared access.",
+          "link": "https://help.gong.io/hc/en-us/articles/13944551222157-Create-an-app-for-Gong",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F12",
+            "F14"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Have production-ready app settings, including descriptions, logos, and required scopes, before submitting the Integration Review Form.",
+      "facts": [
+        "F18"
+      ]
+    },
+    {
+      "text": "Submit the listing for approval with the Integration Review Form after reviewing the Collective Listing Guide.",
+      "facts": [
+        "F20"
+      ]
+    },
+    {
+      "text": "Provide IP addresses that can access the integration if they were not supplied during setup; publication requires these details.",
+      "facts": [
+        "F46",
+        "F50"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "App is private",
+      "symptom": "While being created, the app can only be used by its developer in their Gong account.",
+      "fix": "Complete the integration build and request publication using the Technology Partner Integration Review & Enablement form.",
+      "contact": null,
+      "facts": [
+        "F24",
+        "F25",
+        "F49",
+        "F51"
+      ]
+    },
+    {
+      "title": "Redirect URI mismatch",
+      "symptom": "The authorization request uses a redirect URI that was not registered for the integration.",
+      "fix": "Use a redirect URI specified when registering the integration.",
+      "contact": null,
+      "facts": [
+        "F4",
+        "F13",
+        "F56"
+      ]
+    },
+    {
+      "title": "Missing IP addresses",
+      "symptom": "The app cannot be published without the IP addresses that can access the integration.",
+      "fix": "Provide those IP addresses if they were not supplied during integration setup.",
+      "contact": null,
+      "facts": [
+        "F46",
+        "F50"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Marketplace listing",
+      "when": "You want the app listed in the Gong Collective.",
+      "difference": "Submit the listing for approval with the Integration Review Form; Gong says it will respond within five business days of receiving listing content.",
+      "facts": [
+        "F20",
+        "F21"
+      ]
+    },
+    {
+      "label": "Sign-in only",
+      "when": "The integration only needs to authenticate a user rather than access customer data on their behalf.",
+      "difference": "The supplied facts describe OAuth for accessing the Gong API on behalf of mutual customers and do not describe a separate sign-in-only path.",
+      "facts": [
+        "F59"
+      ]
+    },
+    {
+      "label": "Internal use",
+      "when": "The app is used only by its developer in their own Gong account.",
+      "difference": "While being created, the app is private and usable only by its developer in their Gong account.",
+      "facts": [
+        "F24",
+        "F49"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://help.gong.io/docs/create-an-app-for-gong",
+      "title": "help.gong.io/docs/create-an-app-for-gong",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://help.gong.io/hc/en-us/articles/13944551222157-Create-an-app-for-Gong",
+      "title": "help.gong.io/hc/en-us/articles/13944551222157-Create-an-app-for-Gong",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://collective.gong.io/pages/publishing",
+      "title": "Getting Listed on Gong Collective",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://help.gong.io/v1/docs/list-your-app-in-the-gong-collective",
+      "title": "List your app in the Gong Collective",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://gong.io/become-a-developer-page",
+      "title": "Become a Developer - Gong",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://help.gong.io/v1/docs/configure-trusted-ips-for-your-integration",
+      "title": "help.gong.io/v1/docs/configure-trusted-ips-for-your-integration",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://help.gong.io/docs/list-your-app-in-the-gong-collective",
+      "title": "help.gong.io/docs/list-your-app-in-the-gong-collective",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://help.gong.io/hc/en-us/articles/4423917279373-Publish-your-app",
+      "title": "List your app in the Gong Collective",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://help.gong.io/hc/en-us/articles/360056677792-Create-an-app-for-Gong",
+      "title": "Create an app for Gong",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "A Gong developer instance is requested through the Gong technology partner application form; setup can take up to five working days.",
+      "quote": "Fill in this form to get a Gong developer instance. This can take up to five working days.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Saving the integration creates a row showing its Client ID and Client Secret.",
+      "quote": "Click Save. A new row appears in the list of integrations, with the Client ID and the Client Secret.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "The developer selects the scopes the app needs, and customers are asked to grant access to the entities those scopes access.",
+      "quote": "When installing your app, customers will be asked to grant access to the entities accessed by these scopes.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "The integration details include a redirect URI for OAuth, and the authorization request's redirect URI must match one registered for the integration.",
+      "quote": "This must match one of the redirect URIs you specified when registering your integration.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "admin_approval",
+      "text": "The authorization page requests approval of the scopes, and the user is redirected after approving.",
+      "quote": "An authorization page will appear requesting approval of the scopes.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "A Gong developer instance is requested through a form, and setup can take up to five working days.",
+      "quote": "Fill in this [form](https://collective.gong.io/application_forms/become-a-gong-technology-partner/partner_applications/new) to get a Gong developer instance. This can take up to five working days.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "After publication in the Gong Collective, customers can install the app on their Gong instances.",
+      "quote": "Your customers can then install the app on their instance of Gong, and their reps can then embed your HTML content to their emails.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The redirect URI must match one specified when registering the integration.",
+      "quote": "This must match one of the redirect URIs you specified when registering your integration.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "For shared access, a tech admin must connect the integration.",
+      "quote": "**Shared access**: All company data is available based on the selected scopes. Tech admin must connect integrations with shared access.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "OAuth authentication is not user-level; authentication happens once globally.",
+      "quote": "Gong doesn’t support user level OAuth. Authentication happens once on a global level.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "Before submitting an Integration Review Form, app settings should be production-ready, including descriptions, logos, and required scopes.",
+      "quote": "Before submitting an Integration Review Form, be sure all information in your App Settings including descriptions, logos, and required scopes is as should be for production.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "redirect_uri",
+      "text": "Apps with localhost redirect URIs cannot be published.",
+      "quote": "Note, we are unable to publish apps with localhost redirect URIs.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Submit the listing for approval along with the Integration Review Form, after reviewing the Collective Listing Guide.",
+      "quote": "Review the Collective Listing Guide and submit your listing for approval along with the Integration Review Form.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "The team will respond within five business days of receiving listing content.",
+      "quote": "Our team will be in touch within five business days of receiving listing content.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S4",
+      "topic": "pre_approval_limits",
+      "text": "While being created, the app is private and can only be used by its creator in their Gong account.",
+      "quote": "While you're creating your app, the app is set to **Private**, and can only be used by you in your Gong account.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "To request publication of a completed OAuth application, submit the Technology Partner Integration Review & Enablement form.",
+      "quote": "If you have completed an integration build and would like to request to publish your oAuth Application, complete the [Technology Partner Integration Review & Enablement](https://collective.gong.io/application_forms/submit-an-integration-review-new/partner_applications/new) form.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "After review submission, Gong’s team will be in touch within five business days to help finalize the app’s release and listing.",
+      "quote": "Once your review is submitted, our team will be in touch within five business days to help finalize your app's release and Gong Collective Listing.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S6",
+      "topic": "create_app",
+      "text": "The page directs prospective developers to apply to become a Gong technology partner.",
+      "quote": "Complete your Developer Application and we'll be in touch within five business days.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S7",
+      "topic": "other",
+      "text": "All Gong OAuth integrations must have trusted IP addresses configured.",
+      "quote": "All Gong OAuth integrations must now have trusted IP addresses configured.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S7",
+      "topic": "other",
+      "text": "Trusted IPs are entered separately for access tokens and refresh tokens.",
+      "quote": "Gong uses two types of OAuth tokens, and trusted IPs are configured separately for each.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S7",
+      "topic": "other",
+      "text": "The access-token IP list governs addresses allowed to make API calls, and requests are checked against it when the token is used.",
+      "quote": "Every API request is checked against this list at the time the token is used.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S7",
+      "topic": "other",
+      "text": "The refresh-token IP list governs addresses allowed to use the refresh token to obtain a new access token.",
+      "quote": "Refresh Token: The addresses allowed to use the refresh token to obtain a new access token.",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S7",
+      "topic": "other",
+      "text": "Trusted IP lists are enforced immediately after saving.",
+      "quote": "The trusted IP list is enforced as soon as you save.",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S7",
+      "topic": "other",
+      "text": "A trusted IP list is set once on the integration and applies to every customer using the app.",
+      "quote": "It is set once on the integration and applies to every customer using your app.",
+      "verified": true
+    },
+    {
+      "id": "F45",
+      "sourceId": "S8",
+      "topic": "pre_approval_limits",
+      "text": "While the app is being created, it is private and can only be used by the developer in their Gong account.",
+      "quote": "While you're creating your app, the app is set to **Private**, and can only be used by you in your Gong account.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S8",
+      "topic": "prerequisite",
+      "text": "IP addresses that can access the integration must be provided if they were not supplied during integration setup; the app cannot be published without these details.",
+      "quote": "The app can’t be published to the Gong Collective without these details.",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S8",
+      "topic": "review_timeline",
+      "text": "After the review is submitted, Gong’s team will be in touch within five business days to help finalize the app’s release and listing.",
+      "quote": "Once your review is submitted, our team will be in touch within five business days to help finalize your app's release and Gong Collective Listing.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S9",
+      "topic": "pre_approval_limits",
+      "text": "While the app is being created, it is private and usable only by the developer in their Gong account.",
+      "quote": "While you're creating your app, the app is set to **Private**, and can only be used by you in your Gong account.",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S9",
+      "topic": "prerequisite",
+      "text": "IP addresses that can access the integration must be provided if they were not supplied during integration setup; the app cannot be published without them.",
+      "quote": "The app can’t be published to the Gong Collective without these details.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "After completing an integration build, a developer can request publication of the OAuth application by completing the Technology Partner Integration Review & Enablement form.",
+      "quote": "If you have completed an integration build and would like to request to publish your oAuth Application, complete the [Technology Partner Integration Review & Enablement](https://collective.gong.io/application_forms/submit-an-integration-review-new/partner_applications/new) form.",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S9",
+      "topic": "review_timeline",
+      "text": "After review submission, Gong says its team will be in touch within five business days to help finalize the app release and listing.",
+      "quote": "Once your review is submitted, our team will be in touch within five business days to help finalize your app's release and Gong Collective Listing.",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "The integration setup asks for a name, description, and two differently sized logos.",
+      "quote": "In the **App logo** area, upload 2 different-sized logos:",
+      "verified": true
+    },
+    {
+      "id": "F55",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "Select the authorization scopes the app needs when creating the integration.",
+      "quote": "In the **Required authorization scopes** area, select the scopes that your app needs.",
+      "verified": true
+    },
+    {
+      "id": "F56",
+      "sourceId": "S10",
+      "topic": "redirect_uri",
+      "text": "Provide redirect URIs when creating the app, and the authorization request's redirect URI must match one of them.",
+      "quote": "This must match one of the redirect URIs you specified when creating your application in Step 1.",
+      "verified": true
+    },
+    {
+      "id": "F57",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "The setup requests links to service and privacy terms, a license agreement, help article, and the page where authorization begins, plus organizational contact emails.",
+      "quote": "Link to your integration's service and privacy terms",
+      "verified": true
+    },
+    {
+      "id": "F58",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "Saving the integration creates a row containing its Client ID and Client Secret.",
+      "quote": "A new row appears in the table of apps, containing the **Client ID** and the **Client Secret**.",
+      "verified": true
+    },
+    {
+      "id": "F59",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "The OAuth setup is intended to access the Gong API on behalf of mutual customers.",
+      "quote": "set up OAuth so that your app can access Gong's API on behalf of our mutual customers.",
+      "verified": true
+    },
+    {
+      "id": "F60",
+      "sourceId": "S10",
+      "topic": "admin_approval",
+      "text": "The user who follows the authorization flow must be a technical administrator in Gong.",
+      "quote": "you need to establish a UI component that will lead the user (who must be a technical administrator in Gong)",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "gong",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "api:calls:read:transcript",
+      "api:provisioning:read",
+      "api:workspaces:read",
+      "api:meetings:user:delete",
+      "api:crm:get-objects",
+      "api:data-privacy:delete",
+      "api:crm:schema",
+      "api:flows:write",
+      "api:crm:upload",
+      "api:meetings:integration:status",
+      "api:calls:read:extensive",
+      "api:meetings:user:update",
+      "api:integration-settings:write",
+      "api:settings:scorecards:read",
+      "api:stats:scorecards",
+      "api:stats:interaction",
+      "api:stats:user-actions",
+      "api:crm:integration:delete",
+      "api:calls:read:basic",
+      "api:calls:read:media-url",
+      "api:tasks:read",
+      "api:digital-interactions:write",
+      "api:crm:integrations:read",
+      "api:library:read",
+      "api:data-privacy:read",
+      "api:users:read",
+      "api:tasks:write",
+      "api:logs:read",
+      "api:calls:create",
+      "api:meetings:user:create",
+      "api:stats:user-actions:detailed",
+      "api:settings:trackers:read",
+      "api:crm:integration:register",
+      "api:provisioning:read-write",
+      "api:engagement-data:write",
+      "api:permission-profile:read",
+      "api:permission-profile:write",
+      "api:flows:read",
+      "api:crm-calls:manual-association:read",
+      "api:call-outcomes:read"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/gong",
+    "checkedOn": "2026-12-04"
+  }
+}

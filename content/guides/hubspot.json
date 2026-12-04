@@ -1,0 +1,844 @@
+{
+  "schemaVersion": 1,
+  "slug": "hubspot",
+  "name": "HubSpot",
+  "provider": "HubSpot",
+  "website": "https://hubspot.com",
+  "category": "CRM & sales",
+  "composioToolkit": "hubspot",
+  "status": "reviewed",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Use OAuth for an app that connects to multiple HubSpot accounts. Marketplace distribution allows up to 25 installs before listing approval; the initial listing review takes up to 10 business days, and the review and feedback process should take no more than 60 days from when feedback is shared.",
+  "assumes": "This guide assumes a Marketplace OAuth app that reads and writes data in HubSpot accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "limited_until_approved",
+    "gateFacts": [
+      "F4",
+      "F6"
+    ],
+    "admin": "usually",
+    "adminFacts": [
+      "F8",
+      "F23",
+      "F28"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F14",
+      "F54",
+      "F71"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": 10,
+      "note": "The initial listing review is completed within 10 business days. The full review and feedback process should take no more than 60 days from when feedback is shared.",
+      "facts": [
+        "F44",
+        "F45"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Have at least three active, unique production installs from accounts unaffiliated with your organization before building the listing.",
+        "facts": [
+          "F32",
+          "F34",
+          "F35"
+        ]
+      },
+      {
+        "text": "Review and agree to the Technology Partner Program Agreement.",
+        "facts": [
+          "F36"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "A Marketplace OAuth app can be installed in up to 25 accounts before listing, excluding developer test accounts.",
+      "facts": [
+        "F4"
+      ]
+    },
+    {
+      "text": "Users installing an unverified app see a warning banner and must acknowledge the risk to connect.",
+      "facts": [
+        "F13"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Install and authenticate the CLI",
+          "detail": "Install and authenticate the HubSpot CLI. Use version 7.6.0 for the latest developer platform.",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F16"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create a Marketplace app project",
+          "detail": "Use the HubSpot CLI to create a new app project. When prompted, choose Marketplace distribution.",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F15",
+            "F17"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Set OAuth redirect URLs",
+          "detail": "Add one or more valid redirect URLs to the app configuration. Production URLs must use HTTPS, and IP addresses are not supported.",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F19",
+            "F29"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Choose required scopes",
+          "detail": "Request only the scopes the app needs. Include required scopes from Auth settings in the authorization URL.",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F30",
+            "F37"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Retrieve app credentials",
+          "detail": "Upload the OAuth-configured project, then open the app’s Auth tab to retrieve its client ID and client secret.",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F21",
+            "F22"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Implement OAuth token handling",
+          "detail": "Exchange the authorization code for access and refresh tokens. Use the refresh token to obtain a new access token after expiration.",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F31"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Test installation and permissions",
+          "detail": "Test installation in a developer test account. Users installing in a standard account review the app permissions and need the required permissions.",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F24",
+            "F25",
+            "F28"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Build the Marketplace listing",
+          "detail": "After meeting the minimum requirements, build the listing from your app developer account. Include public setup documentation, an Install button URL, accurate shared-data and pricing information, and a support contact.",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+          "minutes": {
+            "min": 60,
+            "max": 240
+          },
+          "facts": [
+            "F32",
+            "F39",
+            "F40",
+            "F41",
+            "F42",
+            "F43"
+          ]
+        },
+        {
+          "id": "s9",
+          "title": "Submit the listing for review",
+          "detail": "Submit the Marketplace listing for review. Only one app can be under approval review at a time.",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F38",
+            "F77"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s10",
+          "title": "Wait for listing review",
+          "detail": "The initial review is completed within 10 business days. The full review and feedback process should take no more than 60 days from when feedback is shared.",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+          "minutes": {
+            "min": 0,
+            "max": 5
+          },
+          "facts": [
+            "F44",
+            "F45"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s11",
+          "title": "Make the app available",
+          "detail": "After approval, the app can be listed on the Marketplace. Listed Marketplace OAuth apps can be installed in unlimited accounts.",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F5",
+            "F6"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Provide public setup documentation specific to the HubSpot integration, an Install button URL, accurate shared-data information that reflects the requested scopes, clear pricing information, and a support contact.",
+      "facts": [
+        "F39",
+        "F40",
+        "F41",
+        "F42",
+        "F43"
+      ]
+    },
+    {
+      "text": "The review is manual. HubSpot may contact you if listing information is incorrect, misleading, or incomplete.",
+      "facts": [
+        "F38",
+        "F76"
+      ]
+    },
+    {
+      "text": "If an AI in your app decides which CRM actions to take, it must enforce that user's own HubSpot permissions.",
+      "facts": [
+        "F78"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Missing customer installs",
+      "symptom": "You do not meet the minimum requirements to build a Marketplace listing.",
+      "fix": "Get at least three active, unique production installs from accounts unaffiliated with your organization.",
+      "contact": null,
+      "facts": [
+        "F32",
+        "F34",
+        "F35"
+      ]
+    },
+    {
+      "title": "Review already in progress",
+      "symptom": "An additional app submission made while another is processing will be rejected automatically.",
+      "fix": "Wait until the current app submission is no longer processing before submitting another.",
+      "contact": "https://community.hubspot.com/t/app-not-publised-in-marketplace-ever-after-resubmission/134797",
+      "facts": [
+        "F77"
+      ]
+    },
+    {
+      "title": "The 26th install is refused",
+      "symptom": "New customers cannot install once 25 accounts have the app.",
+      "fix": "List the app in the Marketplace; the cap is removed after approval.",
+      "contact": null,
+      "facts": [
+        "F4",
+        "F5"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Private distribution",
+      "when": "Use this when you want to restrict installation to specific accounts instead of listing the app publicly.",
+      "difference": "Private OAuth apps can be installed in up to 10 allowlisted accounts, excluding developer test accounts. They require a fully set up OAuth server before installation.",
+      "facts": [
+        "F2",
+        "F3",
+        "F10"
+      ]
+    },
+    {
+      "label": "Single-account installation",
+      "when": "Use this when the app is limited to one account.",
+      "difference": "The CLI offers a static token for installation in one account; OAuth is required for distribution to multiple accounts.",
+      "facts": [
+        "F18",
+        "F20"
+      ]
+    },
+    {
+      "label": "App certification",
+      "when": "Consider this after the app is listed and you want to apply for certification.",
+      "difference": "Certification requires at least six months listed, at least 60 active unique installs, and a demo video. It includes a security questionnaire and additional review.",
+      "facts": [
+        "F49",
+        "F50",
+        "F51",
+        "F52"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Technology Partner Manager",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/certification-requirements"
+    },
+    {
+      "label": "Technology partner team",
+      "url": "https://hubspot.com/partners/app"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+      "title": "developers.hubspot.com",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+      "title": "Create a new app using the CLI",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth",
+      "title": "Working with OAuth",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+      "title": "developers.hubspot.com",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/certification-requirements",
+      "title": "HubSpot Marketplace | HubSpot Marketplace certification requirements",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://hubspot.com/partners/app",
+      "title": "Technology Partner Program | HubSpot",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://community.hubspot.com/t/app-not-publised-in-marketplace-ever-after-resubmission/134797",
+      "title": "App not Publised in Marketplace ever after resubmission - Develop, Build & Integrate / APIs & Integrations - HubSpot Community",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/marketplace-restrictions",
+      "title": "developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/marketplace-restrictions",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "An app’s authentication and distribution settings determine whether it can be installed in one account, allowlisted accounts, or prepared for Marketplace listing.",
+      "quote": "Based on the [authentication](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/app-configuration.md#authentication) and [distribution](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/app-configuration.md#distribution) you configure in your app's `app-hsmeta.json` file of your project, you can install your app in a single account, multiple allowlisted accounts, or prepare to [list the app](https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/listing-your-app.md) on the HubSpot Marketplace.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "pre_approval_limits",
+      "text": "Privately distributed OAuth apps can be installed in up to 10 allowlisted accounts, excluding developer test accounts.",
+      "quote": "Privately distributed OAuth apps: can be installed in up to 10 allowlisted accounts (not including developer test accounts).",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "pre_approval_limits",
+      "text": "Marketplace OAuth apps can be installed in up to 25 accounts before listing, excluding developer test accounts.",
+      "quote": "Marketplace OAuth app prior to listing: can be installed in up to 25 accounts (not including developer test accounts).",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "pre_approval_limits",
+      "text": "Marketplace OAuth apps can be installed in unlimited accounts after they are listed.",
+      "quote": "Marketplace OAuth app after being listed: can be installed in unlimited accounts.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "Marketplace OAuth apps are reviewed by the HubSpot Ecosystem Quality team before they are listed.",
+      "quote": "Until your app is reviewed by the HubSpot Ecosystem Quality team and listed on the Marketplace, you'll be limited to 25 installs.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "admin_approval",
+      "text": "In a standard HubSpot account, a super admin or a user with Marketplace access and required scope-group permissions can install an app.",
+      "quote": "Users with the *HubSpot Marketplace access* [permission](https://knowledge.hubspot.com/user-management/hubspot-user-permissions-guide#settings-access) along with any scope groups requested by the app (e.g., if your app requires the `crm.import` scope, the user must have the *Import* permission in the account to install the app)",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "A privately distributed OAuth app requires a fully set up OAuth server before installation.",
+      "quote": "To install an OAuth app in a set of allowlisted accounts, make sure your OAuth server is fully set up, then proceed to the following steps:",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "An unverified app displays a warning banner during installation, and users must acknowledge the risk to connect it.",
+      "quote": "Then type **I accept the risk**, and click **Connect** to authorize the app.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "A Marketplace-listed app that passes HubSpot’s app review displays no warning banner; domain verification is not required for listed apps.",
+      "quote": "You are not required to verify the domain if your app has been listed on the HubSpot Marketplace, since the app has been fully vetted by the HubSpot Ecosystem Quality team.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Create a new app project using the HubSpot CLI.",
+      "quote": "Apps on the new developer platform (versions `2025.2` and `2026.03`) are initialized using the HubSpot CLI, via a series of streamlined commands.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "Creating an app on the latest developer platform requires installing and authenticating the HubSpot CLI, using version 7.6.0.",
+      "quote": "To create an app on the latest version of the developer platform, you'll need to [install the HubSpot CLI](https://developers.hubspot.com/docs/developer-tooling/local-development/hubspot-cli/install-the-cli.md) and authenticate it with your account using the `hs account auth` command.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "The CLI prompts you to choose whether to distribute the app on the HubSpot Marketplace or restrict installation to specific accounts.",
+      "quote": "**\\[--distribution]:** select whether you plan to distribute your app on the [HubSpot Marketplace](https://ecosystem.hubspot.com/marketplace/apps) or if want to restrict installation to specific HubSpot accounts.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The CLI offers OAuth to authenticate multiple accounts, or a static token to limit installation to one account.",
+      "quote": "**\\[--auth]:** select whether you want to use OAuth for the ability to authenticate multiple accounts, or opt for a static token to limit installation to a specific account.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "For OAuth distribution, add one or more valid redirect URLs to the app configuration.",
+      "quote": "Add one or more valid redirect URLs to the `app-hsmeta.json` file based on your local (or another non-production) OAuth server configuration.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "OAuth is required when distributing the app to multiple accounts, including through allowlisted accounts or the HubSpot app marketplace.",
+      "quote": "If you plan on distributing your app to multiple accounts (either with a specific set of allowlisted accounts or via the HubSpot app marketplace), you'll need to set up OAuth for your app by following the steps below.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "After uploading an OAuth-configured project, retrieve the app's authentication details.",
+      "quote": "If your app is configured to use OAuth authentication, proceed to the next step to retrieve the app's authentication details.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The app's client ID and client secret are available from its Auth tab in HubSpot.",
+      "quote": "Under *Client credentials*, copy the *Client ID* and *Client secret* from your new app and paste them into the corresponding locations in your OAuth server's configuration, then restart your OAuth server.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "Installing the app in a standard HubSpot account requires the stated user permissions.",
+      "quote": "If you have the [required user permissions](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot.md#permission-requirements), you can also install your app directly in your [standard account](https://developers.hubspot.com/docs/getting-started/account-types.md#standard-hubspot-accounts):",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "When installing in a standard account, the user is prompted to review app permissions.",
+      "quote": "After initiating the install, you'll be prompted to review the app permissions.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Installing the app in a developer test account involves authorizing installation of an unverified app.",
+      "quote": "Review the app permissions, select the **checkbox** to authorize installing an unverified app, then click **Connect app**.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S3",
+      "topic": "admin_approval",
+      "text": "A user installing the app must be a Super Admin or have HubSpot Marketplace Access permissions.",
+      "quote": "Users installing apps in their HubSpot account must either be a Super Admin or have HubSpot Marketplace Access permissions.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S3",
+      "topic": "redirect_uri",
+      "text": "Set the redirect URI in the app's Auth settings; production URLs must use HTTPS, and IP addresses are not supported.",
+      "quote": "For security reasons, this URL must use https in production. (When testing using localhost, http can be used.) You also must use a domain, as IP addresses are not supported.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S3",
+      "topic": "scopes",
+      "text": "The app must request scopes, and required scopes selected in Auth settings must be included in the authorization URL.",
+      "quote": "Any scopes that you've checked off in your app's Auth settings will be treated as required, and you'll need to include them in this parameter or the authorization page will display an error.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S3",
+      "topic": "tokens",
+      "text": "After authorization, exchange the code for an access token and refresh token, then use the refresh token to obtain a new access token after expiration.",
+      "quote": "Once the access_token expires, use the refresh_token to generate a new access_token.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S4",
+      "topic": "create_app",
+      "text": "After meeting the minimum requirements, you can build the app listing from within your app developer account.",
+      "quote": "Once your app meets these requirements, you can build your app listing from within your app developer account.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "The app must have at least three active, unique installs to meet the minimum requirements.",
+      "quote": "your app must have at least three active, unique installs.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "Active installs are unique production HubSpot accounts unaffiliated with the developer’s organization that showed successful app activity in the past 30 days.",
+      "quote": "Active installs are the number of unique HubSpot production accounts, unaffiliated with your organization, showing successful app activity within the past 30 days.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "The developer must review and agree to the Technology Partner Program Agreement.",
+      "quote": "you must review and agree to the terms in HubSpot's Technology Partner Program Agreement.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S4",
+      "topic": "scopes",
+      "text": "The app should request only the scopes it needs.",
+      "quote": "only request scopes your app needs.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "Marketplace listing submissions are manually reviewed by the HubSpot Ecosystem Quality team.",
+      "quote": "App listing submissions are manually reviewed by the HubSpot Ecosystem Quality team",
+      "verified": true
+    },
+    {
+      "id": "F39",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The listing must include a link to publicly available setup documentation specific to the HubSpot integration.",
+      "quote": "A link to publicly available setup documentation specific to your HubSpot integration.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The listing must include an Install button URL that lets customers connect the app with HubSpot.",
+      "quote": "Include a relevant Install button URL that brings customers to a page where they can easily connect your app with HubSpot.",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "Shared data in the listing must be accurate, current, and reflect the scopes the app requests.",
+      "quote": "Shared data, which lets users know how information will flow between your app and HubSpot, must be accurate, up-to-date, and reflect the scopes your app requests.",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The listing must contain clear and accurate pricing information.",
+      "quote": "Your HubSpot Marketplace listing must contain clear and accurate pricing information:",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S4",
+      "topic": "support_contact",
+      "text": "The listing must include at least one support contact method.",
+      "quote": "You must include at least one support contact method.",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "The initial review is completed within 10 business days after submission.",
+      "quote": "Once you submit your listing, the HubSpot Ecosystem Quality team will complete an initial review within 10 business days.",
+      "verified": true
+    },
+    {
+      "id": "F45",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "The entire app review and feedback process should take no more than 60 days from when feedback is shared.",
+      "quote": "The entire app review and feedback process should take no more than 60 days from the time feedback is shared.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S5",
+      "topic": "review_required",
+      "text": "The app must be listed in the Marketplace for at least six months to meet certification requirements.",
+      "quote": "Your app must be [listed](https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements.md) in the HubSpot [Marketplace](https://ecosystem.hubspot.com/marketplace/apps) for at least six months.",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S5",
+      "topic": "pre_approval_limits",
+      "text": "Certification requires at least 60 active, unique installs from accounts unaffiliated with the developer's organization; test accounts do not count.",
+      "quote": "Your app must have at least 60 [active](#activity), unique installs to qualify for and retain certification. The accounts with installs must be unaffiliated with your organization. Test accounts will also be excluded.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S5",
+      "topic": "review_steps",
+      "text": "The certification submission must include a demo video or HubSpot will not review the app.",
+      "quote": "HubSpot will not review your app unless you submit a demo video as instructed when [applying for app certification](https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/applying-for-app-certification.md).",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S5",
+      "topic": "review_steps",
+      "text": "The review includes a security questionnaire about encryption, access controls, and OAuth token lifecycle management.",
+      "quote": "You must also complete a security questionnaire addressing questions of encryption, access controls, and token lifecycle management relating to OAuth token access.",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S5",
+      "topic": "cost",
+      "text": "HubSpot charges no fee to list or certify apps, or for Marketplace-generated installs, and there is no revenue sharing.",
+      "quote": "No, we do not charge you a fee to list or certify your apps in the HubSpot Marketplace, nor a fee for installs generated through the HubSpot Marketplace. There is no revenue sharing.",
+      "verified": true
+    },
+    {
+      "id": "F71",
+      "sourceId": "S7",
+      "topic": "other",
+      "text": "HubSpot says marketplace listings should explain the app's value and include setup guides and demo videos.",
+      "quote": "Create compelling content with detailed descriptions, step-by-step setup guides, and demo videos showcasing real-world use cases.",
+      "verified": true
+    },
+    {
+      "id": "F76",
+      "sourceId": "S9",
+      "topic": "rejection_reasons",
+      "text": "HubSpot may contact the submitter if listing information is incorrect, misleading, or incomplete.",
+      "quote": "If any of the information provided is incorrect, misleading, or incomplete, we’ll contact you with that feedback.",
+      "verified": true
+    },
+    {
+      "id": "F77",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "Only one app can be submitted for approval at a time; additional submissions made while the first is processing will be rejected automatically.",
+      "quote": "Any additional apps submitted while the initial app is being processed will automatically be rejected.",
+      "verified": true
+    },
+    {
+      "id": "F78",
+      "sourceId": "S10",
+      "topic": "review_required",
+      "text": "Apps where an AI picks CRM actions from natural language must enforce the user's own HubSpot permissions.",
+      "quote": "apps where an AI interprets natural language and decides which CRM actions to take must enforce user-level permissions",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "hubspot",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "account-info.security.read",
+      "accounting",
+      "cms.domains.read",
+      "cms.domains.write",
+      "crm.export",
+      "crm.import",
+      "crm.lists.read",
+      "crm.lists.write",
+      "crm.objects.companies.read",
+      "crm.objects.companies.write",
+      "crm.objects.contacts.read",
+      "crm.objects.contacts.write",
+      "crm.objects.deals.read",
+      "crm.objects.deals.write",
+      "crm.objects.marketing_events.read",
+      "crm.objects.marketing_events.write",
+      "crm.objects.owners.read",
+      "crm.objects.quotes.read",
+      "crm.objects.quotes.write",
+      "crm.schemas.companies.read",
+      "crm.schemas.companies.write",
+      "crm.schemas.contacts.read",
+      "crm.schemas.contacts.write",
+      "oauth",
+      "settings.users.read",
+      "settings.users.write",
+      "tickets",
+      "timeline",
+      "e-commerce",
+      "crm.objects.custom.read",
+      "crm.schemas.custom.read",
+      "content",
+      "sales-email-read"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/hubspot",
+    "checkedOn": "2026-12-04"
+  }
+}

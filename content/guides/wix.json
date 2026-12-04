@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "slug": "wix",
+  "name": "Wix",
+  "provider": "Wix",
+  "website": "https://wix.com",
+  "category": "Commerce",
+  "composioToolkit": "wix",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Wix OAuth apps let external apps access a Wix site's data and services using Wix APIs. For the assumed unlisted path, create an OAuth app and use its allowed redirect URI; no review wait is stated.",
+  "assumes": "This guide assumes an external agent or SaaS product will connect to users' Wix accounts and distribute as an unlisted app.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F37",
+      "F41",
+      "F42"
+    ],
+    "admin": "never",
+    "adminFacts": [],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review wait is stated for the assumed unlisted path.",
+      "facts": [
+        "F41",
+        "F42"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Create an OAuth app",
+          "detail": "Create the app through the OAuth Apps API or in a project's or site's dashboard. Use a separate OAuth app for each external client.",
+          "link": "https://dev.wix.com/docs/rest/api-reference/auth-management/oauth-apps/create-oauth-app",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F1",
+            "F3"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Save the app secret",
+          "detail": "Store the OAuth app secret securely when it is generated. Wix only lets you generate it once and does not let you retrieve it later.",
+          "link": "https://dev.wix.com/docs/rest/api-reference/auth-management/oauth-apps/create-oauth-app",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F10"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Add the callback URI",
+          "detail": "Add the exact callback URI to the OAuth app's allowed redirect URIs. Wix supports up to 10 allowed URIs.",
+          "link": "https://dev.wix.com/docs/rest/api-reference/auth-management/oauth-apps/create-oauth-app",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F7",
+            "F8"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "App Market listing",
+      "when": "You want the app listed in the Wix App Market.",
+      "difference": "Submit the app for review when adding it to the App Market for the first time and for each new version. Wix says first-version review results are provided within 15 business days.",
+      "facts": [
+        "F15",
+        "F24"
+      ]
+    },
+    {
+      "label": "Private app",
+      "when": "The app is for the developer's own sites, enterprise sites, or collaborative projects.",
+      "difference": "Private apps are limited to those sites; the installer must be an owner or contributor.",
+      "facts": [
+        "F43",
+        "F44"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://dev.wix.com/docs/rest/api-reference/auth-management/oauth-apps/create-oauth-app",
+      "title": "Create O Auth App | REST",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://dev.wix.com/docs/build-apps/launch-your-app/submit-for-review/submit-your-app-for-review",
+      "title": "Submit Your App For Review",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://dev.wix.com/docs/build-apps/launch-your-app/app-distribution/set-up-the-external-install-flow",
+      "title": "About App Distribution",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://dev.wix.com/docs/build-apps/develop-your-app/frameworks/wix-blocks/get-started/about-private-and-public-apps-in-blocks",
+      "title": "Exposing Apps Publicly and Privately",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "OAuth apps can be created using the OAuth Apps API or in a project's or site's dashboard.",
+      "quote": "To use Wix Headless functionality you need to create an OAuth app, either using the OAuth Apps API or in the project or site's dashboard.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Each external client should use its own OAuth app.",
+      "quote": "Each external client should authenticate using its own OAuth app.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "Wix only redirects users to a URI if the exact URI is listed in the OAuth app's allowed redirect URIs.",
+      "quote": "Wix only redirects the user if the exact URI is contained in this array.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "The OAuth app's allowed redirect URI list supports up to 10 URIs.",
+      "quote": "List of URIs to which redirection from Wix is allowed after authentication.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The OAuth app secret can only be generated once and cannot later be retrieved.",
+      "quote": "You can only generate a secret once for each OAuth app, and the secret can't be retrieved later.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Submit the app for review when adding it to the App Market for the first time and whenever you publish a new version.",
+      "quote": "There are two scenarios when you need to submit your app for review – once when you're adding it to the App Market for the first time, and then again each time you publish a new version of the app.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "Wix says it will provide review results within 15 business days for the first version.",
+      "quote": "We'll review your app and be in touch within 15 business days with the results.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "Apps not listed in the Wix App Market can be distributed from the app dashboard's Distribute App button.",
+      "quote": "You can distribute your app that won't be listed in the Wix App Market from the Distribute App button on your app dashboard's homepage.",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S5",
+      "topic": "other",
+      "text": "Unlisted apps are available for general use but are not listed in the Wix App Market.",
+      "quote": "Unlisted apps are applications that you make available for general use but are not listed in the Wix App Market.",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S5",
+      "topic": "other",
+      "text": "Unlisted apps can be installed using a shareable URL.",
+      "quote": "A [shareable URL](https://dev.wix.com/docs/build-apps/develop-your-app/app-dashboard-setup/share-your-app-with-an-install-link.md), which you can create in [Custom Apps page]",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S5",
+      "topic": "other",
+      "text": "Private apps are used on the developer’s own sites, enterprise sites, or collaborative projects.",
+      "quote": "Private apps are applications that are used on your own sites, on your enterprise sites, or for other collaborative projects.",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S5",
+      "topic": "other",
+      "text": "Installing a private app is limited to sites where the installer is an owner or contributor.",
+      "quote": "You can install these apps on as many Wix sites as you want, as long as you are an owner or contributor to the site.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "wix",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "slug": "basecamp",
+  "name": "Basecamp",
+  "provider": "Basecamp",
+  "website": "https://basecamp.com",
+  "category": "Project management",
+  "composioToolkit": "basecamp",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "medium",
+  "summary": "Basecamp OAuth lets users authorize your app without sharing their credentials. Register at Launchpad to get a client ID and secret; the facts do not give a review process or review wait for this path.",
+  "assumes": "This guide assumes an app that reads and writes data in Basecamp accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F1",
+      "F3"
+    ],
+    "admin": "never",
+    "adminFacts": [],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review wait is stated for the assumed path.",
+      "facts": [
+        "F1"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Register the app",
+          "detail": "Register your app at Launchpad to receive a client ID and client secret.",
+          "link": "https://raw.githubusercontent.com/basecamp/bc3-api/master/sections/authentication.md",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Enter a redirect URI",
+          "detail": "Provide a redirect URI during app registration. If your final URI is not ready, the guide says you can use a dummy URL.",
+          "link": "https://raw.githubusercontent.com/basecamp/bc3-api/master/sections/authentication.md",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F2"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Handle account selection",
+          "detail": "The authorization response includes accounts the user can access. Select the account whose product is bc3.",
+          "link": "https://raw.githubusercontent.com/basecamp/bc3-api/master/sections/authentication.md",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F6"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Handle token refresh",
+          "detail": "Access tokens last two weeks. Use the refresh token to request a new access token without asking the user to authorize again.",
+          "link": "https://raw.githubusercontent.com/basecamp/bc3-api/master/sections/authentication.md",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F4",
+            "F5"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Set the User-Agent header",
+          "detail": "Include a User-Agent header on API requests. It must contain the application name and a link to the application or an email address.",
+          "link": "https://raw.githubusercontent.com/basecamp/bc3-api/master/README.md",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F11"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Public integration list",
+      "when": "If you want your application included in Basecamp’s public integration list.",
+      "difference": "Open a pull request on the listed GitHub repository. The facts give no listing review time.",
+      "facts": [
+        "F10"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "API questions",
+      "url": "https://raw.githubusercontent.com/basecamp/bc3-api/master/README.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://raw.githubusercontent.com/basecamp/bc3-api/master/sections/authentication.md",
+      "title": "raw.githubusercontent.com",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://raw.githubusercontent.com/basecamp/bc3-api/master/README.md",
+      "title": "raw.githubusercontent.com",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Register the app at Launchpad to receive a client ID and client secret.",
+      "quote": "Register your app at [launchpad.37signals.com/integrations](https://launchpad.37signals.com/integrations). You'll be assigned a `client_id` and `client_secret`.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "App registration requires a redirect URI, and a dummy URL can be used if one is not ready.",
+      "quote": "You'll need to provide a `redirect_uri`: a URL where we can send a verification code. Just enter a dummy URL like `http://myapp.com/oauth` if you're not ready for this yet.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "OAuth lets users authorize an application to use Basecamp on their behalf without sharing their credentials.",
+      "quote": "We use [OAuth 2](https://oauth.net/2/) so your users can authorize your application to use Basecamp on their behalf without sharing their credentials.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "Access tokens have a two-week lifetime.",
+      "quote": "An `expires_at` timestamp for when this token will expire (access tokens have a 2-week lifetime)",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "A refresh token can be used to request a new access token without requiring the user to authorize again.",
+      "quote": "Use the refresh token to request a new access token without requiring the user to re-authorize:",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The authorization response includes accounts the user can access, and the app should select the account whose product is bc3.",
+      "quote": "A list of `accounts` the user can access, with `href` fields for making API requests",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "Adding an application to Basecamp’s public integration list requires opening a pull request on the listed GitHub repository.",
+      "quote": "To add your application to our public list of Basecamp integrations, go to [https://github.com/basecamp/bc3-integrations](https://github.com/basecamp/bc3-integrations) and open a pull request.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "API requests must include a User-Agent header containing the application name and a link to the application or an email address.",
+      "quote": "You must include a `User-Agent` header with **both**: * The name of your application * A link to your application or your email address",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "basecamp",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

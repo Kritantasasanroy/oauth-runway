@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "slug": "dialpad",
+  "name": "Dialpad",
+  "provider": "Dialpad",
+  "website": "https://dialpad.com",
+  "category": "Chat & meetings",
+  "composioToolkit": "dialpad",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Dialpad offers OAuth for integrations used across multiple companies. Register an OAuth app and get approval for the scopes it needs; the available facts do not give a review timeline.",
+  "assumes": "This guide assumes an agent or SaaS product will use OAuth to access data in users’ accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F8"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F1"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review timeline is stated.",
+      "facts": [
+        "F8",
+        "F18"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Choose requested scopes",
+          "detail": "Apps have basic access by default and may request specific scopes for additional access. Dialpad must approve scopes before the app can request them.",
+          "link": "https://developers.dialpad.com/docs/oauth",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F7",
+            "F8"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Submit OAuth registration",
+          "detail": "Register an OAuth application by submitting Dialpad’s registration form. Include the redirect URI or URIs for your OAuth callback.",
+          "link": "https://developers.dialpad.com/docs/oauth",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F2",
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Store OAuth credentials",
+          "detail": "After registration, use the client ID and client secret Dialpad provides for the OAuth flow.",
+          "link": "https://developers.dialpad.com/docs/oauth",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Check callback URI",
+          "detail": "A redirect URI may include query parameters, which Dialpad passes through intact and appends to. Do not include a fragment identifier.",
+          "link": "https://developers.dialpad.com/docs/oauth",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F5",
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Test user authorization",
+          "detail": "The OAuth flow presents the user with a consent screen and redirects the user after consent. The authorization code returned to the callback is temporary and valid for one minute.",
+          "link": "https://developers.dialpad.com/docs/oauth",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F10",
+            "F11"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Internal use",
+      "when": "The API is used only for the developer’s own company.",
+      "difference": "Admins using the API only for their own company generally do not need OAuth.",
+      "facts": [
+        "F1"
+      ]
+    },
+    {
+      "label": "Marketplace publishing",
+      "when": "You want to publish a built integration to the Dialpad App Marketplace.",
+      "difference": "Publishing establishes Platform Partner status. The available facts do not state whether publishing requires review or how long it takes.",
+      "facts": [
+        "F15",
+        "F18",
+        "F24"
+      ]
+    },
+    {
+      "label": "Partner application",
+      "when": "You want to apply to become an integration partner.",
+      "difference": "Complete the partner application; it can be submitted before or after the app is built. The application asks for contact and company details, product information, development status, intended use case, and potential customers.",
+      "facts": [
+        "F12",
+        "F13",
+        "F14"
+      ]
+    },
+    {
+      "label": "Sandbox",
+      "when": "You want to use a Sandbox Account.",
+      "difference": "Only Sandbox (Development) OAuth Apps work with a Sandbox Account. Sandbox requests must be approved and provisioned, which may take up to a week, though it is often faster.",
+      "facts": [
+        "F27",
+        "F28"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "OAuth documentation",
+      "url": "https://developers.dialpad.com/docs/oauth"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.dialpad.com/docs/oauth",
+      "title": "Token Generation via OAuth",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.dialpad.com/docs/publish-your-app",
+      "title": "Dialpad Partner Marketplace",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://dialpad.com/press/dialpad-expands-partner-marketplace-ecosystem",
+      "title": "Dialpad Expands Partner Marketplace Ecosystem Connecting Customers, Integrations and Partners",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://dialpad.com/partners/integration-partners",
+      "title": "Integrations Partnership Program",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://developers.dialpad.com/docs/sandbox-accounts",
+      "title": "Sandbox Accounts",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "OAuth is intended for integrations used across multiple Dialpad companies; admins using the API only for their own company generally do not need OAuth.",
+      "quote": "OAuth should be used by application developers who wish to build an integration to be used across multiple companies in Dialpad.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "A developer must register an OAuth application with Dialpad by submitting the registration form.",
+      "quote": "In order to use OAuth you must first register an OAuth application with Dialpad. To register your application, please submit this form .",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "The registration asks for redirect URI(s) for the OAuth callback.",
+      "quote": "You will be asked to provide redirect URI(s) for the callback part of the OAuth flow and any special scopes you would like to use.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "After registration, Dialpad provides a client ID and client secret needed for the OAuth flow.",
+      "quote": "After registering, you will be provided with a client ID and client secret. These will be required to perform the OAuth flow.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "Redirect URIs may include query parameters, which Dialpad passes through intact and appends to.",
+      "quote": "may contain query parameters (we will pass these through intact and append our own).",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "A redirect URI must not contain a fragment identifier.",
+      "quote": "must not have a fragment identifier (`#` symbol in the URI).",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "Apps have basic access by default and may request specific scopes for additional access.",
+      "quote": "By default, applications have a basic level of access to the user's Dialpad account. If additional access is required, the application can request specific scopes:",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "review_required",
+      "text": "Scopes must be approved by Dialpad before they can be requested; the page does not state whether the entire app requires review.",
+      "quote": "Scopes must be approved by Dialpad. Please reach out to `api@dialpad.com` if you don't already have them approved.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The OAuth authorization flow presents the user with a consent screen, and Dialpad redirects the user after consent.",
+      "quote": "After logging in, the user will be presented with a consent screen",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "The authorization code returned to the redirect URI is temporary and valid for one minute.",
+      "quote": "`code`: Temporary authorization code used to get an API key. Valid for 1 minute.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "review_steps",
+      "text": "To apply to become an integration partner, complete the partner application.",
+      "quote": "Complete the partner application to tell our team about your company and integration.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "The partner application can be submitted before the app is built or after it already exists.",
+      "quote": "You can apply whether you already have an app or are planning to build one.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "review_steps",
+      "text": "The application asks for contact and company details, product information, development status, intended use case, and potential customers.",
+      "quote": "Your contact information, company name, and website. The product you’re integrating with Dialpad. Your app’s development status and intended use case. Potential customers and how they would use the integration.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Publishing a built integration to the Marketplace establishes Platform Partner status.",
+      "quote": "Once your integration is built, publishing it to the Marketplace establishes Platform Partner status.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "The page describes a submission and publishing path but does not specify whether review or approval is required.",
+      "quote": "A guided developer path helps technology providers build, submit, and publish integrations.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S5",
+      "topic": "review_steps",
+      "text": "After building an integration, the stated next step is to publish the app to the Dialpad App Marketplace and achieve Platform Partner status.",
+      "quote": "Step 1: Once your integration is built, publish your app to the Dialpad App Marketplace and achieve Platform Partner status.",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "Only Sandbox (Development) OAuth Apps can be used with a Sandbox Account.",
+      "quote": "Only Sandbox (Development) OAuth Apps can be used with a Sandbox Account.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S9",
+      "topic": "review_timeline",
+      "text": "Sandbox requests must be approved and provisioned; this may take up to a week, though it is often faster.",
+      "quote": "Keep in mind that requests must be approved and then provisioned. This process may take up to a week to complete but is often faster, but plan accordingly.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "dialpad",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "recordings_export",
+      "message_content_export",
+      "screen_pop",
+      "calls:list",
+      "fax_message",
+      "change_log",
+      "offline_access"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

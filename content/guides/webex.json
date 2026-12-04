@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "slug": "webex",
+  "name": "Webex",
+  "provider": "Cisco Webex",
+  "website": "https://webex.com",
+  "category": "Chat & meetings",
+  "composioToolkit": "webex",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Webex integrations are OAuth 2.0 clients that act on a user's behalf. Register the integration, request only needed scopes, and implement authorization and token handling; App Hub review applies to listing, not to creating an integration.",
+  "assumes": "This guide assumes an agent or SaaS product uses user-delegated OAuth to access accounts outside the developer's organization.",
+  "approval": {
+    "gate": "listing_only",
+    "gateFacts": [
+      "F2",
+      "F19",
+      "F40",
+      "F72"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F16"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review wait applies to the assumed OAuth setup path.",
+      "facts": [
+        "F2",
+        "F19"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Create an integration",
+          "detail": "Log in and open My Webex Apps. Choose “Create a New App,” then “Create an Integration.”",
+          "link": "https://developer.webex.com/create/docs/integrations",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F1",
+            "F11"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Enter app details",
+          "detail": "Provide a user-facing name, description, and icon or logo.",
+          "link": "https://developer.webex.com/create/docs/integrations",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F3",
+            "F12"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Add callback URIs",
+          "detail": "Register every redirect URI the application may use for its OAuth callback.",
+          "link": "https://developer.webex.com/create/docs/integrations",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Select required scopes",
+          "detail": "Register only the scopes the application needs. Users authorize the requested scopes during sign-in.",
+          "link": "https://developer.webex.com/create/docs/integrations",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F5",
+            "F16",
+            "F17"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Store client credentials",
+          "detail": "Save the client ID and client secret. Keep the secret secure and out of browser or mobile app code.",
+          "link": "https://developer.webex.com/create/docs/integrations",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F7",
+            "F8"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Implement OAuth handling",
+          "detail": "Request authorization, handle the callback, exchange the authorization code, refresh access, and call APIs with the token.",
+          "link": "https://developer.webex.com/create/docs/integrations",
+          "minutes": {
+            "min": 60,
+            "max": 240
+          },
+          "facts": [
+            "F6",
+            "F18"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Test user authorization",
+          "detail": "Check that users can sign in to Webex and accept the registered scopes. Verify that the authorization code can be exchanged for a token and used for API calls.",
+          "link": "https://developer-usgov.webex.com/docs/api/guides/integrations-and-authorization",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F16",
+            "F18"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "App Hub listing",
+      "when": "You want the app listed on the Webex App Hub.",
+      "difference": "Submit the app for review. Embedded App reviews usually take one to three weeks; this wait is for listing.",
+      "facts": [
+        "F19",
+        "F20",
+        "F40",
+        "F41"
+      ]
+    },
+    {
+      "label": "Internal use",
+      "when": "The app is used within the developer's Webex organization.",
+      "difference": "Apps that are not submitted can still be added by users in the developer's organization.",
+      "facts": [
+        "F71"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.webex.com/create/docs/integrations",
+      "title": "Getting Started",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developer-usgov.webex.com/docs/api/guides/integrations-and-authorization",
+      "title": "Webex Messaging",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developer.webex.com/create/docs/app-hub-submission-checklist-for-embedded-apps",
+      "title": "Getting Started",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.webex.com/docs/app-hub-submission-process/submit-to-webex-app-hub",
+      "title": "Overview - App Hub Submission",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developer.webex.com/create/docs/app-hub-submission-process",
+      "title": "Getting Started",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Create an integration from My Webex Apps by choosing Create a New App and then Create an Integration.",
+      "quote": "Sign in and open My Webex Apps . Select Create a New App , then select Create an Integration .",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "A Webex integration is an OAuth 2.0 client for applications acting on a user's behalf.",
+      "quote": "An integration is an OAuth 2.0 client registered with Webex. It receives a temporary access token after a Webex user signs in and approves the requested scopes.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The registration asks for a user-facing name, description, and icon.",
+      "quote": "Enter a user-facing name and description, and add an icon.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "Add every redirect URI the application may use for its OAuth callback.",
+      "quote": "Add each redirect URI that your application can use for the OAuth callback.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "Select only the integration scopes the application requires.",
+      "quote": "Select only the integration scopes required by your application.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "After registration, implement the authentication flow to request authorization, handle the callback, exchange the authorization code, refresh access, and call APIs.",
+      "quote": "After registration, implement the Authentication flow to request user authorization, handle the callback, exchange the authorization code, refresh access, and call Webex APIs.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The integration's client ID and client secret are available after saving it.",
+      "quote": "Save the integration and copy its client ID and client secret.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The client secret is displayed only when the integration is created and must be stored securely, not exposed in browser or mobile app code.",
+      "quote": "The client secret is shown only when the integration is created. Store it securely and never expose it in browser or mobile application code.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "To register an integration, log in, open My Webex Apps, and create an integration.",
+      "quote": "If you're logged in, select My Webex Apps from the menu under your avatar at the top of this page, click \"Create a New App\" then \"Create an Integration\" to start the wizard.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "The registration wizard requests basic information, including a name, description, and logo.",
+      "quote": "You'll need to provide some basic information like your integration's name, description, and logo.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Users sign in to Webex and accept the requested scopes during authorization.",
+      "quote": "The OAuth server redirects the user's browser to the Webex authentication page where the user signs into their Webex account and accepts the requested scopes.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Requested data access scopes must be registered with the Webex integration.",
+      "quote": "Specified data access scopes must be registered with your Webex integration.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "An integration can exchange an authorization code for an access token and use that token to make API calls.",
+      "quote": "Exchange the resulting authorization code for an access token",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Cisco tests all Embedded Apps before they are listed on the Webex App Hub.",
+      "quote": "Cisco performs testing on all Embedded Apps before listing on the Webex App Hub.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "The review usually takes one to three weeks, depending on how complete the submission is.",
+      "quote": "The Embedded App review process usually takes one to three weeks based on the completeness of your submission.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "The page describes a review process after submission and says Cisco tests the app before listing it.",
+      "quote": "Cisco performs a brief testing before listing the app in the Webex App Hub but does not officially warrant or support it.",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "The review process normally takes between one and three weeks, depending on submission quality.",
+      "quote": "The review process normally takes between 1-3 weeks based on the quality of your submission.",
+      "verified": true
+    },
+    {
+      "id": "F71",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "Apps that are not submitted can still be added by users in the developer’s Webex organization.",
+      "quote": "Even if you create an app and choose not to submit it, users in your Webex Org can still add your app without it being publicly available.",
+      "verified": true
+    },
+    {
+      "id": "F72",
+      "sourceId": "S10",
+      "topic": "review_required",
+      "text": "All submissions to be published on the App Hub go through a review process.",
+      "quote": "To be published on the App Hub, all submissions will go through a thorough review process.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "webex",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "spark:all"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

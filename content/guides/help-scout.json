@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "slug": "help-scout",
+  "name": "Help Scout",
+  "provider": "Help Scout",
+  "website": "https://helpscout.com",
+  "category": "Support",
+  "composioToolkit": "help_scout",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "medium",
+  "summary": "Help Scout supports OAuth2 apps. For integrations used by other Help Scout users, use the Authorization Code flow; the available facts do not give a review wait.",
+  "assumes": "This guide assumes an integration that reads and writes data in other users’ Help Scout accounts.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F1",
+      "F4"
+    ],
+    "admin": "sometimes",
+    "adminFacts": [
+      "F14"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review decision time is stated.",
+      "facts": []
+    },
+    "milestones": [
+      {
+        "text": "Have an active, invited Help Scout user associated with the OAuth credentials.",
+        "facts": [
+          "F2"
+        ]
+      },
+      {
+        "text": "Set a redirect URL for the Authorization Code flow.",
+        "facts": [
+          "F3"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Choose Authorization Code flow",
+          "detail": "Use this flow for an integration intended for other Help Scout users. It exchanges an authorization code for an access-token and refresh-token pair.",
+          "link": "https://developer.helpscout.com/mailbox-api/overview/authentication",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F4",
+            "F6"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Check the associated user",
+          "detail": "Make sure the OAuth credentials are associated with an active, invited user in the Help Scout account.",
+          "link": "https://developer.helpscout.com/mailbox-api/overview/authentication",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F2"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Create an OAuth2 app",
+          "detail": "In Help Scout, open Your Profile > My apps and click Create My App.",
+          "link": "https://developer.helpscout.com/mailbox-api/overview/authentication",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F1"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Set the redirect URL",
+          "detail": "Enter the redirection URL required for the Authorization Code flow.",
+          "link": "https://developer.helpscout.com/mailbox-api/overview/authentication",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F3"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [
+    {
+      "title": "Shared rate limit",
+      "symptom": "Users associated with the same Help Scout account share an API rate limit, which depends on the account plan. The API returns 429 when the throttle limit is reached.",
+      "fix": "Account for the shared, plan-dependent limit and handle 429 responses.",
+      "contact": null,
+      "facts": [
+        "F7",
+        "F8",
+        "F11"
+      ]
+    },
+    {
+      "title": "Writes use more quota",
+      "symptom": "Write requests count as two requests toward the rate limit.",
+      "fix": "Account for write requests using two requests of rate-limit capacity.",
+      "contact": null,
+      "facts": [
+        "F9"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Internal integration",
+      "when": "The integration is for internal use.",
+      "difference": "Use the Client Credentials flow instead of the Authorization Code flow.",
+      "facts": [
+        "F5"
+      ]
+    },
+    {
+      "label": "GitHub integration example",
+      "when": "Connecting the GitHub integration.",
+      "difference": "The installing Help Scout user needs Access API permission, and some organizations may require the GitHub account owner to approve the app.",
+      "facts": [
+        "F13",
+        "F14"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.helpscout.com/mailbox-api/overview/authentication",
+      "title": "Authentication | Help Scout Developers",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developer.helpscout.com/mailbox-api/overview/rate-limiting",
+      "title": "Rate limiting | Help Scout Developers",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://docs.helpscout.com/article/1743-connect-github-with-help-scout-to-link-conversations-to-issues",
+      "title": "Connect GitHub With Help Scout to Link Conversations to Issues",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Create an OAuth2 application from Your Profile > My apps by clicking Create My App.",
+      "quote": "Create one by navigating to Your Profile > My apps and click Create My App.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "OAuth credentials must be associated with an active, invited user in the Help Scout account.",
+      "quote": "All credentials must be associated with an active, invited user in the Help Scout account;",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "A redirection URL is required for the Authorization Code flow.",
+      "quote": "A redirection URL is necessary when using the Authorization Code flow.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The Authorization Code flow is typically used for integrations intended for other Help Scout users.",
+      "quote": "The Authorization Code flow is typically used for integrations to be used by other Help Scout users.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The Client Credentials flow is intended for internal integrations.",
+      "quote": "The Client Credentials flow is meant for internal integrations.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "The Authorization Code flow exchanges an authorization code for an access-token and refresh-token pair.",
+      "quote": "Your application can now use the code param and exchange it for access and refresh token pair:",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S3",
+      "topic": "rate_limits",
+      "text": "The API is rate limited, and users associated with the same account share a rate limit.",
+      "quote": "The API is rate limited and all users associated with the same account count against the same rate limit.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S3",
+      "topic": "rate_limits",
+      "text": "The rate limit depends on the account's plan.",
+      "quote": "Your current rate limit depends on your plan.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S3",
+      "topic": "rate_limits",
+      "text": "Write requests count as two requests toward the rate limit.",
+      "quote": "Write requests ( POST , PUT , DELETE , PATCH ) count as 2 requests toward the rate limit.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S3",
+      "topic": "rate_limits",
+      "text": "The API returns response code 429 when the throttle limit has been reached.",
+      "quote": "Response code 429 is returned when the throttle limit has been reached.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "The Help Scout user installing the GitHub integration must have Access API permission.",
+      "quote": "Your Help Scout user must have the Access API permission.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S6",
+      "topic": "admin_approval",
+      "text": "Some organizations may require the GitHub account owner to approve the app.",
+      "quote": "Your GitHub user must have access to the repository you want to link conversations to. Some organizations may require the account owner to approve the app.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "help_scout",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

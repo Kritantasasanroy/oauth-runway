@@ -6,22 +6,21 @@
   "website": "https://github.com",
   "category": "Developer tools",
   "composioToolkit": "github",
-  "status": "generated",
+  "status": "reviewed",
   "checkedOn": "2026-12-04",
   "oauth": "offered",
-  "confidence": "medium",
-  "summary": "You can register an OAuth app under your personal account or an organization where you have administrative access. No review wait is specified for the main path.",
-  "assumes": "This guide assumes your agent or SaaS product needs to read and write data in GitHub accounts outside your own organization.",
+  "confidence": "high",
+  "summary": "Register an OAuth app and users can authorize it right away; GitHub does not review it. The catch is organisations: new ones restrict OAuth apps by default, so an owner has to approve your app before it can see organisation data.",
+  "assumes": "A product whose users connect their own GitHub accounts and organisations.",
   "approval": {
     "gate": "none",
     "gateFacts": [
-      "F8",
-      "F10"
+      "F15"
     ],
-    "admin": "sometimes",
+    "admin": "usually",
     "adminFacts": [
-      "F4",
-      "F5"
+      "F50",
+      "F46"
     ],
     "flags": {
       "businessVerification": false,
@@ -33,41 +32,63 @@
     "wait": {
       "minBusinessDays": null,
       "maxBusinessDays": null,
-      "note": "No review wait is specified for the main path.",
-      "facts": []
+      "note": "No review is needed to connect users.",
+      "facts": [
+        "F15"
+      ]
     },
     "milestones": []
   },
   "beforeApproval": [],
   "phases": [
     {
-      "phase": "create",
+      "phase": "prepare",
       "steps": [
         {
           "id": "s1",
+          "title": "Choose an app owner",
+          "detail": "Register the app under your personal account or an organization where you have administrative access.",
+          "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F1"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
           "title": "Open OAuth app settings",
-          "detail": "Open Settings, then Developer settings, then OAuth apps. Click New OAuth App.",
-          "link": "https://developer.github.com/apps/building-oauth-apps/creating-an-oauth-app",
+          "detail": "In your profile settings, open Developer settings, select OAuth apps, and click New OAuth App.",
+          "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
           "minutes": {
             "min": 2,
             "max": 5
           },
           "facts": [
-            "F10"
+            "F2"
           ]
         },
         {
-          "id": "s2",
+          "id": "s3",
           "title": "Enter app details",
-          "detail": "Enter an application name and the full URL to your app's website. You can optionally add a description that users will see.",
-          "link": "https://developer.github.com/apps/building-oauth-apps/creating-an-oauth-app",
+          "detail": "Provide a name, homepage URL, and authorization callback URL. You can enter up to 10 callback URLs. Keep the information public and do not include sensitive details such as internal URLs.",
+          "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
           "minutes": {
-            "min": 3,
-            "max": 10
+            "min": 5,
+            "max": 15
           },
           "facts": [
-            "F11",
-            "F14"
+            "F4",
+            "F5",
+            "F10",
+            "F11"
           ]
         }
       ]
@@ -76,192 +97,462 @@
       "phase": "configure",
       "steps": [
         {
-          "id": "s3",
-          "title": "Set the callback URL",
-          "detail": "Enter an authorization callback URL. An OAuth app cannot have multiple callback URLs. Starting February 1, 2027, GitHub will reject authorization requests with a URL fragment in the redirect URI.",
-          "link": "https://developer.github.com/apps/building-oauth-apps/creating-an-oauth-app",
-          "minutes": {
-            "min": 5,
-            "max": 15
-          },
-          "facts": [
-            "F12",
-            "F13",
-            "F1",
-            "F2"
-          ]
-        },
-        {
           "id": "s4",
           "title": "Enable device flow if needed",
-          "detail": "Enable device flow only if your app will use it to identify and authorize users.",
-          "link": "https://developer.github.com/apps/building-oauth-apps/creating-an-oauth-app",
+          "detail": "Enable device flow in the app settings only if your app uses it to identify and authorize users.",
+          "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
           "minutes": {
             "min": 2,
             "max": 5
           },
           "facts": [
-            "F15"
+            "F7",
+            "F20"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Support token expiration",
+          "detail": "User access-token expiration is enabled by default. If your authentication code does not support short-lived tokens, you can uncheck the expiration setting until it does.",
+          "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F8",
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Check the callback URL",
+          "detail": "Confirm users return to the URL you registered after authorization. Do not include a URL fragment in the callback URL; GitHub says it will reject authorization requests using one starting February 1, 2027.",
+          "link": "https://blog.github.com/changelog/2026-11-30-deprecating-redirect-uri-fragments-for-oauth-and-github-apps",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F17",
+            "F41",
+            "F42",
+            "F44"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Check token behavior",
+          "detail": "Use the access token to make API requests on behalf of a user. Access tokens expire after eight hours, and refresh tokens expire after six months without use.",
+          "link": "https://developer.github.com/v3/oauth",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F18",
+            "F19"
           ]
         }
       ]
     }
   ],
   "reviewNeeds": [],
-  "blockers": [],
-  "paths": [
+  "blockers": [
     {
-      "label": "Organization resources",
-      "when": "A member or outside collaborator requests OAuth app access to an organization's resources.",
-      "difference": "If the organization has access restrictions enabled, the user must request approval from an organization owner before authorizing the app. The owner reviews the request and grants or denies access through the organization's OAuth app policy settings.",
+      "title": "Organization access request",
+      "symptom": "An organization may require an owner to review an OAuth app request for access to organization resources.",
+      "fix": "An organization owner can open the organization's OAuth app policy settings, click Review next to the application, review its information, and grant access.",
+      "contact": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization",
       "facts": [
-        "F4",
-        "F5",
-        "F7"
+        "F46",
+        "F48",
+        "F49"
       ]
     },
     {
-      "label": "Consider a GitHub App",
-      "when": "You are choosing an integration type.",
-      "difference": "The OAuth app registration page advises considering a GitHub App instead.",
+      "title": "Organisation data is missing",
+      "symptom": "Your app works for the user but sees nothing from their organisation.",
+      "fix": "Ask an organisation owner to approve the app.",
+      "contact": null,
       "facts": [
-        "F16"
+        "F50",
+        "F51"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Marketplace listing",
+      "when": "You want to publish the app on GitHub Marketplace.",
+      "difference": "Listing requires a verification request and additional listing requirements. The facts give no listing review time.",
+      "facts": [
+        "F22",
+        "F23",
+        "F32"
+      ]
+    },
+    {
+      "label": "Paid Marketplace app",
+      "when": "You want to offer a paid OAuth app through GitHub Marketplace.",
+      "difference": "The app must have at least 200 users and be owned by an organization that is a verified publisher. Paid apps must also handle Marketplace purchase events and support monthly and annual billing.",
+      "facts": [
+        "F31",
+        "F33",
+        "F34",
+        "F35"
+      ]
+    },
+    {
+      "label": "Device flow",
+      "when": "Your app uses device flow to identify and authorize users.",
+      "difference": "Enable device flow in app settings. It allows 50 verification-code submissions per application per hour.",
+      "facts": [
+        "F7",
+        "F20",
+        "F21"
+      ]
+    },
+    {
+      "label": "Organization resource access",
+      "when": "A customer's organization restricts OAuth app access to its resources.",
+      "difference": "An organization owner may need to review the app request and grant access before it can use organization resources.",
+      "facts": [
+        "F46",
+        "F47",
+        "F48",
+        "F49"
+      ]
+    },
+    {
+      "label": "GitHub App instead",
+      "when": "You want fine-grained permissions or to act without a signed-in user.",
+      "difference": "A different app type with its own setup; consider it before building.",
+      "facts": [
+        "F52"
       ]
     }
   ],
   "contacts": [
     {
       "label": "Create an OAuth app",
-      "url": "https://developer.github.com/apps/building-oauth-apps/creating-an-oauth-app"
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
     },
     {
-      "label": "Organization OAuth access approval",
+      "label": "Approve organization OAuth access",
       "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization"
     }
   ],
   "sources": [
     {
-      "id": "S2",
+      "id": "S1",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "title": "docs.github.com",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developer.github.com/v3/oauth",
+      "title": "Authorizing OAuth apps - GitHub Docs",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.github.com/marketplace/getting-started/security-review-process",
+      "title": "Security review process",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://developer.github.com/marketplace/getting-started/requirements-for-listing-an-app-on-github-marketplace",
+      "title": "Requirements for listing an app on GitHub Marketplace",
+      "official": true
+    },
+    {
+      "id": "S8",
       "url": "https://blog.github.com/changelog/2026-11-30-deprecating-redirect-uri-fragments-for-oauth-and-github-apps",
       "title": "Deprecating redirect URI fragments for OAuth and GitHub Apps",
       "official": true
     },
     {
-      "id": "S3",
+      "id": "S10",
       "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization",
-      "title": "Approving OAuth apps for your organization - GitHub Docs",
+      "title": "docs.github.com",
       "official": true
     },
     {
-      "id": "S4",
-      "url": "https://developer.github.com/apps/building-oauth-apps/creating-an-oauth-app",
-      "title": "Creating an OAuth app - GitHub Docs",
+      "id": "S11",
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "title": "docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "official": true
+    },
+    {
+      "id": "S12",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps",
+      "title": "docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps",
       "official": true
     }
   ],
   "facts": [
     {
       "id": "F1",
-      "sourceId": "S2",
-      "topic": "redirect_uri",
-      "text": "Starting February 1, 2027, GitHub will reject OAuth authorization requests that use a redirect URI containing a URL fragment.",
-      "quote": "Starting February 1, 2027, GitHub will reject OAuth authorization requests that use a redirect URI containing a URL fragment.",
-      "verified": true
-    },
-    {
-      "id": "F2",
-      "sourceId": "S2",
-      "topic": "redirect_uri",
-      "text": "After enforcement, developers will not be able to register or use a redirect URI that contains a URL fragment.",
-      "quote": "After the enforcement of the deprecation, developers will no longer be able to register or use a redirect URI that contains a URL fragment.",
-      "verified": true
-    },
-    {
-      "id": "F4",
-      "sourceId": "S3",
-      "topic": "admin_approval",
-      "text": "When an organization member or outside collaborator requests OAuth app access to organization resources, organization owners can approve or deny the request.",
-      "quote": "When an organization member or outside collaborator requests OAuth app access to organization resources, organization owners can approve or deny the request.",
-      "verified": true
-    },
-    {
-      "id": "F5",
-      "sourceId": "S3",
-      "topic": "admin_approval",
-      "text": "When OAuth app access restrictions are enabled, organization members and outside collaborators must request approval from an organization owner before authorizing an OAuth app that accesses the organization's resources.",
-      "quote": "When OAuth app access restrictions are enabled, organization members and outside collaborators must request approval from an organization owner before they can authorize an OAuth app that has access to the organization's resources.",
-      "verified": true
-    },
-    {
-      "id": "F7",
-      "sourceId": "S3",
-      "topic": "review_steps",
-      "text": "An organization owner reviews the requested application and grants access through the organization's OAuth app policy settings.",
-      "quote": "After you review the information about the requested application, click **Grant access**.",
-      "verified": true
-    },
-    {
-      "id": "F8",
-      "sourceId": "S4",
+      "sourceId": "S1",
       "topic": "create_app",
       "text": "You can register an OAuth app under your personal account or an organization where you have administrative access.",
       "quote": "You can create and register an OAuth app under your personal account or under any organization you have administrative access to.",
       "verified": true
     },
     {
-      "id": "F10",
-      "sourceId": "S4",
+      "id": "F2",
+      "sourceId": "S1",
       "topic": "create_app",
-      "text": "To start, open Settings, then Developer settings, then OAuth apps, and click New OAuth App.",
-      "quote": "In the left sidebar, click ** Developer settings**.",
+      "text": "The registration path is through your profile settings, Developer settings, OAuth apps, and New OAuth App.",
+      "quote": "In the left sidebar, click **OAuth apps**. 4. Click **New OAuth App**.",
       "verified": true
     },
     {
-      "id": "F11",
-      "sourceId": "S4",
-      "topic": "create_app",
-      "text": "The registration form asks for an application name and the full URL to the app's website.",
-      "quote": "In \"Homepage URL\", type the full URL to your app's website.",
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The app registration asks for a name, a homepage URL, and an authorization callback URL.",
+      "quote": "In \"Homepage URL\", type the full URL to your app's website. 7. Optionally, in \"Application description\", type a description of your app that users will see.",
       "verified": true
     },
     {
-      "id": "F12",
-      "sourceId": "S4",
+      "id": "F5",
+      "sourceId": "S1",
       "topic": "redirect_uri",
-      "text": "The registration form asks for an authorization callback URL.",
-      "quote": "In \"Authorization callback URL\", type the callback URL of your app.",
+      "text": "You can enter up to 10 callback URLs.",
+      "quote": "You can enter up to 10 callback URLs. To add additional callback URLs, click **Add callback URL**.",
       "verified": true
     },
     {
-      "id": "F13",
-      "sourceId": "S4",
-      "topic": "redirect_uri",
-      "text": "An OAuth app cannot have multiple callback URLs.",
-      "quote": "OAuth apps cannot have multiple callback URLs, unlike GitHub Apps.",
-      "verified": true
-    },
-    {
-      "id": "F14",
-      "sourceId": "S4",
-      "topic": "create_app",
-      "text": "You can optionally provide an application description that users will see.",
-      "quote": "Optionally, in \"Application description\", type a description of your app that users will see.",
-      "verified": true
-    },
-    {
-      "id": "F15",
-      "sourceId": "S4",
-      "topic": "create_app",
-      "text": "You can enable device flow if the app will use it to identify and authorize users.",
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The device flow can be enabled during registration if the app uses it to identify and authorize users.",
       "quote": "If your OAuth app will use the device flow to identify and authorize users, click **Enable Device Flow**.",
       "verified": true
     },
     {
-      "id": "F16",
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "Expiration of user access tokens is enabled by default.",
+      "quote": "**Expire user access tokens** is enabled by default.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "If the app's authentication code does not support short-lived tokens, the expiration setting can be unchecked until support is added.",
+      "quote": "If your app's authentication code hasn't been updated to support short-lived tokens, uncheck the box until support is added.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The page advises using only information considered public in the OAuth app.",
+      "quote": "While creating your OAuth app, remember to protect your privacy by only using information you consider public.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The page warns against including sensitive information such as internal URLs.",
+      "quote": "Avoid using sensitive data, such as internal URLs, when creating an OAuth app.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S3",
+      "topic": "other",
+      "text": "The page says OAuth apps can be authorized by other users.",
+      "quote": "You can enable other users to authorize your OAuth app.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S3",
+      "topic": "redirect_uri",
+      "text": "The redirect URI is the URL where users return after authorization.",
+      "quote": "The URL in your application where users will be sent after authorization.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "tokens",
+      "text": "The access token allows the app to make API requests on behalf of a user.",
+      "quote": "The access token allows you to make requests to the API on a behalf of a user.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "tokens",
+      "text": "An access token expires after eight hours, and a refresh token expires after six months without use.",
+      "quote": "The access token expires after eight hours, and the refresh token expires after six months without use.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "The device flow must be enabled in the app's settings before it can be used.",
+      "quote": "Before you can use the device flow to authorize and identify users, you must first enable it in your app's settings.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "rate_limits",
+      "text": "The device flow allows 50 verification-code submissions per application per hour.",
+      "quote": "When a user submits the verification code on the browser, there is a rate limit of 50 submissions in an hour per application.",
+      "verified": true
+    },
+    {
+      "id": "F22",
       "sourceId": "S4",
       "topic": "other",
-      "text": "The page advises considering a GitHub App instead of an OAuth app.",
-      "quote": "Consider building a GitHub App instead of an OAuth app.",
+      "text": "The page applies to publishing apps in GitHub Marketplace, not generally to creating an OAuth app.",
+      "quote": "This article applies to publishing apps in GitHub Marketplace only.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "Before listing an app on GitHub Marketplace, the developer should follow best practices for the app type.",
+      "quote": "Before listing an app on GitHub Marketplace, you should follow the best practices for the type of app that you are listing:",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S5",
+      "topic": "prerequisite",
+      "text": "A paid OAuth app must have at least 200 users.",
+      "quote": "OAuth apps should have a minimum of 200 users.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S5",
+      "topic": "review_required",
+      "text": "When ready to publish an app on GitHub Marketplace, the publisher must request verification for the listing.",
+      "quote": "When you are ready to publish the app on GitHub Marketplace you must request verification for the app listing.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S5",
+      "topic": "prerequisite",
+      "text": "A paid app must be owned by an organization that is a verified publisher.",
+      "quote": "To publish a paid plan for your app on the GitHub Marketplace, your app must be owned by an organization that is a verified publisher.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S5",
+      "topic": "other",
+      "text": "Paid apps must handle Marketplace purchase events for purchases, plan changes, cancellations, and free trials.",
+      "quote": "All paid apps must handle GitHub Marketplace purchase events for new purchases, upgrades, downgrades, cancellations, and free trials.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S5",
+      "topic": "cost",
+      "text": "Paid apps must support both monthly and annual subscription billing.",
+      "quote": "Apps must support both monthly and annual billing for paid subscriptions purchases.",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S8",
+      "topic": "redirect_uri",
+      "text": "Starting February 1, 2027, GitHub will reject OAuth authorization requests that use a redirect URI containing a URL fragment.",
+      "quote": "Starting February 1, 2027, GitHub will reject OAuth authorization requests that use a redirect URI containing a URL fragment.",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S8",
+      "topic": "redirect_uri",
+      "text": "If an app’s callback URL includes a fragment, developers should remove it to avoid disruption.",
+      "quote": "If your appâs callback URL includes a fragment, remove it now to avoid disruption.",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S8",
+      "topic": "redirect_uri",
+      "text": "After enforcement, developers cannot register or use a redirect URI that contains a URL fragment; until then, settings show a warning and users signing in see a caution message.",
+      "quote": "After the enforcement of the deprecation, developers will no longer be able to register or use a redirect URI that contains a URL fragment. In the meantime, youâll see a warning in your appâs settings, and users signing in through your app will see a caution message.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S10",
+      "topic": "admin_approval",
+      "text": "Organization owners can approve or deny requests for OAuth app access to organization resources.",
+      "quote": "When an organization member or outside collaborator requests OAuth app access to organization resources, organization owners can approve or deny the request.",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S10",
+      "topic": "admin_approval",
+      "text": "Organization owners can choose whether to allow outside collaborators to request access for unapproved OAuth apps.",
+      "quote": "Organization owners can choose whether to allow outside collaborators to request access for unapproved OAuth apps and GitHub Apps.",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "To review an OAuth app request, an organization owner opens the organization's OAuth app policy settings and clicks Review next to the application.",
+      "quote": "Next to the application you'd like to approve, click Review.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "After reviewing the requested application's information, the organization owner can grant access.",
+      "quote": "After you review the information about the requested application, click Grant access.",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S11",
+      "topic": "admin_approval",
+      "text": "New organizations restrict OAuth apps by default.",
+      "quote": "When you create a new organization, OAuth app access restrictions are enabled by default.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S11",
+      "topic": "admin_approval",
+      "text": "Members can ask an organization owner to approve an app.",
+      "quote": "Users can request owner approval for OAuth apps they'd like to use",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S12",
+      "topic": "tokens",
+      "text": "OAuth app tokens can expire after eight hours with refresh tokens.",
+      "quote": "You can also configure your OAuth app to use user access tokens that expire after eight hours and can be renewed with a refresh token.",
       "verified": true
     }
   ],

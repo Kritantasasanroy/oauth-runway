@@ -1,0 +1,515 @@
+{
+  "schemaVersion": 1,
+  "slug": "square",
+  "name": "Square",
+  "provider": "Square",
+  "website": "https://squareup.com",
+  "category": "Payments & finance",
+  "composioToolkit": "square",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Square OAuth lets a seller grant your app access to their account. For the assumed private integration, the facts give no review wait; an optional Marketplace listing requires a separate process.",
+  "assumes": "This guide assumes a private integration that reads and writes data in Square accounts belonging to sellers outside your organization.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F33",
+      "F34",
+      "F35"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F11",
+      "F24"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review is described for the private integration path.",
+      "facts": [
+        "F32",
+        "F34",
+        "F35"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "An unlisted app can be authorized by Square merchant accounts without a hard limit on their number. The respondent says private and public apps have the same OAuth functionality.",
+      "facts": [
+        "F33",
+        "F34"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Create a developer account",
+          "detail": "Sign up for a Square developer account to build an app integrated with Square APIs.",
+          "link": "https://developer.squareup.com/docs/app-marketplace",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F14"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create an application",
+          "detail": "Open the Developer Console's Applications page and create or add an application. Find its Square-issued ID on the OAuth page in the Developer Dashboard.",
+          "link": "https://developer.squareup.com/docs/oauth-api/create-urls-for-square-authorization",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F2",
+            "F8"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Set the redirect endpoint",
+          "detail": "Configure the redirect URL on the application's OAuth page. Use HTTPS, including in Sandbox, and make the endpoint handle GET authorization responses.",
+          "link": "https://developer.squareup.com/docs/oauth-api/create-urls-for-square-authorization",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F3",
+            "F4",
+            "F10"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Request needed permissions",
+          "detail": "Set the authorization request's scope parameter to a space-separated list of permissions the app needs. Set the production session parameter to false so sellers with multiple accounts can authorize the correct account.",
+          "link": "https://developer.squareup.com/reference/square/o-auth-api/authorize",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F6",
+            "F7",
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Handle the authorization response",
+          "detail": "After the seller approves, Square sends an authorization code and response parameters to the redirect URL. Exchange the code for access and refresh tokens, and securely store tokens and, for PKCE, the code verifier.",
+          "link": "https://developer.squareup.com/docs/oauth-api/create-urls-for-square-authorization",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F4",
+            "F5",
+            "F11",
+            "F12"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Connect seller accounts",
+          "detail": "Use OAuth to let sellers grant the app access to their Square accounts. The respondent says developers can continue supporting users through a private integration if they follow the standard OAuth handshake and Square's General Terms.",
+          "link": "https://developer.squareup.com/docs/oauth-api/create-urls-for-square-authorization",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F24",
+            "F32",
+            "F35"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Marketplace listing",
+      "when": "You want to publish the app in the Square App Marketplace.",
+      "difference": "Marketplace publication requires app partner approval and QA. Before applying to become an app partner, build the integration and sign up at least five active sellers. Square responds to a partner application within 14 business days; publication timing varies, and Square says publication follows QA and listing approval after several business days.",
+      "facts": [
+        "F15",
+        "F16",
+        "F17",
+        "F19",
+        "F22",
+        "F26",
+        "F30"
+      ]
+    },
+    {
+      "label": "Developer's account only",
+      "when": "The app will only be used on the developer's own Square account.",
+      "difference": "A personal access token is available for this use instead of connecting someone else's account.",
+      "facts": [
+        "F62"
+      ]
+    },
+    {
+      "label": "Additional partner benefits",
+      "when": "You seek partner benefits beyond Marketplace publication.",
+      "difference": "These benefits require a separate application; developers can still build and list an app if they are not selected.",
+      "facts": [
+        "F55",
+        "F56"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.squareup.com/docs/oauth-api/create-urls-for-square-authorization",
+      "title": "Create the Redirect URL and Square Authorization Page URL",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.squareup.com/reference/square/o-auth-api/authorize",
+      "title": "GET /oauth2/authorize - Square API Reference",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developer.squareup.com/docs/app-marketplace",
+      "title": "Publish your App to the App Marketplace",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.squareup.com/docs/app-marketplace/faq?environment=master&preview=true",
+      "title": "App Marketplace Frequently Asked Questions",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://developer.squareup.com/forums/t/clarification-on-oauth-limits-for-unlisted-private-production-applications/25389",
+      "title": "Clarification on OAuth limits for unlisted/private production applications",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://squareup.com/ie/en/partnerships/app-partner",
+      "title": "Publish your app in the Square App Marketplace | Square",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://community.squareup.com/t5/Developer-Discussions/Square-application-ID/td-p/47230",
+      "title": "Square application ID",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "You can open an application or add one from the Developer Console's Applications page.",
+      "quote": "Sign in to the Developer Console and choose Open for your application. If needed, you can add an application from the Applications page.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "The redirect endpoint must use HTTPS, including in the Sandbox environment.",
+      "quote": "Your redirect endpoint must use HTTPS. This is also a requirement for the Square Sandbox environment.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "The redirect endpoint must process GET authorization responses and securely store tokens and, for PKCE, the code verifier.",
+      "quote": "Your endpoint must be able to process the GET authorization response and securely store the access and refresh tokens and the code_verifier if you're using the PKCE flow.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "After a seller grants permissions, Square sends an authorization code and other response parameters to the redirect URL.",
+      "quote": "After a seller grants permissions, Square appends an authorization code and other response parameters to your redirect URL and redirects the seller back to your application.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "The authorization URL can request permissions using a scope, and the page recommends requesting only permissions the application needs.",
+      "quote": "To align with the \"least privilege\" best practice, request only the permissions that your application requires.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "For a production application, the session parameter must be false to help sellers with multiple accounts authorize the correct account.",
+      "quote": "For a production application, this parameter must be set to false to help ensure that sellers with multiple Square accounts use the correct account to authorize your application.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "The application's Square-issued ID is available on its OAuth page in the Developer Dashboard.",
+      "quote": "The Square-issued ID for your application, which is available on the OAuth page for your application in the [Developer Dashboard](https://developer.squareup.com/apps) .",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The scope parameter specifies a space-separated list of requested permissions.",
+      "quote": "A space-separated list of the permissions that the application is requesting.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The authorization response is sent to the redirect URL configured on the application's OAuth page in the Developer Dashboard.",
+      "quote": "Important: The AuthorizeResponse is sent to the redirect URL that you set on the OAuth page of your application in the Developer Dashboard.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The seller can approve or deny the requested permissions.",
+      "quote": "The seller can approve or deny the permissions.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "After approval, the authorization response includes an authorization code that can be exchanged for access and refresh tokens.",
+      "quote": "If approved, Authorize returns an AuthorizeResponse that is sent to the redirect URL and includes a state string and an authorization code. The code is used in the ObtainToken call to obtain an access token and a refresh token",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "A Square developer account is used to build an app integrated with Square APIs.",
+      "quote": "After you create a Square developer account, you're able to build and integrate your app with Square APIs using the Developer Console and tools.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "App Marketplace eligibility requires approval as a Square app partner and meeting technical and quality requirements.",
+      "quote": "Be approved as a Square app partner.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S3",
+      "topic": "prerequisite",
+      "text": "Before submitting an app to the App Marketplace, the developer must apply and be approved as a Square app partner.",
+      "quote": "Before submitting your app to the App Marketplace, you need to apply and be approved as a Square app partner.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "Square responds to an app partner application within 14 business days.",
+      "quote": "After submitting your application, you'll receive a response within 14 business days.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "The app is tested against Square App Marketplace requirements as part of QA.",
+      "quote": "Your app is tested to ensure it meets Square App Marketplace requirements.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "Square publishes the app within several business days after QA and listing approval.",
+      "quote": "After the QA process is complete and your listing content is approved, Square publishes your app within several business days.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "Square sellers use an OAuth flow to grant an app access to their Square accounts.",
+      "quote": "To use your app, Square sellers complete an OAuth flow that grants your app access to their Square account.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "Before applying to become an app partner, build a Square integration and sign up at least five active sellers to use the application.",
+      "quote": "Start by building your Square integration and signing up at least five active sellers to start using your application.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "Publication time varies based on partner application review, application readiness, QA testing, and listing content.",
+      "quote": "Publication time in the App Marketplace varies based on several factors:",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S5",
+      "topic": "other",
+      "text": "The respondent says the developer can continue supporting users through a private integration.",
+      "quote": "you can absolutely continue supporting your users through a private integration.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S5",
+      "topic": "other",
+      "text": "The respondent says Square's OAuth flow supports public and private apps identically in terms of functionality.",
+      "quote": "Square’s OAuth flow is designed to support both public and private apps identically in terms of functionality.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S5",
+      "topic": "pre_approval_limits",
+      "text": "The respondent says there is no hard limit on the number of unique Square merchant accounts that can authorize an unlisted application.",
+      "quote": "there is no hard limit on the number of unique Square merchant accounts that can authorize your unlisted application.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S5",
+      "topic": "other",
+      "text": "The respondent says developers may scale their user base while maintaining a direct, private connection with merchants if they follow the standard OAuth handshake and Square's General Terms.",
+      "quote": "As long as you follow the standard OAuth handshake and stay within the platform’s General Terms, you’re free to scale your user base as needed while maintaining that direct, private connection with your merchants.",
+      "verified": true
+    },
+    {
+      "id": "F55",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "Publishing in the Square App Marketplace automatically makes a developer an app partner.",
+      "quote": "By publishing in the Square App Marketplace, you’re automatically considered an app partner.",
+      "verified": true
+    },
+    {
+      "id": "F56",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "Additional partner benefits require a separate application, and developers can still build and list an app if they are not selected.",
+      "quote": "If we determine that you are not a candidate for additional benefits, you can still build and list your app on the Square App Marketplace.",
+      "verified": true
+    },
+    {
+      "id": "F62",
+      "sourceId": "S10",
+      "topic": "tokens",
+      "text": "The page says a personal access token is available when the application will only be used on the developer’s account.",
+      "quote": "There is a personal access token available if the application is only going to be used on your account.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "square",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "CUSTOMERS_READ",
+      "CUSTOMERS_WRITE",
+      "MERCHANT_PROFILE_READ",
+      "MERCHANT_PROFILE_WRITE",
+      "ORDERS_READ",
+      "ORDERS_WRITE",
+      "PAYMENTS_READ",
+      "INVOICES_READ",
+      "INVOICES_WRITE",
+      "APPOINTMENTS_READ",
+      "APPOINTMENTS_ALL_READ",
+      "APPOINTMENTS_WRITE",
+      "APPOINTMENTS_ALL_WRITE",
+      "APPOINTMENTS_BUSINESS_SETTINGS_READ",
+      "ITEMS_READ",
+      "ITEMS_WRITE",
+      "INVENTORY_READ",
+      "INVENTORY_WRITE",
+      "LOYALTY_READ",
+      "EMPLOYEES_READ",
+      "EMPLOYEES_WRITE",
+      "GIFTCARDS_READ",
+      "GIFTCARDS_WRITE",
+      "SUBSCRIPTIONS_READ",
+      "PAYMENTS_WRITE",
+      "DISPUTES_READ",
+      "DISPUTES_WRITE"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

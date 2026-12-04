@@ -163,12 +163,15 @@ function approvalProblems({ approval, oauth }: RecordShape): string[] {
   return problems;
 }
 
-function checklistProblems({ phases }: RecordShape): string[] {
+function checklistProblems({ phases, oauth }: RecordShape): string[] {
   const steps = phases.flatMap((phase) => phase.steps);
   const order = phases.map((phase) => PHASES.indexOf(phase.phase));
   const problems = steps
     .filter((step) => step.minutes.min > step.minutes.max)
     .map((step) => `step ${step.id} has a shortest time above its longest time`);
+  if (oauth === "offered" && steps.length === 0) {
+    problems.push("an app that offers OAuth needs a checklist of steps");
+  }
   if (new Set(steps.map((step) => step.id)).size !== steps.length) {
     problems.push("step ids must be unique");
   }

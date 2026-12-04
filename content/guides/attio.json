@@ -1,0 +1,677 @@
+{
+  "schemaVersion": 1,
+  "slug": "attio",
+  "name": "Attio",
+  "provider": "Attio",
+  "website": "https://attio.com",
+  "category": "CRM & sales",
+  "composioToolkit": "attio",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Attio offers OAuth 2.0 for apps making REST API requests on behalf of users. An unpublished app can be installed in up to 25 workspaces; access beyond that requires sharing the app with those workspaces or publishing it, which requires review that Attio aims to complete within one week.",
+  "assumes": "This guide assumes a SaaS product or agent that reads and writes data in customers’ Attio workspaces using OAuth.",
+  "approval": {
+    "gate": "limited_until_approved",
+    "gateFacts": [
+      "F13",
+      "F14"
+    ],
+    "admin": "always",
+    "adminFacts": [
+      "F16",
+      "F17",
+      "F50"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": true,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F66"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review wait is stated for the main OAuth path. Attio aims to complete publication reviews within one week.",
+      "facts": [
+        "F27"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "An unpublished app can be installed through OAuth, but users see a warning that it has not been approved. It can be installed in up to 25 workspaces; access to other workspaces requires sharing the app with them or publishing it.",
+      "facts": [
+        "F13",
+        "F14",
+        "F30",
+        "F31"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Choose a development workspace",
+          "detail": "Choose an Attio workspace for development before installing the app there.",
+          "link": "https://docs.attio.com/sdk/guides/creating-an-app",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F77"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create a developer account",
+          "detail": "Open the developer console and sign in with an Attio account to create a developer account.",
+          "link": "https://docs.attio.com/sdk/guides/creating-an-app",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F75"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Create the app",
+          "detail": "In the developer console, select New app. Enter an app name and unique slug.",
+          "link": "https://docs.attio.com/rest-api/tutorials/connect-an-app-through-oauth",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F2",
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Enable OAuth and add redirects",
+          "detail": "In app settings, enable OAuth 2.0 and configure redirect URIs. Include a publicly available redirect URL for a real app.",
+          "link": "https://docs.attio.com/rest-api/tutorials/connect-an-app-through-oauth",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F4",
+            "F5"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Choose the required scopes",
+          "detail": "Configure scopes in the app settings. Request only the minimum scopes needed and justify their use.",
+          "link": "https://docs.attio.com/rest-api/guides/configuring-oauth",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F15",
+            "F71"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Store OAuth credentials safely",
+          "detail": "Find the client ID and client secret in the OAuth tab of app settings. Encrypt access tokens before storing them in production.",
+          "link": "https://docs.attio.com/rest-api/tutorials/connect-an-app-through-oauth",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F7",
+            "F8"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Test the OAuth flow",
+          "detail": "Redirect the user to Attio, handle the return redirect, exchange the authorization code for an access token, and use the token for API requests. A workspace with no previous development install can help test the flow as users will see it.",
+          "link": "https://docs.attio.com/rest-api/tutorials/connect-an-app-through-oauth",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F9",
+            "F39"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "For publication, prepare listing content, code, logos, and App Store images. The listing must include Overview, How It Works, and Configure sections, each 100 to 3,000 characters; Configure must explain user setup steps.",
+      "facts": [
+        "F23",
+        "F24",
+        "F35",
+        "F64",
+        "F65"
+      ]
+    },
+    {
+      "text": "An initial submission must include a screen-recorded walkthrough of installation, authentication or configuration, and core features. It must demonstrate the Attio integration, not be a generic or marketing video.",
+      "facts": [
+        "F66",
+        "F67"
+      ]
+    },
+    {
+      "text": "If applicable, the OAuth entry point must be valid, return HTTP 200, lead to the closest Attio authentication entry point, and handle authentication errors appropriately.",
+      "facts": [
+        "F68",
+        "F69",
+        "F70"
+      ]
+    },
+    {
+      "text": "Attio reviews published apps for quality, including listing content, design assets, and code.",
+      "facts": [
+        "F21",
+        "F23",
+        "F26"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Workspace access limit",
+      "symptom": "An unpublished app is limited to 25 workspaces, and it cannot get tokens for other workspaces unless shared with them or published.",
+      "fix": "Share the app with the workspaces that need access or publish the app.",
+      "contact": null,
+      "facts": [
+        "F13",
+        "F14"
+      ]
+    },
+    {
+      "title": "Admin approval needed",
+      "symptom": "A workspace member who is not an admin can request an install, but an admin must approve it; admins also approve the app’s requested scopes.",
+      "fix": "Ask a workspace admin to install or approve the app and its scopes.",
+      "contact": null,
+      "facts": [
+        "F17",
+        "F18"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Public App Store",
+      "when": "Use this path when the app should be installable by any Attio workspace.",
+      "difference": "Submit the app for Attio review. Attio aims to complete reviews within one week; after approval, the app is listed publicly and available for any workspace to install.",
+      "facts": [
+        "F21",
+        "F22",
+        "F27",
+        "F28"
+      ]
+    },
+    {
+      "label": "Internal app",
+      "when": "Use this path for an app intended for internal use.",
+      "difference": "Internal apps do not require Attio team review.",
+      "facts": [
+        "F32"
+      ]
+    },
+    {
+      "label": "Published app updates",
+      "when": "Use this path when releasing a new code version or changing listing content, logos, or App Store images.",
+      "difference": "Submit new code versions for review from the Versions tab. Listing content and image updates are also reviewed; Attio aims to complete reviews within one week.",
+      "facts": [
+        "F51",
+        "F52",
+        "F53",
+        "F54"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "OAuth setup guide",
+      "url": "https://docs.attio.com/rest-api/guides/configuring-oauth"
+    },
+    {
+      "label": "OAuth tutorial",
+      "url": "https://docs.attio.com/rest-api/tutorials/connect-an-app-through-oauth"
+    },
+    {
+      "label": "Publishing guide",
+      "url": "https://docs.attio.com/share/publishing-to-the-app-store"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://docs.attio.com/rest-api/tutorials/connect-an-app-through-oauth",
+      "title": "Connect an app to Attio through OAuth",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://docs.attio.com/rest-api/guides/configuring-oauth",
+      "title": "Authenticating requests",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://docs.attio.com/share/publishing-to-the-app-store",
+      "title": "Publishing to the App Store",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://docs.attio.com/share/the-publication-lifecycle",
+      "title": "The publication lifecycle",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://docs.attio.com/changelog/rest-api",
+      "title": "REST API",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://docs.attio.com/share/shipping-updates",
+      "title": "Shipping updates",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://docs.attio.com/share/app-listings",
+      "title": "App listings",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://docs.attio.com/sdk/guides/creating-an-app",
+      "title": "Creating an app",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Create an app in Attio's developer console by selecting New app in the sidebar.",
+      "quote": "In the developer console, select New app in the sidebar.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The app creation flow asks for a name and a unique slug.",
+      "quote": "Give your app a name, then set its slug. The slug is a unique identifier for your app, so pick one you're happy to keep.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "Enable OAuth 2.0 in the app settings and configure redirect URIs.",
+      "quote": "Head to the OAuth tab in your app's settings and enable OAuth 2.0 via the toggle at the top of the page.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "A real app should include a publicly available redirect URL.",
+      "quote": "Of course, for a real app, you'd also include a publicly available URL such as `https://my-app.com/integrations/attio/callback`.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "The app's client ID and client secret are available in the OAuth tab of its settings.",
+      "quote": "You can find these in the OAuth tab in your app's settings.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "Access tokens should be encrypted before storing them in a production app.",
+      "quote": "In a real app, you should encrypt these values before storing them. Access tokens are highly sensitive data and should be stored securely.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "The documented OAuth flow redirects the user to Attio, handles the return redirect, exchanges an authorization code for an access token, persists the token, and uses it for API requests.",
+      "quote": "An OAuth flow consists of the following steps: 1. Redirect to Attio's OAuth authorization page when prompted by the user 2. Handle the redirect back from Attio 3. Exchange the authorization code for an access token",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "pre_approval_limits",
+      "text": "An unpublished app can be installed in up to 25 workspaces.",
+      "quote": "An unpublished app can be installed in up to 25 workspaces.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "pre_approval_limits",
+      "text": "To get access tokens for other workspaces, the app must be shared with those workspaces or published.",
+      "quote": "To get access tokens for other workspaces, you'll need to share your app with those workspaces or publish it.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "OAuth scopes are configured in the app settings in the developer console.",
+      "quote": "When using an OAuth access token, the scopes are specified by configuring the scope settings for your app in the developer console.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "Only workspace admins can grant a workspace-level token.",
+      "quote": "Only workspace admins can grant a workspace-level token.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "A workspace admin approves the app's user scopes when installing it.",
+      "quote": "A workspace admin approves your app's user scopes when they install it, and a user-level token only has access to the scopes they approved.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "If the app is not installed, a non-admin workspace member can send an install request that an admin must approve.",
+      "quote": "If your app is not installed yet, a workspace member who is not an admin can send an install request, which a workspace admin must approve.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "All apps are reviewed by the Attio team before publication.",
+      "quote": "All apps are reviewed by the Attio team before they are published.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S3",
+      "topic": "other",
+      "text": "Publishing is intended for apps suitable for a wide audience that should be installable by any Attio workspace.",
+      "quote": "You should consider publishing your app if it is suitable for a wide audience and you want any Attio workspace to be able to install it.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Published apps are held to higher quality standards than private apps, and listing content, design assets, and code are reviewed.",
+      "quote": "Listing content, design assets, and code will all be reviewed before approval.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Before submitting, developers should meet publication requirements for listing content, code, logos, and App Store images.",
+      "quote": "Before submitting, make sure you've met all publication requirements for app listing content, code, logos and App Store images.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The Attio team reviews the app to ensure it meets quality standards.",
+      "quote": "The Attio team will begin reviewing your app to ensure it meets our quality standards.",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "Attio aims to complete all reviews within one week.",
+      "quote": "We aim to complete all reviews within 1 week.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S3",
+      "topic": "other",
+      "text": "Once approved, the app is listed publicly in the App Store and available for any workspace to install.",
+      "quote": "Once approved, your app will be listed publicly in the App Store and available for any workspace to install.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S4",
+      "topic": "pre_approval_limits",
+      "text": "Users can install an unpublished OAuth app through the standard OAuth flow, but see a warning that it has not been approved.",
+      "quote": "If your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S4",
+      "topic": "pre_approval_limits",
+      "text": "An unpublished app can be installed in up to 25 workspaces, including installations through private invites or OAuth.",
+      "quote": "This limit covers all installations of the unpublished app, whether they come from private invite links or the OAuth flow.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "Public apps need Attio team review, while internal apps do not.",
+      "quote": "They do not require review from the Attio team, but an unpublished app can only be installed in up to 25 workspaces.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "Before submission, the app must meet requirements for listing content, code, logos, and App Store images.",
+      "quote": "Before submitting, you'll need to meet our requirements for listing content, code, logos, and App Store images.",
+      "verified": true
+    },
+    {
+      "id": "F39",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "Attio recommends using a workspace that never had a development install to test the OAuth flow as users will see it.",
+      "quote": "To test the OAuth flow as your users will see it, use a workspace that never had a development install of your app.",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S7",
+      "topic": "admin_approval",
+      "text": "A workspace admin must approve user scopes requested by the app.",
+      "quote": "Any workspace member can grant a user-level token. Your app must request user scopes, and a workspace admin must approve them.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S8",
+      "topic": "review_required",
+      "text": "Published apps must submit new code versions for review before release.",
+      "quote": "If your app is published to the App Store, new versions of your code must be submitted for review before they are released to users.",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "A new version can be submitted for review from the Versions tab in the developer console.",
+      "quote": "Once you've created a new version, head to the developer console and find it under the Versions tab.",
+      "verified": true
+    },
+    {
+      "id": "F53",
+      "sourceId": "S8",
+      "topic": "review_timeline",
+      "text": "Attio aims to complete reviews within one week.",
+      "quote": "Once requested, the Attio team will review your update. We aim to complete all reviews within 1 week.",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S8",
+      "topic": "review_required",
+      "text": "Updates to app listing content, logos, and App Store images are also reviewed.",
+      "quote": "Updates to app listing content, logos and App Store images are also subject to review.",
+      "verified": true
+    },
+    {
+      "id": "F64",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "The listing must include Overview, How It Works, and Configure sections, each between 100 and 3,000 characters.",
+      "quote": "Your listing includes three text sections: **Overview**, **How It Works**, and **Configure**. Each MUST be between 100 and 3,000 characters.",
+      "verified": true
+    },
+    {
+      "id": "F65",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "The listing’s Configure section must clearly explain user setup steps.",
+      "quote": "Configure MUST clearly explain the setup steps for the user.",
+      "verified": true
+    },
+    {
+      "id": "F66",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "Initial app submissions must include a screen-recorded walkthrough covering installation, authentication or configuration, and core features.",
+      "quote": "The video MUST be a screen recording which walks through all app functionality, including installation, authentication/configuration, and core app features.",
+      "verified": true
+    },
+    {
+      "id": "F67",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "The walkthrough must demonstrate the Attio integration specifically, rather than being a generic demo or marketing video.",
+      "quote": "The video MUST walk through the Attio integration specifically and MUST NOT be a generic demo or marketing video.",
+      "verified": true
+    },
+    {
+      "id": "F68",
+      "sourceId": "S9",
+      "topic": "redirect_uri",
+      "text": "If applicable, the OAuth entry point URL must be valid and return HTTP 200 when visited.",
+      "quote": "The OAuth entry point URL MUST be a valid URL that returns a 200 status code when visited.",
+      "verified": true
+    },
+    {
+      "id": "F69",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "If applicable, the OAuth entry point URL must take the user to the closest entry point into Attio authentication.",
+      "quote": "OAuth entry point URL (if applicable) MUST take the user to the closest entry point into the authentication flow with Attio.",
+      "verified": true
+    },
+    {
+      "id": "F70",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "The OAuth entry point URL must handle authentication errors appropriately.",
+      "quote": "The OAuth entry point URL MUST handle all authentication errors appropriately.",
+      "verified": true
+    },
+    {
+      "id": "F71",
+      "sourceId": "S9",
+      "topic": "scopes",
+      "text": "The app must request only the minimum required scopes, and their usage must be justified.",
+      "quote": "Your app MUST request the minimum set of required scopes. The usage of scopes MUST be justified.",
+      "verified": true
+    },
+    {
+      "id": "F75",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "The page says to create a developer account in the developer console and sign in with an Attio account.",
+      "quote": "Head over to our [developer console](https://build.attio.com) and sign in with your Attio account.",
+      "verified": true
+    },
+    {
+      "id": "F77",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "The page says to choose an Attio workspace for development before installing the app there.",
+      "quote": "It will ask you to choose a workspace to develop your app in. Once you choose a workspace you will be redirected to install the app.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "attio",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "task:read-write",
+      "object_configuration:read",
+      "record_permission:read",
+      "user_management:read",
+      "list_configuration:read",
+      "list_entry:read",
+      "comment:read-write"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

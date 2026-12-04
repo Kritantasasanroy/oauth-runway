@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 1,
+  "slug": "freshbooks",
+  "name": "FreshBooks",
+  "provider": "FreshBooks",
+  "website": "https://freshbooks.com",
+  "category": "Payments & finance",
+  "composioToolkit": "freshbooks",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "FreshBooks offers OAuth 2.0 authorization code flow. Create an OAuth app, configure its redirect URI and scopes, then have each user log in and approve access. The facts give no review wait for this path.",
+  "assumes": "This guide assumes a product that reads and writes data in users’ FreshBooks accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "none",
+    "gateFacts": [
+      "F1",
+      "F10",
+      "F11",
+      "F12",
+      "F13"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F12",
+      "F13"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review wait is stated for the OAuth setup path.",
+      "facts": [
+        "F1",
+        "F2",
+        "F3",
+        "F6"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Get a FreshBooks account",
+          "detail": "Use an existing FreshBooks account or create one. The account is required to create an app.",
+          "link": "https://support.freshbooks.com/hc/en-us/articles/225004467-What-is-FreshBooks-API-and-how-can-I-connect-to-it",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F2"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Open the Developer hub",
+          "detail": "Go to the Developer hub and open Apps to begin creating an app.",
+          "link": "https://support.freshbooks.com/hc/en-us/articles/225004467-What-is-FreshBooks-API-and-how-can-I-connect-to-it",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Enter app details",
+          "detail": "Provide an application name, type, description, website URL, and application settings URL. Save the app to submit it.",
+          "link": "https://support.freshbooks.com/hc/en-us/articles/225004467-What-is-FreshBooks-API-and-how-can-I-connect-to-it",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F4",
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Set the redirect URI",
+          "detail": "Configure an HTTPS redirect URI that can receive the authorization code and use it to retrieve tokens.",
+          "link": "https://freshbooks.com/api/get-authenticated-on-the-freshbooks-api",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F9",
+            "F14",
+            "F51"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Choose the required scopes",
+          "detail": "Select the scopes your integration needs. The requested scopes appear to the user for review, and the token is limited to the scopes granted.",
+          "link": "https://freshbooks.com/api/scopes",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F5",
+            "F56",
+            "F57"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Test with a FreshBooks account",
+          "detail": "Use a FreshBooks account as a sandbox or testing environment while building with the API.",
+          "link": "https://support.freshbooks.com/hc/en-us/articles/225004467-What-is-FreshBooks-API-and-how-can-I-connect-to-it",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Implement authorization code handling",
+          "detail": "Send the user through FreshBooks authorization and handle the redirect containing the authorization code. The code expires in five minutes.",
+          "link": "https://freshbooks.com/api/get-authenticated-on-the-freshbooks-api",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F11",
+            "F14",
+            "F15"
+          ]
+        },
+        {
+          "id": "s8",
+          "title": "Handle token renewal",
+          "detail": "Check access-token expiry. A refresh token does not expire, but it can be used only once.",
+          "link": "https://freshbooks.com/api/get-authenticated-on-the-freshbooks-api",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F16",
+            "F17"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Guide users through consent",
+          "detail": "Send each user to FreshBooks to log in and approve the app. The consent screen shows the requested scopes, and the user grants access to resources allowed by their account.",
+          "link": "https://freshbooks.com/api/get-authenticated-on-the-freshbooks-api",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F12",
+            "F13",
+            "F58"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [
+    {
+      "title": "Expired authorization code",
+      "symptom": "The authorization code has expired when your redirect handler tries to exchange it.",
+      "fix": "Handle the code promptly; it expires in five minutes.",
+      "contact": "https://freshbooks.com/api/get-authenticated-on-the-freshbooks-api",
+      "facts": [
+        "F15"
+      ]
+    },
+    {
+      "title": "Changed scopes",
+      "symptom": "An existing access token does not include newly consented scopes.",
+      "fix": "Revoke the token and repeat authorization after changing the consented scopes.",
+      "contact": "https://freshbooks.com/api/scopes",
+      "facts": [
+        "F60"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "App Store listing",
+      "when": "You want the integration listed in the FreshBooks App Store.",
+      "difference": "Create listing content and digital assets, submit the listing for review, and wait for the AppStore team to contact you by email. No decision time is stated.",
+      "facts": [
+        "F19",
+        "F25",
+        "F26",
+        "F28",
+        "F29"
+      ]
+    },
+    {
+      "label": "Sign-in only",
+      "when": "The app uses FreshBooks OAuth for authentication rather than reading and writing account data.",
+      "difference": "FreshBooks still uses OAuth 2.0 authorization code flow; this guide assumes access to user data.",
+      "facts": [
+        "F1",
+        "F11"
+      ]
+    },
+    {
+      "label": "Internal testing",
+      "when": "You are building or testing the integration.",
+      "difference": "A FreshBooks account can serve as a sandbox or testing environment.",
+      "facts": [
+        "F7"
+      ]
+    },
+    {
+      "label": "Partner plan",
+      "when": "You want to ask about the partner plan.",
+      "difference": "The documentation says developers can ask support to put their account on the partner plan; it gives no acceptance process or timing.",
+      "facts": [
+        "F49"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "FreshBooks API Support",
+      "url": "https://freshbooks.com/api/get-authenticated-on-the-freshbooks-api"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://support.freshbooks.com/hc/en-us/articles/225004467-What-is-FreshBooks-API-and-how-can-I-connect-to-it",
+      "title": "What is FreshBooks' API and how can I connect to it? – FreshBooks",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://freshbooks.com/api/get-authenticated-on-the-freshbooks-api",
+      "title": "Get Authenticated On The FreshBooks API - FreshBooks",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://freshbooks.com/api/how-to-create-your-freshbooks-listing",
+      "title": "How to create your FreshBooks app listing - FreshBooks",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://freshbooks.com/api/start",
+      "title": "Introduction - FreshBooks",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://freshbooks.com/api/scopes",
+      "title": "Scopes - FreshBooks",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "FreshBooks supports OAuth2 authentication for apps built with a FreshBooks account.",
+      "quote": "If you're a developer/programmer interested in building an app with your account, FreshBooks' API makes it easy to create these apps through OAuth2 for authentication.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Creating an app requires a FreshBooks account, either new or existing.",
+      "quote": "Create a new FreshBooks account, or if you already have an existing new FreshBooks account, log into it",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "App creation begins in the Developer hub under Apps.",
+      "quote": "Go to the Developer hub\nThen select Apps\nSelect the Create New App button",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The app setup asks for an application name, type, description, website URL, and application settings URL.",
+      "quote": "Enter in the Application Name\nNext, choose the Application Type\nThen enter a Description, Website URL, and Application Settings URL",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "Developers can optionally select scopes from the available list.",
+      "quote": "If needed, select the Add Scope button and choose from the list of available scopes",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The developer submits the app by saving it.",
+      "quote": "Then select the Save button to submit your application.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "A FreshBooks account can be used as a sandbox or testing environment while building the app with the API.",
+      "quote": "You can continue using your FreshBooks account as your sandbox or testing environment so you can build your FreshBooks app using the API.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "The tutorial expects the developer to have a trial or paid FreshBooks account, read the introduction, and created an app with an HTTPS redirect URI.",
+      "quote": "You already have a FreshBooks account (trial or paid), have read through the introduction and created an app and an https redirect URI.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "To use the authorization flow, navigate to the developer portal and select the application.",
+      "quote": "Navigate to the developer portal and select your application.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "FreshBooks provides OAuth 2.0 authorization code grant flow.",
+      "quote": "FreshBooks provides OAuth 2.0 authorization code grant flow to authenticate on the FreshBooks api.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "A user is sent to FreshBooks to log in and is prompted to approve the application.",
+      "quote": "Your application will send the user to an Authorization URL, which is a FreshBooks page where the user can login, at which point they are prompted to approve your application.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The user reviews the requested scopes and consents to the app accessing their FreshBooks data on their behalf.",
+      "quote": "The user reviews your app, the scopes it requests and provides consent to access their FreshBooks data on their behalf by clicking ‘Allow.’",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "After the user allows access, FreshBooks redirects to the specified redirect URI with an authorization code.",
+      "quote": "Once the user clicks ‘Allow,’ FreshBooks redirects the user to the redirect URI specified with a ' code ' query parameter.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "The authorization code expires in five minutes.",
+      "quote": "Keep in mind the authorization code expires in 5 minutes.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Access tokens are not long lived, and their expiry should be checked in the token.",
+      "quote": "The Access Token are not long lived (check the expiry in the token)",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "A refresh token does not expire but can only be used once.",
+      "quote": "which never expires, but can only be used once",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "other",
+      "text": "The page assumes the developer has created an OAuth app before submitting an app listing.",
+      "quote": "We are going to assume that you already have a FreshBooks account and have created an OAuth app for your app.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Create listing content and digital assets before creating the app listing.",
+      "quote": "Create content & digital assets for your app listing.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Select the app in the developer portal, open the AppStore Listing tab, and create a listing.",
+      "quote": "Select the AppStore Listing tab & Click on create a listing",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Submit the listing for review when it is ready.",
+      "quote": "Once you are ready, you can click on Submit for Review",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "After submission, the FreshBooks AppStore team will contact the developer by email.",
+      "quote": "Once your app is submitted the FreshBooks AppStore team will reach out to you via email.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "Developers can ask support to put their account on the partner plan.",
+      "quote": "You can reach out to our support team to have your account put on our partner plan.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S6",
+      "topic": "redirect_uri",
+      "text": "The redirect URI should receive the authorization code and use it to retrieve tokens.",
+      "quote": "The redirect URI should be an endpoint in your application that will receive the authorization code and will use it to retrieve the bearer token and refresh token.",
+      "verified": true
+    },
+    {
+      "id": "F56",
+      "sourceId": "S7",
+      "topic": "scopes",
+      "text": "FreshBooks OAuth 2.0 scopes limit an application's access to a user's account.",
+      "quote": "Scope is a mechanism in OAuth 2.0 that limits an application's access to a user's account.",
+      "verified": true
+    },
+    {
+      "id": "F57",
+      "sourceId": "S7",
+      "topic": "scopes",
+      "text": "The app's requested scopes are shown to the user on the consent screen, and its access token is limited to granted scopes.",
+      "quote": "An application can request one or more scopes, this information is then presented to the user in the consent screen, and the access token issued to the application will be limited to the scopes granted.",
+      "verified": true
+    },
+    {
+      "id": "F58",
+      "sourceId": "S7",
+      "topic": "scopes",
+      "text": "The user grants access to the resources allowed by their FreshBooks account.",
+      "quote": "At FreshBooks, we use scopes to ensure your application only has access to the resources allowed by a FreshBooks user.",
+      "verified": true
+    },
+    {
+      "id": "F60",
+      "sourceId": "S7",
+      "topic": "tokens",
+      "text": "Scopes cannot be removed from an existing access token; changing consented scopes requires revoking the token and repeating authorization.",
+      "quote": "It’s not possible to remove scopes from an existing access token. The only way to reduce or add consented scopes is to revoke the token and start with the app authorization flow again.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "freshbooks",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "user:profile:read",
+      "user:projects:read",
+      "user:clients:read"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

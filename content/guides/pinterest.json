@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 1,
+  "slug": "pinterest",
+  "name": "Pinterest",
+  "provider": "Pinterest",
+  "website": "https://pinterest.com",
+  "category": "Social & content",
+  "composioToolkit": "pinterest",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Pinterest supports Authorization Code OAuth for apps used by multiple independent users or customers. You must submit a Trial access request; Pinterest reviews requests each business day and emails its decision, but no decision-time estimate is stated.",
+  "assumes": "This guide assumes a product where independent users connect their Pinterest accounts and grant the app scopes.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F3",
+      "F21",
+      "F35",
+      "F36"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F13",
+      "F47"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "Requests are reviewed each business day; no decision time is stated.",
+      "facts": [
+        "F36"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Choose the Authorization Code grant",
+          "detail": "Use this grant for independent end users or customers. Users authenticate and approve the requested scopes before the app receives an authorization code.",
+          "link": "https://developers.pinterest.com/docs/getting-started/scopes",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F12",
+            "F13",
+            "F14"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Select only needed scopes",
+          "detail": "Request at least one scope. Choose the minimum number needed for users’ business needs.",
+          "link": "https://developers.pinterest.com/docs/getting-started/scopes",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F10",
+            "F11",
+            "F43"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Open Connect app",
+          "detail": "Select Connect app and complete the request form with your app information. The app name must contain at least three Latin letters or numbers and must not contain “Pinterest”.",
+          "link": "https://developers.pinterest.com/docs/getting-started/connect-app",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F1",
+            "F2"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Add a redirect URI",
+          "detail": "Provide at least one redirect URI in the app profile. The URI used in OAuth requests must match a listed URI exactly.",
+          "link": "https://developers.pinterest.com/docs/getting-started/connect-app",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F9",
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Set the OAuth redirect",
+          "detail": "Use a URI listed in the app profile, matching it exactly. Ensure the responding server does not redirect to a second URI.",
+          "link": "https://developers.pinterest.com/docs/getting-started/development",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F23",
+            "F24"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Generate a product-limited test token",
+          "detail": "After Trial access approval, generate a test token to explore certain endpoints without setting up OAuth. The token expires after 24 hours.",
+          "link": "https://developers.pinterest.com/docs/getting-started/development",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F26",
+            "F27"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Test the Authorization Code flow",
+          "detail": "Have the user authenticate and approve the requested scopes, handle the return with an authorization code, exchange it for an access token, and store and refresh the token as needed.",
+          "link": "https://developers.pinterest.com/docs/getting-started/set-up-authentication-and-authorization",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F47",
+            "F25"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Request Trial access",
+          "detail": "Submit the request for Trial access. Pinterest reviews application requests and emails you whether access was approved or denied.",
+          "link": "https://developers.pinterest.com/docs/getting-started/business-access",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F35",
+            "F37"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Watch for the decision email",
+          "detail": "Pinterest reviews application requests each business day and emails an approval or denial decision. No decision turnaround time is stated.",
+          "link": "https://developers.pinterest.com/docs/getting-started/business-access",
+          "minutes": {
+            "min": 1,
+            "max": 5
+          },
+          "facts": [
+            "F36",
+            "F37"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s10",
+          "title": "Monitor API request rates",
+          "detail": "Trial access is limited to 1,000 requests per day across API requests. Standard access is limited to 100 requests per second per user per app; limits may change without notice.",
+          "link": "https://developers.pinterest.com/docs/reference/rate-limits",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F28",
+            "F29",
+            "F31"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [
+    {
+      "title": "Redirect URI mismatch",
+      "symptom": "The URI in the OAuth request does not exactly match a URI in the app profile.",
+      "fix": "Register the URI in the app profile and use that exact value in OAuth requests.",
+      "contact": null,
+      "facts": [
+        "F6",
+        "F23"
+      ]
+    },
+    {
+      "title": "Redirects to another URI",
+      "symptom": "The responding server sends a secondary redirect to another URI.",
+      "fix": "Use a redirect URI whose responding server does not send a secondary redirect.",
+      "contact": null,
+      "facts": [
+        "F7",
+        "F24"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "App-owner access",
+      "when": "The app acts on behalf of its current owner rather than an individual end user.",
+      "difference": "Use Client Credentials; it acts on behalf of the current app owner, not an end user.",
+      "facts": [
+        "F15"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "API Support",
+      "url": "https://developers.pinterest.com/docs/reference/rate-limits"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.pinterest.com/docs/getting-started/connect-app",
+      "title": "Pinterest Developers | Connect app",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.pinterest.com/docs/getting-started/scopes",
+      "title": "Pinterest Developers",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.pinterest.com/docs/getting-started/development",
+      "title": "Pinterest Developers",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://developers.pinterest.com/docs/reference/rate-limits",
+      "title": "Pinterest Developers | Rate limits",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://developers.pinterest.com/docs/getting-started/business-access",
+      "title": "Pinterest Developers | Connect app",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.pinterest.com/docs/getting-started/set-up-authentication-and-authorization",
+      "title": "Set up authentication and authorization",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The developer registers the app by selecting Connect app and completing the request form with app information.",
+      "quote": "Select **Connect app** and complete our request form with your app information.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The app name must include at least three Latin letters or numbers and cannot contain the word “Pinterest”.",
+      "quote": "Your app name can be in any language, but it must include at least 3 Latin letters or numbers (A-Z, a-z, 0-9) and can't contain the word \"Pinterest\".",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "The developer submits a request for Trial access, and Pinterest reviews application requests.",
+      "quote": "Submit your request for trial access. Application requests are reviewed by Pinterest.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "The app can be configured with multiple redirect URIs, and the OAuth redirect_uri must exactly match a listed URI.",
+      "quote": "The value given for redirect_uri during OAuth authorization will be matched against the redirect URIs listed in your app profile. They must be an exact match to avoid any exceptions.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "A redirect URI must not cause the responding server to send a secondary redirect to another URI.",
+      "quote": "The specified redirect URI must not cause the responding server to send a secondary redirect to yet another URI.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "When registering the app, provide at least one redirect URI.",
+      "quote": "When you register your app, you provide at least one redirect URI.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Scopes are permissions users grant the app to act on their behalf on Pinterest.",
+      "quote": "Scopes are the permissions your users give your app to act on their behalf within Pinterest.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The page recommends requesting the minimum number of scopes needed for users’ business needs.",
+      "quote": "As a security best practice, request the minimum number of scopes from your users to meet their business needs.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The Authorization Code grant is intended for apps used by multiple independent end users or customers.",
+      "quote": "Use this grant type if you are building an app to be used by multiple, independent end users, or customers.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "With the Authorization Code grant, users approve the requested scopes before the app receives an authorization code.",
+      "quote": "The OAuth page prompts the user to give access to your app with your requested scopes.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The Authorization Code grant requires user authentication and provides access to the full range of Pinterest API capabilities.",
+      "quote": "It is the only grant type that gives you access to the full range of capabilities offered by the Pinterest API. It requires user authentication.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The Client Credentials grant acts on behalf of the current app owner, not an end user.",
+      "quote": "This means that the access token generated from this grant type is on behalf of the current app owner.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "You must submit the request for trial access, and Pinterest reviews application requests.",
+      "quote": "Submit your request for trial access.\n\nApplication requests are reviewed by Pinterest.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S3",
+      "topic": "redirect_uri",
+      "text": "The OAuth redirect URI must exactly match a URI listed in the app profile.",
+      "quote": "The value given for redirect_uri during OAuth authorization will be matched against the redirect URIs listed in your app profile. They must be an exact match to avoid any exceptions.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S3",
+      "topic": "redirect_uri",
+      "text": "The redirect URI must not cause the responding server to redirect to another URI.",
+      "quote": "The specified redirect URI must not cause the responding server to send a secondary redirect to yet another URI.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S3",
+      "topic": "tokens",
+      "text": "The basic OAuth flow exchanges an authorization code for an access token and stores and refreshes that token as needed.",
+      "quote": "Exchange the authorization code for an access token\n4. Store the access token and refresh it as needed",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S3",
+      "topic": "tokens",
+      "text": "After Trial access approval, you can generate product limited tokens to test the API without setting up the OAuth flow.",
+      "quote": "Once your app is approved for Trial access you can generate a token to test the API without setting up the Oauth flow.",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S3",
+      "topic": "tokens",
+      "text": "Test tokens expire after 24 hours and allow exploration of certain endpoints.",
+      "quote": "Test tokens expire after 24 hours and allow you to explore certain endpoints faster.",
+      "verified": true
+    },
+    {
+      "id": "F28",
+      "sourceId": "S5",
+      "topic": "rate_limits",
+      "text": "Trial access is limited to 1,000 requests per day for all API requests.",
+      "quote": "Trial access: 1000 requests per day for all API requests",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S5",
+      "topic": "rate_limits",
+      "text": "Standard access is limited to 100 requests per second per user per app for all API requests.",
+      "quote": "Standard access: 100 requests per second per user per app for all API requests",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S5",
+      "topic": "rate_limits",
+      "text": "Rate limits may change without notice.",
+      "quote": "All rate limits are subject to change without notice.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S6",
+      "topic": "review_required",
+      "text": "You must submit a request for trial access.",
+      "quote": "Submit your request for trial access.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S6",
+      "topic": "review_timeline",
+      "text": "Application requests are reviewed each business day.",
+      "quote": "Application requests are reviewed each business day.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "After review, Pinterest sends an email notifying you whether the app was approved or denied access.",
+      "quote": "As soon as your app has been reviewed you will receive an email notification letting you know if your app has been approved or denied access.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S7",
+      "topic": "scopes",
+      "text": "OAuth token requests require at least one scope, and multiple scopes can be separated by spaces or commas.",
+      "quote": "Permission granted with the access token. At least one is required. Separate multiple scopes with spaces or commas.",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S7",
+      "topic": "other",
+      "text": "The page says users authenticate, approve the app's requested scopes, and return to the app with an authorization code.",
+      "quote": "The OAuth page prompts the user to give access to your app with your requested scopes.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "pinterest",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "boards:read",
+      "boards:read_secret",
+      "boards:write",
+      "boards:write_secret",
+      "pins:read",
+      "pins:read_secret",
+      "pins:write",
+      "pins:write_secret",
+      "user_accounts:read",
+      "user_accounts:write"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

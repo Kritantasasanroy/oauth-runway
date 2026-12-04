@@ -1,0 +1,701 @@
+{
+  "schemaVersion": 1,
+  "slug": "zendesk",
+  "name": "Zendesk",
+  "provider": "Zendesk",
+  "website": "https://zendesk.com",
+  "category": "Support",
+  "composioToolkit": "zendesk",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Create a global OAuth client and submit the integration to the Zendesk Marketplace for review before distributing it to multiple customers. New submissions typically take one to three weeks.",
+  "assumes": "This guide assumes an integration that reads and writes data in multiple customers’ Zendesk accounts.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F57",
+      "F58"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F6",
+      "F14"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F17",
+      "F21",
+      "F24"
+    ],
+    "wait": {
+      "minBusinessDays": 5,
+      "maxBusinessDays": 15,
+      "note": "New submissions typically take one to three weeks.",
+      "facts": [
+        "F19"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Register your organization on the Marketplace developer portal and sign in before submitting.",
+        "facts": [
+          "F17"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Register your organization",
+          "detail": "Register on the Marketplace developer portal and sign in before submitting your app.",
+          "link": "https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-app",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F17"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Plan customer data handling",
+          "detail": "Make sure the app follows Zendesk’s rules for handling customer data and avoiding misuse or undue risk.",
+          "link": "https://support.zendesk.com/hc/en-us/articles/9590471542170-Developer-update-Enhanced-security-guidelines-for-third-party-apps-integrations-and-bots",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F67"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Create a global OAuth client",
+          "detail": "In Admin Center, open Apps and integrations > APIs > OAuth clients. Create a client and request a global OAuth client for an integration app.",
+          "link": "https://support.zendesk.com/hc/en-us/articles/203663836-Using-OAuth-authentication-with-your-application",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F1",
+            "F2",
+            "F60"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Set redirect and scopes",
+          "detail": "Enter absolute redirect URLs, one per line. Use HTTPS except for localhost or 127.0.0.1. Select allowed scopes; read permits GET, and write permits POST, PUT, and DELETE.",
+          "link": "https://support.zendesk.com/hc/en-us/articles/203663836-Using-OAuth-authentication-with-your-application",
+          "minutes": {
+            "min": 10,
+            "max": 25
+          },
+          "facts": [
+            "F3",
+            "F4",
+            "F5",
+            "F13"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Implement OAuth authorization",
+          "detail": "Use the authorization code flow and require the user to approve access in a browser. Match the redirect URI exactly to the one configured in Admin Center. Public OAuth clients must use PKCE.",
+          "link": "https://developer.zendesk.com/documentation/authentication/oauth-migration",
+          "minutes": {
+            "min": 60,
+            "max": 240
+          },
+          "facts": [
+            "F9",
+            "F12",
+            "F14",
+            "F16"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Support refresh tokens",
+          "detail": "Implement the refresh token flow. A successful refresh returns new access and refresh tokens and invalidates the previous tokens.",
+          "link": "https://support.zendesk.com/hc/en-us/articles/9182123625370-Announcing-support-for-OAuth-refresh-token-grant-type-and-OAuth-access-and-refresh-token-expirations",
+          "minutes": {
+            "min": 45,
+            "max": 180
+          },
+          "facts": [
+            "F48",
+            "F51",
+            "F66"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Add integration headers",
+          "detail": "Include custom headers specifying the integration name, organization ID, and Marketplace app ID on integration API calls.",
+          "link": "https://support.zendesk.com/hc/en-us/articles/9590471542170-Developer-update-Enhanced-security-guidelines-for-third-party-apps-integrations-and-bots",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F61"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Test authorization and refresh",
+          "detail": "Verify that browser authorization returns an authorization code and that refresh replaces the previous tokens. Keep tokens for separate Zendesk accounts separate.",
+          "link": "https://developer.zendesk.com/documentation/authentication/oauth-migration",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F14",
+            "F15",
+            "F51"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Upload the app submission",
+          "detail": "In the Marketplace developer portal, submit through the Apps section. Upload a ZIP containing the source code, necessary files, and Marketplace content. The ZIP is checked automatically; correct errors before submitting the form.",
+          "link": "https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-app",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F20",
+            "F21",
+            "F22"
+          ]
+        },
+        {
+          "id": "s10",
+          "title": "Complete submission requirements",
+          "detail": "Answer all mandatory compliance questions and agree to Zendesk’s Terms & Conditions. A GitHub repository link is optional.",
+          "link": "https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-app",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F23",
+            "F24"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s11",
+          "title": "Track the review status",
+          "detail": "Zendesk emails a submission confirmation. Check the submission status in the Marketplace developer portal.",
+          "link": "https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-app",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F25"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s12",
+          "title": "Distribute after approval",
+          "detail": "Marketplace distribution to multiple Zendesk customers requires review and approval. If approved, the listing is published by 10am PST the next day.",
+          "link": "https://support.zendesk.com/hc/en-us/articles/9590471542170-Developer-update-Enhanced-security-guidelines-for-third-party-apps-integrations-and-bots",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F26",
+            "F57"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "The submission includes the app source code as a ZIP, necessary files, and Marketplace content. The submitter must answer mandatory compliance questions and agree to the Terms & Conditions.",
+      "facts": [
+        "F21",
+        "F24"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "ZIP check errors",
+      "symptom": "The submission form cannot be submitted after the automatic ZIP check reports errors.",
+      "fix": "Correct the reported errors in the uploaded ZIP, then submit the form.",
+      "contact": "https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-app",
+      "facts": [
+        "F22"
+      ]
+    },
+    {
+      "title": "Rate limit exceeded",
+      "symptom": "The API responds with status 429 when a rate limit is exceeded.",
+      "fix": "Wait for the Retry-After interval before retrying the request.",
+      "contact": "https://developer.zendesk.com/api-reference/introduction/rate-limits",
+      "facts": [
+        "F42",
+        "F43"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Private internal app",
+      "when": "The app is built by a customer for its own internal use.",
+      "difference": "Private apps for internal use are excluded from the new standards and guidelines.",
+      "facts": [
+        "F63"
+      ]
+    },
+    {
+      "label": "Optional preview",
+      "when": "You want selected customers to preview the app before Marketplace publication.",
+      "difference": "A preview app is available only to selected customers and is not published or discoverable in the Marketplace.",
+      "facts": [
+        "F27"
+      ]
+    },
+    {
+      "label": "Bot submission",
+      "when": "The product is a bot submitted to the Marketplace.",
+      "difference": "Request SunCo OAuth credentials and create the bot before submitting. Include a demo video, privacy notice, installation instructions, installation URL, and documentation URL.",
+      "facts": [
+        "F30",
+        "F33",
+        "F34",
+        "F35"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Marketplace submission questions",
+      "url": "https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-app"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://support.zendesk.com/hc/en-us/articles/203663836-Using-OAuth-authentication-with-your-application",
+      "title": "Using OAuth authentication with your application",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.zendesk.com/documentation/authentication/oauth-migration",
+      "title": "developer.zendesk.com/documentation/authentication/oauth-migration",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-app",
+      "title": "developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-app",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-bot",
+      "title": "developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-bot",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://developer.zendesk.com/api-reference/introduction/rate-limits",
+      "title": "developer.zendesk.com/api-reference/introduction/rate-limits",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://support.zendesk.com/hc/en-us/articles/9182123625370-Announcing-support-for-OAuth-refresh-token-grant-type-and-OAuth-access-and-refresh-token-expirations",
+      "title": "Announcing support for OAuth refresh token grant type and OAuth access and refresh token expirations",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://support.zendesk.com/hc/en-us/articles/9590471542170-Developer-update-Enhanced-security-guidelines-for-third-party-apps-integrations-and-bots",
+      "title": "Developer update: Enhanced security guidelines for third-party apps, integrations, and bots",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Register an OAuth client in Admin Center under Apps and integrations > APIs > OAuth clients.",
+      "quote": "In Admin Center, click Apps and integrations in the sidebar, then select APIs > OAuth clients .",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "For an app interacting with many Zendesk accounts, you can request a global OAuth client.",
+      "quote": "If your application will interact not only with one Zendesk account but with lots of them, you can request a global OAuth client.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "Redirect URLs must be absolute, use HTTPS except for localhost or 127.0.0.1, and be newline-separated.",
+      "quote": "The URLs must be absolute and not relative, https (unless localhost or 127.0.0.1), and newline-separated.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "You can select client scopes or leave the field empty to allow all scopes.",
+      "quote": "Scopes - Select the scopes this client can request. Leave this field empty to allow all scopes.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "The read scope allows GET endpoints, and the write scope allows POST, PUT, and DELETE endpoints.",
+      "quote": "The read scope gives an app access to GET endpoints. It includes permission to sideload related resources. The write scope gives an app access to POST, PUT, and DELETE endpoints",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "admin_approval",
+      "text": "The authorization page asks the user to authorize the application to access Zendesk on their behalf.",
+      "quote": "The page asks the user to authorize your application to access Zendesk on their behalf.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "Public OAuth clients must use PKCE.",
+      "quote": "Public OAuth clients are applications that run in environments where credentials cannot be securely stored, such as mobile and web apps. These clients are required to use PKCE.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "For the authorization code flow, the redirect URI must exactly match the URI configured in Admin Center.",
+      "quote": "Where Zendesk sends the user after approval. Must exactly match the redirect URI configured in Admin Center",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Allowed scopes can limit which scopes an OAuth client is permitted to request.",
+      "quote": "Allowed scopes define the maximum set of scopes the client is permitted to request during the authorization flow.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "The authorization code flow requires user approval in a browser, after which Zendesk returns an authorization code.",
+      "quote": "The user signs in and approves access.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Zendesk supports integrations that store tokens for many Zendesk accounts separately.",
+      "quote": "If your integration manages tokens for many different Zendesk accounts, use encrypted database fields to store each account's tokens separately.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The page says public OAuth clients must use the authorization code flow and implement PKCE.",
+      "quote": "Public clients can only use the authorization code flow.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S3",
+      "topic": "create_app",
+      "text": "Before submitting, register your organization on the Marketplace developer portal and sign in.",
+      "quote": "Before submitting your app, make sure you have registered your organization on the Marketplace developer portal at apps.zendesk.com, and you're signed in to the portal.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "New submissions typically take one to three weeks, and updates take one to two weeks.",
+      "quote": "You can expect a turnaround time of 1-3 weeks for new app submissions and 1-2 week for updates to existing apps.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Submit a new app through the Apps section of the Marketplace developer portal.",
+      "quote": "In the Marketplace developer portal, navigate to the Apps section and click Submit a new app",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The submission requires uploading the app source code as a ZIP file with necessary files and Marketplace content.",
+      "quote": "Upload your source code in a ZIP file. Make sure to include all necessary files and Marketplace content.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The uploaded ZIP is automatically checked, and errors must be corrected before the form can be submitted.",
+      "quote": "After you upload the zip file, the contents are automatically checked. Any errors found are flagged in red. You won't be able to submit the form until you correct the errors.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "A GitHub repository link is optional but can help Zendesk review the app.",
+      "quote": "Add the link to your GitHub repository. The link is optional but helps Zendesk review your app.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The submitter must answer all mandatory compliance questions and agree to Zendesk's Terms & Conditions.",
+      "quote": "You must provide an accurate response to the compliance question to ensure Zendesk’s compliance requirements are met. All mandatory compliance questions must be answered.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "After submission, Zendesk emails confirmation, and submission status is available in the portal.",
+      "quote": "After submitting the app, you'll receive an email confirming that we received it. Please add \"support@appsubmission.zendesk.com\" to your contact list to ensure you receive e-mail communications from us regarding your submission.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "If approved, the app listing is published in the Marketplace by 10am PST the next day.",
+      "quote": "If your app is approved, you will receive notification of the approval and the listing will be published in the Zendesk Marketplace by 10am PST the next day.",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "A preview app is available only to selected customers and is not published or discoverable in the Marketplace.",
+      "quote": "The app won’t be published in Zendesk Marketplace and won’t be discoverable. Instead, you'll send a link to the app to select customers.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "Submitting a bot requires requested SunCo OAuth credentials and a created bot.",
+      "quote": "You can submit your bot to the Zendesk Marketplace after you have requested SunCo OAuth credentials and created your bot.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The submission must include a demo video showing the customer experience connecting the bot to Zendesk.",
+      "quote": "Provide a demo video that demonstrates the experience customers will have when connecting your bot to Zendesk.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The submission must include a privacy notice disclosing data accessed, used, and stored, and its purposes.",
+      "quote": "you must provide a privacy notice that clearly discloses to users of your integration or bot the data that is accessed, used, and stored by your integration and for what specific purposes.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "The submission requires installation instructions, an installation URL, and a documentation URL.",
+      "quote": "Installation instructions: Provide instructions on how to install the bot.",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S5",
+      "topic": "rate_limits",
+      "text": "API requests made by Zendesk apps are limited to 100 requests per minute per user per app at the client level and 700 calls per 5 minutes per user per app at the API level.",
+      "quote": "API requests made by Zendesk apps are subject to an additional rate limit of 100 requests per minute per user per app at the client level, and 700 calls per 5 minutes per user per app at the API level.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S5",
+      "topic": "rate_limits",
+      "text": "When the API rate limit is exceeded, the API responds with a 429 status code and provides a Retry-After interval before requests can be retried.",
+      "quote": "If the rate limit is exceeded, the API responds with a 429 Too Many Requests status code. The response also has a `Retry-After` header that tells you how many seconds to wait before retrying API requests.",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S7",
+      "topic": "tokens",
+      "text": "Zendesk supports the OAuth refresh token grant type and access and refresh token expiration.",
+      "quote": "Starting today, customers can adopt the OAuth refresh token grant type as per the [OAuth 2.0 standard](https://oauth.net/2/refresh-tokens/) , along with support for access and refresh token expiration.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S7",
+      "topic": "tokens",
+      "text": "A successful refresh-token request returns a new access token and refresh token, and deletes the previous tokens.",
+      "quote": "A successful request will also return a refresh token and delete the previous access and refresh tokens.",
+      "verified": true
+    },
+    {
+      "id": "F57",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "Apps and integrations intended for distribution to multiple Zendesk customers must be submitted to the Zendesk Marketplace for review and approval.",
+      "quote": "All apps and integrations built for distribution to multiple Zendesk customers must be submitted to the Zendesk Marketplace for review and approval.",
+      "verified": true
+    },
+    {
+      "id": "F58",
+      "sourceId": "S9",
+      "topic": "create_app",
+      "text": "A developer with an unlisted integration needs to create a Zendesk Marketplace profile, register their organization, and submit the app for review and approval.",
+      "quote": "If you haven’t listed your integration on the Zendesk Marketplace, you need to create your Zendesk Marketplace profile, register your organization and submit your app for review and approval.",
+      "verified": true
+    },
+    {
+      "id": "F60",
+      "sourceId": "S9",
+      "topic": "prerequisite",
+      "text": "Integration apps are required to use a global OAuth client.",
+      "quote": "Integration apps (also known as Marketing-only apps) are required to use a global OAuth client",
+      "verified": true
+    },
+    {
+      "id": "F61",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "Integration API calls must include custom headers specifying the integration name, organization ID, and Marketplace app ID.",
+      "quote": "each API call must include custom headers that specify the name of the integration, the organization ID, and the Marketplace app ID.",
+      "verified": true
+    },
+    {
+      "id": "F63",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "Private apps built by customers for their own internal use are excluded from the new standards and guidelines.",
+      "quote": "This does not apply to private apps built by customers for their own internal use.",
+      "verified": true
+    },
+    {
+      "id": "F66",
+      "sourceId": "S9",
+      "topic": "tokens",
+      "text": "All global OAuth clients will be required to support the refresh token flow starting January 31, 2026.",
+      "quote": "Supporting the refresh token flow will be required for all global OAuth clients starting January 31, 2026.",
+      "verified": true
+    },
+    {
+      "id": "F67",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "Zendesk says apps and integrations must conform to rules on handling customer data and avoiding misuse or undue risk.",
+      "quote": "You’re required to conform to rules about handling customer data, ensuring it is not misused or exposed to undue risk.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "zendesk",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "read",
+      "write",
+      "organizations:read",
+      "organizations:write",
+      "tickets:read",
+      "tickets:write",
+      "users:read",
+      "users:write",
+      "webhooks:read",
+      "webhooks:write"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/zendesk",
+    "checkedOn": "2026-12-04"
+  }
+}

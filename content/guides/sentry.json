@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "slug": "sentry",
+  "name": "Sentry",
+  "provider": "Sentry",
+  "website": "https://sentry.io",
+  "category": "Developer tools",
+  "composioToolkit": "sentry",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Sentry supports OAuth2 for third-party apps, but the app must be registered before OAuth implementation. Public integrations need publication approval before other organizations can see or install them; no review decision time is given.",
+  "assumes": "This guide assumes an agent or SaaS product that reads and writes data in Sentry organizations outside the developer’s own organization.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F18",
+      "F19",
+      "F23",
+      "F24"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F5"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review decision time is stated.",
+      "facts": [
+        "F23",
+        "F24"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Upload a logo before submitting a public integration for publication.",
+        "facts": [
+          "F25"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "The unpublished integration is visible to and installable only by the organization that created it.",
+      "facts": [
+        "F18",
+        "F19"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Gather registration information",
+          "detail": "Prepare the OAuth callback URLs, platform homepage, privacy policy, and terms of service URLs. List the APIs the platform needs to access.",
+          "link": "https://docs.sentry.io/product/partnership-platform/oauth-integration",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F15",
+            "F16",
+            "F17"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Prepare the integration logo",
+          "detail": "Use a PNG between 256 × 256px and 1024 × 1024px. Use a transparent background unless the logo fills the space.",
+          "link": "https://docs.sentry.io/integrations/integration-platform/public-integration",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F25",
+            "F26"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Contact the partnership team",
+          "detail": "Ask Sentry to register the application before implementing OAuth. Provide the callback URLs, platform URLs, and APIs needed.",
+          "link": "https://docs.sentry.io/product/partnership-platform/oauth-integration",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F14",
+            "F15",
+            "F16",
+            "F17"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Create the public integration",
+          "detail": "Create the integration in its unpublished state for development. Upload the required logo.",
+          "link": "https://docs.sentry.io/integrations/integration-platform/public-integration",
+          "minutes": {
+            "min": 20,
+            "max": 45
+          },
+          "facts": [
+            "F18",
+            "F25",
+            "F26"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Set the callback URI",
+          "detail": "Register the OAuth callback URI and use the matching URI in authorization requests. OAuth authorization requests require a registered client ID.",
+          "link": "https://docs.sentry.io/api/auth.md",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F2",
+            "F3",
+            "F15"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Test an OAuth installation",
+          "detail": "Install the integration and test the OAuth flow with an organization you can access. Users approve the request and select the organization covered by the token.",
+          "link": "https://docs.sentry.io/api/auth.md",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F5",
+            "F20",
+            "F21"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Submit for publication review",
+          "detail": "Click Publish next to the integration. Submitting sends Sentry an email that the integration is ready for review.",
+          "link": "https://docs.sentry.io/integrations/integration-platform/public-integration",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F23",
+            "F24"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Refresh authentication tokens",
+          "detail": "Refresh public-integration authentication tokens manually every eight hours. Sentry also documents OAuth access tokens that expire after 30 days and can be refreshed; follow the token behavior for the integration flow you use.",
+          "link": "https://docs.sentry.io/api/auth.md",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F4",
+            "F22"
+          ]
+        },
+        {
+          "id": "s9",
+          "title": "Manage API request rates",
+          "detail": "Account for endpoint-specific limits on request rates and concurrency. Prefer webhooks over polling for updates when possible.",
+          "link": "https://docs.sentry.io/api/ratelimits",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F8",
+            "F9",
+            "F12"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [
+    {
+      "title": "Unregistered application",
+      "symptom": "OAuth authorization requests require a registered client ID.",
+      "fix": "Contact the partnership team to register the application before implementing OAuth.",
+      "contact": "https://docs.sentry.io/product/partnership-platform/oauth-integration",
+      "facts": [
+        "F2",
+        "F14"
+      ]
+    },
+    {
+      "title": "Callback URI mismatch",
+      "symptom": "The callback URI does not match the registered URI.",
+      "fix": "Use the callback URI that was registered.",
+      "contact": "https://docs.sentry.io/api/auth.md",
+      "facts": [
+        "F3",
+        "F15"
+      ]
+    },
+    {
+      "title": "Integration not published",
+      "symptom": "Only the organization that created the unpublished integration can see or install it.",
+      "fix": "Submit it for publication review using Publish.",
+      "contact": "https://docs.sentry.io/integrations/integration-platform/public-integration",
+      "facts": [
+        "F19",
+        "F23",
+        "F24"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Internal development",
+      "when": "The integration is only for the organization that created it.",
+      "difference": "It can remain unpublished; only that organization can see or install it.",
+      "facts": [
+        "F18",
+        "F19"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "OAuth partnership information",
+      "url": "https://docs.sentry.io/product/partnership-platform/oauth-integration"
+    },
+    {
+      "label": "Public integration publication",
+      "url": "https://docs.sentry.io/integrations/integration-platform/public-integration"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://docs.sentry.io/api/auth.md",
+      "title": "docs.sentry.io/api/auth.md",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://docs.sentry.io/api/ratelimits",
+      "title": "Rate Limits | Sentry Docs",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://docs.sentry.io/product/partnership-platform/oauth-integration",
+      "title": "OAuth Integration | Sentry Docs",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://docs.sentry.io/integrations/integration-platform/public-integration",
+      "title": "Public Integrations | Sentry Docs",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "OAuth authorization requests require a registered client ID.",
+      "quote": "`client_id` | Yes | Your registered client ID",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "The callback URI must match the registered URI.",
+      "quote": "Your callback URI (must match registered URI)",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "Access tokens expire after 30 days, and refresh tokens can be used to obtain new tokens.",
+      "quote": "Access tokens expire after 30 days. Use the refresh token to obtain new tokens:",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "admin_approval",
+      "text": "Users approve the OAuth request, and the access token covers the specific organization they selected.",
+      "quote": "The access token only provides access to the specific organization the user selected during the OAuth flow.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S3",
+      "topic": "rate_limits",
+      "text": "Sentry limits both requests per second and concurrent requests.",
+      "quote": "We restrict both how frequently a request is made (requests per second rate limit) and how many concurrent requests a caller can make (concurrent rate limit).",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S3",
+      "topic": "rate_limits",
+      "text": "Each endpoint has its own maximum request count and window size.",
+      "quote": "Each endpoint has its own maximum number of requests and window size.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S3",
+      "topic": "rate_limits",
+      "text": "Sentry recommends using webhooks instead of polling for updates, if possible.",
+      "quote": "We recommend using our [webhooks](https://docs.sentry.io/integrations/integration-platform/webhooks.md), if possible.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S4",
+      "topic": "create_app",
+      "text": "Sentry must register the application before OAuth implementation; developers should contact the partnership team.",
+      "quote": "Before implementing OAuth, Sentry must register your application. Contact our partnership team with:",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S4",
+      "topic": "redirect_uri",
+      "text": "The registration information includes the OAuth callback URLs.",
+      "quote": "Redirect URIs: Your OAuth callback URLs",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "The registration information includes the platform homepage, privacy policy, and terms of service URLs.",
+      "quote": "Home Page URL: Your platform's homepage\n* **Privacy Policy URL**: Your privacy policy\n* **Terms and Conditions URL**: Your terms of service",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S4",
+      "topic": "scopes",
+      "text": "The registration information includes the APIs the platform needs to access.",
+      "quote": "Required Scopes: APIs your platform needs to access",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S6",
+      "topic": "create_app",
+      "text": "Public integrations are created in an unpublished state for development and can later be submitted for publication approval.",
+      "quote": "These start in an unpublished state for development purposes and can be submitted later for approval to publish.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S6",
+      "topic": "pre_approval_limits",
+      "text": "Before publication, only the organization that created the integration can see or install it.",
+      "quote": "If your integration is still in an unpublished state, the only Sentry organization that will be able to see or install it will be the organization that created the integration.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "Users can install integrations from the Integrations page in sentry.io.",
+      "quote": "Users will have the option to install your integrations on the Integrations page in sentry.io.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "After a successful OAuth installation, public integrations generate authentication tokens.",
+      "quote": "Public integrations generate authentication tokens after a successful OAuth installation.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S6",
+      "topic": "tokens",
+      "text": "Authentication tokens expire every eight hours and must be refreshed manually.",
+      "quote": "These tokens automatically expire every eight hours, meaning they must be refreshed manually.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S6",
+      "topic": "review_required",
+      "text": "To start publication review, click Publish next to the integration you want to submit.",
+      "quote": "When you're ready for the publication process, click \"Publish\" next to the integration you want to submit.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "Submitting the integration for publication sends an email notifying Sentry it is ready for review.",
+      "quote": "This sends an email to , letting us know your integration is ready for review:",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "Public integrations require an uploaded logo image.",
+      "quote": "Public integrations require a logo image to be uploaded.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "The logo must be a PNG between 256 × 256px and 1024 × 1024px, with a transparent background unless the logo fills the space.",
+      "quote": "Logo size must be between 256 × 256px and 1024 × 1024px",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "sentry",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "org:read",
+      "org:write",
+      "project:read",
+      "project:write",
+      "project:releases",
+      "team:read",
+      "team:write",
+      "member:read",
+      "member:write",
+      "event:read",
+      "event:write"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}

@@ -1,0 +1,683 @@
+{
+  "schemaVersion": 1,
+  "slug": "intercom",
+  "name": "Intercom",
+  "provider": "Intercom",
+  "website": "https://intercom.com",
+  "category": "Support",
+  "composioToolkit": "intercom",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "A public integration that accesses other customers’ Intercom data must use OAuth and receive production approval. Manual reviews usually take 5–10 working days.",
+  "assumes": "This guide assumes a public app that uses OAuth to read and write data in customers’ Intercom accounts.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F8",
+      "F16",
+      "F46"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F13"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": true,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F48"
+    ],
+    "wait": {
+      "minBusinessDays": 5,
+      "maxBusinessDays": 10,
+      "note": "Manual reviews are handled in order and usually take 5–10 working days.",
+      "facts": [
+        "F50"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Set up the integration in a TEST app before applying for production approval.",
+        "facts": [
+          "F46",
+          "F47"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "TEST app OAuth approval is available immediately, but the TEST app can request access only from Intercom teammates in that TEST app.",
+      "facts": [
+        "F44",
+        "F45"
+      ]
+    },
+    {
+      "text": "While the public app is under review, it is private and usable only by you and your team.",
+      "facts": [
+        "F18"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Create a development workspace",
+          "detail": "Create a development workspace for the public app. Development workspaces are free and intended for development.",
+          "link": "https://developers.intercom.com/docs/build-an-integration/getting-started",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F2",
+            "F3"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Plan the required scopes",
+          "detail": "Choose only scopes needed for the app’s features. Map each scope to a feature and be ready to explain why it is needed.",
+          "link": "https://developers.intercom.com/docs/build-an-integration/learn-more/building-successful-apps",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F12",
+            "F33",
+            "F34"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Create the TEST app",
+          "detail": "In the main production app settings, enable the TEST environment to create a TEST app. Set up the integration in that TEST app before applying for approval for the main app.",
+          "link": "https://developers.intercom.com/docs/applying-for-oauth",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F43",
+            "F47"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Enable OAuth",
+          "detail": "In the Developer Hub, open the app’s Authentication page and enable OAuth. Configure the redirect URL or URLs used by your app.",
+          "link": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F10",
+            "F11"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Request necessary scopes",
+          "detail": "Select only the scopes your features need and prepare a reason for each. The requested scopes go up for review.",
+          "link": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F12",
+            "F33",
+            "F48"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Test OAuth installation",
+          "detail": "Test the OAuth flow using an Intercom teammate in the TEST app. Confirm that the user sees the requested permissions and is redirected to a configured redirect URL after approving.",
+          "link": "https://developers.intercom.com/docs/applying-for-oauth",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F13",
+            "F44",
+            "F45"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Apply with the TEST app",
+          "detail": "Apply for OAuth approval through the TEST app. The approval application requires a short demo video showing the OAuth setup flow and reasons for the requested scopes.",
+          "link": "https://developers.intercom.com/docs/applying-for-oauth",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F46",
+            "F48"
+          ]
+        },
+        {
+          "id": "s8",
+          "title": "Send the video and scope reasons",
+          "detail": "After applying with the TEST app, reply to the OAuth approval message through the messenger with the video and reasons for the scopes.",
+          "link": "https://developers.intercom.com/docs/applying-for-oauth",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F49"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Wait for the review decision",
+          "detail": "Manual reviews are handled in order and usually take 5–10 working days.",
+          "link": "https://developers.intercom.com/docs/applying-for-oauth",
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F50"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s10",
+          "title": "Enable production OAuth",
+          "detail": "After production OAuth approval, accept users outside your own app. Public apps are available for any customer to install.",
+          "link": "https://developers.intercom.com/docs/applying-for-oauth",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F46",
+            "F60"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Provide a short demo video showing the OAuth setup flow and why the requested scopes are needed.",
+      "facts": [
+        "F48"
+      ]
+    },
+    {
+      "text": "Use only permissions the app needs. Unneeded permissions can lead to rejection or delay.",
+      "facts": [
+        "F54"
+      ]
+    },
+    {
+      "text": "The setup flow must work; a broken or non-functional flow can lead to rejection.",
+      "facts": [
+        "F51"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Broken setup flow",
+      "symptom": "The OAuth setup flow is broken or non-functional, and the application may be rejected.",
+      "fix": "Repair and test the setup flow before applying.",
+      "contact": null,
+      "facts": [
+        "F51"
+      ]
+    },
+    {
+      "title": "Unneeded permissions",
+      "symptom": "The application may be rejected or delayed for requesting permissions it does not need.",
+      "fix": "Remove unneeded scopes and explain why each remaining scope is needed.",
+      "contact": null,
+      "facts": [
+        "F54",
+        "F48"
+      ]
+    },
+    {
+      "title": "Security concern",
+      "symptom": "A risk to a user’s data can lead to rejection.",
+      "fix": "Address the data security risk before applying.",
+      "contact": null,
+      "facts": [
+        "F52"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "App Store listing",
+      "when": "You want customers to discover and install the app in the Intercom App Store.",
+      "difference": "A listing is optional for the assumed path; listed and unlisted public apps both require review. A listing must include terms of service and privacy policy URLs.",
+      "facts": [
+        "F17",
+        "F56",
+        "F58"
+      ]
+    },
+    {
+      "label": "Unlisted public app",
+      "when": "Customers will install the app from your product or site rather than discover it in the App Store.",
+      "difference": "It still needs public app review; customers can discover and install it only from your product or site.",
+      "facts": [
+        "F17",
+        "F57"
+      ]
+    },
+    {
+      "label": "Private internal app",
+      "when": "The app accesses only your own paid Intercom workspace.",
+      "difference": "A private app can use an access token instead of OAuth and does not require review. Do not give that token to a third party.",
+      "facts": [
+        "F5",
+        "F9",
+        "F66"
+      ]
+    },
+    {
+      "label": "TEST app only",
+      "when": "You are developing and testing with teammates in the TEST app.",
+      "difference": "OAuth approval is available immediately, but access is limited to Intercom teammates in that TEST app.",
+      "facts": [
+        "F44",
+        "F45"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Intercom OAuth approval guide",
+      "url": "https://developers.intercom.com/docs/applying-for-oauth"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.intercom.com/docs/build-an-integration/getting-started",
+      "title": "Set up a Workspace | Intercom and Fin Developer Platform",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+      "title": "Setting up OAuth | Intercom and Fin Developer Platform",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+      "title": "App Review and Publishing | Intercom and Fin Developer Platform",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/building-successful-apps",
+      "title": "Building Successful Apps | Intercom and Fin Developer Platform",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://developers.intercom.com/docs/applying-for-oauth",
+      "title": "Intercom API Developer Docs",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://developers.intercom.com/docs/publish-to-the-app-store/listing-your-app",
+      "title": "Listing your App | Intercom and Fin Developer Platform",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.intercom.com/building-apps/docs",
+      "title": "Overview | Intercom and Fin Developer Platform",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Developers building a public app to share with multiple customers must create a new development workspace to develop and publish it.",
+      "quote": "If you are building a public app to share with multiple customers, you must create a new development workspace to develop and publish the app.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Development workspaces are free and intended for development purposes only.",
+      "quote": "Development workspaces are free and intended for development purposes only.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "An access token is for accessing the developer’s own app data and should not be given to a third party.",
+      "quote": "An Access Token is used to access your own app data via the API. You should never give your Access Token to a third-party.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "A public integration that accesses other people's Intercom data must use OAuth.",
+      "quote": "If you are building a public integration that will have access to other peoples' Intercom data you are required to set up OAuth.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "A private app accessing only its own paid Intercom workspace can use Access Tokens instead of OAuth.",
+      "quote": "If you are building a private app that only needs to access the data from your paid Intercom workspace, you can use [Access Tokens](/docs/build-an-integration/learn-more/authentication#access-tokens) and do not need to set up OAuth.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Each development workspace includes the option to use OAuth, which is enabled on the Authentication page in the Developer Hub.",
+      "quote": "Each development workspace automatically gives you the option to use OAuth. To start, tick the **Use OAuth** option on your Authentication page in the Developer Hub.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "After approval, multiple configured redirect URLs can be selected using the redirect_uri parameter when starting OAuth.",
+      "quote": "After approval, you can choose which URL to use when you're initiating the OAuth flow via the `redirect_uri` parameter.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The app should request only the scopes needed for its use case, and those scopes go up for review when the app is submitted.",
+      "quote": "You should only specify the scopes you definitely need for your use case. It's best practice as these will go up for review when you [submit your app for review](/docs/publish-to-the-app-store/review-publish-your-app).",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "The user is shown the requested permissions and, after approving the request, is redirected to a configured redirect URL.",
+      "quote": "Your user will be presented with the permissions that your app is requesting. Once the user approves this request, they are redirected back via the Redirect URLs which you provided earlier.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Public apps that customers can install and that access their workspace data require Intercom review and approval.",
+      "quote": "This means that the Intercom team must review and approve your app before it is available to install.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Both listed and unlisted public apps must be submitted for review.",
+      "quote": "Both unlisted and listed apps must be submitted for review.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "pre_approval_limits",
+      "text": "While under review, the app is private and can only be used by the developer and their team.",
+      "quote": "During this process, your app will be private and can only be used by you and your team.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S4",
+      "topic": "scopes",
+      "text": "The page recommends requesting only necessary OAuth scopes and explaining why each scope is needed.",
+      "quote": "Only ask for the OAuth scopes you need. Clearly let your customers know why each scope is important.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "Mapping app features to scopes can make the OAuth application more likely to be approved.",
+      "quote": "It is good to map app features to scopes so customers understand why you need each one - this also makes your application for OAuth more likely to be approved by us",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S8",
+      "topic": "create_app",
+      "text": "Create a TEST app by enabling the TEST environment in the main production app settings.",
+      "quote": "Setting up your TEST environment in Intercom is as simply as ticking a box in your main production app settings page:",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S8",
+      "topic": "pre_approval_limits",
+      "text": "A TEST app can request OAuth access only from Intercom teammates in that TEST app.",
+      "quote": "The TEST app limits OAuth access to your Intercom teammates – you can't request OAuth access from someone that it not a teammate in your TEST app.",
+      "verified": true
+    },
+    {
+      "id": "F45",
+      "sourceId": "S8",
+      "topic": "pre_approval_limits",
+      "text": "OAuth approval for a TEST app is available immediately.",
+      "quote": "Once you have created your TEST app you can get OAuth access immediately by applying for OAuth from your TEST app.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S8",
+      "topic": "review_required",
+      "text": "You must first apply through a TEST app, and production OAuth approval is required to accept users outside your own app.",
+      "quote": "Once you're happy that your integration is ready, you need to apply for OAuth approval for your main Intercom app so that you can accept users outside of your own app.",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S8",
+      "topic": "review_required",
+      "text": "The integration must be set up in a TEST app before applying for approval for a main app.",
+      "quote": "You must setup your integration in your TEST app first; we will not approve OAuth applications for main apps without this step.",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "The production approval application requires a short demo video showing the OAuth setup flow and reasons for the requested scopes.",
+      "quote": "This video should clearly show the OAuth setup flow. Alongside the video, you should also provide reasons for the scopes you need.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "Submit the video and scope reasons through the messenger by replying to the OAuth approval message received after applying with the TEST app.",
+      "quote": "Send these to us via the messenger by replying to the OAuth approval message you will have received when you applied with your TEST app.",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S8",
+      "topic": "review_timeline",
+      "text": "Manual reviews are handled in order and usually take 5–10 working days.",
+      "quote": "We manually review all applications in the order they come in, so it can take 5-10 working days for us to get back to you.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S8",
+      "topic": "rejection_reasons",
+      "text": "A broken or non-functional setup flow can lead to rejection.",
+      "quote": "The setup flow is non-functional or broken",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S8",
+      "topic": "rejection_reasons",
+      "text": "A risk to the security of a user's data can lead to rejection.",
+      "quote": "There is a risk to the security of a user's data",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S8",
+      "topic": "rejection_reasons",
+      "text": "Requesting permissions that are not needed can lead to rejection or delay.",
+      "quote": "Only apply for permissions you actually need – otherwise your approval for your main app may be denied or delayed.",
+      "verified": true
+    },
+    {
+      "id": "F56",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "Listed apps appear in the Intercom App Store, where customers can discover and install them directly.",
+      "quote": "Your app will appear in the Intercom App Store. Customers will be able to discover and install the app directly from the App Store.",
+      "verified": true
+    },
+    {
+      "id": "F57",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "Unlisted apps can only be discovered and installed from the developer's own product or site.",
+      "quote": "Customers will only be able to discover and install the app from your own product or site.",
+      "verified": true
+    },
+    {
+      "id": "F58",
+      "sourceId": "S9",
+      "topic": "prerequisite",
+      "text": "A listing must include a terms of service URL and a privacy policy URL.",
+      "quote": "This is the URL where customers can read your company's terms of service.",
+      "verified": true
+    },
+    {
+      "id": "F60",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "Public apps are available for any customer to install.",
+      "quote": "Public apps (sometimes referred to as integrations) are apps that are available for any customer to install.",
+      "verified": true
+    },
+    {
+      "id": "F66",
+      "sourceId": "S10",
+      "topic": "other",
+      "text": "Private apps access only the developer's workspace data and do not require review.",
+      "quote": "Private apps are apps that you can build specifically for your Intercom workspace that only access your own data. You can build a private app using your Access Token and it does not require a review.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "intercom",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      },
+      {
+        "name": "full",
+        "label": "Base URL"
+      }
+    ],
+    "defaultScopes": [
+      "read_user",
+      "write_user",
+      "read_company",
+      "write_company",
+      "read_conversation",
+      "write_conversation",
+      "read_admin",
+      "write_admin",
+      "read_tag",
+      "write_tag",
+      "read_event",
+      "write_event",
+      "read_segment",
+      "write_segment",
+      "read_count",
+      "write_count",
+      "read_data_attribute",
+      "write_data_attribute",
+      "read_ticket",
+      "write_ticket",
+      "read_team",
+      "write_team",
+      "read_note",
+      "write_note",
+      "read_news",
+      "write_news",
+      "read_article",
+      "write_article",
+      "read_webhook",
+      "write_webhook",
+      "offline_access"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": null,
+    "checkedOn": "2026-12-04"
+  }
+}
