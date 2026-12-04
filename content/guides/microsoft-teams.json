@@ -1,0 +1,716 @@
+{
+  "schemaVersion": 1,
+  "slug": "microsoft-teams",
+  "name": "Microsoft Teams",
+  "provider": "Microsoft",
+  "website": "https://teams.microsoft.com",
+  "category": "Chat & meetings",
+  "composioToolkit": "microsoft_teams",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Teams supports OAuth configuration for API-based message extensions and plugins. For the assumed cross-organization path, the app must be available in the Teams Store before its API key can be used in other tenants; Teams submissions are validated in 24 hours.",
+  "assumes": "This guide assumes an API-based message extension or plugin that uses OAuth and needs to work across Microsoft 365 organizations.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F5",
+      "F6",
+      "F25"
+    ],
+    "admin": "sometimes",
+    "adminFacts": [
+      "F30",
+      "F31",
+      "F32"
+    ],
+    "flags": {
+      "businessVerification": true,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F38"
+    ],
+    "wait": {
+      "minBusinessDays": 1,
+      "maxBusinessDays": 1,
+      "note": "Teams submissions are validated in 24 hours.",
+      "facts": [
+        "F25"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Have a Microsoft Teams app with API Message Extensions or Plugins.",
+        "facts": [
+          "F2"
+        ]
+      },
+      {
+        "text": "Have a Partner Center developer account to publish a Teams Store app.",
+        "facts": [
+          "F35"
+        ]
+      },
+      {
+        "text": "Complete Partner Center email ownership, employment, and business verification before publishing.",
+        "facts": [
+          "F38",
+          "F39",
+          "F40"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "You can restrict the registration to your organization for development or testing. The API key can be used in other tenants after the app is available in the Teams Store.",
+      "facts": [
+        "F5",
+        "F13"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Prepare the Teams app",
+          "detail": "Create a Teams app with API Message Extensions or Plugins. Match the OAuth client registration values to the provider, plugin manifest, and protected API endpoint.",
+          "link": "https://learn.microsoft.com/en-us/plugins/plugin-authentication-oauth",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F2",
+            "F9"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Create a Partner Center account",
+          "detail": "Create or use a Partner Center developer account. Complete the required email ownership, employment, and business verification.",
+          "link": "https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/appsource/prepare/create-partner-center-dev-account",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F35",
+            "F38",
+            "F39"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Register the OAuth client",
+          "detail": "Register an OAuth client with an OAuth 2.0 provider and obtain a client ID. For a confidential Web client, obtain a client secret.",
+          "link": "https://learn.microsoft.com/en-us/plugins/plugin-authentication-oauth",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Open the auth configuration",
+          "detail": "Create and manage the auth configuration in the Teams Developer Portal. Using the portal is optional if you use Agents Toolkit or the declarative agent developer skill.",
+          "link": "https://learn.microsoft.com/en-us/plugins/plugin-authentication-oauth",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F8"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Add the redirect URI",
+          "detail": "Add the specified Teams OAuth redirect URI to the OAuth provider registration. The documentation says it is the same for every plugin and provider.",
+          "link": "https://learn.microsoft.com/en-us/plugins/plugin-authentication-oauth",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Set scopes and tenant access",
+          "detail": "Configure the scopes required by the provider and API. Select Any Microsoft 365 organization to allow cross-tenant use; include offline_access with Microsoft identity platform delegated scopes when refresh tokens are needed.",
+          "link": "https://learn.microsoft.com/en-us/plugins/plugin-authentication-oauth",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F11",
+            "F14"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Check consent requirements",
+          "detail": "Provisioning does not check whether requested scopes can be consented to. For a Microsoft Entra-protected MCP server, confirm that an administrator has consented to the scope before provisioning.",
+          "link": "https://learn.microsoft.com/en-us/plugins/plugin-authentication-oauth",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F15",
+            "F16"
+          ]
+        },
+        {
+          "id": "s8",
+          "title": "Test the complete app",
+          "detail": "Run automated tests and manually test workflows end to end. Prepare detailed test notes, including sample data, configuration, and test or demo accounts.",
+          "link": "https://learn.microsoft.com/en-us/training/modules/microsoft-teams-publish-app-to-store/section-1-introduction",
+          "minutes": {
+            "min": 60,
+            "max": 180
+          },
+          "facts": [
+            "F26",
+            "F69",
+            "F70"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Set the tenant to any organization",
+          "detail": "Before submitting the app package to Partner Center, update the target tenant to Any Microsoft 365 organization.",
+          "link": "https://learn.microsoft.com/en-us/microsoftteams/platform/messaging-extensions/api-based-oauth",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F6"
+          ]
+        },
+        {
+          "id": "s10",
+          "title": "Submit the production app",
+          "detail": "Submit the app package to Partner Center for validation. Include accurate listing materials and detailed test notes.",
+          "link": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/submit-to-appsource-via-partner-center",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F17",
+            "F22",
+            "F23",
+            "F26",
+            "F68",
+            "F70"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s11",
+          "title": "Track the validation review",
+          "detail": "Microsoft runs automated compliance checks followed by validation-team review. Teams submissions are validated in 24 hours.",
+          "link": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/submit-to-appsource-via-partner-center",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F24",
+            "F25"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s12",
+          "title": "Confirm cross-tenant availability",
+          "detail": "After the app is available in the Teams Store, its API key can be used in other tenants.",
+          "link": "https://learn.microsoft.com/en-us/microsoftteams/platform/messaging-extensions/api-based-oauth",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F5"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Review checks whether the app works as described, has appropriate metadata, and provides value to users.",
+      "facts": [
+        "F49"
+      ]
+    },
+    {
+      "text": "Provide detailed test notes, including sample data, configuration, and test or demo accounts.",
+      "facts": [
+        "F26"
+      ]
+    },
+    {
+      "text": "Submissions must be virus-free, stable, functional, and have accurate descriptions and support documentation.",
+      "facts": [
+        "F22",
+        "F23"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Scope needs admin consent",
+      "symptom": "Provisioning can fail later with a Need admin approval error.",
+      "fix": "Check whether the requested scope can be consented to; for a Microsoft Entra-protected MCP server, confirm administrator consent before provisioning.",
+      "contact": null,
+      "facts": [
+        "F15",
+        "F16"
+      ]
+    },
+    {
+      "title": "Partner Center account is pending",
+      "symptom": "A pending account verification status can make the account ineligible to publish.",
+      "fix": "Complete the required Partner Center verification and wait for the enrollment status to become authorized.",
+      "contact": "https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/appsource/prepare/create-partner-center-dev-account",
+      "facts": [
+        "F38",
+        "F39",
+        "F40"
+      ]
+    },
+    {
+      "title": "Validation requests changes",
+      "symptom": "Partner Center shows required changes when a submission needs changes to be approved.",
+      "fix": "Fix reported issues before resubmitting the updated app package.",
+      "contact": "https://learn.microsoft.com/fi-fi/microsoftteams/platform/concepts/deploy-and-publish/appsource/resolve-submission-issues",
+      "facts": [
+        "F27",
+        "F51"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Development in one tenant",
+      "when": "You are developing or testing in your own tenant.",
+      "difference": "Restrict the registration to the developer's organization; cross-tenant API-key use is available after the app is in the Teams Store.",
+      "facts": [
+        "F5",
+        "F13"
+      ]
+    },
+    {
+      "label": "Marketplace listing",
+      "when": "You want the solution available in Microsoft Marketplace and within Office.",
+      "difference": "Submit through Partner Center; validation can take 3–5 working days depending on queue volume, while Teams submissions are validated in 24 hours.",
+      "facts": [
+        "F17",
+        "F25"
+      ]
+    },
+    {
+      "label": "Internal access controls",
+      "when": "A customer organization restricts access to apps.",
+      "difference": "Teams admins control app access, and some store apps may need an admin to configure them before users can use them.",
+      "facts": [
+        "F30",
+        "F31",
+        "F32"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Partner Center account support",
+      "url": "https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/appsource/prepare/create-partner-center-dev-account"
+    },
+    {
+      "label": "Validation team questions",
+      "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/submit-to-appsource-via-partner-center"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://learn.microsoft.com/en-us/microsoftteams/platform/messaging-extensions/api-based-oauth",
+      "title": "OAuth for API based Message Extension - Teams",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://learn.microsoft.com/en-us/plugins/plugin-authentication-oauth",
+      "title": "Configure OAuth 2.0 authentication",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/submit-to-appsource-via-partner-center",
+      "title": "Make your solutions available in Microsoft Marketplace and within Office - Marketplace publisher",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://docs.microsoft.com/en-us/MicrosoftTeams/manage-apps",
+      "title": "Manage your apps in the Microsoft Teams admin center - Microsoft Teams",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/appsource/prepare/create-partner-center-dev-account",
+      "title": "Manage Partner Center Account Q&A - Teams",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://learn.microsoft.com/fi-fi/microsoftteams/platform/concepts/deploy-and-publish/appsource/resolve-submission-issues",
+      "title": "Fix Store Submission Issues/Failures - Teams",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://learn.microsoft.com/en-us/training/modules/microsoft-teams-publish-app-to-store/section-1-introduction",
+      "title": "Introduction - Training",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "You must have a Microsoft Teams app with API Message Extensions or Plugins.",
+      "quote": "A Microsoft Teams app with API Message Extensions or Plugins.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "pre_approval_limits",
+      "text": "The registration can be configured for any Microsoft 365 organization, and the API key can be used in other tenants after the app is available in the Teams Store.",
+      "quote": "The API key can be used in other tenants after the app is available in the Teams Store.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "review_steps",
+      "text": "Before submitting the app package to Partner Center, update the target tenant to Any Microsoft 365 organization.",
+      "quote": "Ensure that you update your target tenant to Any Microsoft 365 organization before submitting your app package to the Partner Center.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "Register an OAuth client with an OAuth 2.0 provider to obtain a client ID and, for a confidential Web client, a client secret.",
+      "quote": "Register an app with your OAuth 2.0 provider (your identity provider) to get a client ID and, for a confidential (Web) client, a client secret.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "You can create and manage the auth configuration in the Teams developer portal; using that portal is optional when using Agents Toolkit or the declarative agent developer skill.",
+      "quote": "Registering in the Teams developer portal is optional if you use Agents Toolkit or the declarative agent developer skill.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "The OAuth client registration values must match the provider, plugin manifest, and protected API endpoint.",
+      "quote": "The values in this registration must match your OAuth provider, your plugin manifest, and the protected API endpoint.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "Add the specified redirect URI to the OAuth provider registration; the page says it is the same for every plugin and provider.",
+      "quote": "The redirect URI is the same for every plugin and provider - you don't customize it per app.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Configure the scopes required by the provider and API; include offline_access with Microsoft identity platform delegated scopes when refresh tokens are needed.",
+      "quote": "If your provider uses the Microsoft identity platform and your plugin needs refresh tokens, include `offline_access` with any API-specific delegated scopes.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "pre_approval_limits",
+      "text": "For development or testing in one tenant, the registration can be restricted to the developer’s organization.",
+      "quote": "Use **My organization only** for development or testing in one tenant.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "To allow use across tenants, select Any Microsoft 365 organization for the registration’s organization restriction.",
+      "quote": "Use **Any Microsoft 365 organization** when the plugin must work across tenants.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "Provisioning does not verify whether requested scopes can be consented to; an unconsentable scope can fail later with a Need admin approval error.",
+      "quote": "A scope that can't be consented to provisions successfully and then fails later with *Need admin approval*",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "For a Microsoft Entra-protected MCP server, confirm that an administrator consented to the scope before provisioning.",
+      "quote": "Confirm that an administrator consented to the scope before you provision.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S4",
+      "topic": "create_app",
+      "text": "To make a solution available in Microsoft Marketplace and within Office, submit it to Partner Center.",
+      "quote": "To include your solution in Microsoft Marketplace and within Office, submit it to Partner Center.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "Submissions must be virus-free, stable and functional, and must not contain inadmissible or offensive material.",
+      "quote": "It must be free of viruses. Learn more at Microsoft Security.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "Associated materials, including descriptions and support documentation, must be accurate.",
+      "quote": "Any material that you associate with your apps or add-ins, such as descriptions and support documentation, must be accurate.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "Submissions go through automated checks for compliance with certification policies, followed by validation-team review.",
+      "quote": "Your submission goes through a series of automated checks to ensure that it complies with the certification policies.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "The validation review can take 3–5 working days depending on queue volume; Teams and SPFx submissions are validated in 24 hours.",
+      "quote": "The review can take 3-5 working days, depending on the volume of submissions in the queue. (Teams and SPFx apps submissions are validated in 24 hours.)",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S4",
+      "topic": "review_steps",
+      "text": "Developers should provide detailed test notes, including information about sample data, configuration, and test or demo accounts.",
+      "quote": "For a seamless certification experience, provide detailed test notes with your submission, including:",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S4",
+      "topic": "rejection_reasons",
+      "text": "If a submission needs changes to be approved, the developer can view the required changes in Partner Center.",
+      "quote": "If the status is Attention needed, your submission needs changes to be approved.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S5",
+      "topic": "admin_approval",
+      "text": "Teams admins control access to agents and apps across their organization.",
+      "quote": "As an admin, you control access to all types of agents and apps that are used across your organization.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S5",
+      "topic": "admin_approval",
+      "text": "Some apps published to the Teams store may need an admin to configure them before allowing them for users.",
+      "quote": "When a developer publishes an agent or app to the Teams store, some may need an admin to configure it.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S5",
+      "topic": "admin_approval",
+      "text": "Admins can allow or block an app in the Teams admin center.",
+      "quote": "Select the app on the **Manage apps** page and select **Allow** or **Block** option.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "Publishing a Teams Store app requires a Partner Center developer account, though an existing account may be usable depending on the scenario.",
+      "quote": "To publish your app to the Microsoft Teams Store, you must create your Partner Center developer account.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "Partner Center verification covers email ownership, employment, and business.",
+      "quote": "There are three verification areas, Email Ownership, Employment, and Business.",
+      "verified": true
+    },
+    {
+      "id": "F39",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "After verification is complete, the enrollment status changes from pending to authorized.",
+      "quote": "Once verification process is complete, the status of your enrollment on the profile page changes from pending to authorized.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "A pending account verification status can make an account ineligible to publish an app.",
+      "quote": "You received this error message because your account verification status is pending.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "Microsoft checks whether the app works as described, has appropriate metadata, and provides value to users.",
+      "quote": "Microsoft verifies if your app works as described, contains all appropriate metadata, and provides value to users.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "Developers must fix all reported issues before resubmitting the app on Partner Center.",
+      "quote": "You must fix all issues reported by the Microsoft concierge validation team before resubmitting your app on Partner Center.",
+      "verified": true
+    },
+    {
+      "id": "F68",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "The submission preparation includes automated tests, test notes, and a store listing.",
+      "quote": "Prepare your store submission. It includes important tasks that expedite the review process, such as: 1. Running automated tests 2. Compiling test notes 3. Creating a store listing",
+      "verified": true
+    },
+    {
+      "id": "F69",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "The app package should receive automated tests and its workflows should be manually tested end to end before submission.",
+      "quote": "Run automated tests for your app package in the Teams Developer Portal and deep manual tests of all your app workflows end to end to catch bugs and errors before you submit your app.",
+      "verified": true
+    },
+    {
+      "id": "F70",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "The submission should include clear and detailed test notes for the review team.",
+      "quote": "Compile the findings and share clear and detailed test notes for the app review team to successfully review and approve your app for publishing to the Teams Store.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "microsoft_teams",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "Channel.Create",
+      "Channel.ReadBasic.All",
+      "ChannelMessage.Read.All",
+      "ChannelMessage.ReadWrite",
+      "ChannelMessage.Send",
+      "ChannelSettings.ReadWrite.All",
+      "Chat.Create",
+      "Chat.Read",
+      "Chat.ReadBasic",
+      "Chat.ReadWrite",
+      "Chat.ReadWrite.All",
+      "ChatMessage.Read",
+      "ChatMessage.Send",
+      "Directory.ReadWrite.All",
+      "Group.ReadWrite.All",
+      "offline_access",
+      "People.Read.All",
+      "Presence.ReadWrite",
+      "Team.Create",
+      "Team.ReadBasic.All",
+      "TeamMember.ReadWrite.All",
+      "TeamsActivity.Read",
+      "TeamsActivity.Send",
+      "User.Read",
+      "OnlineMeetings.ReadWrite"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/microsoft_teams",
+    "checkedOn": "2026-12-04"
+  }
+}

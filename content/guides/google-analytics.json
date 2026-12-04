@@ -1,0 +1,653 @@
+{
+  "schemaVersion": 1,
+  "slug": "google-analytics",
+  "name": "Google Analytics",
+  "provider": "Google",
+  "website": "https://analytics.google.com",
+  "category": "Marketing & ads",
+  "composioToolkit": "google_analytics",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "A user-facing production app needs OAuth setup and verification before launch. Verification can take several months; while waiting, an unverified app is capped at 100 new users.",
+  "assumes": "This guide assumes a production agent or SaaS app that connects users to accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "limited_until_approved",
+    "gateFacts": [
+      "F34",
+      "F38",
+      "F41"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F31"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": true
+    },
+    "flagFacts": [
+      "F15",
+      "F21",
+      "F37"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "OAuth verification might take several months, depending on the sensitivity of the requested data.",
+      "facts": [
+        "F40"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "You can continue building and testing while verification is pending. An app presenting the unverified app screen is capped at 100 new users in total.",
+      "facts": [
+        "F41",
+        "F42"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Verify website ownership",
+          "detail": "Use Search Console to verify ownership of your website. The account doing this must be a Project Owner or Project Editor on the OAuth project.",
+          "link": "https://support.google.com/googleapi/answer/7454865",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F37",
+            "F38"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Prepare production requirements",
+          "detail": "Use a publicly accessible homepage on a verified domain you own. Include a functionality description, terms of service, and privacy policy.",
+          "link": "https://developers.google.com/identity/protocols/oauth2/policies",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F21"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Create production project",
+          "detail": "Create a separate Google Cloud project for production, apart from development and staging projects.",
+          "link": "https://developers.google.com/identity/protocols/oauth2/policies",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F14"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Register OAuth client",
+          "detail": "In Google Cloud Console, register at least one OAuth client. Create a separate client for each platform.",
+          "link": "https://developers.google.com/identity/protocols/oauth2/policies",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F12"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Set consent screen details",
+          "detail": "Add a privacy policy URL to the OAuth consent screen. Use a user type and publishing status appropriate for an app intended for outside users.",
+          "link": "https://support.google.com/googleapi/answer/7454865",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F5",
+            "F27",
+            "F36"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Choose the narrowest scopes",
+          "detail": "Request only the smallest set of scopes needed for the functionality the user chose. Integrate each requested scope correctly with Google services APIs.",
+          "link": "https://developers.google.com/identity/protocols/oauth2/policies",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F16",
+            "F29"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Configure authorized origins",
+          "detail": "Use only redirect URIs and JavaScript origins on domains you own, are authorized to use, or are licensed to use. Web app origins and redirect URIs must follow Google’s validation rules, including HTTPS.",
+          "link": "https://developers.google.com/identity/protocols/oauth2/policies",
+          "minutes": {
+            "min": 15,
+            "max": 60
+          },
+          "facts": [
+            "F19",
+            "F20"
+          ]
+        },
+        {
+          "id": "s8",
+          "title": "Verify brand information",
+          "detail": "Complete brand verification for the production app.",
+          "link": "https://developers.google.com/identity/protocols/oauth2/policies",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F15"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Test the production-ready app",
+          "detail": "Make sure the app is ready for public use before requesting review. If it interacts with features available to users or paid users, provide a test account for the review team.",
+          "link": "https://developers.google.com/workspace/marketplace/about-app-review",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F9",
+            "F10",
+            "F30"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s10",
+          "title": "Submit OAuth verification",
+          "detail": "Start verification from the OAuth consent screen in Google Cloud Console. Submit the requested information in the verification dialog.",
+          "link": "https://support.google.com/googleapi/answer/7454865",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F35",
+            "F39"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s11",
+          "title": "Watch for verification updates",
+          "detail": "Google will not approve the request until site ownership verification is complete. Verification might take several months, depending on the sensitivity of the data requested.",
+          "link": "https://support.google.com/googleapi/answer/7454865",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F38",
+            "F40"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s12",
+          "title": "Maintain verified configuration",
+          "detail": "Changes to the OAuth client, scopes, redirect URLs, JavaScript origins, or product name after verification might require verification again.",
+          "link": "https://support.google.com/googleapi/answer/7454865",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F43",
+            "F44"
+          ]
+        },
+        {
+          "id": "s13",
+          "title": "Keep project contacts current",
+          "detail": "Keep project owners and editors up to date because Google sends project notifications and service updates to those accounts.",
+          "link": "https://developers.google.com/identity/protocols/oauth2/policies",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F23"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "The app must pass OAuth verification, use the narrowest possible scopes, and integrate those scopes correctly with Google services APIs.",
+      "facts": [
+        "F29"
+      ]
+    },
+    {
+      "text": "The verification request may ask for information in a dialog. Complete website ownership verification before approval.",
+      "facts": [
+        "F37",
+        "F38",
+        "F39"
+      ]
+    },
+    {
+      "text": "If the app interacts with features available to users or paid users, provide a test account for the review team.",
+      "facts": [
+        "F9"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Unverified app cap",
+      "symptom": "An app presenting the unverified app screen is capped at 100 new users in total.",
+      "fix": "Submit the OAuth verification request and complete the required ownership verification.",
+      "contact": "https://support.google.com/googleapi/answer/7454865",
+      "facts": [
+        "F38",
+        "F41"
+      ]
+    },
+    {
+      "title": "Consent screen rejected",
+      "symptom": "An Internal user type or Testing publishing status can cause the app not to pass review.",
+      "fix": "Check the consent screen configuration and make the app ready for public use before submitting.",
+      "contact": "https://developers.google.com/workspace/marketplace/about-app-review",
+      "facts": [
+        "F5",
+        "F10"
+      ]
+    },
+    {
+      "title": "Verification required again",
+      "symptom": "Changing the client, scopes, redirect URLs, JavaScript origins, or product name after verification might require verification again.",
+      "fix": "Review the configuration changes and submit for verification again if required.",
+      "contact": "https://support.google.com/googleapi/answer/7454865",
+      "facts": [
+        "F43",
+        "F44"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Marketplace listing",
+      "when": "If you also want a public Google Workspace Marketplace listing.",
+      "difference": "Public listings require review before publication. The source gives no review duration; review is for listing publication.",
+      "facts": [
+        "F1",
+        "F50",
+        "F54"
+      ]
+    },
+    {
+      "label": "Internal web app",
+      "when": "If the app is an internal web app for users in the same G Suite domain and associated with an organization all users belong to.",
+      "difference": "That app does not need OAuth verification.",
+      "facts": [
+        "F45"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "OAuth verification guidance",
+      "url": "https://support.google.com/googleapi/answer/7454865"
+    },
+    {
+      "label": "OAuth policies",
+      "url": "https://developers.google.com/identity/protocols/oauth2/policies"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S2",
+      "url": "https://developers.google.com/workspace/marketplace/about-app-review.md.txt",
+      "title": "developers.google.com/workspace/marketplace/about-app-review.md.txt",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.google.com/identity/protocols/oauth2/policies",
+      "title": "OAuth 2.0 Policies | Google for Developers",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://developers.google.com/workspace/marketplace/about-app-review",
+      "title": "App review process and requirements for the Google Workspace Marketplace",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://support.google.com/googleapi/answer/7454865",
+      "title": "Unverified apps",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://developers.google.com/gsuite/marketplace/create-listing",
+      "title": "Create a store listing",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S2",
+      "topic": "review_required",
+      "text": "Google reviews an app and its listing before it can be published publicly to the Google Workspace Marketplace.",
+      "quote": "To publish an app publicly to the Google Workspace Marketplace, Google reviews your app and its listing to make sure they meet Google's design, content, and style guidelines.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S2",
+      "topic": "rejection_reasons",
+      "text": "An incorrect OAuth consent screen configuration, including Internal user type or Testing publishing status, is a common reason an app does not pass review.",
+      "quote": "Incorrect OAuth consent screen set up. For example, the user type is set to Internal or the publishing status is set to Testing.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "review_steps",
+      "text": "If the app interacts with features available to users or paid users, the developer must provide a test account for Google's review team.",
+      "quote": "If the app interacts with features that are available to users or paid users, a test account on the developer's system is provided for Google's review team.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "rejection_reasons",
+      "text": "An app that is still being tested and not publicly ready is listed as a common reason for failing review.",
+      "quote": "The app is still being tested and not publicly ready.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S4",
+      "topic": "create_app",
+      "text": "Register at least one OAuth client for the app in the Google Cloud Console, with a separate client for each platform.",
+      "quote": "Every app that uses Google's OAuth 2.0 infrastructure for authentication or authorization must have at least one registered OAuth client.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S4",
+      "topic": "create_app",
+      "text": "Use separate Google Cloud Console projects for development, staging, and production deployments.",
+      "quote": "you must create separate projects in the Google Cloud Console for each deployment tier, such as development, staging, and production.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "Production apps must have their brand information verified.",
+      "quote": "For production apps, brand information must be verified.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S4",
+      "topic": "scopes",
+      "text": "Request only the smallest set of scopes necessary for functionality the user knowingly chose.",
+      "quote": "You must only request the smallest set of scopes that are necessary for providing functionality knowingly chosen by the user.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S4",
+      "topic": "redirect_uri",
+      "text": "Use only redirect URIs and JavaScript origins on domains you own, are authorized to use, or are licensed to use.",
+      "quote": "Only use redirect URIs and JavaScript origins that refer to domains that you own, that you have been authorized to use",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S4",
+      "topic": "redirect_uri",
+      "text": "Web app redirect URIs and JavaScript origins must follow Google’s validation rules, including using HTTPS.",
+      "quote": "must use redirect URIs and JavaScript origins that are compliant with Google's validation rules, including using the HTTPS scheme.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "Every production OAuth app must have a publicly accessible homepage with a functionality description and links to terms of service and a privacy policy, hosted on a verified domain the developer owns.",
+      "quote": "The homepage must include a description of the app's functionality, as well as links to terms of service and a privacy policy.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S4",
+      "topic": "support_contact",
+      "text": "Keep project owners and editors up to date because Google sends project notifications and service updates to those accounts.",
+      "quote": "Project owners and editors must be kept up-to-date. We'll send emails to those accounts when there are notifications about your project or updates to our services.",
+      "verified": true
+    },
+    {
+      "id": "F27",
+      "sourceId": "S5",
+      "topic": "rejection_reasons",
+      "text": "Incorrect OAuth consent-screen settings, including Internal user type or Testing publishing status, can cause rejection.",
+      "quote": "Incorrect OAuth consent screen set up. For example, the user type is set to Internal or the publishing status is set to Testing.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S5",
+      "topic": "prerequisite",
+      "text": "The app must pass OAuth verification, use the narrowest possible scopes, and integrate scopes correctly with Google services APIs.",
+      "quote": "The app has passed OAuth verification, uses the narrowest OAuth scopes possible, and all scopes integrate correctly with Google Services APIs.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S5",
+      "topic": "review_steps",
+      "text": "Before submitting for review, developers should ensure the app is ready to publish and meets the requirements and program policies.",
+      "quote": "Before you submit your app for review, make sure your app meets all requirements and complies with the Google Workspace Marketplace program policies.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S5",
+      "topic": "admin_approval",
+      "text": "The page says an administrator can grant OAuth scope permissions for a domain so individual users are not prompted for those permissions again.",
+      "quote": "After an administrator grants permissions for the OAuth 2.0 scopes for the domain, individual users aren't prompted for scope permissions again.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S6",
+      "topic": "review_required",
+      "text": "A user-facing app must go through verification before launch.",
+      "quote": "You need to go through verification before you launch a user-facing app.",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S6",
+      "topic": "create_app",
+      "text": "Verification is started from the OAuth consent screen in the Google Cloud Platform Console.",
+      "quote": "On the GCP Console OAuth consent screen, click Submit or Save.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "The OAuth consent screen must include a privacy policy URL.",
+      "quote": "You must have a privacy policy URL.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "The developer must verify website ownership in Search Console using an account that is a Project Owner or Project Editor on the OAuth project.",
+      "quote": "Verify your website ownership through Search Console by using an account that is a Project Owner or a Project Editor on your OAuth project.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S6",
+      "topic": "review_required",
+      "text": "Google will not approve the OAuth verification request until site ownership verification is complete.",
+      "quote": "We can't approve your OAuth verification request until your site ownership verification is complete.",
+      "verified": true
+    },
+    {
+      "id": "F39",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "The verification request may require information in a dialog for Google to verify the OAuth consent screen.",
+      "quote": "Add information in the text boxes for Google to verify your OAuth consent screen.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S6",
+      "topic": "review_timeline",
+      "text": "Verification might take several months, depending on the sensitivity of the data requested.",
+      "quote": "Depending on the sensitivity of the data being requested, verification might require several months for the app to complete.",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S6",
+      "topic": "pre_approval_limits",
+      "text": "An app that presents the unverified app screen is capped at 100 new users in total.",
+      "quote": "100 new users in total, after the app presents the unverified app screen",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S6",
+      "topic": "pre_approval_limits",
+      "text": "Developers can continue building and testing while waiting for verification.",
+      "quote": "You can continue to build and test your app while waiting to complete verification.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S6",
+      "topic": "renewal",
+      "text": "Changing the client or using new scopes after verification might require verification again.",
+      "quote": "If you change your client or use new scopes after verification, you might have to go through verification again.",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S6",
+      "topic": "renewal",
+      "text": "Adding redirect URLs or JavaScript origins, or changing the product name after verification, requires verification again.",
+      "quote": "If you add any new redirect URLs or JavaScript origins, or if you change your product name after verification, you have to go through verification again.",
+      "verified": true
+    },
+    {
+      "id": "F45",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "Apps that are internal web apps for users in the same G Suite domain and associated with an organization all users belong to do not need verification.",
+      "quote": "if your app is an internal web app for users in the same G Suite domain and the app is associated with a Cloud Organization that all of your users belong to, you don't need to go through verification.",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S8",
+      "topic": "review_required",
+      "text": "Public app listings undergo a review before publication; private listings are published right away.",
+      "quote": "If your app listing is marked as public, it goes through a review process before it's published.",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S8",
+      "topic": "review_timeline",
+      "text": "The page gives no review duration, but says public-listing status emails are sent during review.",
+      "quote": "For public app listings, you receive emails about its publication status during the review process.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "google_analytics",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "https://www.googleapis.com/auth/analytics.readonly",
+      "https://www.googleapis.com/auth/analytics",
+      "https://www.googleapis.com/auth/userinfo.profile"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/google-analytics",
+    "checkedOn": "2026-12-04"
+  }
+}

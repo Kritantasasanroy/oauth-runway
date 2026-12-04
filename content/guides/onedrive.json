@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "slug": "onedrive",
+  "name": "OneDrive",
+  "provider": "Microsoft",
+  "website": "https://onedrive.live.com",
+  "category": "Files & docs",
+  "composioToolkit": "one_drive",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Register an app in Microsoft Entra ID and request Microsoft Graph permissions for OneDrive. Under risk-based step-up consent, users in other tenants may be unable to consent to most new, unverified multitenant apps requesting more than basic sign-in and profile reading; no review timeline for this main path is provided.",
+  "assumes": "This guide assumes a multitenant agent or SaaS app that reads and writes OneDrive data for users outside the developer’s organization.",
+  "approval": {
+    "gate": "limited_until_approved",
+    "gateFacts": [
+      "F19",
+      "F20",
+      "F21",
+      "F48"
+    ],
+    "admin": "sometimes",
+    "adminFacts": [
+      "F1",
+      "F53",
+      "F57"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F47"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review timeline is given for the assumed path.",
+      "facts": []
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "With risk-based step-up consent enabled, users in other tenants cannot consent to most newly registered, unverified multitenant apps requesting permissions beyond basic sign-in and profile reading.",
+      "facts": [
+        "F48"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Register the app",
+          "detail": "Register the application in Microsoft Entra ID. The source describes this as the app registration used to connect to OneDrive through Microsoft Graph.",
+          "link": "https://devblogs.microsoft.com/microsoft365dev/pre-authenticated-tempauth-urls-are-retiring-move-to-microsoft-entra-id-tokens-before-april-1-2027",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F54"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Add Graph permissions",
+          "detail": "Add Microsoft Graph permissions for the OneDrive operations your app performs. The source also says to include equivalent SharePoint Online permissions for the same operations.",
+          "link": "https://devblogs.microsoft.com/microsoft365dev/pre-authenticated-tempauth-urls-are-retiring-move-to-microsoft-entra-id-tokens-before-april-1-2027",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F34"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [
+    {
+      "title": "Admin consent required",
+      "symptom": "A user may see an admin approval prompt when the requested permissions have not been consented to by the tenant or tenant policies restrict user consent.",
+      "fix": "Ask the tenant administrator to review the requested permissions and the tenant’s consent policies. An administrator can approve the request, which pre-consents the tenant for all users.",
+      "contact": "https://learn.microsoft.com/en-us/answers/questions/5858702/received-admin-consent-request-for-onedrive",
+      "facts": [
+        "F1",
+        "F4",
+        "F5",
+        "F57",
+        "F59"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Marketplace listing",
+      "when": "If you also submit the app for Microsoft marketplace review.",
+      "difference": "The add-in submission guide says submission and approval typically take four to six weeks, often with multiple submissions. This is a listing path, not a stated requirement for the assumed OAuth connection path.",
+      "facts": [
+        "F67",
+        "F68"
+      ]
+    },
+    {
+      "label": "Publisher verification",
+      "when": "If you seek publisher verification for a multitenant app using Microsoft identity platform OAuth 2.0 and OpenID Connect.",
+      "difference": "This requires a verified Microsoft AI Cloud Partner Program account and other eligibility conditions. Developers who already meet the requirements can be verified in minutes; verification gives a badge, not an app quality certification.",
+      "facts": [
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F45",
+        "F46",
+        "F49"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Microsoft Graph and SharePoint permission guidance",
+      "url": "https://devblogs.microsoft.com/microsoft365dev/pre-authenticated-tempauth-urls-are-retiring-move-to-microsoft-entra-id-tokens-before-april-1-2027"
+    },
+    {
+      "label": "Admin consent requests",
+      "url": "https://learn.microsoft.com/en-us/answers/questions/5858702/received-admin-consent-request-for-onedrive"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://learn.microsoft.com/en-us/answers/questions/5858702/received-admin-consent-request-for-onedrive",
+      "title": "Received admin consent request for OneDrive - Microsoft Q&A",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://learn.microsoft.com/en-us/answers/questions/1615526/microsoft-graph-api-throttling-for-consumer-apps",
+      "title": "Microsoft Graph API throttling for consumer apps - Microsoft Q&A",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://devblogs.microsoft.com/microsoft365dev/pre-authenticated-tempauth-urls-are-retiring-move-to-microsoft-entra-id-tokens-before-april-1-2027",
+      "title": "Pre-authenticated (tempauth) URLs are retiring: move to Microsoft Entra ID tokens before April 1, 2027",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+      "title": "Publisher verification overview - Microsoft identity platform",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://learn.microsoft.com/en-gb/answers/questions/5858702/received-admin-consent-request-for-onedrive",
+      "title": "Received admin consent request for OneDrive - Microsoft Q&A",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://learn.microsoft.com/en-us/answers/questions/5709982/tenant-specific-admin-approval-required-issue-afte",
+      "title": "Tenant-Specific ‘Admin Approval Required’ Issue After User Consent for Microsoft Graph OneDrive App - Microsoft Q&A",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/add-in-submission-guide",
+      "title": "Microsoft Marketplace step-by-step submission guide - Marketplace publisher",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "admin_approval",
+      "text": "A user can trigger an admin consent request when an app requests permissions the tenant has not consented to.",
+      "quote": "OneDrive in Azure AD is represented by a service principal (an “Enterprise app”). If a user triggers a sign-in flow that asks for permissions your tenant hasn’t yet consented to",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "admin_approval",
+      "text": "An administrator can review the requested permissions in Entra admin center under Enterprise applications and Admin consent requests.",
+      "quote": "Go to the Entra admin center → Enterprise applications → Admin consent requests → My pending.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "admin_approval",
+      "text": "Approving the request pre-consents the tenant for all users.",
+      "quote": "If it’s legit, you can “Approve” and the tenant will be pre-consented for all users.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S3",
+      "topic": "other",
+      "text": "The application described reads and writes users’ OneDrive files through Microsoft Graph.",
+      "quote": "I have an application that talks to the Microsoft Graph API to read and write the user's OneDrive files.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S3",
+      "topic": "other",
+      "text": "The described application has users log in with personal credentials using OAuth.",
+      "quote": "The user logs in with personal credentials using OAuth.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "other",
+      "text": "The described users are arbitrary people with Microsoft accounts who do not belong to a particular organization.",
+      "quote": "These are just any arbitrary users with a Microsoft account, not belonging to any particular organization.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S5",
+      "topic": "scopes",
+      "text": "The app registration should include Microsoft Graph permissions and equivalent SharePoint Online permissions for the same operations.",
+      "quote": "Make sure your app registration in Microsoft Entra ID carries Microsoft Graph permissions such as `Files.Read` or `Files.ReadWrite`, plus the equivalent SharePoint Online permissions for the same operations.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "Publisher verification is primarily intended for developers building multitenant apps that use OAuth 2.0 and OpenID Connect with the Microsoft identity platform.",
+      "quote": "Publisher verification primarily is for developers who build multitenant apps that use OAuth 2.0 and OpenID Connect with the Microsoft identity platform.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "The developer needs a verified Microsoft AI Cloud Partner Program account and its Partner One ID must be for the organization's partner global account.",
+      "quote": "The developer must have a Partner One ID for a valid Microsoft AI Cloud Partner Program account that has completed the verification process.",
+      "verified": true
+    },
+    {
+      "id": "F39",
+      "sourceId": "S6",
+      "topic": "create_app",
+      "text": "The app must be registered using a Microsoft Entra work or school account; apps registered using a Microsoft account cannot be publisher verified.",
+      "quote": "The app that's to be publisher verified must be registered by using a Microsoft Entra work or school account. Apps that are registered by using a Microsoft account can't be publisher verified.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "The Microsoft Entra tenant where the app is registered must be associated with the partner global account.",
+      "quote": "The Microsoft Entra tenant where the app is registered must be associated with the PGA.",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "The app must be registered in a Microsoft Entra tenant and have a publisher domain set; Azure AD B2C tenants are unsupported.",
+      "quote": "The app must be registered in a Microsoft Entra tenant and have a publisher domain set. The feature is not supported in Azure AD B2C tenant.",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "The email domain used during partner account verification must match the app's publisher domain or be a DNS-verified custom domain added to the tenant.",
+      "quote": "The domain of the email address that's used during CPP account verification must either match the publisher domain that's set for the app or be a DNS-verified custom domain that's added to the Microsoft Entra tenant.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "The person initiating verification needs an Application Administrator or Cloud Application Administrator role in Microsoft Entra ID and a CPP Partner Admin or Account Admin role in Partner Center.",
+      "quote": "In Microsoft Entra ID, this user must be a member of one of the following roles: Application Administrator or Cloud Application Administrator.",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "The person initiating verification must sign in using Microsoft Entra multifactor authentication.",
+      "quote": "The user who initiates verification must sign in by using Microsoft Entra multifactor authentication.",
+      "verified": true
+    },
+    {
+      "id": "F45",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "The publisher must consent to the Microsoft identity platform for developers Terms of Use.",
+      "quote": "The publisher must consent to the Microsoft identity platform for developers Terms of Use.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S6",
+      "topic": "review_timeline",
+      "text": "Developers who already meet the requirements can be verified in minutes.",
+      "quote": "Developers who have already met these requirements can be verified in minutes.",
+      "verified": true
+    },
+    {
+      "id": "F47",
+      "sourceId": "S6",
+      "topic": "cost",
+      "text": "Microsoft does not charge developers for publisher verification, and no license is required.",
+      "quote": "Microsoft doesn't charge developers for publisher verification. No license is required to become a verified publisher.",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S6",
+      "topic": "pre_approval_limits",
+      "text": "With risk-based step-up consent enabled, users cannot consent to most newly registered, unverified multitenant apps requesting permissions beyond basic sign-in and profile reading from users in other tenants.",
+      "quote": "Beginning November 2020, if risk-based step-up consent is enabled, users can't consent to most newly registered multitenant apps that aren't publisher verified.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "Publisher verification provides a verified badge but does not indicate app quality or certifications.",
+      "quote": "The blue verified badge doesn't imply or indicate quality criteria you might look for in an app.",
+      "verified": true
+    },
+    {
+      "id": "F53",
+      "sourceId": "S7",
+      "topic": "admin_approval",
+      "text": "Standard end-user access to OneDrive does not require admin consent, but an application request for permissions covered by admin-only policies can prompt for it.",
+      "quote": "The consent request appears only when an **application** (not the user directly) is asking for delegated or application permissions to OneDrive/Graph that fall under your tenant’s “admin‑only” consent policies.",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S8",
+      "topic": "create_app",
+      "text": "The page describes an application registered in Microsoft Entra ID that uses Microsoft Graph to connect to OneDrive.",
+      "quote": "I have a Windows desktop application that uses the Microsoft Graph API to connect to OneDrive.",
+      "verified": true
+    },
+    {
+      "id": "F57",
+      "sourceId": "S8",
+      "topic": "admin_approval",
+      "text": "Tenant settings that restrict user consent can trigger administrator approval for permissions outside the allowed set.",
+      "quote": "Then any permission outside the allowed set triggers admin approval, even if it worked years ago.",
+      "verified": true
+    },
+    {
+      "id": "F59",
+      "sourceId": "S8",
+      "topic": "admin_approval",
+      "text": "The suggested resolution includes having tenant administrators review app consent policies and confirm whether user consent is disabled or restricted.",
+      "quote": "Microsoft Entra admin center > Enterprise applications > Consent and permissions > Confirm whether user consent is disabled or restricted.",
+      "verified": true
+    },
+    {
+      "id": "F67",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "The developer submits the app for review and approval after completing the submission checklist.",
+      "quote": "Once you've answered those questions for yourself, select the submit button on your app for review and approval.",
+      "verified": true
+    },
+    {
+      "id": "F68",
+      "sourceId": "S9",
+      "topic": "review_timeline",
+      "text": "The page says app submission and approval typically take four to six weeks, and often require multiple submissions.",
+      "quote": "It typically takes four to six weeks to complete an app submission and get it approved, and often require multiple submissions.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "one_drive",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "Files.ReadWrite.All",
+      "Sites.ReadWrite.All",
+      "offline_access"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/one_drive",
+    "checkedOn": "2026-12-04"
+  }
+}

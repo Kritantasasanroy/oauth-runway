@@ -43,7 +43,9 @@ async function listToolkits(apiKey: string): Promise<CatalogEntry[]> {
     );
     pageToken = page.next_cursor ?? null;
   } while (pageToken !== null);
-  return entries.sort((first, second) => first.slug.localeCompare(second.slug));
+  return entries
+    .filter((entry) => !entry.slug.endsWith("_mcp"))
+    .sort((first, second) => first.slug.localeCompare(second.slug));
 }
 
 async function main(): Promise<void> {

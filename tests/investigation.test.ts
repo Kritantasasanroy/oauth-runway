@@ -144,13 +144,55 @@ describe("investigation", () => {
     await expect(investigation(gateway).run.run("dropbox", false)).resolves.toMatchObject({ slug: "dropbox" });
   });
 
-  test("explains a spent search quota instead of writing from nothing", async () => {
+  test("reads pages directly and leaves the shared page reader alone", async () => {
+    const { run, gateway } = investigation();
+
+    await run.run("dropbox", false);
+
+    expect(gateway.readerCalls).toBe(0);
+  });
+
+  test.each([
+    ["the direct read fails", (gateway: FakeGateway) => (gateway.directFailure = new Error("sandbox down"))],
+    ["pages come back empty", (gateway: FakeGateway) => (gateway.directPage = () => "")],
+  ])("falls back to the page reader when %s", async (_case, breakDirect) => {
+    const gateway = new FakeGateway();
+    breakDirect(gateway);
+
+    await expect(investigation(gateway).run.run("dropbox", false)).resolves.toMatchObject({ slug: "dropbox" });
+    expect(gateway.readerCalls).toBeGreaterThan(0);
+  });
+
+  test("still writes a library guide from known pages when search is out", async () => {
     const gateway = new FakeGateway();
     gateway.searchFailure = new Error("shared public search quota was exceeded");
+    const { run, events } = investigation(gateway);
 
-    await expect(investigation(gateway).run.run("dropbox", false)).rejects.toMatchObject({
+    await expect(run.run("dropbox", false)).resolves.toMatchObject({ slug: "dropbox" });
+
+    expect(events).toContainEqual({ type: "progress", stage: "search", message: "10 of 10 searches failed: the shared search limit" });
+    expect(gateway.fetched).toContain("https://www.dropbox.com/developers/reference/developer-guide");
+  });
+
+  test("finds docs through the site's own index when search is out", async () => {
+    const gateway = new FakeGateway();
+    gateway.searchFailure = new Error("rate limit");
+    const listed = ["oauth", "app-review", "scopes", "rate-limits"].map((name) => `- [${name}](https://docs.fieldwire.com/${name})`);
+    const readable = gateway.directPage;
+    gateway.directPage = (url) => (url.endsWith("llms.txt") ? listed.join("\n") : readable(url));
+
+    await expect(investigation(gateway).run.run("https://fieldwire.com", false)).resolves.toMatchObject({ slug: "fieldwire" });
+    expect(gateway.fetched).toContain("https://docs.fieldwire.com/app-review");
+  });
+
+  test("asks for the website when search is out and only a name is known", async () => {
+    const gateway = new FakeGateway();
+    gateway.searchFailure = new Error("rate limit");
+
+    await expect(investigation(gateway).run.run("Fieldwire Plans", false)).rejects.toMatchObject({
       stage: "search",
-      message: "Web search has hit its shared hourly limit. Please try again in about an hour.",
+      message:
+        "Web search has hit its shared hourly limit. Paste the app's website address so I can read its docs directly, or try again later.",
     });
   });
 

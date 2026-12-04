@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "slug": "sharepoint",
+  "name": "SharePoint",
+  "provider": "Microsoft",
+  "website": "https://www.microsoft.com/microsoft-365/sharepoint",
+  "category": "Files & docs",
+  "composioToolkit": "share_point",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "unclear",
+  "confidence": "high",
+  "summary": "The documented SharePoint Add-in OAuth flow no longer works for SharePoint Online. The sources suggest SharePoint Framework solutions instead, but do not explain their OAuth setup or approval requirements for this use case.",
+  "assumes": "This guide assumes a product for users in other organizations that needs to read and write their SharePoint data.",
+  "approval": {
+    "gate": "identity_verification",
+    "gateFacts": [
+      "F70",
+      "F77",
+      "F78"
+    ],
+    "admin": "usually",
+    "adminFacts": [
+      "F29",
+      "F30"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review time is given for the assumed path.",
+      "facts": []
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "Risk-based step-up consent can prevent users outside your tenant from consenting to certain newly registered multitenant apps that request more than basic sign-in and profile-reading permissions.",
+      "facts": [
+        "F77",
+        "F78"
+      ]
+    }
+  ],
+  "phases": [],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Marketplace listing",
+      "when": "You want to submit a SharePoint solution to Microsoft Marketplace.",
+      "difference": "The publisher must be enrolled in the Microsoft 365 and Copilot program. Submission and approval typically take four to six weeks and may require multiple submissions.",
+      "facts": [
+        "F63",
+        "F65",
+        "F68"
+      ]
+    },
+    {
+      "label": "Sign-in and profile",
+      "when": "Your multitenant app only needs basic sign-in and profile-reading permissions.",
+      "difference": "The stated risk-based consent restriction applies to permissions beyond basic sign-in and profile reading.",
+      "facts": [
+        "F78"
+      ]
+    },
+    {
+      "label": "Internal app-only writes",
+      "when": "An affected workflow uses app-only authentication for direct SharePoint writes.",
+      "difference": "It needs the SharePointTenantSettings.ReadWrite.All application permission and tenant administrator consent. After granting it, refresh authentication so the workflow gets a new SharePoint access token.",
+      "facts": [
+        "F56",
+        "F57",
+        "F58",
+        "F59",
+        "F60",
+        "F61"
+      ]
+    },
+    {
+      "label": "SharePoint Server add-ins",
+      "when": "You use SharePoint Server rather than SharePoint Online.",
+      "difference": "SharePoint Server Add-ins deployed through an on-premises app catalog are not covered by the SharePoint Online retirement. Acquiring SharePoint Add-ins from the public marketplace ended for SharePoint Server on April 2, 2026.",
+      "facts": [
+        "F24",
+        "F25"
+      ]
+    }
+  ],
+  "contacts": [],
+  "sources": [
+    {
+      "id": "S2",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/authorization-code-oauth-flow-for-sharepoint-add-ins",
+      "title": "Authorization Code OAuth flow for SharePoint Add-ins",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/request-app-installation-permissions",
+      "title": "Overview of apps in SharePoint in Microsoft 365 - SharePoint in Microsoft 365",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://devblogs.microsoft.com/microsoft365dev/action-required-update-app-only-permissions-for-sharepoint-tenant-app-catalog-writes?wt_mc_id=developermscom",
+      "title": "Action required: Update app-only permissions for SharePoint tenant App Catalog writes",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/add-in-submission-guide",
+      "title": "Microsoft Marketplace step-by-step submission guide - Marketplace publisher",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+      "title": "Publisher verification overview - Microsoft identity platform",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F24",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The page says SharePoint Server Add-ins deployed through an on-premises app catalog are not retired by the SharePoint Online retirement.",
+      "quote": "SharePoint Server Add-ins deployed through an on-premises app catalog are not retired by this change.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Acquiring SharePoint Add-ins from the public marketplace ended on April 2, 2026 for SharePoint Server.",
+      "quote": "Acquiring SharePoint Add-ins from the public marketplace ended on April 2, 2026 for SharePoint Server.",
+      "verified": true
+    },
+    {
+      "id": "F29",
+      "sourceId": "S3",
+      "topic": "admin_approval",
+      "text": "Apps that require organization-level permissions need approval from a Microsoft 365 admin before installation can continue.",
+      "quote": "When the app requires organization-level permissions, the requestor will need approval from a Microsoft 365 admin to continue with the installation.",
+      "verified": true
+    },
+    {
+      "id": "F30",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The approval process uses a workflow called the permission request flow to direct installation requests to the right person.",
+      "quote": "The approval process includes a workflow, called the permission request flow, which ensures installation requests are directed to the right person.",
+      "verified": true
+    },
+    {
+      "id": "F56",
+      "sourceId": "S7",
+      "topic": "create_app",
+      "text": "For an affected app-only workflow, identify the Microsoft Entra application registration it uses.",
+      "quote": "Identify the Microsoft Entra application registration used by the app-only workflow.",
+      "verified": true
+    },
+    {
+      "id": "F57",
+      "sourceId": "S7",
+      "topic": "scopes",
+      "text": "Affected direct app-only writes require the SharePointTenantSettings.ReadWrite.All application permission on the Office 365 SharePoint Online resource.",
+      "quote": "For affected direct app-only writes, the calling application must have the SharePointTenantSettings.ReadWrite.All application permission on the Office 365 SharePoint Online resource.",
+      "verified": true
+    },
+    {
+      "id": "F58",
+      "sourceId": "S7",
+      "topic": "admin_approval",
+      "text": "The permission requires tenant administrator consent.",
+      "quote": "3. Obtain tenant administrator consent for the permission.",
+      "verified": true
+    },
+    {
+      "id": "F59",
+      "sourceId": "S7",
+      "topic": "tokens",
+      "text": "After granting the permission, refresh authentication so the workflow obtains a new SharePoint access token.",
+      "quote": "Reconnect or refresh authentication so the workflow acquires a new SharePoint access token.",
+      "verified": true
+    },
+    {
+      "id": "F60",
+      "sourceId": "S7",
+      "topic": "tokens",
+      "text": "For direct SharePoint calls, the required permission must be present in the SharePoint access token.",
+      "quote": "The application must have the permission for the Office 365 SharePoint Online resource, and the permission must be present in the SharePoint access token.",
+      "verified": true
+    },
+    {
+      "id": "F61",
+      "sourceId": "S7",
+      "topic": "other",
+      "text": "The change applies to affected workflows using app-only authentication, not workflows using delegated authentication.",
+      "quote": "Whether a workflow is affected depends on its authentication mode and the operation it performs, not on the tool alone.",
+      "verified": true
+    },
+    {
+      "id": "F63",
+      "sourceId": "S8",
+      "topic": "other",
+      "text": "The guide says its submission steps apply to SharePoint solutions.",
+      "quote": "the steps apply to apps in Microsoft Marketplace, including Apps and agents for Microsoft 365 and Copilot, the new AI Apps and Agents category, SharePoint solutions, and so on.",
+      "verified": true
+    },
+    {
+      "id": "F65",
+      "sourceId": "S8",
+      "topic": "prerequisite",
+      "text": "The publisher associated with the offer must be enrolled in the Microsoft 365 and Copilot program.",
+      "quote": "The selected publisher must be enrolled in the Microsoft 365 and Copilot program and can't be modified after the offer is created.",
+      "verified": true
+    },
+    {
+      "id": "F68",
+      "sourceId": "S8",
+      "topic": "review_timeline",
+      "text": "The guide says submission and approval typically take four to six weeks and may require multiple submissions.",
+      "quote": "It typically takes four to six weeks to complete an app submission and get it approved, and often require multiple submissions.",
+      "verified": true
+    },
+    {
+      "id": "F70",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "Publisher verification primarily applies to developers building multitenant apps that use OAuth 2.0 and OpenID Connect with the Microsoft identity platform.",
+      "quote": "Publisher verification primarily is for developers who build multitenant apps that use OAuth 2.0 and OpenID Connect with the Microsoft identity platform.",
+      "verified": true
+    },
+    {
+      "id": "F77",
+      "sourceId": "S9",
+      "topic": "pre_approval_limits",
+      "text": "Beginning November 2020, risk-based step-up consent can prevent users from consenting to most newly registered multitenant apps that are not publisher verified.",
+      "quote": "Beginning November 2020, if risk-based step-up consent is enabled, users can't consent to most newly registered multitenant apps that aren't publisher verified.",
+      "verified": true
+    },
+    {
+      "id": "F78",
+      "sourceId": "S9",
+      "topic": "pre_approval_limits",
+      "text": "The consent restriction applies to certain apps registered after November 8, 2020, requesting permissions beyond basic sign-in and profile reading from users outside the app's tenant.",
+      "quote": "The policy applies to apps that were registered after November 8, 2020, which use OAuth 2.0 to request permissions that extend beyond the basic sign-in and read user profile, and which request consent from users in tenants that aren't the tenant where the app is registered.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "share_point",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "https://{{subdomain}}.sharepoint.com/.default",
+      "offline_access"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/share_point",
+    "checkedOn": "2026-12-04"
+  }
+}

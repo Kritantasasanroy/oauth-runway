@@ -1,6 +1,7 @@
 import { Library } from "@/domain/library";
 import { libraryGuides } from "@/guides/store";
 import { missingQuotes } from "@/investigation/evidence";
+import { readPage } from "@/investigation/reading";
 import { runScript, scriptGateway } from "./environment";
 
 runScript(async () => {
@@ -18,7 +19,7 @@ runScript(async () => {
     if (record === null || (requested.length === 0 && record.status !== "reviewed")) {
       continue;
     }
-    const missing = await missingQuotes(record, (url) => gateway.read(url));
+    const missing = await missingQuotes(record, (url) => readPage(gateway, url));
     problems += missing.length;
     console.log(`${slug}: ${record.facts.length - missing.length} of ${record.facts.length} quotes found`);
     for (const { fact, url, reason } of missing) {

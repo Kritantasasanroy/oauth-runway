@@ -1,0 +1,774 @@
+{
+  "schemaVersion": 1,
+  "slug": "google-drive",
+  "name": "Google Drive",
+  "provider": "Google",
+  "website": "https://drive.google.com",
+  "category": "Files & docs",
+  "composioToolkit": "googledrive",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Google offers OAuth clients for apps that connect to users’ Drive accounts. If your app requests sensitive or restricted Drive scopes, it must complete OAuth verification; unverified apps can face user warnings and caps. Google does not give a verification decision time in these facts.",
+  "assumes": "This guide assumes an external agent or SaaS product that reads and writes Drive data in accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "limited_until_approved",
+    "gateFacts": [
+      "F71",
+      "F72",
+      "F73",
+      "F74",
+      "F75"
+    ],
+    "admin": "sometimes",
+    "adminFacts": [
+      "F76"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No decision time is stated for OAuth verification. Marketplace review, if pursued, typically takes several days.",
+      "facts": [
+        "F21",
+        "F40",
+        "F59"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "An External project in Testing can have up to 100 listed test users. Test-user authorizations expire seven days after consent, including refresh tokens issued for offline access.",
+      "facts": [
+        "F68",
+        "F69"
+      ]
+    },
+    {
+      "text": "Before verification for sensitive or restricted scopes, users see an Unverified apps warning. The cap for grants of those unapproved scopes applies over the project’s lifetime and cannot be reset or changed; apps showing the warning have a 100-user total new-user cap.",
+      "facts": [
+        "F73",
+        "F74",
+        "F75"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Create a Cloud project",
+          "detail": "Start with a Google Cloud project and a Google Account with Drive enabled. The quickstart describes its authentication approach as suitable for testing and says production use warrants further study of authentication and authorization.",
+          "link": "https://developers.google.com/workspace/drive/api/quickstart/js",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F1",
+            "F2"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Choose the required scopes",
+          "detail": "Request only the scopes needed for each task. Explain to users why permissions are needed, what you will do with their data, and how approval benefits them.",
+          "link": "https://developers.google.com/identity/protocols/oauth2/resources/granular-permissions",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F11",
+            "F12"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Check AI data use",
+          "detail": "Do not use Workspace or Photos user data to train generalized AI or ML models. The restriction also covers aggregated, anonymized, or derived data.",
+          "link": "https://support.google.com/cloud/answer/13805798",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F51",
+            "F52"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Create an OAuth client",
+          "detail": "In the Google Cloud Console, open the Google Auth platform and create an OAuth client. Create a separate client ID for each platform your app runs on.",
+          "link": "https://developers.google.com/workspace/drive/api/quickstart/js",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F3",
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Set the audience to External",
+          "detail": "For an app used outside your organization, set the user type to External. An External project can be authorized by any user with a Google Account.",
+          "link": "https://support.google.com/cloud/answer/15549945",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F5",
+            "F67"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Configure scopes and consent",
+          "detail": "Add the authorization scopes your app needs and provide a support email for users’ consent questions. Check which scopes users grant and disable features that depend on scopes they deny.",
+          "link": "https://developers.google.com/workspace/drive/api/quickstart/js",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F6",
+            "F9",
+            "F13"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Set the redirect or origin",
+          "detail": "For a server-side app, add the authorized redirect URI. For a JavaScript client-side app, add the authorized JavaScript origin. For server-side offline access, configure the publicly accessible authorization-code endpoint’s redirect URI in the Clients page.",
+          "link": "https://developers.google.com/workspace/drive/api/quickstart/js",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F7",
+            "F8",
+            "F10"
+          ]
+        },
+        {
+          "id": "s8",
+          "title": "Handle granular consent",
+          "detail": "Users can choose which of multiple non-Sign-In scopes to approve. Check granted scopes and handle denials by disabling the relevant features; incremental authorization is recommended to avoid managing multiple access tokens.",
+          "link": "https://developers.google.com/identity/protocols/oauth2/resources/granular-permissions",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F13",
+            "F14",
+            "F15"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Test consent and permissions",
+          "detail": "New Web, Android, and iOS OAuth client IDs created through the Cloud Console have granular permission enabled for testing. Google recommends using a personal Google Account rather than a Workspace account to test granular permissions.",
+          "link": "https://developers.google.com/identity/protocols/oauth2/resources/granular-permissions",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F17",
+            "F18"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "For sensitive or restricted Drive scopes, complete OAuth verification. Use the narrowest possible scopes and integrate all scopes correctly with Google Services APIs.",
+      "facts": [
+        "F23",
+        "F24",
+        "F25",
+        "F62"
+      ]
+    },
+    {
+      "text": "If the app uses restricted scopes, it must also undergo a security assessment.",
+      "facts": [
+        "F26"
+      ]
+    },
+    {
+      "text": "The review team may ask for more information to decide whether the app fits an approved use case or may access Drive scopes. Explain how the use case aligns with the app’s functionality, user features, and requested scopes.",
+      "facts": [
+        "F46",
+        "F48",
+        "F49"
+      ]
+    },
+    {
+      "text": "If the app uses Workspace or Photos data only for personalized AI/ML models, or does not use that data to train or improve models, confirm compliance with the limited-use restrictions. Add an affirmative limited-use compliance statement to the app or its website.",
+      "facts": [
+        "F53",
+        "F54"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Unverified sensitive scopes",
+      "symptom": "Users see an Unverified apps warning, and grants for unapproved sensitive or restricted scopes are capped.",
+      "fix": "Complete verification for the requested scopes before relying on them in production.",
+      "contact": null,
+      "facts": [
+        "F72",
+        "F73",
+        "F74"
+      ]
+    },
+    {
+      "title": "Prohibited AI training use",
+      "symptom": "Google may assess an app as prohibited if it uses Workspace or Photos user data to train generalized AI or ML models.",
+      "fix": "Do not use that data for generalized model training. The restriction also applies to aggregated, anonymized, or derived data.",
+      "contact": "https://support.google.com/cloud/answer/13805798",
+      "facts": [
+        "F50",
+        "F51",
+        "F52"
+      ]
+    },
+    {
+      "title": "Admin-restricted scopes",
+      "symptom": "Authorization for scopes associated with restricted Workspace services, including high-risk Drive scopes, might require organization-admin configuration.",
+      "fix": "Have the customer’s organization administrator configure authorization for the affected scopes.",
+      "contact": null,
+      "facts": [
+        "F76"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Marketplace listing",
+      "when": "When you want public publication in the Google Workspace Marketplace.",
+      "difference": "A public listing and the app are reviewed before publication. Review typically takes several days, and the listing review page does not state a duration. A store listing is required for public or private publication; private listings publish right away.",
+      "facts": [
+        "F20",
+        "F21",
+        "F33",
+        "F37",
+        "F40"
+      ]
+    },
+    {
+      "label": "Sign-in only",
+      "when": "When the app needs Sign-In scopes alongside a Drive non-Sign-In scope.",
+      "difference": "The Drive permission screen can appear after the user consents to Sign-In scopes.",
+      "facts": [
+        "F16"
+      ]
+    },
+    {
+      "label": "Internal use",
+      "when": "When the app is used within the developer’s Google Workspace organization.",
+      "difference": "The external-user setup does not apply; an Internal consent-screen setting can prevent a Marketplace app from passing review.",
+      "facts": [
+        "F5",
+        "F22"
+      ]
+    },
+    {
+      "label": "Marketplace private listing",
+      "when": "When you publish a private Marketplace listing rather than a public one.",
+      "difference": "The private listing publishes right away, but a store listing is still required.",
+      "facts": [
+        "F33",
+        "F37"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Google Drive API quickstart",
+      "url": "https://developers.google.com/workspace/drive/api/quickstart/js"
+    },
+    {
+      "label": "Google Drive API policy and use cases",
+      "url": "https://support.google.com/cloud/answer/13805798"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.google.com/workspace/drive/api/quickstart/js",
+      "title": "JavaScript quickstart",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.google.com/identity/protocols/oauth2/resources/granular-permissions",
+      "title": "How to handle granular permissions",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.google.com/workspace/marketplace/about-app-review",
+      "title": "App review process and requirements for the Google Workspace Marketplace",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.google.com/workspace/marketplace/create-listing",
+      "title": "Create a store listing",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://support.google.com/cloud/answer/13805798",
+      "title": "Application Use Cases",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://developers.google.com/workspace/marketplace/about-app-review.md.txt",
+      "title": "developers.google.com/workspace/marketplace/about-app-review.md.txt",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://support.google.com/cloud/answer/15549945",
+      "title": "Manage App Audience",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "The quickstart requires a Google Cloud project and a Google account with Google Drive enabled.",
+      "quote": "A Google Cloud project.\n\n- A Google account with Google Drive enabled.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The quickstart's authentication approach is described as suitable for testing, and production use warrants further study of authentication and authorization.",
+      "quote": "This quickstart uses a simplified authentication approach that is appropriate for a testing environment. For a production environment, we recommend learning about authentication and authorization",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The page directs developers to create OAuth clients in the Google Cloud Console's Google Auth platform.",
+      "quote": "In the Google Cloud Console, go to Menu > Google Auth platform > Clients.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The page says each platform an app runs on requires a separate client ID.",
+      "quote": "If your app runs on multiple platforms, you must create a separate client ID for each platform.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "For an app used outside the developer's Google Workspace organization, the page says to set the user type to External.",
+      "quote": "In the future, when you create an app for use outside of your Google Workspace organization, you must change the User type to External.",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "The page says to add the authorization scopes the app requires.",
+      "quote": "Then add the authorization scopes that your app requires.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "For a server-side app, the developer should add an authorized redirect URI for the OAuth server's response.",
+      "quote": "Under Authorized redirect URIs, click Add URI. Then, enter an endpoint URI to which the OAuth 2.0 server can send responses.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "For a JavaScript client-side app, the developer should add an authorized JavaScript origin for browser requests.",
+      "quote": "Under Authorized JavaScript origins, click Add URI. Then, enter a URI to use for browser requests.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S1",
+      "topic": "support_contact",
+      "text": "The consent screen setup asks for a support email where users can ask questions about their consent.",
+      "quote": "In User support email, choose a support email address where users can contact you if they have questions about their consent.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "For server-side offline access, configure the publicly accessible authorization-code endpoint's redirect URI in the Google Cloud console Clients page.",
+      "quote": "Configure the redirect URI of your public endpoint in the Clients page of the Google Cloud console.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Applications should request only the scopes needed for a task.",
+      "quote": "You must comply with the Google OAuth 2.0 policy that you only request scopes that you need.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Applications should explain to users why permissions are needed, what will be done with their data, and how approval benefits them.",
+      "quote": "Clearly explain why your application needs the requested permission, what you'll do with the user's data, and how the user will benefit from approving the request.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "When requesting multiple scopes, the application should check which scopes users granted and handle denials by disabling relevant features.",
+      "quote": "Your app should always check which scopes were granted by the user and handle any denial of scopes by disabling relevant features.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "For multiple non-Sign-In scopes, users can choose which permissions to approve.",
+      "quote": "A granular permission consent screen would be displayed to users when applications request more than one non-Sign-In scope. Users can select which permissions they want to approve to share with the application.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Incremental authorization is recommended to avoid having to manage multiple access tokens.",
+      "quote": "Use incremental authorization whenever your application requests scopes to avoid having to manage multiple access tokens.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "A Google Drive non-Sign-In scope can be requested alongside Sign-In scopes, triggering a granular permissions screen after the user consents to Sign-In scopes.",
+      "quote": "After users consent to the Sign-In scopes, users will see the granular permissions consent screen for the Google Drive permission:",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "New Web, Android, or iOS OAuth client IDs created through Google Cloud console have granular permission enabled for testing.",
+      "quote": "You can also create a new Web, Android, or iOS Google OAuth 2.0 client ID through the Google Cloud console for testing purposes as granular permission is always enabled for them.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The page recommends using a personal Google Account rather than a Workspace account to test granular permissions.",
+      "quote": "When testing your updated application, use a personal Google Account (@gmail.com) instead of a Workspace account.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Google reviews apps and their listings before they can be published publicly to the Google Workspace Marketplace.",
+      "quote": "To publish an app publicly to the Google Workspace Marketplace, Google reviews your app and its listing",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "App review typically takes several days, depending on recent submission volume and how much work the app needs.",
+      "quote": "App review typically takes several days. The time it takes depends on:",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S3",
+      "topic": "rejection_reasons",
+      "text": "An OAuth consent screen set to Internal or a publishing status set to Testing can cause the app not to pass review.",
+      "quote": "Incorrect OAuth consent screen set up. For example, the user type is set to Internal or the publishing status is set to Testing.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "The app must complete OAuth verification to pass review.",
+      "quote": "The app didn't complete the OAuth verification.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S3",
+      "topic": "scopes",
+      "text": "The app must pass OAuth verification, use the narrowest possible scopes, and integrate all scopes correctly with Google Services APIs.",
+      "quote": "The app has passed OAuth verification, uses the narrowest OAuth scopes possible, and all scopes integrate correctly with Google Services APIs.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "A Google Drive app using sensitive or restricted scopes must undergo OAuth verification.",
+      "quote": "If your app uses sensitive or restricted scopes, it must undergo OAuth verification.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "A Google Drive app using restricted scopes must also undergo a security assessment.",
+      "quote": "If your app uses restricted scopes, it must also go through a security assessment.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S4",
+      "topic": "prerequisite",
+      "text": "A store listing is required whether the app is published publicly or privately.",
+      "quote": "Regardless of whether you publish your app publicly or privately, you must complete a store listing.",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "Public app listings undergo review before publication; private listings publish right away.",
+      "quote": "If your app listing is marked as public, it goes through a review process before it's published.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S4",
+      "topic": "review_timeline",
+      "text": "The page does not state how long the review takes.",
+      "quote": "If your app listing is marked as public, it goes through a review process before it's published.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S6",
+      "topic": "review_required",
+      "text": "The review team may request more information to determine whether an app fits an approved use case or may access Google Drive scopes.",
+      "quote": "We require more information to determine whether your app fits within an approved use case and/or is permitted to access Google Drive scopes under the Google Drive API Terms of Service.",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "If the developer believes the app is an acceptable use case, they should reply to the OAuth Verification email and clarify which use case applies.",
+      "quote": "Reply directly to the email you received from the OAuth Verification with the following information:",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "The reply should explain in detail how the app aligns with the use case based on its functionality, user features, and requested Drive scopes.",
+      "quote": "Detailed reasoning for how your app aligns to this use case based on functionality, user features, and an in-depth explanation of how the requested Google Drive scopes are being used by your app",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S6",
+      "topic": "rejection_reasons",
+      "text": "An app that falls under a prohibited Google Drive use case may be assessed as prohibited.",
+      "quote": "Your application appears to fall under a prohibited use case for Google Drive",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S6",
+      "topic": "rejection_reasons",
+      "text": "Using Workspace or Photos user data to train generalized AI or ML models is prohibited by the cited limited-use requirements.",
+      "quote": "prohibit using, transferring, or selling user data from Google Workspace APIs and Photos APIs to create, train, or improve a foundational machine learning or artificial intelligence model",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "The limited-use restriction applies to raw data and to data aggregated, anonymized, or derived from scopes.",
+      "quote": "This restriction applies equally to the raw data obtained from the scopes AND data aggregated, anonymized, or derived from the scopes.",
+      "verified": true
+    },
+    {
+      "id": "F53",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "For personalized AI/ML models only, or when the app does not use Workspace or Photos data to train or improve models, the developer is asked to confirm compliance with the limited-use restrictions.",
+      "quote": "If your app is using Google Workspace or Photos data to train personalized AI/ML models ONLY, or your app is not using Google Workspace or Photos user data to train or improve AI/ML models at all:",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "The developer should add an affirmative limited-use compliance statement to the application or its website.",
+      "quote": "You have added an affirmative statement to your application or on the application website attesting compliance with the Limited Use restrictions.",
+      "verified": true
+    },
+    {
+      "id": "F59",
+      "sourceId": "S8",
+      "topic": "review_timeline",
+      "text": "Review typically takes several days, depending on recent submission volume and the amount of additional work needed.",
+      "quote": "App review typically takes several days. The time it takes depends on:",
+      "verified": true
+    },
+    {
+      "id": "F62",
+      "sourceId": "S8",
+      "topic": "review_required",
+      "text": "The app must pass OAuth verification, use the narrowest possible OAuth scopes, and correctly integrate all scopes with Google Services APIs.",
+      "quote": "The app has passed OAuth verification, uses the narrowest OAuth scopes possible, and all scopes integrate correctly with Google Services APIs.",
+      "verified": true
+    },
+    {
+      "id": "F67",
+      "sourceId": "S9",
+      "topic": "create_app",
+      "text": "An External project can be authorized by any user with a Google Account.",
+      "quote": "Projects configured with a user type of **External** are available to any user with a Google Account.",
+      "verified": true
+    },
+    {
+      "id": "F68",
+      "sourceId": "S9",
+      "topic": "pre_approval_limits",
+      "text": "An External project in Testing can have up to 100 listed test users.",
+      "quote": "Projects configured with a publishing status of **Testing** are limited to up to 100 test users listed in the OAuth consent screen.",
+      "verified": true
+    },
+    {
+      "id": "F69",
+      "sourceId": "S9",
+      "topic": "tokens",
+      "text": "Test-user authorizations expire seven days after consent, and any refresh token issued for offline access also expires.",
+      "quote": "Authorizations by a test user will expire seven days from the time of consent. If your OAuth client requests [an `offline` access type](https://developers.google.com/identity/protocols/oauth2/web-server#offline) and receives a refresh token, that token will also expire.",
+      "verified": true
+    },
+    {
+      "id": "F71",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "A production project should complete verification, including defining requested scopes, if it meets one or more OAuth verification criteria.",
+      "quote": "Projects configured with a publishing status of **In production** should complete the verification process, including defining scopes actively requested by your project's OAuth clients, if it meets one or more of the OAuth verification criteria, as described in Verification status.",
+      "verified": true
+    },
+    {
+      "id": "F72",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "A project may need verification before its name and logo appear on the authorization screen or before it can request sensitive or restricted scopes.",
+      "quote": "Your project's configuration may be subject to verification before its name and logo are displayed on an authorization screen or before it may request authorization of sensitive or restricted scopes.",
+      "verified": true
+    },
+    {
+      "id": "F73",
+      "sourceId": "S9",
+      "topic": "pre_approval_limits",
+      "text": "Users see an Unverified apps warning when a project requests sensitive or restricted scopes before verification for those scopes is complete.",
+      "quote": "Google will display an [Unverified apps](https://support.google.com/cloud/answer/7454865) warning message if your project's OAuth clients request authorization of scopes considered sensitive or restricted before your project has completed verification for those scopes.",
+      "verified": true
+    },
+    {
+      "id": "F74",
+      "sourceId": "S9",
+      "topic": "pre_approval_limits",
+      "text": "The user cap limits grants for unapproved sensitive or restricted scopes, applies over the project's lifetime, and cannot be reset or changed.",
+      "quote": "The user cap limits the number of users that can grant permission to your app when requesting unapproved sensitive or restricted scopes. The user cap applies over the entire lifetime of the project, and it cannot be reset or changed.",
+      "verified": true
+    },
+    {
+      "id": "F75",
+      "sourceId": "S9",
+      "topic": "pre_approval_limits",
+      "text": "Apps that present the unverified-app screen have a new-user cap of 100 users in total.",
+      "quote": "Apps that present the [unverified app screen](https://support.google.com/cloud/answer/7454865) to users | 100 new users in total, after the app presents the unverified app screen",
+      "verified": true
+    },
+    {
+      "id": "F76",
+      "sourceId": "S9",
+      "topic": "admin_approval",
+      "text": "Authorization for scopes associated with restricted Google Workspace services, including high-risk Drive scopes, might require configuration by organization administrators.",
+      "quote": "User authorization of scopes associated with restricted Google Workspace services, including high-risk Gmail and Drive scopes, might require additional configuration by your organization's administrators.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "googledrive",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "https://www.googleapis.com/auth/drive",
+      "https://www.googleapis.com/auth/userinfo.email"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/googledrive",
+    "checkedOn": "2026-12-04"
+  }
+}

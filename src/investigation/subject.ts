@@ -10,6 +10,7 @@ export interface Subject {
   website: string | null;
   category: Category | null;
   docDomains: string[];
+  docPages: string[];
   composioToolkit: string | null;
   composioGuide: string | null;
   inLibrary: boolean;
@@ -51,6 +52,7 @@ export function identify(query: string, library: Library, catalog: ToolkitCatalo
     website,
     category: null,
     docDomains: website === null ? [] : [registrableDomain(new URL(website).hostname)],
+    docPages: [],
     composioToolkit: toolkit?.slug ?? null,
     composioGuide: null,
     inLibrary: false,

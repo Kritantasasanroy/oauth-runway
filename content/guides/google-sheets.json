@@ -1,0 +1,773 @@
+{
+  "schemaVersion": 1,
+  "slug": "google-sheets",
+  "name": "Google Sheets",
+  "provider": "Google",
+  "website": "https://sheets.google.com",
+  "category": "Files & docs",
+  "composioToolkit": "googlesheets",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Create an external OAuth consent screen, request the narrowest scopes, and complete the verification required for those scopes before launch. Verification might take several months; apps showing the unverified-app screen are capped at 100 new users.",
+  "assumes": "This guide assumes a public agent or SaaS product that reads and writes Google Sheets data in accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "limited_until_approved",
+    "gateFacts": [
+      "F71",
+      "F78"
+    ],
+    "admin": "sometimes",
+    "adminFacts": [
+      "F91"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": true
+    },
+    "flagFacts": [
+      "F73",
+      "F74",
+      "F40"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "Verification might take several months, depending on the sensitivity of the data requested.",
+      "facts": [
+        "F77"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "You can continue building and testing while verification is pending. Apps that present the unverified-app screen have a total cap of 100 new users.",
+      "facts": [
+        "F72",
+        "F78"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Prepare the project",
+          "detail": "Have a Google Cloud project and Google Account ready. The JavaScript quickstart also lists Node.js and npm as prerequisites.",
+          "link": "https://developers.google.com/sheets/api/quickstart/js",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F2"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Configure the consent screen",
+          "detail": "In Google Cloud, open Google Auth platform > Branding. Enter app details, choose External for users outside your organization, and provide contact information and a user support email.",
+          "link": "https://developers.google.com/sheets/api/guides/authorizing",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F3",
+            "F44",
+            "F46",
+            "F53"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Declare the required scopes",
+          "detail": "List the scopes the app needs and choose the narrowest access that supports its features. Sheets API scopes apply to an entire spreadsheet file, not an individual sheet.",
+          "link": "https://developers.google.com/sheets/api/scopes",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F8",
+            "F9",
+            "F15",
+            "F48",
+            "F49"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Create OAuth credentials",
+          "detail": "In Google Auth platform > Clients, create an OAuth client. For a server-side app, add the endpoint that will receive OAuth responses as an authorized redirect URI.",
+          "link": "https://developers.google.com/sheets/api/quickstart/js",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F1",
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s5",
+          "title": "Verify website ownership",
+          "detail": "Verify the website in Search Console using an account that is a Project Owner or Project Editor on the OAuth project and a verified owner of the Search Console property.",
+          "link": "https://support.google.com/googleapi/answer/7454865",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F73",
+            "F74",
+            "F75"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Test the integration",
+          "detail": "Check that the app works, is ready for public use, and correctly integrates every requested scope with Google services APIs.",
+          "link": "https://developers.google.com/workspace/marketplace/about-app-review",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F17",
+            "F23",
+            "F63",
+            "F64",
+            "F65"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Submit OAuth verification",
+          "detail": "Submit the verification request from the OAuth consent screen using Submit or Save. Google will not approve the request until website ownership verification is complete.",
+          "link": "https://support.google.com/googleapi/answer/7454865",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F75",
+            "F76"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Respond to review requests",
+          "detail": "Watch for Google's outcome. If the review team asks for changes, address them and resubmit.",
+          "link": "https://developers.google.com/workspace/marketplace/about-app-review",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F18",
+            "F58"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Launch after verification",
+          "detail": "Complete the required verification before launching the user-facing app. Keep the requested scopes aligned with those declared on the consent screen.",
+          "link": "https://support.google.com/googleapi/answer/7454865",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F71",
+            "F79"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "The app must use the narrowest possible OAuth scopes and correctly integrate all requested scopes with Google services APIs. Sensitive or restricted scopes require OAuth verification; restricted scopes also require a security assessment.",
+      "facts": [
+        "F23",
+        "F24",
+        "F25"
+      ]
+    },
+    {
+      "text": "Google requires verified website ownership before approving the OAuth verification request.",
+      "facts": [
+        "F73",
+        "F74",
+        "F75"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Unverified app screen",
+      "symptom": "Users see an unverified-app screen if the scopes requested in the app code differ from those on the consent screen.",
+      "fix": "Make the app's requested scopes match the scopes declared on the consent screen.",
+      "contact": null,
+      "facts": [
+        "F79"
+      ]
+    },
+    {
+      "title": "Website ownership missing",
+      "symptom": "Google will not approve the OAuth verification request until site ownership verification is complete.",
+      "fix": "Verify the website in Search Console with an account that is a project owner or editor and a verified property owner.",
+      "contact": "https://support.google.com/googleapi/answer/7454865",
+      "facts": [
+        "F73",
+        "F74",
+        "F75"
+      ]
+    },
+    {
+      "title": "OAuth settings changed",
+      "symptom": "Changing the client or using new scopes after verification might require verification again. Adding redirect URLs or JavaScript origins, or changing the product name, requires verification again.",
+      "fix": "Submit for verification again when required after changing these settings.",
+      "contact": "https://support.google.com/googleapi/answer/7454865",
+      "facts": [
+        "F80",
+        "F81"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Marketplace listing",
+      "when": "You want the app publicly listed in the Google Workspace Marketplace.",
+      "difference": "A public listing receives Marketplace review before publication. The stated typical review time is several days, but that time is for the listing review, not OAuth verification.",
+      "facts": [
+        "F16",
+        "F20",
+        "F57",
+        "F60"
+      ]
+    },
+    {
+      "label": "Internal-only app",
+      "when": "The app is used only within the developer’s Google Workspace organization.",
+      "difference": "Internal-only apps do not require further review for sensitive or restricted scopes.",
+      "facts": [
+        "F3",
+        "F50"
+      ]
+    },
+    {
+      "label": "Non-sensitive scopes",
+      "when": "The app uses only non-sensitive scopes.",
+      "difference": "Non-sensitive scopes require basic app verification.",
+      "facts": [
+        "F10",
+        "F11"
+      ]
+    },
+    {
+      "label": "Sensitive or restricted scopes",
+      "when": "The app requests sensitive or restricted scopes.",
+      "difference": "These scopes require additional OAuth verification; restricted scopes also require a security assessment.",
+      "facts": [
+        "F12",
+        "F13",
+        "F14",
+        "F24",
+        "F25"
+      ]
+    },
+    {
+      "label": "Marketplace installation settings",
+      "when": "The app is distributed through the Google Workspace Marketplace.",
+      "difference": "Installation settings determine whether all users or only Workspace administrators can install the app.",
+      "facts": [
+        "F90",
+        "F91"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Sheets API authorization guide",
+      "url": "https://developers.google.com/sheets/api/guides/authorizing"
+    },
+    {
+      "label": "OAuth verification requirements",
+      "url": "https://support.google.com/googleapi/answer/7454865"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.google.com/sheets/api/quickstart/js",
+      "title": "JavaScript quickstart",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.google.com/sheets/api/scopes",
+      "title": "Choose Google Sheets API scopes",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.google.com/workspace/marketplace/about-app-review.md.txt",
+      "title": "developers.google.com/workspace/marketplace/about-app-review.md.txt",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://developers.google.com/sheets/api/limits",
+      "title": "Usage limits",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://developers.google.com/sheets/api/guides/authorizing",
+      "title": "Configure the OAuth consent screen and choose scopes",
+      "official": true
+    },
+    {
+      "id": "S8",
+      "url": "https://developers.google.com/workspace/marketplace/about-app-review",
+      "title": "App review process and requirements for the Google Workspace Marketplace",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://support.google.com/googleapi/answer/7454865",
+      "title": "Unverified apps",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.google.com/workspace/marketplace/how-to-publish",
+      "title": "Publish apps to the Google Workspace Marketplace",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Create OAuth client credentials in the Google Auth platform under Clients in the Google Cloud Console.",
+      "quote": "In the Google Cloud Console, go to Menu > **Google Auth platform** > **Clients**.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "The quickstart prerequisites include Node.js and npm, a Google Cloud project, and a Google Account.",
+      "quote": "- [Node.js & npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) installed.\n- [A Google Cloud project](https://developers.google.com/workspace/guides/create-project).\n\n- A Google Account",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "For an app used outside the developer’s Google Workspace organization, change the user type to External and add the required authorization scopes.",
+      "quote": "In the future, when you create an app for use outside of your Google Workspace organization, you must change the **User type** to **External**. Then add the authorization scopes that your app requires.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "For server-side apps, add an authorized redirect URI endpoint where the OAuth server can send responses.",
+      "quote": "**Server-side apps (Java, Python, and more)**–Under **Authorized redirect URIs**, click **Add URI**. Then, enter an endpoint URI to which the OAuth 2.0 server can send responses.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Apps must identify and declare authorization scopes to define their access level.",
+      "quote": "To define the level of access granted to your app, you need to identify and declare authorization scopes.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The page recommends requesting the narrowest scopes the app needs.",
+      "quote": "Generally, you should choose the most narrowly focused scope possible and avoid requesting scopes that your app doesn't require.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "The `drive.file` scope is recommended and non-sensitive, and provides access only to specific Drive files used with the app.",
+      "quote": "See, edit, create, and delete only the specific Google Drive files you use with this app.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "pre_approval_limits",
+      "text": "Non-sensitive scopes require only basic app verification.",
+      "quote": "These scopes provide the smallest scope of authorization access and only requires basic app verification.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "review_required",
+      "text": "Sensitive scopes require additional app verification.",
+      "quote": "Sensitive: These scopes provide access to specific Google User Data that's authorized by the user for your app. It requires you to go through additional app verification.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "review_required",
+      "text": "Restricted scopes require a restricted scope verification process.",
+      "quote": "Restricted: These scopes provide wide access to Google User Data and require you to go through a restricted scope verification process.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Apps that store or transmit restricted-scope data on servers must go through a security assessment.",
+      "quote": "If you store restricted scope data on servers (or transmit), then you must go through a security assessment.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "Sheets API scopes apply to an entire spreadsheet file and cannot be restricted to a specific sheet.",
+      "quote": "Sheets API scopes are applied to a spreadsheet file and cannot be limited to a specific sheet.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Google reviews an app and its listing before public publication on the Google Workspace Marketplace.",
+      "quote": "To publish an app publicly to the Google Workspace Marketplace, Google reviews your app and its listing to make sure they meet Google's design, content, and style guidelines.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Before submitting an app for review, the developer should make sure the app is ready to publish.",
+      "quote": "Before submitting your app for review, make sure that your app is ready to publish.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "If the review team requests more work, the developer receives a review document describing improvements and must resubmit after addressing them.",
+      "quote": "You receive a review document with specific information about what needs improvement. Address the issues and resubmit your app for review.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "App review typically takes several days, depending on recent submission volume and how much additional work is needed.",
+      "quote": "App review typically takes several days. The time it takes depends on:",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "The app must pass OAuth verification, use the narrowest possible OAuth scopes, and correctly integrate all scopes with Google services APIs.",
+      "quote": "The app has passed OAuth verification, uses the narrowest OAuth scopes possible, and all scopes integrate correctly with Google Services APIs.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Apps using sensitive or restricted scopes must undergo OAuth verification.",
+      "quote": "If your app uses sensitive or restricted scopes, it must undergo OAuth verification.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "Apps using restricted scopes must also undergo a security assessment.",
+      "quote": "If your app uses restricted scopes, it must also go through a security assessment.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S5",
+      "topic": "cost",
+      "text": "Standard use of the Google Sheets API has no additional cost.",
+      "quote": "All standard use of the Google Sheets API is available at no additional cost.",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S6",
+      "topic": "create_app",
+      "text": "Configure the OAuth consent screen in the Google API Console under Google Auth platform > Branding.",
+      "quote": "In the Google API Console, go to Menu > **Google Auth platform** > **Branding**.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "The setup asks for app details, a user type, contact information, and agreement to the user data policy.",
+      "quote": "Under **Contact Information**, enter an **Email address** where you can be notified about any changes to your project.",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S6",
+      "topic": "scopes",
+      "text": "Apps used outside the developer's Google Workspace organization need to list their scopes.",
+      "quote": "All apps using OAuth 2.0 require a consent screen configuration, but you only need to list scopes for apps used by people outside your Google Workspace organization.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S6",
+      "topic": "scopes",
+      "text": "The page recommends selecting the minimum access scopes the app requires.",
+      "quote": "Select the scopes that provide the minimum level of access required by your app.",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S6",
+      "topic": "review_required",
+      "text": "Some scopes require additional Google reviews; internal-only apps do not require further review for sensitive or restricted scopes.",
+      "quote": "Some scopes require additional reviews by Google. For apps used only internally by your Google Workspace organization, scopes aren't listed on the consent screen and use of restricted or sensitive scopes doesn't require further review by Google.",
+      "verified": true
+    },
+    {
+      "id": "F53",
+      "sourceId": "S6",
+      "topic": "support_contact",
+      "text": "The developer must provide a user support email address where users can ask questions about their consent.",
+      "quote": "In **User support email**, choose a support email address where users can contact you if they have questions about their consent.",
+      "verified": true
+    },
+    {
+      "id": "F57",
+      "sourceId": "S8",
+      "topic": "review_required",
+      "text": "Google reviews an app and its listing before it can be published publicly to the Google Workspace Marketplace.",
+      "quote": "To publish an app publicly to the Google Workspace Marketplace, Google reviews your app and its listing",
+      "verified": true
+    },
+    {
+      "id": "F58",
+      "sourceId": "S8",
+      "topic": "review_steps",
+      "text": "After review, Google emails the developer with the outcome; apps needing work receive a review document and can be resubmitted.",
+      "quote": "If your app requires additional work: You receive a review document with specific information about what needs improvement. Address the issues and resubmit your app for review.",
+      "verified": true
+    },
+    {
+      "id": "F60",
+      "sourceId": "S8",
+      "topic": "review_timeline",
+      "text": "App review typically takes several days; timing depends on recent submission volume and how much additional work the app needs.",
+      "quote": "App review typically takes several days. The time it takes depends on:",
+      "verified": true
+    },
+    {
+      "id": "F63",
+      "sourceId": "S8",
+      "topic": "rejection_reasons",
+      "text": "An app that is still being tested and not publicly ready may not pass review.",
+      "quote": "The app is still being tested and not publicly ready.",
+      "verified": true
+    },
+    {
+      "id": "F64",
+      "sourceId": "S8",
+      "topic": "rejection_reasons",
+      "text": "Apps with bugs or incomplete functionality may not pass review.",
+      "quote": "The app has bugs or isn't fully functional.",
+      "verified": true
+    },
+    {
+      "id": "F65",
+      "sourceId": "S8",
+      "topic": "scopes",
+      "text": "Before review, an app must pass OAuth verification, use the narrowest OAuth scopes possible, and integrate all scopes correctly with Google Services APIs.",
+      "quote": "The app has passed OAuth verification, uses the narrowest OAuth scopes possible, and all scopes integrate correctly with Google Services APIs.",
+      "verified": true
+    },
+    {
+      "id": "F71",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "A user-facing app must complete verification before launch.",
+      "quote": "You need to go through verification before you launch a user-facing app.",
+      "verified": true
+    },
+    {
+      "id": "F72",
+      "sourceId": "S9",
+      "topic": "other",
+      "text": "Developers can continue building and testing while verification is pending.",
+      "quote": "You can continue to build and test your app while waiting to complete verification.",
+      "verified": true
+    },
+    {
+      "id": "F73",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "Website ownership must be verified in Search Console by an account that is a Project Owner or Project Editor on the OAuth project.",
+      "quote": "Verify your website ownership through Search Console by using an account that is a Project Owner or a Project Editor on your OAuth project.",
+      "verified": true
+    },
+    {
+      "id": "F74",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "The same account must be a verified owner of the Search Console property.",
+      "quote": "The same account must be a verified owner of the property in Search Console.",
+      "verified": true
+    },
+    {
+      "id": "F75",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "Google will not approve the OAuth verification request until site ownership verification is complete.",
+      "quote": "We can't approve your OAuth verification request until your site ownership verification is complete.",
+      "verified": true
+    },
+    {
+      "id": "F76",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "Start verification by submitting the request from the OAuth consent screen using Submit or Save.",
+      "quote": "On the GCP Console OAuth consent screen, click Submit or Save.",
+      "verified": true
+    },
+    {
+      "id": "F77",
+      "sourceId": "S9",
+      "topic": "review_timeline",
+      "text": "Verification might take several months depending on the sensitivity of the data requested.",
+      "quote": "Depending on the sensitivity of the data being requested, verification might require several months for the app to complete.",
+      "verified": true
+    },
+    {
+      "id": "F78",
+      "sourceId": "S9",
+      "topic": "pre_approval_limits",
+      "text": "Apps that present the unverified app screen have a total cap of 100 new users.",
+      "quote": "100 new users in total, after the app presents the unverified app screen",
+      "verified": true
+    },
+    {
+      "id": "F79",
+      "sourceId": "S9",
+      "topic": "scopes",
+      "text": "If the scopes requested in the app code differ from those on the OAuth consent screen, users see an unverified app screen.",
+      "quote": "When the scopes requested in your app code differ from the scopes requested in your OAuth consent screen configuration page, your users see an \"unverified app\" screen.",
+      "verified": true
+    },
+    {
+      "id": "F80",
+      "sourceId": "S9",
+      "topic": "renewal",
+      "text": "Changing the client or using new scopes after verification might require verification again.",
+      "quote": "If you change your client or use new scopes after verification, you might have to go through verification again.",
+      "verified": true
+    },
+    {
+      "id": "F81",
+      "sourceId": "S9",
+      "topic": "renewal",
+      "text": "Adding redirect URLs or JavaScript origins, or changing the product name after verification, requires verification again.",
+      "quote": "If you add any new redirect URLs or JavaScript origins, or if you change your product name after verification, you have to go through verification again.",
+      "verified": true
+    },
+    {
+      "id": "F90",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "The Marketplace SDK is used to configure app visibility, installation settings, and which Workspace applications the app extends.",
+      "quote": "Enable the Google Workspace Marketplace SDK to configure your app for things like its visibility, installation settings, and which Google Workspace applications it extends.",
+      "verified": true
+    },
+    {
+      "id": "F91",
+      "sourceId": "S10",
+      "topic": "admin_approval",
+      "text": "Installation settings determine whether all users or only Google Workspace administrators can install the app.",
+      "quote": "For all apps, the app installation settings determine whether all users or only Google Workspace administrators can install the app.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "googlesheets",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "https://www.googleapis.com/auth/drive",
+      "https://www.googleapis.com/auth/spreadsheets",
+      "https://www.googleapis.com/auth/userinfo.email"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/googlesheets",
+    "checkedOn": "2026-12-04"
+  }
+}

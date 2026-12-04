@@ -3,6 +3,7 @@ import { FACT_TOPICS } from "@/domain/guide";
 import { Library } from "@/domain/library";
 import { libraryGuides } from "@/guides/store";
 import { addFact } from "@/investigation/evidence";
+import { readPage } from "@/investigation/reading";
 import { runScript, scriptGateway } from "./environment";
 
 const argumentsSchema = z.tuple([z.string(), z.url(), z.enum(FACT_TOPICS), z.string(), z.string()]);
@@ -16,7 +17,7 @@ runScript(async () => {
     throw new Error(`There is no guide for "${slug}"`);
   }
   const docDomains = Library.fromContent().bySlug(slug)?.entry.docDomains ?? [];
-  const updated = addFact(record, { url, topic, quote, text }, await gateway.read(url), docDomains);
+  const updated = addFact(record, { url, topic, quote, text }, await readPage(gateway, url), docDomains);
   await store.put(updated);
   console.log(`Added ${updated.facts.at(-1)?.id} to ${slug}`);
 });

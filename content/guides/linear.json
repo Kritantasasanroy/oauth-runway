@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "slug": "linear",
+  "name": "Linear",
+  "provider": "Linear",
+  "website": "https://linear.app",
+  "category": "Project management",
+  "composioToolkit": "linear",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Linear supports OAuth apps that can be made publicly installable across workspaces. For the assumed SaaS path, the facts give no required review or review wait; directory submission is a separate path.",
+  "assumes": "This guide assumes a SaaS app using OAuth to read and write data in users’ Linear accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "listing_only",
+    "gateFacts": [
+      "F3",
+      "F7",
+      "F11"
+    ],
+    "admin": "usually",
+    "adminFacts": [
+      "F13",
+      "F15"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": false,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F9",
+      "F19"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "No review wait is stated for the assumed OAuth app path.",
+      "facts": [
+        "F1",
+        "F3"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Gather app details",
+          "detail": "Prepare a developer name, OAuth client name, client URI, and at least one redirect URI. Redirect URIs must be absolute HTTP or HTTPS URLs.",
+          "link": "https://linear.app/developers/oauth-app-manifests",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F4",
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s2",
+          "title": "Create an OAuth application",
+          "detail": "Use a manifest or open the workspace-agnostic OAuth application creation form. Configure the application as a standard OAuth application.",
+          "link": "https://linear.app/developers/oauth-app-manifests",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F1",
+            "F2",
+            "F16"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Set public distribution",
+          "detail": "Choose the distribution setting that makes the application publicly installable across workspaces. Request scopes in the authorization or client-credentials request, not in the manifest.",
+          "link": "https://linear.app/developers/oauth-app-manifests",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F3",
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Test OAuth authentication",
+          "detail": "Test the standard OAuth2 authentication flow. Check that the redirect URI matches one configured for the app.",
+          "link": "https://linear.app/developers/agents",
+          "minutes": {
+            "min": 15,
+            "max": 30
+          },
+          "facts": [
+            "F5",
+            "F20"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [],
+  "blockers": [],
+  "paths": [
+    {
+      "label": "Directory listing",
+      "when": "When you want to submit an integration to Linear’s Integration Directory.",
+      "difference": "Fill out the submission form and provide the requested icons and showcase images. Linear says it accepts integrations it considers useful to the community and built by formal companies.",
+      "facts": [
+        "F7",
+        "F9",
+        "F11",
+        "F12"
+      ]
+    },
+    {
+      "label": "Distributed agent",
+      "when": "When you are building an agent for other workspaces.",
+      "difference": "Submit the agent to the Integration Directory to make it available to other workspaces. Workspace-scoped installation requires admin permissions.",
+      "facts": [
+        "F17",
+        "F18",
+        "F21"
+      ]
+    },
+    {
+      "label": "Internal agent",
+      "when": "When the agent is for internal use only.",
+      "difference": "Agents can be built for internal use; the stated directory submission requirement applies to making an agent available to other workspaces.",
+      "facts": [
+        "F17",
+        "F18"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Integration Directory and API questions",
+      "url": "https://linear.app/docs/integration-directory"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://linear.app/developers/oauth-app-manifests",
+      "title": "OAuth application manifests – Linear Developers",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://linear.app/docs/integration-directory",
+      "title": "linear.app/docs/integration-directory",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://linear.app/changelog",
+      "title": "Changelog – Linear",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://linear.app/developers/agents",
+      "title": "Getting Started – Linear Developers",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Developers can define a Linear OAuth app using a manifest or pre-populate the OAuth application creation form with URL parameters.",
+      "quote": "OAuth app manifests let developers define a Linear OAuth app as structured data instead of filling the form manually.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "A pre-populated app can be created through the workspace-agnostic OAuth application creation form.",
+      "quote": "Create a pre-populated OAuth application by adding allowed URL parameters to the workspace+agnostic version of the OAuth application creation form:",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The app distribution setting can make an application publicly installable across workspaces.",
+      "quote": "Whether the application is private to one workspace or publicly installable.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "A complete setup requires a developer name, OAuth client name, client URI, and at least one redirect URI.",
+      "quote": "Required for a complete setup\n- Min length: 2\n- Max length: 80",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "Redirect URIs must be absolute HTTP or HTTPS URLs; a manifest can include one to 32 unique values.",
+      "quote": "Maximum items: 32\n- Values must be unique",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "Scopes are requested in the authorization or client-credentials request, not in the manifest.",
+      "quote": "Request scopes in the authorization or client-credentials request, not the manifest.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S2",
+      "topic": "other",
+      "text": "The page says developers can build integrations using Linear’s API and submit them to the Integration Directory.",
+      "quote": "Use Linear’s API to build your own integration and submit it to the directory following the instructions below.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "prerequisite",
+      "text": "The page says Linear accepts integrations it considers useful to the community and built by formal companies.",
+      "quote": "We’ll accept integrations that we think are useful to the community and are built by formal companies.",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S2",
+      "topic": "review_steps",
+      "text": "To submit an integration, developers fill out the linked form.",
+      "quote": "Fill out this form. It includes a sample page to give you a sense of copy style and length.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "review_steps",
+      "text": "The requested assets include color and monochrome icons and showcase images, with specified dimensions and formats.",
+      "quote": "Color icon 320px by 320px in .svg, .jpeg, or .png file format",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "For most integrations, a workspace admin must install the integration for the workspace.",
+      "quote": "For most integrations, you’ll have to be a workspace admin to install them for your workspace.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S3",
+      "topic": "admin_approval",
+      "text": "Third-party app approvals are available on paid Linear plans, allowing admins to review and approve apps before installation.",
+      "quote": "Third-party app approvals are now available on paid Linear plans, allowing admins to review and approve apps before they’re installed.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S4",
+      "topic": "create_app",
+      "text": "Create a new Application and configure it as a standard OAuth application.",
+      "quote": "Create a new Application and configure the settings as you would for a standard OAuth application.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "Agents can be built for internal use or distribution to other organizations.",
+      "quote": "You can build agents for internal use within your own workspace or for distribution to other organizations.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S4",
+      "topic": "review_required",
+      "text": "To make an agent available to other workspaces, submit it to Linear’s integration directory.",
+      "quote": "To make your agent available to other workspaces, submit your agent to Linear’s integration directory.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S4",
+      "topic": "cost",
+      "text": "Developing agents in Linear does not cost anything.",
+      "quote": "It does not cost anything to develop agents in Linear.",
+      "verified": true
+    },
+    {
+      "id": "F20",
+      "sourceId": "S4",
+      "topic": "other",
+      "text": "Agent app authentication uses the standard OAuth2 flow.",
+      "quote": "App authentication is built on top of the standard OAuth2 flow.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S4",
+      "topic": "admin_approval",
+      "text": "Installing an agent as a workspace-scoped app requires admin permissions.",
+      "quote": "Because this will be installed with a workspace scope admin permissions are required to complete the installation.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "linear",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "read",
+      "write",
+      "issues:create",
+      "comments:create"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/linear",
+    "checkedOn": "2026-12-04"
+  }
+}

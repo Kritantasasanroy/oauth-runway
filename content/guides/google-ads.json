@@ -1,0 +1,732 @@
+{
+  "schemaVersion": 1,
+  "slug": "google-ads",
+  "name": "Google Ads",
+  "provider": "Google",
+  "website": "https://ads.google.com",
+  "category": "Marketing & ads",
+  "composioToolkit": "googleads",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Create a Google Cloud project, enable the Google Ads API, configure OAuth, and complete the required verification before launch. Google says verification can take several months depending on the data requested.",
+  "assumes": "This guide assumes a user-facing agent or SaaS product that reads and writes data in Google Ads accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F13",
+      "F15",
+      "F16",
+      "F42"
+    ],
+    "admin": "never",
+    "adminFacts": [
+      "F54"
+    ],
+    "flags": {
+      "businessVerification": true,
+      "feeOrPaidPlan": true,
+      "demoVideo": false,
+      "verifiedDomain": true
+    },
+    "flagFacts": [
+      "F12",
+      "F21",
+      "F52"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "Verification might take several months depending on the sensitivity of the requested data; estimates are not guaranteed.",
+      "facts": [
+        "F17",
+        "F46"
+      ]
+    },
+    "milestones": [
+      {
+        "text": "Verify website ownership in Search Console with an account that is a Project Owner or Project Editor on the OAuth project.",
+        "facts": [
+          "F12",
+          "F16"
+        ]
+      },
+      {
+        "text": "Complete brand verification for the Cloud project before applying for new Basic or Standard Google Ads API access.",
+        "facts": [
+          "F21",
+          "F32"
+        ]
+      }
+    ]
+  },
+  "beforeApproval": [
+    {
+      "text": "An unverified app displaying the warning screen is limited to 100 new users until verification. Using new sensitive or restricted scopes before approval also triggers the warning and cap.",
+      "facts": [
+        "F14",
+        "F48",
+        "F49"
+      ]
+    },
+    {
+      "text": "Enabling the Google Ads API grants Test access, which allows 15,000 operations per day on test accounts. Test Account Access cannot be used to call production accounts with API version v25.",
+      "facts": [
+        "F25",
+        "F33"
+      ]
+    },
+    {
+      "text": "Explorer access allows up to 2,880 operations per day on production accounts.",
+      "facts": [
+        "F34"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Verify website ownership",
+          "detail": "Verify ownership in Search Console using an account that is a Project Owner or Project Editor on the OAuth project.",
+          "link": "https://support.google.com/google-ads/answer/7454865",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F12"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Prepare a privacy policy",
+          "detail": "Have a privacy policy URL ready for the OAuth consent screen.",
+          "link": "https://support.google.com/google-ads/answer/7454865",
+          "minutes": {
+            "min": 30,
+            "max": 120
+          },
+          "facts": [
+            "F11"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Create a Cloud project",
+          "detail": "Create a Google API Console project for the app. Google Ads API access levels are determined by the Cloud project associated with the OAuth credentials.",
+          "link": "https://developers.google.com/google-ads/api/docs/oauth/cloud-project",
+          "minutes": {
+            "min": 5,
+            "max": 20
+          },
+          "facts": [
+            "F1",
+            "F24",
+            "F31"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Enable the Google Ads API",
+          "detail": "Enable the Google Ads API in the project.",
+          "link": "https://developers.google.com/google-ads/api/docs/oauth/cloud-project",
+          "minutes": {
+            "min": 5,
+            "max": 10
+          },
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Create OAuth credentials",
+          "detail": "In Google Cloud Console, create credentials for a web or desktop application.",
+          "link": "https://developers.google.com/google-ads/api/samples/generate-user-credentials",
+          "minutes": {
+            "min": 10,
+            "max": 20
+          },
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Configure the consent screen",
+          "detail": "In Google Cloud Platform Console, open APIs & Services Credentials and configure the OAuth consent screen. Provide the privacy policy URL.",
+          "link": "https://support.google.com/google-ads/answer/7454865",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F10",
+            "F11"
+          ]
+        },
+        {
+          "id": "s7",
+          "title": "Add the redirect URI",
+          "detail": "For a web app client, add the required loopback URI to the authorized redirect URIs in the project settings.",
+          "link": "https://developers.google.com/google-ads/api/samples/generate-user-credentials",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F7"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Generate user credentials",
+          "detail": "Exchange an authorization code for a refresh token. Configure the client library with the refresh token, client ID, and client secret.",
+          "link": "https://developers.google.com/google-ads/api/samples/generate-user-credentials",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F8",
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Submit OAuth verification",
+          "detail": "Submit the verification request from the OAuth consent screen in Google Cloud Console. Approval depends on completing site ownership verification.",
+          "link": "https://support.google.com/google-ads/answer/7454865",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F15",
+            "F16"
+          ]
+        },
+        {
+          "id": "s10",
+          "title": "Apply for Google Ads API access",
+          "detail": "Open the Google Ads API Overview page in Google Cloud Console to submit an API access application. New Basic and Standard applications require brand verification.",
+          "link": "https://developers.google.com/ads/blog/posts/2026/09/new-onboarding-experience-for-google-ads-api",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F21",
+            "F26",
+            "F32",
+            "F37"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s11",
+          "title": "Track verification requests",
+          "detail": "Wait for OAuth verification and any required API access review. Google says verification can take several months depending on the sensitivity of the requested data.",
+          "link": "https://support.google.com/cloud/answer/13463817",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F17",
+            "F22",
+            "F38",
+            "F39"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "launch",
+      "steps": [
+        {
+          "id": "s12",
+          "title": "Launch after verification",
+          "detail": "Complete verification before launching the user-facing app. Changes to the client, scopes, redirect URLs, JavaScript origins, or product name might require verification again.",
+          "link": "https://support.google.com/google-ads/answer/7454865",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F13",
+            "F18",
+            "F19"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "OAuth verification covers brand, sensitive-scope, and restricted-scope access to user data. Restricted scopes require an additional security assessment, and every Cloud project accessing restricted scopes must be submitted for verification.",
+      "facts": [
+        "F42",
+        "F45",
+        "F51"
+      ]
+    },
+    {
+      "text": "If verification is rejected, comply with the policies and resubmit all required materials.",
+      "facts": [
+        "F50"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Website ownership unverified",
+      "symptom": "The verification request cannot be approved.",
+      "fix": "Complete Search Console ownership verification with a Project Owner or Project Editor on the OAuth project.",
+      "contact": "https://support.google.com/google-ads/answer/7454865",
+      "facts": [
+        "F12",
+        "F16"
+      ]
+    },
+    {
+      "title": "Test access on production",
+      "symptom": "Test Account Access cannot make calls to a production account with API version v25.",
+      "fix": "Apply for Google Ads API access from the API Overview page in Google Cloud Console.",
+      "contact": "https://developers.google.com/ads/blog/posts/2026/09/new-onboarding-experience-for-google-ads-api",
+      "facts": [
+        "F25",
+        "F26"
+      ]
+    },
+    {
+      "title": "Restricted-scope assessment",
+      "symptom": "Restricted scopes require an additional security assessment.",
+      "fix": "Arrange the assessment with an assessor; the developer and assessor agree on its cost.",
+      "contact": "https://support.google.com/cloud/answer/13463817",
+      "facts": [
+        "F45",
+        "F52"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Standard API access",
+      "when": "The product applies for Standard Google Ads API access.",
+      "difference": "Standard access requires manual review.",
+      "facts": [
+        "F38",
+        "F39"
+      ]
+    },
+    {
+      "label": "Restricted scopes",
+      "when": "The app requests restricted scopes.",
+      "difference": "An additional security assessment is required; these assessments generally must be completed annually.",
+      "facts": [
+        "F45",
+        "F53"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Google Ads API support",
+      "url": "https://developers.google.com/google-ads/api/docs/api-policy/developer-token.md.txt"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.google.com/google-ads/api/docs/oauth/cloud-project",
+      "title": "Set up a Google API Console project",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.google.com/google-ads/api/samples/generate-user-credentials",
+      "title": "Generate user credentials",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://support.google.com/google-ads/answer/7454865",
+      "title": "Unverified apps",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://developers.google.com/ads/blog/posts/2026/09/new-onboarding-experience-for-google-ads-api",
+      "title": "A new onboarding experience for Google Ads API developers | Google for Developers",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.google.com/google-ads/api/docs/api-policy/developer-token.md.txt",
+      "title": "developers.google.com/google-ads/api/docs/api-policy/developer-token.md.txt",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://support.google.com/cloud/answer/13463817",
+      "title": "Frequently Asked Questions",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "A Google API Console project is needed to create OAuth 2.0 credentials and enable the Google Ads API for an app.",
+      "quote": "You need a Google API Console project for creating OAuth 2.0 credentials and enabling the Google Ads API for your app.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "The Google Ads API must be enabled in the project.",
+      "quote": "To enable the Google Ads API in your project, follow these steps:",
+      "verified": true
+    },
+    {
+      "id": "F6",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "The page says to create credentials for a web or desktop application in the Google Cloud Console.",
+      "quote": "To fill in the values below, generate a client secret JSON file from the Google Cloud Console (https://console.cloud.google.com) by creating credentials for a web or desktop application.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "For a web app client, add the specified loopback URI to the authorized redirect URIs in the Google Cloud Console project settings.",
+      "quote": "For web app clients, it is essential to add `http://127.0.0.1` (or `http://127.0.0.1/authorize` for C#) to the \"Authorized redirect URIs\" in the Google Cloud Console project settings.",
+      "verified": true
+    },
+    {
+      "id": "F8",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "The examples show how to exchange an authorization code for a refresh token.",
+      "quote": "After obtaining the authorization code, the examples demonstrate how to exchange it for a refresh token.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "The page says to add the refresh token, client ID, and client secret to the client library configuration file for future API calls.",
+      "quote": "The generated refresh token, along with the client ID and client secret, should be added to the respective client library's configuration file for future API calls.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S5",
+      "topic": "create_app",
+      "text": "The OAuth consent screen is configured in Google Cloud Platform Console under APIs & Services Credentials.",
+      "quote": "Update the OAuth consent screen details in the Google Cloud Platform Console APIs & Services Credentials:",
+      "verified": true
+    },
+    {
+      "id": "F11",
+      "sourceId": "S5",
+      "topic": "prerequisite",
+      "text": "A privacy policy URL is required for the OAuth consent screen.",
+      "quote": "You must have a privacy policy URL.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S5",
+      "topic": "prerequisite",
+      "text": "Website ownership must be verified in Search Console by an account that is a Project Owner or Project Editor on the OAuth project.",
+      "quote": "Verify your website ownership through Search Console by using an account that is a Project Owner or a Project Editor on your OAuth project.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S5",
+      "topic": "review_required",
+      "text": "A user-facing app must complete verification before launch.",
+      "quote": "You need to go through verification before you launch a user-facing app.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S5",
+      "topic": "pre_approval_limits",
+      "text": "An unverified app displaying the warning screen is limited to 100 new users until it is verified.",
+      "quote": "If your app remains unverified, the unverified app screen will be displayed before the consent screen, and your app will be limited to 100 new users until it is verified.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S5",
+      "topic": "review_steps",
+      "text": "To start verification, submit a request from the OAuth consent screen in the GCP Console.",
+      "quote": "On the GCP Console OAuth consent screen, click Submit or Save.",
+      "verified": true
+    },
+    {
+      "id": "F16",
+      "sourceId": "S5",
+      "topic": "review_steps",
+      "text": "The verification request cannot be approved until site ownership verification is complete.",
+      "quote": "We can't approve your OAuth verification request until your site ownership verification is complete.",
+      "verified": true
+    },
+    {
+      "id": "F17",
+      "sourceId": "S5",
+      "topic": "review_timeline",
+      "text": "Depending on the sensitivity of the requested data, verification might take several months.",
+      "quote": "Depending on the sensitivity of the data being requested, verification might require several months for the app to complete.",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S5",
+      "topic": "renewal",
+      "text": "Changing the client or using new scopes after verification might require verification again.",
+      "quote": "If you change your client or use new scopes after verification, you might have to go through verification again.",
+      "verified": true
+    },
+    {
+      "id": "F19",
+      "sourceId": "S5",
+      "topic": "renewal",
+      "text": "Adding redirect URLs or JavaScript origins, or changing the product name after verification, requires verification again.",
+      "quote": "If you add any new redirect URLs or JavaScript origins, or if you change your product name after verification, you have to go through verification again.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "New Basic and Standard Access applications require brand verification for the Google Cloud project.",
+      "quote": "For new Basic and Standard Access applications, you must complete brand verification for your Google Cloud project .",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S6",
+      "topic": "review_required",
+      "text": "Basic Access applications are automated after brand verification and submission.",
+      "quote": "Basic Access applications are now automated and will be reviewed within minutes after brand verification and submission.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S6",
+      "topic": "other",
+      "text": "Google Ads API access levels are determined by the Cloud project used to generate OAuth credentials.",
+      "quote": "Your API Access levels are now determined by the Google Cloud project you used to generate your OAuth credentials.",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S6",
+      "topic": "pre_approval_limits",
+      "text": "Test Account Access cannot be used to make calls to a production account with API version v25.",
+      "quote": "Version v25 of the Google Ads API will throw a `CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION` error if you try to use a Google Cloud project with Test Account Access level to make calls to a production account.",
+      "verified": true
+    },
+    {
+      "id": "F26",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "Applications for API access can be submitted from the Google Ads API Overview page in Google Cloud Console.",
+      "quote": "If the access levels do not match, please reapply for API access from the Google Ads API Overview page or reach out to the Google Ads API support if you need help.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S7",
+      "topic": "other",
+      "text": "For user authentication, API access levels are determined by the Google Cloud project that owns the OAuth client ID and secret.",
+      "quote": "If your app uses the user authentication workflow, then this is the project that owns your OAuth client ID and secret.",
+      "verified": true
+    },
+    {
+      "id": "F32",
+      "sourceId": "S7",
+      "topic": "prerequisite",
+      "text": "New Basic and Standard access applications require brand verification for the Google Cloud project.",
+      "quote": "For new Basic and Standard access applications, you must complete brand verification for your Google Cloud project.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S7",
+      "topic": "pre_approval_limits",
+      "text": "Enabling the API grants Test access, which allows 15,000 operations per day on test accounts.",
+      "quote": "enabling the API grants Test access (15,000 operations per day on test accounts), and you can apply",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S7",
+      "topic": "pre_approval_limits",
+      "text": "Explorer access allows up to 2,880 operations per day on production accounts.",
+      "quote": "for up to 2,880 operations per day on production accounts). Follow the Make your first call quickstart",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S7",
+      "topic": "review_steps",
+      "text": "Apply for API access from the Google Ads API Overview page in Google Cloud Console.",
+      "quote": "You can apply for higher API access levels for your Google Cloud project from the Google Ads API Overview page.",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S7",
+      "topic": "review_required",
+      "text": "Explorer and Basic applications are automatically reviewed; Standard access requires manual review.",
+      "quote": "In both these cases, you can apply for Explorer access and Basic access level applications and get them automatically reviewed; you no longer need to work with Google's Compliance team to complete the review process.",
+      "verified": true
+    },
+    {
+      "id": "F39",
+      "sourceId": "S7",
+      "topic": "review_required",
+      "text": "Standard access requires a manual review.",
+      "quote": "If you need Standard access, you need a manual review.",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "The page describes brand, sensitive-scope, and restricted-scope verification for OAuth access to user data.",
+      "quote": "There are three types of verification that Google requires to access user data via OAuth.",
+      "verified": true
+    },
+    {
+      "id": "F45",
+      "sourceId": "S9",
+      "topic": "review_timeline",
+      "text": "Restricted-scope verification is estimated to take six weeks and requires an additional security assessment.",
+      "quote": "An additional Security assessment is required to demonstrate a minimum level of capability in handling data securely and deleting user data upon user request.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S9",
+      "topic": "review_timeline",
+      "text": "The verification time estimates are not guaranteed and vary based on developer responsiveness.",
+      "quote": "These estimates are not guaranteed and will vary based on developer responsiveness",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S9",
+      "topic": "pre_approval_limits",
+      "text": "Using new sensitive or restricted scopes before approval causes an unverified-app screen and subjects the app to the 100-user cap.",
+      "quote": "if your app starts to use the new sensitive or restricted scopes before they are approved, users will experience the unverified app screen and the app will be subject to the 100-user cap.",
+      "verified": true
+    },
+    {
+      "id": "F49",
+      "sourceId": "S9",
+      "topic": "pre_approval_limits",
+      "text": "The user cap applies over the project’s lifetime and cannot be reset or changed.",
+      "quote": "the user cap applies over the entire lifetime of the project, and it cannot be reset or changed.",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "To reapply after rejection, the developer must comply with policies and resubmit all required materials.",
+      "quote": "All required materials need to be resubmitted.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "Every Cloud project that accesses restricted scopes must be submitted for verification.",
+      "quote": "all Google Cloud projects that access restricted scopes must be submitted for verification.",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S9",
+      "topic": "cost",
+      "text": "Google does not charge developers for security assessments, but the developer and assessor agree on the assessment cost.",
+      "quote": "The cost for such a service is agreed on between the developer and the assessor without any involvement from Google.",
+      "verified": true
+    },
+    {
+      "id": "F53",
+      "sourceId": "S9",
+      "topic": "renewal",
+      "text": "Restricted-scope security assessments generally must be completed annually.",
+      "quote": "In general, the security assessment must be done once a year.",
+      "verified": true
+    },
+    {
+      "id": "F54",
+      "sourceId": "S9",
+      "topic": "admin_approval",
+      "text": "The page does not state whether each customer's administrator must install or approve the app.",
+      "quote": "If your app is only for your organization or Google Workspace domain, you can mark it as internal-only in the OAuth consent screen configuration:",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "googleads",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "https://www.googleapis.com/auth/adwords"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/googleads",
+    "checkedOn": "2026-12-04"
+  }
+}

@@ -1,13 +1,25 @@
+import { setTimeout as delay } from "node:timers/promises";
 import { APIConnectionTimeoutError } from "@composio/client";
 import { Composio, type ToolkitRetrieveResponse } from "@composio/core";
 import { z } from "zod";
-import { modelCell, readCellOutput, type ModelReply, type ModelRequest } from "./python";
+import {
+  fetchCell,
+  fetchedPagesSchema,
+  modelCell,
+  readCellOutput,
+  readFetchOutput,
+  type FetchedPage,
+  type ModelReply,
+  type ModelRequest,
+} from "./python";
 
 const USER_ID = "oauth-runway";
 const APP_TITLE = "OAuth Runway";
 const KEENABLE_VERSION = "00000000_00";
 const CELL_TIMEOUT_MS = 200_000;
 const SHORTEST_USEFUL_CELL_MS = 10_000;
+const BUSY_PAUSE_MS = 15_000;
+const SANDBOXES_BUSY = /concurrent sandbox limit/i;
 
 const searchSchema = z.object({
   results: z.array(z.object({ url: z.string(), title: z.string().nullish(), snippet: z.string().nullish() })),
@@ -24,8 +36,9 @@ export interface SearchHit {
   snippet: string;
 }
 
-export interface ModelSession {
+export interface Sandbox {
   ask(requests: ModelRequest[], budgetMs: number): Promise<ModelReply[]>;
+  fetchPages(urls: readonly string[], budgetMs: number): Promise<FetchedPage[]>;
   close(): Promise<void>;
 }
 
@@ -34,7 +47,7 @@ export type ToolkitDetails = ToolkitRetrieveResponse;
 export interface ComposioGateway {
   search(query: string, site: string | null): Promise<SearchHit[]>;
   read(url: string): Promise<string>;
-  openModelSession(): ModelSession;
+  openSandbox(): Sandbox;
   toolkit(slug: string): Promise<ToolkitDetails>;
 }
 
@@ -50,23 +63,45 @@ function isRetryableCellFailure(error: unknown): boolean {
   return error instanceof CellError || error instanceof APIConnectionTimeoutError;
 }
 
-class WorkbenchSession implements ModelSession {
+class WorkbenchSession implements Sandbox {
   private sessionId: string | null = null;
 
   constructor(private readonly composio: Composio) {}
 
-  async ask(requests: ModelRequest[], budgetMs: number): Promise<ModelReply[]> {
+  ask(requests: ModelRequest[], budgetMs: number): Promise<ModelReply[]> {
+    return this.cell(modelCell(requests), "Read sources", budgetMs, readCellOutput);
+  }
+
+  async fetchPages(urls: readonly string[], budgetMs: number): Promise<FetchedPage[]> {
+    const file = await this.cell(fetchCell(urls), "Fetch documentation", budgetMs, readFetchOutput);
+    const response = await fetch(file, { signal: AbortSignal.timeout(budgetMs) });
+    if (!response.ok) {
+      throw new CellError(`Collecting the fetched pages failed with status ${response.status}`);
+    }
+    return fetchedPagesSchema.parse(await response.json());
+  }
+
+  private async cell<Result>(
+    code: string,
+    thought: string,
+    budgetMs: number,
+    read: (stdout: string) => Result | null,
+  ): Promise<Result> {
     const deadline = Date.now() + budgetMs;
     try {
-      return await this.runCell(requests, budgetMs);
+      return await this.runCell(code, thought, budgetMs, read);
     } catch (first) {
-      const left = deadline - Date.now();
-      if (!isRetryableCellFailure(first) || left < SHORTEST_USEFUL_CELL_MS) {
+      if (!isRetryableCellFailure(first)) {
+        throw first;
+      }
+      const pause = SANDBOXES_BUSY.test(String(first)) ? BUSY_PAUSE_MS : 0;
+      if (deadline - Date.now() - pause < SHORTEST_USEFUL_CELL_MS) {
         throw first;
       }
       await this.close();
+      await delay(pause);
       try {
-        return await this.runCell(requests, left);
+        return await this.runCell(code, thought, deadline - Date.now(), read);
       } catch (second) {
         throw new CellError(`The workbench failed twice: ${String(second)}`, { cause: first });
       }
@@ -82,20 +117,24 @@ class WorkbenchSession implements ModelSession {
     await this.composio.getClient().toolRouter.session.delete(sessionId);
   }
 
-  private async runCell(requests: ModelRequest[], budgetMs: number): Promise<ModelReply[]> {
+  private async runCell<Result>(
+    code: string,
+    thought: string,
+    budgetMs: number,
+    read: (stdout: string) => Result | null,
+  ): Promise<Result> {
     this.sessionId ??= (await this.composio.create(USER_ID)).sessionId;
     const response = await this.composio.getClient().toolRouter.session.execute(
       this.sessionId,
-      { tool_slug: "COMPOSIO_REMOTE_WORKBENCH", arguments: { code_to_execute: modelCell(requests), thought: "Read sources" } },
+      { tool_slug: "COMPOSIO_REMOTE_WORKBENCH", arguments: { code_to_execute: code, thought } },
       { timeout: Math.min(CELL_TIMEOUT_MS, budgetMs) },
     );
     const execution = executionSchema.parse(response);
-    const stdout = execution.data?.stdout;
-    const replies = stdout === undefined ? null : readCellOutput(stdout);
-    if (replies === null) {
+    const result = execution.data?.stdout === undefined ? null : read(execution.data.stdout);
+    if (result === null) {
       throw new CellError(`The workbench returned no result: ${JSON.stringify(execution.error ?? "empty output")}`);
     }
-    return replies;
+    return result;
   }
 }
 
@@ -122,7 +161,7 @@ export class LiveComposioGateway implements ComposioGateway {
     return pageSchema.parse(await this.runTool("KEENABLE_FETCH_URL_PUBLIC", { url })).content;
   }
 
-  openModelSession(): ModelSession {
+  openSandbox(): Sandbox {
     return new WorkbenchSession(this.composio);
   }
 

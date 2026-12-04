@@ -1,0 +1,617 @@
+{
+  "schemaVersion": 1,
+  "slug": "youtube",
+  "name": "YouTube",
+  "provider": "Google",
+  "website": "https://youtube.com",
+  "category": "Social & content",
+  "composioToolkit": "youtube",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Create a Google Cloud project, enable the YouTube Data API v3, create an OAuth client, and request the narrowest scopes your app needs. Apps using sensitive or restricted scopes face a 100-new-user cap until verification; verification timing depends on the scope category and is not guaranteed.",
+  "assumes": "This guide assumes a SaaS product or agent that reads and writes data in users’ YouTube accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "limited_until_approved",
+    "gateFacts": [
+      "F38",
+      "F41"
+    ],
+    "admin": "sometimes",
+    "adminFacts": [
+      "F14"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": true,
+      "verifiedDomain": false
+    },
+    "flagFacts": [
+      "F23",
+      "F24"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": null,
+      "note": "Verification estimates depend on whether the app needs brand, sensitive-scope, or restricted-scope verification; estimates are not guaranteed.",
+      "facts": [
+        "F35",
+        "F36",
+        "F37"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "Unverified apps accessing sensitive or restricted scopes are subject to a 100-new-user cap over the project’s lifetime. The cap cannot be reset or changed.",
+      "facts": [
+        "F38",
+        "F39",
+        "F41"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Create or select a project",
+          "detail": "In Google Cloud, create or select the project that will own the API client. Enable the YouTube Data API v3 before calling it.",
+          "link": "https://developers.google.com/youtube/registering_an_application",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Choose the narrowest scopes",
+          "detail": "List the YouTube data your app needs and request the narrowest scopes that support those features.",
+          "link": "https://developers.google.com/youtube/registering_an_application",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F3",
+            "F9",
+            "F15"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Create an OAuth client",
+          "detail": "In the Google Cloud console, open Credentials and create an OAuth 2.0 client ID. The console generates the client ID and client secret.",
+          "link": "https://developers.google.com/youtube/registering_an_application",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F1",
+            "F7"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Set the redirect URI",
+          "detail": "Configure the authorized redirect URI for the OAuth client. It must exactly match the URI your app uses.",
+          "link": "https://developers.google.com/youtube/v3/guides/auth/installed-apps",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Request offline access if needed",
+          "detail": "For a server-side web app that needs to refresh access without asking the user to authorize again, request offline access. Store refresh tokens securely; users can revoke access.",
+          "link": "https://developers.google.com/youtube/registering_an_application",
+          "minutes": {
+            "min": 10,
+            "max": 30
+          },
+          "facts": [
+            "F4",
+            "F5",
+            "F12",
+            "F13"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Test account authorization",
+          "detail": "Test the authorization flow with the scopes your app needs. A Workspace administrator’s policies may prevent an account from authorizing requested scopes.",
+          "link": "https://developers.google.com/youtube/v3/guides/auth/installed-apps",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F3",
+            "F14",
+            "F15"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Submit verification materials",
+          "detail": "For a verification request, provide the materials requested for the applicable brand, sensitive-scope, or restricted-scope verification. The available facts do not specify one universal submission workflow.",
+          "link": "https://support.google.com/cloud/answer/13463817",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F35",
+            "F40"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s8",
+          "title": "Wait for verification",
+          "detail": "Google’s estimates are 2–3 business days for brand verification, 10 business days for sensitive-scope verification, and 6 weeks for restricted-scope verification. These estimates are not guaranteed.",
+          "link": "https://support.google.com/cloud/answer/13463817",
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F36",
+            "F37"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "The verification materials depend on the applicable brand, sensitive-scope, or restricted-scope verification category.",
+      "facts": [
+        "F35"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Workspace policy blocks consent",
+      "symptom": "A Google Workspace account cannot authorize the requested scopes.",
+      "fix": "Ask the organization’s Workspace administrator about the policies preventing authorization.",
+      "contact": null,
+      "facts": [
+        "F14"
+      ]
+    },
+    {
+      "title": "Verification rejection",
+      "symptom": "OAuth access to rejected sensitive or restricted scopes no longer works for users.",
+      "fix": "Select the requested scopes in the Cloud Console OAuth consent screen and resubmit the required materials.",
+      "contact": "https://support.google.com/cloud/answer/13463817",
+      "facts": [
+        "F40",
+        "F42"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Sign-in only",
+      "when": "The product uses Google OAuth only for sign-in rather than accessing YouTube user data.",
+      "difference": "This guide’s YouTube data scopes and access limits do not establish the requirements for a sign-in-only product.",
+      "facts": [
+        "F3",
+        "F9"
+      ]
+    },
+    {
+      "label": "Internal use",
+      "when": "The app is used only within one organization or Google Workspace domain.",
+      "difference": "The OAuth consent screen can be configured as internal-only.",
+      "facts": [
+        "F43"
+      ]
+    },
+    {
+      "label": "Video uploads",
+      "when": "The app uploads videos.",
+      "difference": "For projects created after July 28, 2020, uploads from unverified API projects are restricted to private viewing until the project passes an audit. The audit is required to receive more than the default allocation of 10,000 quota units.",
+      "facts": [
+        "F31",
+        "F33",
+        "F34"
+      ]
+    },
+    {
+      "label": "Optional upload review form",
+      "when": "The app is being submitted through the YouTube API form.",
+      "difference": "The form asks for applicant and organization details, a public privacy policy, demo access, and evidence. Uploading or internal-company tools need a complete upload script or end-to-end screencast; screenshots alone are insufficient.",
+      "facts": [
+        "F18",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25"
+      ]
+    },
+    {
+      "label": "Restricted-scope assessment",
+      "when": "The app uses restricted scopes that require a security assessment.",
+      "difference": "The developer and assessor agree on the assessment cost; Google does not charge for it. In general, restricted-scope assessments are needed once a year.",
+      "facts": [
+        "F35",
+        "F45",
+        "F46"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "OAuth verification information",
+      "url": "https://support.google.com/cloud/answer/13463817"
+    },
+    {
+      "label": "YouTube API form",
+      "url": "https://support.google.com/youtube/contact/yt_api_form"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.google.com/youtube/registering_an_application",
+      "title": "Implement authorization",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.google.com/youtube/v3/guides/auth/installed-apps",
+      "title": "OAuth 2.0 for Mobile & Desktop Apps",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://developers.google.com/youtube/data/reference/rest/v3/videos/insert",
+      "title": "Videos: insert | YouTube Data API | Google for Developers",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://support.google.com/youtube/contact/yt_api_form",
+      "title": "Your email has been sent",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.google.com/youtube/v3/revision_history",
+      "title": "Revision History",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://support.google.com/cloud/answer/13463817",
+      "title": "Frequently Asked Questions",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "Create an OAuth 2.0 client ID in the Google Cloud console from the Credentials page.",
+      "quote": "Open the Credentials page, select **Create credentials > OAuth client ID**, and choose the application type that matches your platform",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "prerequisite",
+      "text": "Create or select a Google Cloud project and enable the YouTube Data API v3 before calling the API.",
+      "quote": "Create or select a project in the [Google Cloud console](https://console.cloud.google.com/), open the [API Library](https://console.cloud.google.com/apis/library), and enable the **YouTube Data API v3**.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "Specify one or more OAuth scopes and request the narrowest scope that supports the app’s functionality.",
+      "quote": "Request the most narrow scope that supports your application's functionality.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "Access tokens expire periodically, while refresh tokens let the application obtain new access tokens without prompting the user again.",
+      "quote": "Refresh tokens: Let your application obtain a new access token when an existing access token expires, without prompting the user to grant permission again.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "tokens",
+      "text": "Server-side web applications obtain refresh tokens by requesting offline access during authorization.",
+      "quote": "Server-side web applications obtain refresh tokens by requesting offline access (`access_type=offline`) during the authorization request.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S2",
+      "topic": "create_app",
+      "text": "The client ID and client secret are generated and displayed in the Google Cloud console.",
+      "quote": "Your client ID and client secret are generated and displayed in the Google Cloud console.",
+      "verified": true
+    },
+    {
+      "id": "F9",
+      "sourceId": "S2",
+      "topic": "scopes",
+      "text": "Scopes specify the resources the application could access on the user's behalf.",
+      "quote": "A space-delimited list of scopes that identify the resources that your application could access on the user's behalf.",
+      "verified": true
+    },
+    {
+      "id": "F10",
+      "sourceId": "S2",
+      "topic": "redirect_uri",
+      "text": "The redirect URI must exactly match an authorized redirect URI configured for the OAuth client.",
+      "quote": "The value must exactly match one of the authorized redirect URIs for the OAuth 2.0 client, which you configured in your client's Cloud Console Clients page.",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Refresh tokens remain valid until the user revokes access or the token expires.",
+      "quote": "Refresh tokens are valid until the user revokes access or the refresh token expires.",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S2",
+      "topic": "tokens",
+      "text": "Refresh tokens can allow access tokens to be refreshed without prompting the user when offline access was requested.",
+      "quote": "You can refresh an access token without prompting the user for permission (including when the user is not present) if you requested offline access to the scopes associated with the token.",
+      "verified": true
+    },
+    {
+      "id": "F14",
+      "sourceId": "S2",
+      "topic": "admin_approval",
+      "text": "A Google Workspace administrator's policies may prevent an account from authorizing requested scopes.",
+      "quote": "The Google Account is unable to authorize one or more scopes requested due to the policies of their Google Workspace administrator.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S5",
+      "topic": "scopes",
+      "text": "The request requires authorization with at least one of the listed YouTube scopes.",
+      "quote": "This request requires authorization with at least one of the following scopes",
+      "verified": true
+    },
+    {
+      "id": "F18",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "The form collects applicant and organization information to establish the API project owner and a review contact.",
+      "quote": "This section collects information about the applicant seeking additional quota and their organization to help us establish the identity of the owner of the API project(s), and a point of contact for communication through the review process.",
+      "verified": true
+    },
+    {
+      "id": "F21",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "The form asks for the applicant's legal name and the organization's exact legal name, or “self” for an individual.",
+      "quote": "Please enter your organization's exact legal name as it appears in official business documents and registrations. If applying as an individual please write “self”.",
+      "verified": true
+    },
+    {
+      "id": "F22",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "The form requests a publicly accessible privacy policy link.",
+      "quote": "Provide a direct link to your publicly accessible privacy policy.",
+      "verified": true
+    },
+    {
+      "id": "F23",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "For review, the form asks for full-access demo credentials with sample data.",
+      "quote": "Provide credentials with FULL access to all features, including premium/enterprise. The account should have sample data.",
+      "verified": true
+    },
+    {
+      "id": "F24",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "If an application requires login, working test credentials are required; if there is no demo account, an end-to-end screencast must be provided.",
+      "quote": "If the application requires login, valid working test credentials should be provided (rather than placeholder values like `user@example.com` or `12345678`), and if the application does not have a demo account (e.g., an internal-only tool), an end-to-end screencast link must be provided in Section 6 (`Other Supporting Materials`).",
+      "verified": true
+    },
+    {
+      "id": "F25",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "For video-uploading or internal-company tools, screenshots alone are insufficient; the form requests a complete upload script or end-to-end screencast.",
+      "quote": "For Video Uploading or Internal Company tools, static UI screenshots alone are not sufficient. Please provide either (a) a complete, working upload script (not a code snippet) or (b) an end-to-end screencast link/recording demonstrating the full upload flow through to the final uploaded video live on YouTube.",
+      "verified": true
+    },
+    {
+      "id": "F31",
+      "sourceId": "S7",
+      "topic": "review_required",
+      "text": "Developers must complete an API Compliance Audit to receive more than the default quota allocation of 10,000 units.",
+      "quote": "All developers using YouTube's API Services must complete an API Compliance Audit in order to be granted more than the default quota allocation of 10,000 units.",
+      "verified": true
+    },
+    {
+      "id": "F33",
+      "sourceId": "S7",
+      "topic": "pre_approval_limits",
+      "text": "For projects created after July 28, 2020, video uploads from unverified API projects are restricted to private viewing until the project passes an audit.",
+      "quote": "All videos uploaded using the `videos.insert` endpoint from unverified API projects created after **28 July 2020** will be restricted to private viewing mode.",
+      "verified": true
+    },
+    {
+      "id": "F34",
+      "sourceId": "S7",
+      "topic": "review_steps",
+      "text": "The audit verifies compliance with YouTube's Terms of Service.",
+      "quote": "To lift this restriction, each project must [undergo an audit](https://support.google.com/youtube/contact/yt_api_form) to verify compliance with the [Terms of Service](https://developers.google.com/youtube/terms/api-services-terms-of-service).",
+      "verified": true
+    },
+    {
+      "id": "F35",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "The page describes three types of verification for accessing user data via OAuth: brand, sensitive-scope, and restricted-scope verification.",
+      "quote": "There are three types of verification that Google requires to access user data via OAuth.",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S9",
+      "topic": "review_timeline",
+      "text": "The page estimates brand verification at 2–3 business days, sensitive-scope verification at 10 business days, and restricted-scope verification at 6 weeks.",
+      "quote": "Brand Verification | Ensure that an app accurately represents its identity and intent per the[ Google API policy](https://developers.google.com/terms/api-services-user-data-policy) by verifying the logo, display name, URLs, domain ownership, etc. | 2-3 Business days",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S9",
+      "topic": "review_timeline",
+      "text": "The page says verification time estimates are not guaranteed and vary with developer responsiveness.",
+      "quote": "These estimates are not guaranteed** and will vary based on developer responsiveness",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S9",
+      "topic": "pre_approval_limits",
+      "text": "Unverified apps accessing restricted or sensitive scopes have a 100 new-user cap restriction.",
+      "quote": "unverified apps that are accessing restricted or sensitive scopes have a 100 new-user cap restriction.",
+      "verified": true
+    },
+    {
+      "id": "F39",
+      "sourceId": "S9",
+      "topic": "pre_approval_limits",
+      "text": "The user cap applies over the project’s lifetime and cannot be reset or changed.",
+      "quote": "the user cap applies over the entire lifetime of the project, and it cannot be reset or changed.",
+      "verified": true
+    },
+    {
+      "id": "F40",
+      "sourceId": "S9",
+      "topic": "review_steps",
+      "text": "To reapply after rejection, the developer must select the requested sensitive or restricted scopes in the Cloud Console OAuth consent screen and resubmit required materials.",
+      "quote": "select the sensitive or restricted scopes you’re requesting access to and click Submit for Verification. All required materials need to be resubmitted.",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S9",
+      "topic": "pre_approval_limits",
+      "text": "Using new sensitive or restricted scopes before they are approved can trigger the unverified-app screen and the 100-user cap.",
+      "quote": "if your app starts to use the new sensitive or restricted scopes before they are approved, users will experience the[ unverified app screen](https://support.google.com/cloud/answer/7454865?hl=en) and the app will be subject to the 100-user cap.",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S9",
+      "topic": "rejection_reasons",
+      "text": "If an app is rejected for sensitive or restricted scopes, users’ OAuth access to those unapproved scopes will no longer work.",
+      "quote": "If the app has been rejected for sensitive or restricted scopes, users’ access to the unapproved sensitive or restricted scopes in the app via OAuth will no longer work.",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S9",
+      "topic": "admin_approval",
+      "text": "The page says an app used only by an organization or Google Workspace domain can be marked internal-only in OAuth consent screen configuration.",
+      "quote": "If your app is only for your organization or Google Workspace domain, you can mark it as internal-only in the OAuth consent screen configuration:",
+      "verified": true
+    },
+    {
+      "id": "F45",
+      "sourceId": "S9",
+      "topic": "cost",
+      "text": "The developer and assessor agree on the cost of a security assessment without Google’s involvement.",
+      "quote": "The cost for such a service is agreed on between the developer and the assessor without any involvement from Google.",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S9",
+      "topic": "renewal",
+      "text": "In general, restricted-scope security assessments must be done once a year.",
+      "quote": "In general, the security assessment must be done once a year.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "youtube",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "https://www.googleapis.com/auth/youtube",
+      "https://www.googleapis.com/auth/youtube.channel-memberships.creator",
+      "https://www.googleapis.com/auth/youtube.force-ssl",
+      "https://www.googleapis.com/auth/youtube.readonly",
+      "https://www.googleapis.com/auth/youtube.upload",
+      "https://www.googleapis.com/auth/youtubepartner",
+      "https://www.googleapis.com/auth/youtubepartner-channel-audit"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/youtube",
+    "checkedOn": "2026-12-04"
+  }
+}

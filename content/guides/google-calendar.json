@@ -1,0 +1,674 @@
+{
+  "schemaVersion": 1,
+  "slug": "google-calendar",
+  "name": "Google Calendar",
+  "provider": "Google",
+  "website": "https://calendar.google.com",
+  "category": "Email & calendar",
+  "composioToolkit": "googlecalendar",
+  "status": "generated",
+  "checkedOn": "2026-12-04",
+  "oauth": "offered",
+  "confidence": "high",
+  "summary": "Create an OAuth app, configure its consent screen, and request only the Calendar scopes your product needs. Reading Calendar events uses a sensitive scope, which must be reviewed before an account can grant access; sensitive-scope verification is estimated at 10 business days.",
+  "assumes": "This guide assumes a product that reads and writes Calendar data in accounts outside the developer’s organization.",
+  "approval": {
+    "gate": "app_review",
+    "gateFacts": [
+      "F63",
+      "F64",
+      "F65"
+    ],
+    "admin": "sometimes",
+    "adminFacts": [
+      "F74"
+    ],
+    "flags": {
+      "businessVerification": false,
+      "feeOrPaidPlan": false,
+      "demoVideo": true,
+      "verifiedDomain": true
+    },
+    "flagFacts": [
+      "F36",
+      "F38",
+      "F39",
+      "F41",
+      "F42",
+      "F43"
+    ],
+    "wait": {
+      "minBusinessDays": null,
+      "maxBusinessDays": 10,
+      "note": "Sensitive-scope verification can take up to 10 business days; timing is not guaranteed.",
+      "facts": [
+        "F55",
+        "F56",
+        "F72"
+      ]
+    },
+    "milestones": []
+  },
+  "beforeApproval": [
+    {
+      "text": "Unverified apps accessing sensitive or restricted scopes have a 100 new-user cap over the project's lifetime. New sensitive or restricted scopes must be approved before the app makes calls to them.",
+      "facts": [
+        "F50",
+        "F52",
+        "F58"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "prepare",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Verify your app’s domains",
+          "detail": "Make the app homepage publicly accessible and clearly relevant to the app. Verify ownership of the homepage and every authorized domain using Google Search Console.",
+          "link": "https://support.google.com/cloud/answer/13464321",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F36",
+            "F38",
+            "F39",
+            "F67",
+            "F68"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Prepare homepage and privacy policy",
+          "detail": "Describe the app’s functionality on its homepage. Link to the privacy policy used in the OAuth consent-screen configuration.",
+          "link": "https://support.google.com/cloud/answer/13464321",
+          "minutes": {
+            "min": 20,
+            "max": 60
+          },
+          "facts": [
+            "F37"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "create",
+      "steps": [
+        {
+          "id": "s3",
+          "title": "Create a Cloud project",
+          "detail": "Create a Google Cloud Console project to organize the OAuth clients, APIs, and consent screen.",
+          "link": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+          "minutes": {
+            "min": 5,
+            "max": 15
+          },
+          "facts": [
+            "F62"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "configure",
+      "steps": [
+        {
+          "id": "s4",
+          "title": "Set up the consent screen",
+          "detail": "In the Google API Console, configure the OAuth consent screen and set the user type to External for users outside your organization.",
+          "link": "https://developers.google.com/calendar/quickstart/js",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F1",
+            "F2"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Add scopes and OAuth client",
+          "detail": "Add the required authorization scopes, using only the narrowest scopes needed. Create an OAuth 2.0 client ID; for a server-side app, add its authorized redirect URI.",
+          "link": "https://developers.google.com/calendar/quickstart/js",
+          "minutes": {
+            "min": 15,
+            "max": 45
+          },
+          "facts": [
+            "F3",
+            "F4",
+            "F5",
+            "F44",
+            "F66"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "steps": [
+        {
+          "id": "s6",
+          "title": "Test the complete OAuth flow",
+          "detail": "Test the app’s end-to-end flow, including OAuth authorization. Do not treat the quickstart’s simplified testing setup as the production authorization approach.",
+          "link": "https://developers.google.com/calendar/quickstart/js",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F7",
+            "F41"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "submit",
+      "steps": [
+        {
+          "id": "s7",
+          "title": "Submit sensitive scopes",
+          "detail": "Submit verification information through the OAuth Verification Center and declare every requested scope. Give a detailed justification for each sensitive scope and explain why a narrower one will not work.",
+          "link": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F69",
+            "F70"
+          ]
+        },
+        {
+          "id": "s8",
+          "title": "Record the demonstration video",
+          "detail": "Show the same app submitted for verification, including its name and branding. In English, show the complete consent screen, exact requested scopes, OAuth grant process, and how each sensitive scope enables app functionality.",
+          "link": "https://support.google.com/cloud/answer/13464321",
+          "minutes": {
+            "min": 30,
+            "max": 90
+          },
+          "facts": [
+            "F41",
+            "F42",
+            "F43",
+            "F71"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wait",
+      "steps": [
+        {
+          "id": "s9",
+          "title": "Wait for scope verification",
+          "detail": "Sensitive-scope verification can take up to 10 business days. The estimate is not guaranteed and may vary with developer responsiveness.",
+          "link": "https://support.google.com/cloud/answer/13463817",
+          "minutes": {
+            "min": 0,
+            "max": 0
+          },
+          "facts": [
+            "F55",
+            "F56",
+            "F72"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNeeds": [
+    {
+      "text": "Reviewers need a justification for each sensitive scope and an explanation of why a narrower scope is insufficient.",
+      "facts": [
+        "F70"
+      ]
+    },
+    {
+      "text": "The demonstration video must show the app, its branding, the complete consent screen and exact scopes, the OAuth grant, and how each sensitive scope supports app functionality.",
+      "facts": [
+        "F41",
+        "F42",
+        "F43",
+        "F71"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Unverified scope access",
+      "symptom": "Users may see an unverified-app screen, and unverified access to sensitive or restricted scopes is subject to a 100 new-user cap over the project’s lifetime.",
+      "fix": "Submit the requested scopes and required verification materials. Do not call new sensitive or restricted scopes before they are approved.",
+      "contact": "https://support.google.com/cloud/answer/13463817",
+      "facts": [
+        "F50",
+        "F51",
+        "F52",
+        "F58"
+      ]
+    },
+    {
+      "title": "Scope justification rejected",
+      "symptom": "A verification request may be rejected if the justification for requested scopes is insufficient.",
+      "fix": "Use only the narrowest scopes needed and explain why narrower scopes will not work.",
+      "contact": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+      "facts": [
+        "F44",
+        "F46",
+        "F70"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Marketplace listing",
+      "when": "You also want the app published publicly in the Google Workspace Marketplace.",
+      "difference": "Google reviews the app and listing before public publication. Review typically takes several days; an approved app is published automatically.",
+      "facts": [
+        "F12",
+        "F13",
+        "F15"
+      ]
+    },
+    {
+      "label": "Calendar MCP",
+      "when": "The app uses Calendar MCP access.",
+      "difference": "Mark the OAuth 2.0 client as an AI agent. This change does not affect apps that only call Workspace REST APIs.",
+      "facts": [
+        "F48"
+      ]
+    },
+    {
+      "label": "Internal-only app",
+      "when": "The app is used only by Google Accounts in the project owner’s domain.",
+      "difference": "Google describes this as internal-only use; an app used only within a Workspace or Cloud Identity organization might need administrator approval.",
+      "facts": [
+        "F59",
+        "F74"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Sensitive-scope verification guidance",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+    },
+    {
+      "label": "OAuth app verification",
+      "url": "https://support.google.com/cloud/answer/13464321"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.google.com/calendar/quickstart/js",
+      "title": "JavaScript quickstart",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.google.com/workspace/marketplace/about-app-review",
+      "title": "App review process and requirements for the Google Workspace Marketplace",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://support.google.com/cloud/answer/13464321",
+      "title": "Verification requirements",
+      "official": true
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.google.com/workspace/calendar/release-notes",
+      "title": "Google Calendar API release notes",
+      "official": true
+    },
+    {
+      "id": "S9",
+      "url": "https://support.google.com/cloud/answer/13463817",
+      "title": "Frequently Asked Questions",
+      "official": true
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+      "title": "Sensitive scope verification",
+      "official": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The quickstart says to configure the OAuth consent screen in the Google API Console.",
+      "quote": "In the Google API Console, go to Menu > **Google Auth platform** > **Branding**.",
+      "verified": true
+    },
+    {
+      "id": "F2",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "For an app used outside the developer’s Google Workspace organization, the page says to change the user type to External.",
+      "quote": "In the future, when you create an app for use outside of your Google Workspace organization, you must change the **User type** to **External**.",
+      "verified": true
+    },
+    {
+      "id": "F3",
+      "sourceId": "S1",
+      "topic": "scopes",
+      "text": "For an app used outside the developer’s organization, the page says to add the authorization scopes the app requires.",
+      "quote": "Then add the authorization scopes that your app requires.",
+      "verified": true
+    },
+    {
+      "id": "F4",
+      "sourceId": "S1",
+      "topic": "create_app",
+      "text": "The page says to create OAuth 2.0 client IDs to authenticate end users and access user data.",
+      "quote": "To authenticate end users and access user data in your app, you need to create one or more OAuth 2.0 Client IDs.",
+      "verified": true
+    },
+    {
+      "id": "F5",
+      "sourceId": "S1",
+      "topic": "redirect_uri",
+      "text": "For a server-side app, the page directs the developer to add an authorized redirect URI endpoint.",
+      "quote": "Under **Authorized redirect URIs**, click **Add URI**. Then, enter an endpoint URI to which the OAuth 2.0 server can send responses.",
+      "verified": true
+    },
+    {
+      "id": "F7",
+      "sourceId": "S1",
+      "topic": "other",
+      "text": "The quickstart uses a simplified authentication approach intended for a testing environment and recommends learning about authentication and authorization for production.",
+      "quote": "This quickstart uses a simplified authentication approach that is appropriate for a testing environment. For a production environment, we recommend learning about [authentication and authorization]",
+      "verified": true
+    },
+    {
+      "id": "F12",
+      "sourceId": "S3",
+      "topic": "review_required",
+      "text": "Google reviews apps and their listings before they can be published publicly to the Google Workspace Marketplace.",
+      "quote": "To publish an app publicly to the Google Workspace Marketplace, Google reviews your app and its listing",
+      "verified": true
+    },
+    {
+      "id": "F13",
+      "sourceId": "S3",
+      "topic": "review_steps",
+      "text": "After review, Google emails whether the app needs more work or is approved; approved apps are automatically published.",
+      "quote": "If the review team approves your app: It's automatically published and you receive a notification email.",
+      "verified": true
+    },
+    {
+      "id": "F15",
+      "sourceId": "S3",
+      "topic": "review_timeline",
+      "text": "App review typically takes several days, depending partly on recent submission volume and how much additional work is needed.",
+      "quote": "App review typically takes several days. The time it takes depends on:",
+      "verified": true
+    },
+    {
+      "id": "F36",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "The app homepage must be hosted on a verified domain the developer owns.",
+      "quote": "The homepage must be hosted on a verified domain you own",
+      "verified": true
+    },
+    {
+      "id": "F37",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "The app homepage must describe its functionality and link to the privacy policy used in the OAuth consent screen configuration.",
+      "quote": "You must add the link of your privacy policy to your homepage and this link should match the link you added on your OAuth consent screen configuration",
+      "verified": true
+    },
+    {
+      "id": "F38",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "The developer must verify ownership of all domains listed in the OAuth consent screen’s Authorized domains section.",
+      "quote": "You must verify that you own all domains listed in your Authorized domains section of the OAuth consent screen editor.",
+      "verified": true
+    },
+    {
+      "id": "F39",
+      "sourceId": "S6",
+      "topic": "prerequisite",
+      "text": "A project owner or editor must verify authorized-domain ownership using Google Search Console.",
+      "quote": "An account listed as a project owner or editor on your GCP account must verify ownership of the authorized domain using Google Search Console.",
+      "verified": true
+    },
+    {
+      "id": "F41",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "The verification submission must include a demonstration video showing the app’s end-to-end flow, including OAuth authorization.",
+      "quote": "Must show the end-to-end flow of your app including the OAuth grant process",
+      "verified": true
+    },
+    {
+      "id": "F42",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "The demonstration video must show the same app submitted for verification, including its name and branding.",
+      "quote": "Must show the same application you have submitted for verification (including app name, branding)",
+      "verified": true
+    },
+    {
+      "id": "F43",
+      "sourceId": "S6",
+      "topic": "review_steps",
+      "text": "The demonstration video must show the complete consent screen and the exact requested scopes, in English.",
+      "quote": "Show the complete OAuth Consent Screen. The consent screen must also show the same exact scopes you are requesting",
+      "verified": true
+    },
+    {
+      "id": "F44",
+      "sourceId": "S6",
+      "topic": "scopes",
+      "text": "Apps must request only the narrowest scopes needed to function and justify why narrower scopes would not work.",
+      "quote": "You must only request the narrowest scope(s) your app needs to function",
+      "verified": true
+    },
+    {
+      "id": "F46",
+      "sourceId": "S6",
+      "topic": "rejection_reasons",
+      "text": "A verification request may be rejected if the justification for requested scopes is insufficient.",
+      "quote": "If your justification is deemed insufficient, your app verification request may be rejected.",
+      "verified": true
+    },
+    {
+      "id": "F48",
+      "sourceId": "S7",
+      "topic": "other",
+      "text": "For Calendar MCP access, OAuth 2.0 clients must be marked as AI agents; this change does not affect apps that only call Workspace REST APIs.",
+      "quote": "Apps and integrations that are not AI agents, like those that only call Google Workspace REST APIs, are not affected by this change.",
+      "verified": true
+    },
+    {
+      "id": "F50",
+      "sourceId": "S9",
+      "topic": "pre_approval_limits",
+      "text": "Unverified apps accessing sensitive or restricted scopes have a 100 new-user cap.",
+      "quote": "unverified apps that are accessing restricted or sensitive scopes have a 100 new-user cap restriction.",
+      "verified": true
+    },
+    {
+      "id": "F51",
+      "sourceId": "S9",
+      "topic": "pre_approval_limits",
+      "text": "Using new sensitive or restricted scopes before they are approved can show users an unverified-app screen and trigger the 100-user cap.",
+      "quote": "if your app starts to use the new sensitive or restricted scopes before they are approved, users will experience the unverified app screen and the app will be subject to the 100-user cap.",
+      "verified": true
+    },
+    {
+      "id": "F52",
+      "sourceId": "S9",
+      "topic": "pre_approval_limits",
+      "text": "The 100-user cap applies over the entire lifetime of the project and cannot be reset or changed.",
+      "quote": "the user cap applies over the entire lifetime of the project, and it cannot be reset or changed.",
+      "verified": true
+    },
+    {
+      "id": "F55",
+      "sourceId": "S9",
+      "topic": "review_timeline",
+      "text": "Brand verification is estimated at 2–3 business days, sensitive-scope verification at 10 business days, and restricted-scope verification at 6 weeks.",
+      "quote": "Brand Verification | Ensure that an app accurately represents its identity and intent per the Google API policy by verifying the logo, display name, URLs, domain ownership, etc. | 2-3 Business days",
+      "verified": true
+    },
+    {
+      "id": "F56",
+      "sourceId": "S9",
+      "topic": "review_timeline",
+      "text": "The verification time estimates are not guaranteed and vary with developer responsiveness.",
+      "quote": "These estimates are not guaranteed and will vary based on developer responsiveness",
+      "verified": true
+    },
+    {
+      "id": "F58",
+      "sourceId": "S9",
+      "topic": "review_required",
+      "text": "New sensitive or restricted scopes must be approved before the app makes calls to them.",
+      "quote": "The scopes needs to be approved prior to making calls to them.",
+      "verified": true
+    },
+    {
+      "id": "F59",
+      "sourceId": "S9",
+      "topic": "admin_approval",
+      "text": "The page describes internal-only apps as those used only by Google Accounts in the project owner's domain.",
+      "quote": "the project is only used by Google Accounts in the project owner's domain, then your project is automatically internal-only.",
+      "verified": true
+    },
+    {
+      "id": "F62",
+      "sourceId": "S10",
+      "topic": "create_app",
+      "text": "The page describes creating a Google Cloud Console project to organize OAuth clients, APIs, and the OAuth consent screen.",
+      "quote": "A project consists of a set of associated Google Accounts that have permission to perform project operations, a set of enabled APIs, and billing, authentication, and monitoring settings for those APIs.",
+      "verified": true
+    },
+    {
+      "id": "F63",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "Reading Google Calendar events is an example of a sensitive scope.",
+      "quote": "Examples of sensitive scopes include reading events stored in Google Calendar, storing a new contact in Google Contacts, or deleting a YouTube video.",
+      "verified": true
+    },
+    {
+      "id": "F64",
+      "sourceId": "S10",
+      "topic": "review_required",
+      "text": "Apps requesting sensitive scopes generally need verification before they are publicly available, unless an exception applies.",
+      "quote": "If your app asks for permission to use Google APIs to access Google users' data, you might have to complete a verification process before you make your app publicly available for the first time.",
+      "verified": true
+    },
+    {
+      "id": "F65",
+      "sourceId": "S10",
+      "topic": "review_required",
+      "text": "Google must review sensitive scopes before a Google Account can grant access.",
+      "quote": "Sensitive scopes require review by Google before any Google Account can grant access.",
+      "verified": true
+    },
+    {
+      "id": "F66",
+      "sourceId": "S10",
+      "topic": "scopes",
+      "text": "The app must request only the least access necessary and use Google API data in accordance with applicable policies and its privacy policy.",
+      "quote": "You must request scopes that require the least amount of access to user data necessary to provide that functionality.",
+      "verified": true
+    },
+    {
+      "id": "F67",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "The developer must verify ownership of the project's authorized domains using Google Search Console.",
+      "quote": "Verify ownership of your project's authorized domains within the Google Search Console.",
+      "verified": true
+    },
+    {
+      "id": "F68",
+      "sourceId": "S10",
+      "topic": "prerequisite",
+      "text": "The app's home page must be publicly accessible, and its relevance to the app under review must be clear.",
+      "quote": "Your home page must be publicly accessible, and not just accessible to your site's logged-in users.",
+      "verified": true
+    },
+    {
+      "id": "F69",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "The developer submits sensitive-scope verification information through the OAuth Verification Center and must declare all requested scopes.",
+      "quote": "If your app also requires verification for sensitive or restricted scopes, navigate to the OAuth Verification Center to track your Data access status and provide any additional information requested, such as a demonstration video.",
+      "verified": true
+    },
+    {
+      "id": "F70",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "The developer must provide a detailed justification for each sensitive scope and explain why a narrower scope is insufficient.",
+      "quote": "Prepare a detailed justification for each requested sensitive scope, as well as an explanation for why a narrower scope isn't sufficient.",
+      "verified": true
+    },
+    {
+      "id": "F71",
+      "sourceId": "S10",
+      "topic": "review_steps",
+      "text": "The demonstration video must show the OAuth grant process and how each requested sensitive scope enables app functionality.",
+      "quote": "To show how the data will be used, demonstrate the functionality that's enabled by each sensitive scope that you request.",
+      "verified": true
+    },
+    {
+      "id": "F72",
+      "sourceId": "S10",
+      "topic": "review_timeline",
+      "text": "Sensitive-scope verification can take up to 10 days.",
+      "quote": "The sensitive scope verification process can take up to 10 days to complete.",
+      "verified": true
+    },
+    {
+      "id": "F74",
+      "sourceId": "S10",
+      "topic": "admin_approval",
+      "text": "An app used only within a Google Workspace or Cloud Identity organization might need administrator approval.",
+      "quote": "In this case, your app might need approval from an organization administrator.",
+      "verified": true
+    }
+  ],
+  "composio": {
+    "toolkit": "googlecalendar",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "requiredFields": [
+      {
+        "name": "client_id",
+        "label": "Client id"
+      },
+      {
+        "name": "client_secret",
+        "label": "Client secret"
+      }
+    ],
+    "defaultScopes": [
+      "https://www.googleapis.com/auth/calendar",
+      "https://www.googleapis.com/auth/calendar.events"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+    "composioGuide": "https://composio.dev/auth/googlecalendar",
+    "checkedOn": "2026-12-04"
+  }
+}

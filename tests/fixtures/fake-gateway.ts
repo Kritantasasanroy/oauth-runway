@@ -1,5 +1,5 @@
-import type { ComposioGateway, ModelSession, SearchHit, ToolkitDetails } from "@/composio/gateway";
-import type { ModelReply, ModelRequest } from "@/composio/python";
+import type { ComposioGateway, Sandbox, SearchHit, ToolkitDetails } from "@/composio/gateway";
+import type { FetchedPage, ModelReply, ModelRequest } from "@/composio/python";
 import type { GuideRecord } from "@/guides/schema";
 import type { GuideStore } from "@/guides/store";
 import { dropboxDraft } from "./draft";
@@ -22,6 +22,10 @@ export class FakeGateway implements ComposioGateway {
   extraction = dropboxExtraction();
   readonly budgets: number[] = [];
   closed = 0;
+  readerCalls = 0;
+  readonly fetched: string[] = [];
+  directPage: (url: string) => string = () => page;
+  directFailure: Error | null = null;
   toolkitFailure: Error | null = null;
 
   async search(): Promise<SearchHit[]> {
@@ -32,19 +36,29 @@ export class FakeGateway implements ComposioGateway {
   }
 
   async read(): Promise<string> {
+    this.readerCalls += 1;
     return page;
   }
 
-  openModelSession(): ModelSession {
+  openSandbox(): Sandbox {
     return {
       ask: async (requests, budgetMs) => {
         this.budgets.push(budgetMs);
         return this.reply(requests);
       },
+      fetchPages: async (urls) => this.fetch(urls),
       close: async () => {
         this.closed += 1;
       },
     };
+  }
+
+  private fetch(urls: readonly string[]): FetchedPage[] {
+    if (this.directFailure !== null) {
+      throw this.directFailure;
+    }
+    this.fetched.push(...urls);
+    return urls.map((url) => ({ url, status: 200, content: this.directPage(url), error: null }));
   }
 
   async toolkit(slug: string): Promise<ToolkitDetails> {

@@ -53,6 +53,7 @@ export const appEntrySchema = z.object({
   website: z.url({ protocol: /^https$/ }),
   aliases: z.array(z.string()),
   docDomains: z.array(z.string()).min(1),
+  docPages: z.array(z.url({ protocol: /^https$/ })).default([]),
   composioToolkit: z.string().nullable(),
   composioGuide: z.url({ protocol: /^https$/ }).nullable(),
 });
