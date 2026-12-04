@@ -25,6 +25,12 @@ describe("search ranking", () => {
     expect(guides).toHaveLength(1);
   });
 
+  test("treats a Markdown copy of a page as the same page", () => {
+    const hit = { url: "https://developer.dropbox.com/oauth-guide", title: "OAuth", snippet: "" };
+
+    expect(rankCandidates([[hit, { ...hit, url: `${hit.url}.md` }]], ["dropbox.com"])).toHaveLength(1);
+  });
+
   test("puts the page most queries agree on first", () => {
     expect(candidates[0]?.url).toBe("https://dropbox.com/developers/reference/developer-guide");
   });

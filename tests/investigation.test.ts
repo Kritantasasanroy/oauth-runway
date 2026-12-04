@@ -1,0 +1,101 @@
+import { describe, expect, test } from "vitest";
+import { ToolkitCatalog } from "@/composio/catalog";
+import { Library } from "@/domain/library";
+import { guideRecordSchema } from "@/guides/schema";
+import { InvestigationError, STAGES, type RunEvent } from "@/investigation/events";
+import { Investigation } from "@/investigation/investigation";
+import { identify } from "@/investigation/subject";
+import { FakeGateway, MemoryGuideStore } from "./fixtures/fake-gateway";
+
+const library = Library.fromContent();
+const catalog = new ToolkitCatalog([
+  { slug: "strava", name: "Strava", appUrl: "https://www.strava.com/", oauth: true, managed: true },
+]);
+
+function investigation(gateway = new FakeGateway(), store = new MemoryGuideStore()) {
+  const events: RunEvent[] = [];
+  const deps = { gateway, store, library, catalog, now: () => new Date("2026-12-04T10:00:00Z") };
+  return { gateway, store, events, run: new Investigation(deps, (event) => events.push(event)) };
+}
+
+describe("identifying the app", () => {
+  test.each([
+    ["dropbox.com", "dropbox", "dropbox", true],
+    ["Strava", "strava", "strava", false],
+    ["https://www.strava.com/clubs", "strava", "strava", false],
+    ["Fieldwire Plans", "fieldwire-plans", null, false],
+    ["https://app.harvestapp.co.uk", "harvestapp", null, false],
+  ])("reads %s", (query, slug, toolkit, inLibrary) => {
+    expect(identify(query, library, catalog)).toMatchObject({ slug, composioToolkit: toolkit, inLibrary });
+  });
+
+  test("gives up on a name with nothing to go on", () => {
+    expect(() => identify("&&&", library, catalog)).toThrow(InvestigationError);
+  });
+});
+
+describe("investigation", () => {
+  test("works through every stage, saves a valid guide and reports done", async () => {
+    const { run, events, store } = investigation();
+
+    const record = await run.run("dropbox", false);
+
+    const stages = events.flatMap((event) => (event.type === "stage" ? [event.stage] : []));
+    expect(stages).toEqual([...STAGES]);
+    expect(events.at(-1)).toEqual({ type: "done", slug: "dropbox" });
+    expect(guideRecordSchema.parse(store.saved.get("dropbox"))).toEqual(record);
+    expect(record.composio?.managedOAuth).toBe(true);
+    expect(JSON.stringify(record)).not.toContain("within one hour");
+  });
+
+  test("retries a blocked page with stricter cleaning, then goes on without it", async () => {
+    const gateway = new FakeGateway();
+    gateway.blockedPage = "S2";
+    const { run, events } = investigation(gateway);
+
+    await run.run("dropbox", false);
+
+    expect(gateway.batches[1]?.map((request) => request.id)).toEqual(["S2"]);
+    expect(gateway.batches[0]?.[1]?.prompt).toContain("$secret");
+    expect(gateway.batches[1]?.[0]?.prompt).not.toContain("$secret");
+    expect(events.some((event) => event.type === "progress" && event.message.startsWith("Skipped"))).toBe(true);
+    expect(events.at(-1)?.type).toBe("done");
+  });
+
+  test("reuses a recent guide unless asked to check again", async () => {
+    const store = new MemoryGuideStore();
+    await investigation(new FakeGateway(), store).run.run("dropbox", false);
+    const second = investigation(new FakeGateway(), store);
+
+    await second.run.run("dropbox", false);
+
+    expect(second.gateway.batches).toEqual([]);
+    expect(second.events.at(-1)).toEqual({ type: "done", slug: "dropbox" });
+  });
+
+  test("repairs a draft once", async () => {
+    const gateway = new FakeGateway();
+    gateway.draftReplies = ["not json", ...gateway.draftReplies];
+    const { run } = investigation(gateway);
+
+    await expect(run.run("dropbox", false)).resolves.toMatchObject({ slug: "dropbox" });
+    expect(gateway.batches.at(-1)?.[0]?.prompt).toContain("Your JSON failed these checks");
+  });
+
+  test("fails at the draft stage when the repair also fails", async () => {
+    const gateway = new FakeGateway();
+    gateway.draftReplies = ["not json", "still not json"];
+
+    await expect(investigation(gateway).run.run("dropbox", false)).rejects.toMatchObject({
+      stage: "draft",
+      message: "The draft didn't hold together. Try again.",
+    });
+  });
+
+  test("says it can't find an app no result mentions", async () => {
+    const gateway = new FakeGateway();
+    gateway.hits = [];
+
+    await expect(investigation(gateway).run.run("asdfgh", false)).rejects.toMatchObject({ stage: "identify" });
+  });
+});

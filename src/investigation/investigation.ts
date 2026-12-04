@@ -1,0 +1,243 @@
+import type { ToolkitCatalog } from "@/composio/catalog";
+import type { ComposioGateway, ModelSession, SearchHit } from "@/composio/gateway";
+import type { ModelReply } from "@/composio/python";
+import { toComposioInfo } from "@/composio/toolkit";
+import { registrableDomain } from "@/domain/app";
+import { Guide } from "@/domain/guide";
+import type { Library } from "@/domain/library";
+import type { ComposioInfo, GuideRecord } from "@/guides/schema";
+import type { GuideStore } from "@/guides/store";
+import { mapWithLimit } from "./concurrency";
+import { assembleGuide, DraftError, type AppIdentity } from "./draft";
+import { InvestigationError, type RunEvent, type Stage } from "./events";
+import { FactSheet, parseExtraction, type Extraction } from "./facts";
+import { cleanText, inferOfficialDomains, mentionsApp, PageSet, rankCandidates, type Candidate, type Page } from "./pages";
+import { draftPrompt, extractPrompt, repairPrompt } from "./prompts";
+import { searchQueries } from "./queries";
+import { identify, type Subject } from "./subject";
+
+const SEARCHES_AT_ONCE = 4;
+const READS_AT_ONCE = 6;
+const MIN_PAGES = 3;
+const REUSE_DAYS = 14;
+const OPTIONAL_WORK_DEADLINE_MS = 240_000;
+const DAY_MS = 86_400_000;
+
+export interface InvestigationDependencies {
+  gateway: ComposioGateway;
+  store: GuideStore;
+  library: Library;
+  catalog: ToolkitCatalog;
+  now: () => Date;
+}
+
+function messageOf(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+export class Investigation {
+  private startedAt = 0;
+
+  constructor(
+    private readonly deps: InvestigationDependencies,
+    private readonly emit: (event: RunEvent) => void,
+  ) {}
+
+  async run(query: string, force: boolean): Promise<GuideRecord> {
+    this.startedAt = this.deps.now().getTime();
+    const subject = this.identify(query);
+    const existing = await this.stage("identify", () => this.deps.store.get(subject.slug));
+    if (existing !== null && !force && this.isFresh(existing)) {
+      this.progress("identify", `Found a guide checked on ${existing.checkedOn}`);
+      this.emit({ type: "done", slug: existing.slug });
+      return existing;
+    }
+    const candidates = await this.stage("search", () => this.search(subject));
+    const pages = await this.stage("read", () => this.read(candidates));
+    const model = this.deps.gateway.openModelSession();
+    const extractions = await this.stage("extract", () => this.extract(subject, pages, model));
+    const sheet = this.verify(pages, extractions);
+    const drafted = await this.stage("draft", () => this.draft(subject, sheet, model));
+    const record = await this.stage("rate", () => this.rate(subject, drafted));
+    this.announce("save", "Saving the guide");
+    await this.stage("save", () => this.deps.store.put(record));
+    this.emit({ type: "done", slug: record.slug });
+    return record;
+  }
+
+  private identify(query: string): Subject {
+    this.announce("identify", `Looking up ${query.trim()}`);
+    const subject = identify(query, this.deps.library, this.deps.catalog);
+    if (subject.composioToolkit !== null) {
+      this.progress("identify", `Matched Composio toolkit ${subject.composioToolkit}`);
+    }
+    return subject;
+  }
+
+  private async search(subject: Subject): Promise<Candidate[]> {
+    this.announce("search", "Searching for official docs");
+    const queries = searchQueries(subject.name, subject.docDomains[0] ?? null);
+    let failures = 0;
+    const results = await mapWithLimit(queries, SEARCHES_AT_ONCE, async ({ query, site }): Promise<SearchHit[]> => {
+      try {
+        return await this.deps.gateway.search(query, site);
+      } catch (error) {
+        failures += 1;
+        this.progress("search", `One search failed: ${messageOf(error)}`);
+        return [];
+      }
+    });
+    if (failures === queries.length) {
+      throw new InvestigationError("search", "Search is unavailable right now. Try again in a few minutes.");
+    }
+    const hits = results.flat();
+    if (!subject.inLibrary && !hits.some((hit) => mentionsApp(hit, subject.name))) {
+      throw new InvestigationError("identify", `I couldn't find an app called "${subject.name}". Try its website address.`);
+    }
+    const domains = subject.docDomains.length > 0 ? subject.docDomains : inferOfficialDomains(hits, subject.name);
+    const candidates = rankCandidates(results, domains);
+    const official = candidates.filter((candidate) => candidate.official).length;
+    this.progress("search", `Found ${hits.length} results and picked ${candidates.length} pages, ${official} official`);
+    return candidates;
+  }
+
+  private async read(candidates: Candidate[]): Promise<PageSet> {
+    this.announce("read", `Reading ${candidates.length} pages`);
+    const contents = await mapWithLimit(candidates, READS_AT_ONCE, async (candidate) => {
+      try {
+        const content = await this.deps.gateway.read(candidate.url);
+        this.progress("read", `Read ${candidate.url} (${content.length.toLocaleString("en-US")} characters)`);
+        return { candidate, content };
+      } catch (error) {
+        this.progress("read", `Couldn't read ${candidate.url}: ${messageOf(error)}`);
+        return { candidate, content: "" };
+      }
+    });
+    const pages = PageSet.of(contents);
+    if (pages.size < MIN_PAGES) {
+      throw new InvestigationError("read", `Only ${pages.size} pages could be read, which is too few for a guide.`);
+    }
+    return pages;
+  }
+
+  private async extract(subject: Subject, pages: PageSet, model: ModelSession): Promise<Map<string, Extraction>> {
+    this.announce("extract", "Pulling out facts with quotes");
+    const ask = (batch: readonly Page[], level: "normal" | "strict") =>
+      model.ask(
+        batch.map((page) => ({ id: page.sourceId, prompt: extractPrompt(subject.name, page.url, cleanText(page.raw, level)) })),
+      );
+    const replies = await ask(pages.pages, "normal");
+    const blocked = pages.pages.filter((page) => replies.some((reply) => reply.id === page.sourceId && reply.error?.includes("403")));
+    const retried = blocked.length > 0 && this.hasTimeForRetries() ? await ask(blocked, "strict") : [];
+    const latest = new Map<string, ModelReply>([...replies, ...retried].map((reply) => [reply.id, reply]));
+    const extractions = new Map<string, Extraction>();
+    for (const reply of latest.values()) {
+      const extraction = this.readExtraction(reply, pages);
+      if (extraction !== null) {
+        extractions.set(reply.id, extraction);
+      }
+    }
+    return extractions;
+  }
+
+  private readExtraction(reply: ModelReply, pages: PageSet): Extraction | null {
+    const url = pages.bySourceId(reply.id)?.url ?? reply.id;
+    if (reply.content === null) {
+      this.progress("extract", `Skipped ${url}: ${reply.error ?? "no reply"}`);
+      return null;
+    }
+    try {
+      return parseExtraction(reply.content);
+    } catch (error) {
+      this.progress("extract", `Skipped ${url}: its facts came back malformed (${messageOf(error).slice(0, 80)})`);
+      return null;
+    }
+  }
+
+  private verify(pages: PageSet, extractions: Map<string, Extraction>): FactSheet {
+    this.announce("verify", "Checking quotes against the pages");
+    const sheet = FactSheet.verify(pages, extractions);
+    this.progress("verify", `${sheet.facts.length} of ${sheet.quoted} quotes found word for word`);
+    if (sheet.facts.length === 0) {
+      throw new InvestigationError("verify", "None of the facts could be checked against their pages.");
+    }
+    return sheet;
+  }
+
+  private async draft(subject: Subject, sheet: FactSheet, model: ModelSession): Promise<GuideRecord> {
+    this.announce("draft", "Writing the guide");
+    const app = this.identityOf(subject, sheet);
+    const checkedOn = this.deps.now().toISOString().slice(0, 10);
+    const first = await this.askOnce(model, draftPrompt(subject.name, sheet.facts, sheet.sources, sheet.offersNoOAuth));
+    try {
+      return assembleGuide(first, app, sheet, checkedOn);
+    } catch (error) {
+      if (!(error instanceof DraftError) || !this.hasTimeForRetries()) {
+        throw error;
+      }
+      this.progress("draft", `Fixing ${error.problems.length} problems in the draft`);
+      const second = await this.askOnce(model, repairPrompt(error.problems, first));
+      return assembleGuide(second, app, sheet, checkedOn);
+    }
+  }
+
+  private async askOnce(model: ModelSession, prompt: string): Promise<string> {
+    const [reply] = await model.ask([{ id: "draft", prompt }]);
+    if (!reply?.content) {
+      throw new InvestigationError("draft", `The guide could not be written: ${reply?.error ?? "no reply"}`);
+    }
+    return reply.content;
+  }
+
+  private identityOf(subject: Subject, sheet: FactSheet): AppIdentity {
+    const evidence = sheet.sources.find((source) => source.official) ?? sheet.sources[0]!;
+    const { slug, name, provider, category, composioToolkit } = subject;
+    const website = subject.website ?? `https://${registrableDomain(new URL(evidence.url).hostname)}`;
+    return { slug, name, provider, category, composioToolkit, website };
+  }
+
+  private async rate(subject: Subject, record: GuideRecord): Promise<GuideRecord> {
+    this.announce("rate", "Rating difficulty");
+    const composio = await this.composioInfo(subject, record.checkedOn);
+    this.progress("rate", `Rated ${new Guide(record).difficultyLabel()}`);
+    return { ...record, composio };
+  }
+
+  private async composioInfo(subject: Subject, checkedOn: string): Promise<ComposioInfo | null> {
+    if (subject.composioToolkit === null) {
+      return null;
+    }
+    const toolkit = await this.deps.gateway.toolkit(subject.composioToolkit);
+    return toComposioInfo(toolkit, subject.composioGuide, checkedOn);
+  }
+
+  private isFresh(record: GuideRecord): boolean {
+    const age = this.deps.now().getTime() - Date.parse(record.checkedOn);
+    return record.status === "reviewed" || age < REUSE_DAYS * DAY_MS;
+  }
+
+  private hasTimeForRetries(): boolean {
+    return this.deps.now().getTime() - this.startedAt < OPTIONAL_WORK_DEADLINE_MS;
+  }
+
+  private async stage<Result>(stage: Stage, work: () => Promise<Result>): Promise<Result> {
+    try {
+      return await work();
+    } catch (error) {
+      if (error instanceof InvestigationError) {
+        throw error;
+      }
+      const message =
+        error instanceof DraftError ? "The draft didn't hold together. Try again." : `This step failed: ${messageOf(error)}`;
+      throw new InvestigationError(stage, message, { cause: error });
+    }
+  }
+
+  private announce(stage: Stage, message: string): void {
+    this.emit({ type: "stage", stage, message });
+  }
+
+  private progress(stage: Stage, message: string): void {
+    this.emit({ type: "progress", stage, message });
+  }
+}

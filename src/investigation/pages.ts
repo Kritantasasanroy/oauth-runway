@@ -33,7 +33,7 @@ export function canonicalUrl(address: string): string {
 
 function pageKey(url: string): string {
   const { host, pathname } = new URL(url);
-  return `${host}${pathname}`;
+  return `${host}${pathname.replace(/\.md$/, "")}`;
 }
 
 function isOnDomain(url: string, domains: readonly string[]): boolean {
