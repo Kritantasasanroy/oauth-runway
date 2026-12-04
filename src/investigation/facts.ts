@@ -28,9 +28,10 @@ function normalize(text: string): string {
     .normalize("NFKC")
     .replace(/[‘’]/g, "'")
     .replace(/[“”]/g, '"')
-    .replace(/\(https?:\/\/[^)]*\)/g, "")
+    .replace(/\]\([^)\s]*\)|\(https?:\/\/[^)]*\)/g, "")
     .replace(/[*_`#>[\]]/g, "")
     .replace(/\s+/g, " ")
+    .replace(/ (?=[.,;:!?](?: |$))/g, "")
     .trim()
     .toLowerCase();
 }

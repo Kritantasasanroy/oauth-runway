@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 const RESULT_MARKER = "RUNWAY_RESULT ";
-const MAX_PAGE_CHARS = 40_000;
+const MAX_PAGE_CHARS = 200_000;
 const READER_AGENT = "OAuthRunway/1.0 (+https://github.com/Kritantasasanroy/oauth-runway)";
 
 export interface ModelRequest {

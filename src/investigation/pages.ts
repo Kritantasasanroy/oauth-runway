@@ -26,6 +26,7 @@ interface Found {
 
 export function canonicalUrl(address: string): string {
   const url = new URL(address);
+  url.protocol = "https:";
   url.hash = "";
   for (const name of [...url.searchParams.keys()]) {
     if (name.startsWith("utm_") || DROPPED_PARAMS.has(name)) {

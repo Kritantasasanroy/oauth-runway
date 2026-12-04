@@ -9,6 +9,12 @@ describe("quote checking", () => {
     expect(quoteAppears("You'll need to create a Dropbox app in the Developer Console", page)).toBe(true);
   });
 
+  test("matches across relative links and stray spaces before punctuation", () => {
+    const converted = "The app must have a [publisher domain](howto-configure) set . Then continue.";
+
+    expect(quoteAppears("The app must have a publisher domain set. Then continue", converted)).toBe(true);
+  });
+
   test("rejects words the page never says", () => {
     expect(quoteAppears("You'll need to buy a Dropbox app in the Developer Console", page)).toBe(false);
   });

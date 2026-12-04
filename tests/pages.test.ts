@@ -60,6 +60,10 @@ describe("search ranking", () => {
     expect(sparse.filter((candidate) => !candidate.official)).toHaveLength(2);
   });
 
+  test("asks for every page over https, as saved guides require", () => {
+    expect(canonicalUrl("http://developer.xero.com/pricing")).toBe("https://developer.xero.com/pricing");
+  });
+
   test("works out the official site from the results", () => {
     expect(inferOfficialDomains(results.flat(), "Dropbox")).toEqual(["dropbox.com"]);
   });
