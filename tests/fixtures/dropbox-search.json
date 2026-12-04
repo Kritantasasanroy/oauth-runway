@@ -1,0 +1,115 @@
+[
+ [
+  {
+   "url": "https://dropbox.com/developers/reference/developer-guide",
+   "title": "DBX Platform developer guide",
+   "snippet": ""
+  },
+  {
+   "url": "https://dropbox.com/developers/reference/getting-started?_ad=faq2&_camp=get_started&_tk=support_lp",
+   "title": "Getting Started - Developers - Dropbox",
+   "snippet": ""
+  },
+  {
+   "url": "https://dropbox.com/developers/support",
+   "title": "DBX Platform Developer Community & Support",
+   "snippet": ""
+  },
+  {
+   "url": "https://help.merge.dev/en/articles/7967442-dropbox-how-do-i-set-up-my-partner-credentials-for-oauth",
+   "title": "Dropbox - How do I set up my partner credentials for OAuth?",
+   "snippet": ""
+  },
+  {
+   "url": "https://prismatic.io/docs/components/dropbox",
+   "title": "Dropbox Connector | Prismatic Docs",
+   "snippet": ""
+  },
+  {
+   "url": "https://help.dropbox.com/integrations/how-to-get-app-approval-for-dropbox-sign-api?fallback=true",
+   "title": "How to get Dropbox Sign API app approval",
+   "snippet": ""
+  }
+ ],
+ [
+  {
+   "url": "https://dropbox.com/developers/reference/devguide",
+   "title": "dropbox.com/developers/reference/devguide",
+   "snippet": ""
+  },
+  {
+   "url": "https://community.dropbox.com/en/discussion/846671/does-a-dropbox-app-have-a-limit-on-development-users",
+   "title": "Does a Dropbox app have a limit on \"Development users?\"",
+   "snippet": ""
+  },
+  {
+   "url": "https://community.dropbox.com/en/discussion/857591/do-i-need-to-request-production-status",
+   "title": "Do I need to request production status?",
+   "snippet": ""
+  },
+  {
+   "url": "https://community.dropbox.com/en/discussion/comment/707729",
+   "title": "What happens with 500 linked users?",
+   "snippet": ""
+  },
+  {
+   "url": "https://developers.apideck.com/connectors/dropbox/docs/application_owner+oauth_credentials",
+   "title": "developers.apideck.com/connectors/dropbox/docs/application_owner+oauth_credentials",
+   "snippet": ""
+  },
+  {
+   "url": "https://assets.dropbox.com/www/en-us/business/solutions/solutions/dfb_security_whitepaper.pdf",
+   "title": "Dropbox Security Whitepaper",
+   "snippet": ""
+  }
+ ],
+ [
+  {
+   "url": "https://dropbox.com/developers/reference/developer-guide?_ad=faq8&_camp=reference&_tk=support_lp",
+   "title": "Reference Guide - Developers - Dropbox",
+   "snippet": ""
+  },
+  {
+   "url": "https://dropbox.com/developers-v1/reference/devguide",
+   "title": "Dropbox - Developer guide",
+   "snippet": ""
+  },
+  {
+   "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+   "title": "DBX Platform developer guide",
+   "snippet": ""
+  }
+ ],
+ [
+  {
+   "url": "https://developers.dropbox.com/oauth-guide",
+   "title": "OAuth",
+   "snippet": ""
+  },
+  {
+   "url": "https://dropbox.tech/developers/using-oauth-2-0-with-offline-access",
+   "title": "Using OAuth 2.0 with offline access",
+   "snippet": ""
+  },
+  {
+   "url": "https://dropbox.tech/developers/migrating-app-permissions-and-access-tokens",
+   "title": "Migrating App Permissions and Access Tokens",
+   "snippet": ""
+  },
+  {
+   "url": "https://stackoverflow.com/questions/67318765/getting-a-new-refresh-token-when-using-one-to-get-an-access-token-dropbox-v2-api",
+   "title": "Getting a new refresh token when using one to get an access token dropbox v2 api",
+   "snippet": ""
+  },
+  {
+   "url": "https://ibm.com/docs/en/app-connect/13.0.x?topic=dropbox-connecting-from-app-connect-designer-instance-in-containerized-environment-local-connector",
+   "title": "Connecting to Dropbox from an App Connect Designer instance in a containerized environment (local connector) | IBM App Connect Enterprise 13.0.x",
+   "snippet": ""
+  },
+  {
+   "url": "https://dropbox.com/developers/paper-api-alpha",
+   "title": "Developers - Dropbox",
+   "snippet": ""
+  }
+ ]
+]
