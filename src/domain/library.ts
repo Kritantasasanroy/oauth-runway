@@ -25,6 +25,7 @@ export class Library {
     }
     const domain = registrableDomain(host);
     const sharing = this.apps.filter((app) => registrableDomain(app.host()) === domain);
-    return sharing.length === 1 ? (sharing[0] ?? null) : null;
+    const [first, ...others] = sharing;
+    return others.length === 0 ? (first ?? null) : null;
   }
 }

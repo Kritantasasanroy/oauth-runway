@@ -23,7 +23,7 @@ describe("app library", () => {
     expect(library.find(query)?.entry.slug).toBe(slug);
   });
 
-  test.each(["google.com", "developers.google.com", "asdfgh", "etsy shop"])("finds nothing for %s", (query) => {
+  test.each(["google.com", "developers.google.com", "asdfgh", "etsy shop", "hubspot.com:99999", "a.com:abc"])("finds nothing for %s", (query) => {
     expect(library.find(query)).toBeNull();
   });
 });

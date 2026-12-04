@@ -32,8 +32,11 @@ export function hostFromQuery(query: string): string | null {
   if (!HOST_LIKE.test(text)) {
     return null;
   }
-  const url = new URL(text.includes("://") ? text : `https://${text}`);
-  return url.hostname.replace(/^www\./, "").replace(/\.$/, "");
+  const address = text.includes("://") ? text : `https://${text}`;
+  if (!URL.canParse(address)) {
+    return null;
+  }
+  return new URL(address).hostname.replace(/^www\./, "").replace(/\.$/, "");
 }
 
 export function registrableDomain(host: string): string {
@@ -66,6 +69,6 @@ export class App {
   isCalled(name: string): boolean {
     const wanted = name.trim().toLowerCase();
     const { slug, name: ownName, aliases } = this.entry;
-    return [slug, ownName.toLowerCase(), ...aliases].includes(wanted);
+    return [slug, ownName, ...aliases].some((label) => label.toLowerCase() === wanted);
   }
 }
